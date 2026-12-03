@@ -1,0 +1,2778 @@
+{
+ "schema": 1,
+ "tool": "tools/fonts/coverage.py",
+ "cldr": "49.0.0",
+ "status_legend": {
+  "full": "every required and optional character has a glyph",
+  "ok": "only optional/legacy letters or combining marks are missing",
+  "fallback": "only punctuation or number symbols are missing; CoreText draws those from a system font",
+  "hide": "a required letter is missing; do not offer this font for the locale"
+ },
+ "tiers": {
+  "letters": "alphabet in both cases, ASCII, in-word punctuation (Catalan middle dot)",
+  "optional": "legacy, discouraged or loan-word letters",
+  "punct": "no-break space, quotes, guillemets, dashes, ellipsis, inverted ? and !, narrow no-break space",
+  "numbers": "symbols Text(value, format:) emits for the locale (CLDR)",
+  "combining": "Vietnamese tone marks, for decomposed (non-NFC) input"
+ },
+ "fonts": {
+  "AtkinsonHyperlegible-Regular": {
+   "family": "atkinson",
+   "file": "AtkinsonHyperlegible-Regular.ttf",
+   "version": "Version 2.001; ttfautohint (v1.8.4.7-5d5b)",
+   "sha256": "a692f1d5028c0360bb6331157d8a000d93143f56a2d8d28624cab88f82bf9b4a",
+   "glyphs": 392,
+   "cmap": 362
+  },
+  "AtkinsonHyperlegible-Bold": {
+   "family": "atkinson",
+   "file": "AtkinsonHyperlegible-Bold.ttf",
+   "version": "Version 2.001; ttfautohint (v1.8.4.7-5d5b)",
+   "sha256": "25f59ff917899768d217a221dfba8c5b3eb692dc979b9d6cb10902371c8d4601",
+   "glyphs": 392,
+   "cmap": 362
+  },
+  "Lexend-Regular": {
+   "family": "lexend",
+   "file": "Lexend-Regular.ttf",
+   "version": "Version 1.008; ttfautohint (v1.8.4.7-5d5b)",
+   "sha256": "e2082c28389e9871d5d77ae9163d5c0c1c259fe39bdac91f73d56a600b61f60f",
+   "glyphs": 850,
+   "cmap": 685
+  },
+  "Lexend-Bold": {
+   "family": "lexend",
+   "file": "Lexend-Bold.ttf",
+   "version": "Version 1.008; ttfautohint (v1.8.4.7-5d5b)",
+   "sha256": "4509838acc21f2c066e9874c9c5eb52b9b8cdac1771a9c1fe9e7e2cda41ce082",
+   "glyphs": 850,
+   "cmap": 685
+  },
+  "Literata-Regular": {
+   "family": "literata",
+   "file": "Literata-Regular.ttf",
+   "version": "Version 3.103; ttfautohint (v1.8.4.7-5d5b);gftools[0.9.29]",
+   "sha256": "0390890de9bb9d5862a6ba4125b82c61792ccc3d66b63e73eee75c1a16fcd208",
+   "glyphs": 1789,
+   "cmap": 1163
+  },
+  "Literata-Bold": {
+   "family": "literata",
+   "file": "Literata-Bold.ttf",
+   "version": "Version 3.103; ttfautohint (v1.8.4.7-5d5b);gftools[0.9.29]",
+   "sha256": "b6af95b3b443cdbce964aa06741596987f2f5c3ede46a2bc846e5addd99d061f",
+   "glyphs": 1789,
+   "cmap": 1163
+  }
+ },
+ "locales": {
+  "en": {
+   "name": "English",
+   "cldr": "en",
+   "note": "loan-word diacritics (cafe, naive, jalapeno) are optional",
+   "required": {
+    "letters": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~",
+    "optional": "ÀÁÂÄÇÈÉÊËÍÎÏÑÓÔÖÙÚÛÜàáâäçèéêëíîïñóôöùúûüÿŸ",
+    "punct": " –—‘’“”…",
+    "numbers": "",
+    "combining": ""
+   },
+   "fonts": {
+    "AtkinsonHyperlegible-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "AtkinsonHyperlegible-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Lexend-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Lexend-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Literata-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Literata-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    }
+   },
+   "family_status": {
+    "atkinson": "full",
+    "lexend": "full",
+    "literata": "full"
+   }
+  },
+  "es": {
+   "name": "Spanish",
+   "cldr": "es",
+   "note": "",
+   "required": {
+    "letters": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ÁÉÍÑÓÚÜáéíñóúü",
+    "optional": "",
+    "punct": " ¡«»¿–—‘’“”…",
+    "numbers": "",
+    "combining": ""
+   },
+   "fonts": {
+    "AtkinsonHyperlegible-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "AtkinsonHyperlegible-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Lexend-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Lexend-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Literata-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Literata-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    }
+   },
+   "family_status": {
+    "atkinson": "full",
+    "lexend": "full",
+    "literata": "full"
+   }
+  },
+  "fr": {
+   "name": "French",
+   "cldr": "fr",
+   "note": "U+202F is the number group separator and the typographic space before ; : ! ? »",
+   "required": {
+    "letters": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ÀÂÆÇÈÉÊËÎÏÔÙÛÜàâæçèéêëîïôùûüÿŒœŸ",
+    "optional": "",
+    "punct": " «»–—‘’“”… ‹›",
+    "numbers": " ",
+    "combining": ""
+   },
+   "fonts": {
+    "AtkinsonHyperlegible-Regular": {
+     "status": "fallback",
+     "missing": " ",
+     "letters": "",
+     "optional": "",
+     "punct": " ",
+     "numbers": " ",
+     "combining": ""
+    },
+    "AtkinsonHyperlegible-Bold": {
+     "status": "fallback",
+     "missing": " ",
+     "letters": "",
+     "optional": "",
+     "punct": " ",
+     "numbers": " ",
+     "combining": ""
+    },
+    "Lexend-Regular": {
+     "status": "fallback",
+     "missing": " ",
+     "letters": "",
+     "optional": "",
+     "punct": " ",
+     "numbers": " ",
+     "combining": ""
+    },
+    "Lexend-Bold": {
+     "status": "fallback",
+     "missing": " ",
+     "letters": "",
+     "optional": "",
+     "punct": " ",
+     "numbers": " ",
+     "combining": ""
+    },
+    "Literata-Regular": {
+     "status": "fallback",
+     "missing": " ",
+     "letters": "",
+     "optional": "",
+     "punct": " ",
+     "numbers": " ",
+     "combining": ""
+    },
+    "Literata-Bold": {
+     "status": "fallback",
+     "missing": " ",
+     "letters": "",
+     "optional": "",
+     "punct": " ",
+     "numbers": " ",
+     "combining": ""
+    }
+   },
+   "family_status": {
+    "atkinson": "fallback",
+    "lexend": "fallback",
+    "literata": "fallback"
+   }
+  },
+  "fr-CA": {
+   "name": "French (Canada)",
+   "cldr": "fr-CA",
+   "note": "CLDR groups digits with U+00A0 in fr-CA; pasted text may still carry U+202F",
+   "required": {
+    "letters": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ÀÂÆÇÈÉÊËÎÏÔÙÛÜàâæçèéêëîïôùûüÿŒœŸ",
+    "optional": "",
+    "punct": " «»–—‘’“”…‹›",
+    "numbers": "",
+    "combining": ""
+   },
+   "fonts": {
+    "AtkinsonHyperlegible-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "AtkinsonHyperlegible-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Lexend-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Lexend-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Literata-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Literata-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    }
+   },
+   "family_status": {
+    "atkinson": "full",
+    "lexend": "full",
+    "literata": "full"
+   }
+  },
+  "de": {
+   "name": "German",
+   "cldr": "de",
+   "note": "U+1E9E capital sharp s is optional (modern orthography permits SS or ẞ)",
+   "required": {
+    "letters": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ÄÖÜßäöü",
+    "optional": "ẞ",
+    "punct": " «»–—‘’‚“”„…‹›",
+    "numbers": "",
+    "combining": ""
+   },
+   "fonts": {
+    "AtkinsonHyperlegible-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "AtkinsonHyperlegible-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Lexend-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Lexend-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Literata-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Literata-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    }
+   },
+   "family_status": {
+    "atkinson": "full",
+    "lexend": "full",
+    "literata": "full"
+   }
+  },
+  "it": {
+   "name": "Italian",
+   "cldr": "it",
+   "note": "",
+   "required": {
+    "letters": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ÀÈÉÌÒÙàèéìòù",
+    "optional": "ÍÎÏÓÚÛíîïóúû",
+    "punct": " «»–—‘’“”…",
+    "numbers": "",
+    "combining": ""
+   },
+   "fonts": {
+    "AtkinsonHyperlegible-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "AtkinsonHyperlegible-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Lexend-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Lexend-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Literata-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Literata-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    }
+   },
+   "family_status": {
+    "atkinson": "full",
+    "lexend": "full",
+    "literata": "full"
+   }
+  },
+  "pt-BR": {
+   "name": "Portuguese (Brazil)",
+   "cldr": "pt",
+   "note": "u-diaeresis was dropped in 1990 but survives in proper names",
+   "required": {
+    "letters": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ÀÁÂÃÇÉÊÍÓÔÕÚàáâãçéêíóôõú",
+    "optional": "Üü",
+    "punct": " –—‘’“”…",
+    "numbers": "",
+    "combining": ""
+   },
+   "fonts": {
+    "AtkinsonHyperlegible-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "AtkinsonHyperlegible-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Lexend-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Lexend-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Literata-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Literata-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    }
+   },
+   "family_status": {
+    "atkinson": "full",
+    "lexend": "full",
+    "literata": "full"
+   }
+  },
+  "pt-PT": {
+   "name": "Portuguese (Portugal)",
+   "cldr": "pt-PT",
+   "note": "",
+   "required": {
+    "letters": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ÀÁÂÃÇÉÊÍÓÔÕÚàáâãçéêíóôõú",
+    "optional": "",
+    "punct": " «»–—‘’“”…",
+    "numbers": "",
+    "combining": ""
+   },
+   "fonts": {
+    "AtkinsonHyperlegible-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "AtkinsonHyperlegible-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Lexend-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Lexend-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Literata-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Literata-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    }
+   },
+   "family_status": {
+    "atkinson": "full",
+    "lexend": "full",
+    "literata": "full"
+   }
+  },
+  "nl": {
+   "name": "Dutch",
+   "cldr": "nl",
+   "note": "the ij ligature U+0133 is optional (ij is normally typed as two letters)",
+   "required": {
+    "letters": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ÁÄÉËÍÏÓÖÚÜáäéëíïóöúü",
+    "optional": "Ĳĳ",
+    "punct": " –—‘’‚“”„…",
+    "numbers": "",
+    "combining": ""
+   },
+   "fonts": {
+    "AtkinsonHyperlegible-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "AtkinsonHyperlegible-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Lexend-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Lexend-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Literata-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Literata-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    }
+   },
+   "family_status": {
+    "atkinson": "full",
+    "lexend": "full",
+    "literata": "full"
+   }
+  },
+  "sv": {
+   "name": "Swedish",
+   "cldr": "sv",
+   "note": "",
+   "required": {
+    "letters": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ÀÄÅÉÖàäåéö",
+    "optional": "",
+    "punct": " «»–—‘’“”…",
+    "numbers": "−",
+    "combining": ""
+   },
+   "fonts": {
+    "AtkinsonHyperlegible-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "AtkinsonHyperlegible-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Lexend-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Lexend-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Literata-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Literata-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    }
+   },
+   "family_status": {
+    "atkinson": "full",
+    "lexend": "full",
+    "literata": "full"
+   }
+  },
+  "da": {
+   "name": "Danish",
+   "cldr": "da",
+   "note": "",
+   "required": {
+    "letters": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ÅÆØåæø",
+    "optional": "ÄÈÉÊËÓÔÖÜäèéêëóôöü",
+    "punct": " «»–—‘’‚“”„…‹›",
+    "numbers": "",
+    "combining": ""
+   },
+   "fonts": {
+    "AtkinsonHyperlegible-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "AtkinsonHyperlegible-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Lexend-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Lexend-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Literata-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Literata-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    }
+   },
+   "family_status": {
+    "atkinson": "full",
+    "lexend": "full",
+    "literata": "full"
+   }
+  },
+  "nb": {
+   "name": "Norwegian Bokmal",
+   "cldr": "nb",
+   "note": "",
+   "required": {
+    "letters": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ÀÅÆÉÒÓÔØàåæéòóôø",
+    "optional": "ÁÄÇÈÊÖÜáäçèêöü",
+    "punct": " «»–—‘’‚“”„…‹›",
+    "numbers": "−",
+    "combining": ""
+   },
+   "fonts": {
+    "AtkinsonHyperlegible-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "AtkinsonHyperlegible-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Lexend-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Lexend-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Literata-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Literata-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    }
+   },
+   "family_status": {
+    "atkinson": "full",
+    "lexend": "full",
+    "literata": "full"
+   }
+  },
+  "fi": {
+   "name": "Finnish",
+   "cldr": "fi",
+   "note": "CLDR lists s-caron and z-caron as main letters (loan words and names)",
+   "required": {
+    "letters": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ÄÅÖäåöŠšŽž",
+    "optional": "",
+    "punct": " «»–—‘’“”…",
+    "numbers": "−",
+    "combining": ""
+   },
+   "fonts": {
+    "AtkinsonHyperlegible-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "AtkinsonHyperlegible-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Lexend-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Lexend-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Literata-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Literata-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    }
+   },
+   "family_status": {
+    "atkinson": "full",
+    "lexend": "full",
+    "literata": "full"
+   }
+  },
+  "pl": {
+   "name": "Polish",
+   "cldr": "pl",
+   "note": "",
+   "required": {
+    "letters": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ÓóĄąĆćĘęŁłŃńŚśŹźŻż",
+    "optional": "",
+    "punct": " «»–—‘’‚“”„…",
+    "numbers": "",
+    "combining": ""
+   },
+   "fonts": {
+    "AtkinsonHyperlegible-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "AtkinsonHyperlegible-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Lexend-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Lexend-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Literata-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Literata-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    }
+   },
+   "family_status": {
+    "atkinson": "full",
+    "lexend": "full",
+    "literata": "full"
+   }
+  },
+  "cs": {
+   "name": "Czech",
+   "cldr": "cs",
+   "note": "",
+   "required": {
+    "letters": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ÁÉÍÓÚÝáéíóúýČčĎďĚěŇňŘřŠšŤťŮůŽž",
+    "optional": "",
+    "punct": " «»–—‘’‚“”„…‹›",
+    "numbers": "",
+    "combining": ""
+   },
+   "fonts": {
+    "AtkinsonHyperlegible-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "AtkinsonHyperlegible-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Lexend-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Lexend-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Literata-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Literata-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    }
+   },
+   "family_status": {
+    "atkinson": "full",
+    "lexend": "full",
+    "literata": "full"
+   }
+  },
+  "sk": {
+   "name": "Slovak",
+   "cldr": "sk",
+   "note": "l-acute (U+013A) and r-acute are ordinary Slovak letters",
+   "required": {
+    "letters": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ÁÄÉÍÓÔÚÝáäéíóôúýČčĎďĹĺĽľŇňŔŕŠšŤťŽž",
+    "optional": "",
+    "punct": " «»–—‘’‚“”„…",
+    "numbers": "",
+    "combining": ""
+   },
+   "fonts": {
+    "AtkinsonHyperlegible-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "AtkinsonHyperlegible-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Lexend-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Lexend-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Literata-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Literata-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    }
+   },
+   "family_status": {
+    "atkinson": "full",
+    "lexend": "full",
+    "literata": "full"
+   }
+  },
+  "hu": {
+   "name": "Hungarian",
+   "cldr": "hu",
+   "note": "o and u with DOUBLE acute (U+0151, U+0171), not the Latin-1 umlaut look-alikes",
+   "required": {
+    "letters": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ÁÉÍÓÖÚÜáéíóöúüŐőŰű",
+    "optional": "",
+    "punct": " «»–—‘’‚“”„…",
+    "numbers": "",
+    "combining": ""
+   },
+   "fonts": {
+    "AtkinsonHyperlegible-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "AtkinsonHyperlegible-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Lexend-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Lexend-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Literata-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Literata-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    }
+   },
+   "family_status": {
+    "atkinson": "full",
+    "lexend": "full",
+    "literata": "full"
+   }
+  },
+  "ro": {
+   "name": "Romanian",
+   "cldr": "ro",
+   "note": "required forms are COMMA-below U+0219/U+021B; cedilla U+015F/U+0163 is legacy, optional",
+   "required": {
+    "letters": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ÂÎâîĂăȘșȚț",
+    "optional": "ŞşŢţ",
+    "punct": " «»–—‘’‚“”„…",
+    "numbers": "",
+    "combining": ""
+   },
+   "fonts": {
+    "AtkinsonHyperlegible-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "AtkinsonHyperlegible-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Lexend-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Lexend-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Literata-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Literata-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    }
+   },
+   "family_status": {
+    "atkinson": "full",
+    "lexend": "full",
+    "literata": "full"
+   }
+  },
+  "hr": {
+   "name": "Croatian",
+   "cldr": "hr",
+   "note": "dz-caron, lj and nj digraph code points are optional (normally typed as two letters)",
+   "required": {
+    "letters": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ĆćČčĐđŠšŽž",
+    "optional": "ǄǅǆǇǈǉǊǋǌ",
+    "punct": " «»–—‘’‚“”„…",
+    "numbers": "−",
+    "combining": ""
+   },
+   "fonts": {
+    "AtkinsonHyperlegible-Regular": {
+     "status": "ok",
+     "missing": "ǄǅǆǇǈǉǊǋǌ",
+     "letters": "",
+     "optional": "ǄǅǆǇǈǉǊǋǌ",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "AtkinsonHyperlegible-Bold": {
+     "status": "ok",
+     "missing": "ǄǅǆǇǈǉǊǋǌ",
+     "letters": "",
+     "optional": "ǄǅǆǇǈǉǊǋǌ",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Lexend-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Lexend-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Literata-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Literata-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    }
+   },
+   "family_status": {
+    "atkinson": "ok",
+    "lexend": "full",
+    "literata": "full"
+   }
+  },
+  "ca": {
+   "name": "Catalan",
+   "cldr": "ca",
+   "note": "l.l is l + U+00B7 + l; the single code point U+0140 is optional",
+   "required": {
+    "letters": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~·ÀÇÈÉÍÏÒÓÚÜàçèéíïòóúü",
+    "optional": "Ŀŀ",
+    "punct": " «»–—‘’“”…",
+    "numbers": "",
+    "combining": ""
+   },
+   "fonts": {
+    "AtkinsonHyperlegible-Regular": {
+     "status": "ok",
+     "missing": "Ŀŀ",
+     "letters": "",
+     "optional": "Ŀŀ",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "AtkinsonHyperlegible-Bold": {
+     "status": "ok",
+     "missing": "Ŀŀ",
+     "letters": "",
+     "optional": "Ŀŀ",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Lexend-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Lexend-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Literata-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Literata-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    }
+   },
+   "family_status": {
+    "atkinson": "ok",
+    "lexend": "full",
+    "literata": "full"
+   }
+  },
+  "tr": {
+   "name": "Turkish",
+   "cldr": "tr",
+   "note": "dotted capital I (U+0130) and dotless i (U+0131) are both ordinary letters",
+   "required": {
+    "letters": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ÇÖÜçöüĞğİıŞş",
+    "optional": "ÂÎÛâîû",
+    "punct": " «»–—‘’“”…",
+    "numbers": "",
+    "combining": ""
+   },
+   "fonts": {
+    "AtkinsonHyperlegible-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "AtkinsonHyperlegible-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Lexend-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Lexend-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Literata-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Literata-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    }
+   },
+   "family_status": {
+    "atkinson": "full",
+    "lexend": "full",
+    "literata": "full"
+   }
+  },
+  "id": {
+   "name": "Indonesian",
+   "cldr": "id",
+   "note": "",
+   "required": {
+    "letters": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~",
+    "optional": "",
+    "punct": " –—‘’“”…",
+    "numbers": "",
+    "combining": ""
+   },
+   "fonts": {
+    "AtkinsonHyperlegible-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "AtkinsonHyperlegible-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Lexend-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Lexend-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Literata-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Literata-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    }
+   },
+   "family_status": {
+    "atkinson": "full",
+    "lexend": "full",
+    "literata": "full"
+   }
+  },
+  "ms": {
+   "name": "Malay",
+   "cldr": "ms",
+   "note": "",
+   "required": {
+    "letters": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~",
+    "optional": "",
+    "punct": " –—‘’“”…",
+    "numbers": "",
+    "combining": ""
+   },
+   "fonts": {
+    "AtkinsonHyperlegible-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "AtkinsonHyperlegible-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Lexend-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Lexend-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Literata-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Literata-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    }
+   },
+   "family_status": {
+    "atkinson": "full",
+    "lexend": "full",
+    "literata": "full"
+   }
+  },
+  "vi": {
+   "name": "Vietnamese",
+   "cldr": "vi",
+   "note": "full tonal set: 12 vowels x 6 forms, plus d-stroke, as precomposed NFC code points",
+   "required": {
+    "letters": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚÝàáâãèéêìíòóôõùúýĂăĐđĨĩŨũƠơƯưẠạẢảẤấẦầẨẩẪẫẬậẮắẰằẲẳẴẵẶặẸẹẺẻẼẽẾếỀềỂểỄễỆệỈỉỊịỌọỎỏỐốỒồỔổỖỗỘộỚớỜờỞởỠỡỢợỤụỦủỨứỪừỬửỮữỰựỲỳỴỵỶỷỸỹ",
+    "optional": "",
+    "punct": " –—‘’“”…",
+    "numbers": "",
+    "combining": "̣̀́̃̉"
+   },
+   "fonts": {
+    "AtkinsonHyperlegible-Regular": {
+     "status": "hide",
+     "missing": "ĨĩŨũƠơƯự̉ẠạẢảẤấẦầẨẩẪẫẬậẮắẰằẲẳẴẵẶặẸẹẺẻẼẽẾếỀềỂểỄễỆệỈỉỊịỌọỎỏỐốỒồỔổỖỗỘộỚớỜờỞởỠỡỢợỤụỦủỨứỪừỬửỮữỰựỴỵỶỷỸỹ",
+     "letters": "ĨĩŨũƠơƯưẠạẢảẤấẦầẨẩẪẫẬậẮắẰằẲẳẴẵẶặẸẹẺẻẼẽẾếỀềỂểỄễỆệỈỉỊịỌọỎỏỐốỒồỔổỖỗỘộỚớỜờỞởỠỡỢợỤụỦủỨứỪừỬửỮữỰựỴỵỶỷỸỹ",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": "̣̉"
+    },
+    "AtkinsonHyperlegible-Bold": {
+     "status": "hide",
+     "missing": "ĨĩŨũƠơƯự̉ẠạẢảẤấẦầẨẩẪẫẬậẮắẰằẲẳẴẵẶặẸẹẺẻẼẽẾếỀềỂểỄễỆệỈỉỊịỌọỎỏỐốỒồỔổỖỗỘộỚớỜờỞởỠỡỢợỤụỦủỨứỪừỬửỮữỰựỴỵỶỷỸỹ",
+     "letters": "ĨĩŨũƠơƯưẠạẢảẤấẦầẨẩẪẫẬậẮắẰằẲẳẴẵẶặẸẹẺẻẼẽẾếỀềỂểỄễỆệỈỉỊịỌọỎỏỐốỒồỔổỖỗỘộỚớỜờỞởỠỡỢợỤụỦủỨứỪừỬửỮữỰựỴỵỶỷỸỹ",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": "̣̉"
+    },
+    "Lexend-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Lexend-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Literata-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Literata-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    }
+   },
+   "family_status": {
+    "atkinson": "hide",
+    "lexend": "full",
+    "literata": "full"
+   }
+  },
+  "et": {
+   "name": "Estonian",
+   "cldr": "et",
+   "note": "",
+   "required": {
+    "letters": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ÄÕÖÜäõöüŠšŽž",
+    "optional": "",
+    "punct": " «»–—‘’‚“”„…",
+    "numbers": "−",
+    "combining": ""
+   },
+   "fonts": {
+    "AtkinsonHyperlegible-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "AtkinsonHyperlegible-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Lexend-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Lexend-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Literata-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Literata-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    }
+   },
+   "family_status": {
+    "atkinson": "full",
+    "lexend": "full",
+    "literata": "full"
+   }
+  },
+  "lv": {
+   "name": "Latvian",
+   "cldr": "lv",
+   "note": "o-macron and r-cedilla are pre-1946 spelling, optional",
+   "required": {
+    "letters": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ĀāČčĒēĢģĪīĶķĻļŅņŠšŪūŽž",
+    "optional": "ŌōŖŗ",
+    "punct": " «»–—‘’‚“”„…",
+    "numbers": "",
+    "combining": ""
+   },
+   "fonts": {
+    "AtkinsonHyperlegible-Regular": {
+     "status": "ok",
+     "missing": "ŌōŖŗ",
+     "letters": "",
+     "optional": "ŌōŖŗ",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "AtkinsonHyperlegible-Bold": {
+     "status": "ok",
+     "missing": "ŌōŖŗ",
+     "letters": "",
+     "optional": "ŌōŖŗ",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Lexend-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Lexend-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Literata-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Literata-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    }
+   },
+   "family_status": {
+    "atkinson": "ok",
+    "lexend": "full",
+    "literata": "full"
+   }
+  },
+  "lt": {
+   "name": "Lithuanian",
+   "cldr": "lt",
+   "note": "",
+   "required": {
+    "letters": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ĄąČčĖėĘęĮįŠšŪūŲųŽž",
+    "optional": "",
+    "punct": " –—‘’‚“”„…",
+    "numbers": "−",
+    "combining": ""
+   },
+   "fonts": {
+    "AtkinsonHyperlegible-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "AtkinsonHyperlegible-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Lexend-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Lexend-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Literata-Regular": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    },
+    "Literata-Bold": {
+     "status": "full",
+     "missing": "",
+     "letters": "",
+     "optional": "",
+     "punct": "",
+     "numbers": "",
+     "combining": ""
+    }
+   },
+   "family_status": {
+    "atkinson": "full",
+    "lexend": "full",
+    "literata": "full"
+   }
+  }
+ },
+ "hide": {
+  "atkinson": [
+   "vi"
+  ],
+  "lexend": [],
+  "literata": []
+ },
+ "regular_and_bold_have_identical_gaps": true,
+ "content": {
+  "files": {
+   "Packages/DRCore/Sources/DRCore/Content/CalibrationPassages.swift": {
+    "chars": 4905,
+    "distinct": 55,
+    "non_ascii": "",
+    "combining_marks": "",
+    "missing": {
+     "AtkinsonHyperlegible-Regular": "",
+     "AtkinsonHyperlegible-Bold": "",
+     "Lexend-Regular": "",
+     "Lexend-Bold": "",
+     "Literata-Regular": "",
+     "Literata-Bold": ""
+    }
+   },
+   "Packages/DRCore/Sources/DRCore/Content/Localized/Content_de.swift": {
+    "chars": 10293,
+    "distinct": 69,
+    "non_ascii": "ÄÖÜßäöü“„",
+    "combining_marks": "",
+    "missing": {
+     "AtkinsonHyperlegible-Regular": "",
+     "AtkinsonHyperlegible-Bold": "",
+     "Lexend-Regular": "",
+     "Lexend-Bold": "",
+     "Literata-Regular": "",
+     "Literata-Bold": ""
+    }
+   },
+   "Packages/DRCore/Sources/DRCore/Content/Localized/Content_es.swift": {
+    "chars": 9871,
+    "distinct": 67,
+    "non_ascii": "¿áéíñóú“”",
+    "combining_marks": "",
+    "missing": {
+     "AtkinsonHyperlegible-Regular": "",
+     "AtkinsonHyperlegible-Bold": "",
+     "Lexend-Regular": "",
+     "Lexend-Bold": "",
+     "Literata-Regular": "",
+     "Literata-Bold": ""
+    }
+   },
+   "Packages/DRCore/Sources/DRCore/Content/Localized/Content_fr.swift": {
+    "chars": 10351,
+    "distinct": 69,
+    "non_ascii": "Éàâçèéêîôù’",
+    "combining_marks": "",
+    "missing": {
+     "AtkinsonHyperlegible-Regular": "",
+     "AtkinsonHyperlegible-Bold": "",
+     "Lexend-Regular": "",
+     "Lexend-Bold": "",
+     "Literata-Regular": "",
+     "Literata-Bold": ""
+    }
+   },
+   "Packages/DRCore/Sources/DRCore/Content/Localized/Content_it.swift": {
+    "chars": 10105,
+    "distinct": 62,
+    "non_ascii": "àèéìòù’",
+    "combining_marks": "",
+    "missing": {
+     "AtkinsonHyperlegible-Regular": "",
+     "AtkinsonHyperlegible-Bold": "",
+     "Lexend-Regular": "",
+     "Lexend-Bold": "",
+     "Literata-Regular": "",
+     "Literata-Bold": ""
+    }
+   },
+   "Packages/DRCore/Sources/DRCore/Content/Localized/Content_nl.swift": {
+    "chars": 9858,
+    "distinct": 62,
+    "non_ascii": "é“„",
+    "combining_marks": "",
+    "missing": {
+     "AtkinsonHyperlegible-Regular": "",
+     "AtkinsonHyperlegible-Bold": "",
+     "Lexend-Regular": "",
+     "Lexend-Bold": "",
+     "Literata-Regular": "",
+     "Literata-Bold": ""
+    }
+   },
+   "Packages/DRCore/Sources/DRCore/Content/Localized/Content_pl.swift": {
+    "chars": 10224,
+    "distinct": 64,
+    "non_ascii": "óąćęłńŚśźż”„",
+    "combining_marks": "",
+    "missing": {
+     "AtkinsonHyperlegible-Regular": "",
+     "AtkinsonHyperlegible-Bold": "",
+     "Lexend-Regular": "",
+     "Lexend-Bold": "",
+     "Literata-Regular": "",
+     "Literata-Bold": ""
+    }
+   },
+   "Packages/DRCore/Sources/DRCore/Content/Localized/Content_pt.swift": {
+    "chars": 9851,
+    "distinct": 75,
+    "non_ascii": "ÀÉàáâãçéêíóôõú“”",
+    "combining_marks": "",
+    "missing": {
+     "AtkinsonHyperlegible-Regular": "",
+     "AtkinsonHyperlegible-Bold": "",
+     "Lexend-Regular": "",
+     "Lexend-Bold": "",
+     "Literata-Regular": "",
+     "Literata-Bold": ""
+    }
+   },
+   "Packages/DRCore/Sources/DRCore/Content/Localized/Content_sv.swift": {
+    "chars": 9273,
+    "distinct": 59,
+    "non_ascii": "Öäåö”",
+    "combining_marks": "",
+    "missing": {
+     "AtkinsonHyperlegible-Regular": "",
+     "AtkinsonHyperlegible-Bold": "",
+     "Lexend-Regular": "",
+     "Lexend-Bold": "",
+     "Literata-Regular": "",
+     "Literata-Bold": ""
+    }
+   },
+   "Packages/DRCore/Sources/DRCore/Content/Localized/Content_tr.swift": {
+    "chars": 10900,
+    "distinct": 69,
+    "non_ascii": "ÇÖâçöüğİıŞş’“”",
+    "combining_marks": "",
+    "missing": {
+     "AtkinsonHyperlegible-Regular": "",
+     "AtkinsonHyperlegible-Bold": "",
+     "Lexend-Regular": "",
+     "Lexend-Bold": "",
+     "Literata-Regular": "",
+     "Literata-Bold": ""
+    }
+   },
+   "Packages/DRCore/Sources/DRCore/Content/LocalizedContent.swift": {
+    "chars": 47,
+    "distinct": 15,
+    "non_ascii": "",
+    "combining_marks": "",
+    "missing": {
+     "AtkinsonHyperlegible-Regular": "",
+     "AtkinsonHyperlegible-Bold": "",
+     "Lexend-Regular": "",
+     "Lexend-Bold": "",
+     "Literata-Regular": "",
+     "Literata-Bold": ""
+    }
+   },
+   "Packages/DRCore/Sources/DRCore/Content/Samples.swift": {
+    "chars": 6616,
+    "distinct": 58,
+    "non_ascii": "“”",
+    "combining_marks": "",
+    "missing": {
+     "AtkinsonHyperlegible-Regular": "",
+     "AtkinsonHyperlegible-Bold": "",
+     "Lexend-Regular": "",
+     "Lexend-Bold": "",
+     "Literata-Regular": "",
+     "Literata-Bold": ""
+    }
+   }
+  },
+  "distinct": 119,
+  "non_ascii": "¿ÀÄÇÉÖÜßàáâãäåçèéêìíîñòóôõöùúüąćęğİıłńŚśŞşźż’“”„",
+  "missing": {
+   "AtkinsonHyperlegible-Regular": "",
+   "AtkinsonHyperlegible-Bold": "",
+   "Lexend-Regular": "",
+   "Lexend-Bold": "",
+   "Literata-Regular": "",
+   "Literata-Bold": ""
+  }
+ },
+ "app_sources": {
+  "files": {
+   "DyslexiaRead/App/AppModel.swift": {
+    "chars": 0,
+    "distinct": 0,
+    "non_ascii": "",
+    "combining_marks": "",
+    "missing": {
+     "AtkinsonHyperlegible-Regular": "",
+     "AtkinsonHyperlegible-Bold": "",
+     "Lexend-Regular": "",
+     "Lexend-Bold": "",
+     "Literata-Regular": "",
+     "Literata-Bold": ""
+    }
+   },
+   "DyslexiaRead/App/ChromeFont.swift": {
+    "chars": 0,
+    "distinct": 0,
+    "non_ascii": "",
+    "combining_marks": "",
+    "missing": {
+     "AtkinsonHyperlegible-Regular": "",
+     "AtkinsonHyperlegible-Bold": "",
+     "Lexend-Regular": "",
+     "Lexend-Bold": "",
+     "Literata-Regular": "",
+     "Literata-Bold": ""
+    }
+   },
+   "DyslexiaRead/App/ColorHex.swift": {
+    "chars": 0,
+    "distinct": 0,
+    "non_ascii": "",
+    "combining_marks": "",
+    "missing": {
+     "AtkinsonHyperlegible-Regular": "",
+     "AtkinsonHyperlegible-Bold": "",
+     "Lexend-Regular": "",
+     "Lexend-Bold": "",
+     "Literata-Regular": "",
+     "Literata-Bold": ""
+    }
+   },
+   "DyslexiaRead/App/DyslexiaReadApp.swift": {
+    "chars": 0,
+    "distinct": 0,
+    "non_ascii": "",
+    "combining_marks": "",
+    "missing": {
+     "AtkinsonHyperlegible-Regular": "",
+     "AtkinsonHyperlegible-Bold": "",
+     "Lexend-Regular": "",
+     "Lexend-Bold": "",
+     "Literata-Regular": "",
+     "Literata-Bold": ""
+    }
+   },
+   "DyslexiaRead/App/Glass.swift": {
+    "chars": 0,
+    "distinct": 0,
+    "non_ascii": "",
+    "combining_marks": "",
+    "missing": {
+     "AtkinsonHyperlegible-Regular": "",
+     "AtkinsonHyperlegible-Bold": "",
+     "Lexend-Regular": "",
+     "Lexend-Bold": "",
+     "Literata-Regular": "",
+     "Literata-Bold": ""
+    }
+   },
+   "DyslexiaRead/App/GrainNoise.swift": {
+    "chars": 0,
+    "distinct": 0,
+    "non_ascii": "",
+    "combining_marks": "",
+    "missing": {
+     "AtkinsonHyperlegible-Regular": "",
+     "AtkinsonHyperlegible-Bold": "",
+     "Lexend-Regular": "",
+     "Lexend-Bold": "",
+     "Literata-Regular": "",
+     "Literata-Bold": ""
+    }
+   },
+   "DyslexiaRead/App/GrainOverlay.swift": {
+    "chars": 0,
+    "distinct": 0,
+    "non_ascii": "",
+    "combining_marks": "",
+    "missing": {
+     "AtkinsonHyperlegible-Regular": "",
+     "AtkinsonHyperlegible-Bold": "",
+     "Lexend-Regular": "",
+     "Lexend-Bold": "",
+     "Literata-Regular": "",
+     "Literata-Bold": ""
+    }
+   },
+   "DyslexiaRead/App/LineIllustration.swift": {
+    "chars": 0,
+    "distinct": 0,
+    "non_ascii": "",
+    "combining_marks": "",
+    "missing": {
+     "AtkinsonHyperlegible-Regular": "",
+     "AtkinsonHyperlegible-Bold": "",
+     "Lexend-Regular": "",
+     "Lexend-Bold": "",
+     "Literata-Regular": "",
+     "Literata-Bold": ""
+    }
+   },
+   "DyslexiaRead/App/Localized.swift": {
+    "chars": 296,
+    "distinct": 29,
+    "non_ascii": "",
+    "combining_marks": "",
+    "missing": {
+     "AtkinsonHyperlegible-Regular": "",
+     "AtkinsonHyperlegible-Bold": "",
+     "Lexend-Regular": "",
+     "Lexend-Bold": "",
+     "Literata-Regular": "",
+     "Literata-Bold": ""
+    }
+   },
+   "DyslexiaRead/App/Metrics.swift": {
+    "chars": 0,
+    "distinct": 0,
+    "non_ascii": "",
+    "combining_marks": "",
+    "missing": {
+     "AtkinsonHyperlegible-Regular": "",
+     "AtkinsonHyperlegible-Bold": "",
+     "Lexend-Regular": "",
+     "Lexend-Bold": "",
+     "Literata-Regular": "",
+     "Literata-Bold": ""
+    }
+   },
+   "DyslexiaRead/App/OnboardingView.swift": {
+    "chars": 278,
+    "distinct": 32,
+    "non_ascii": "",
+    "combining_marks": "",
+    "missing": {
+     "AtkinsonHyperlegible-Regular": "",
+     "AtkinsonHyperlegible-Bold": "",
+     "Lexend-Regular": "",
+     "Lexend-Bold": "",
+     "Literata-Regular": "",
+     "Literata-Bold": ""
+    }
+   },
+   "DyslexiaRead/App/RootView.swift": {
+    "chars": 0,
+    "distinct": 0,
+    "non_ascii": "",
+    "combining_marks": "",
+    "missing": {
+     "AtkinsonHyperlegible-Regular": "",
+     "AtkinsonHyperlegible-Bold": "",
+     "Lexend-Regular": "",
+     "Lexend-Bold": "",
+     "Literata-Regular": "",
+     "Literata-Bold": ""
+    }
+   },
+   "DyslexiaRead/App/ThemeEnvironment.swift": {
+    "chars": 0,
+    "distinct": 0,
+    "non_ascii": "",
+    "combining_marks": "",
+    "missing": {
+     "AtkinsonHyperlegible-Regular": "",
+     "AtkinsonHyperlegible-Bold": "",
+     "Lexend-Regular": "",
+     "Lexend-Bold": "",
+     "Literata-Regular": "",
+     "Literata-Bold": ""
+    }
+   },
+   "DyslexiaRead/App/ThemedButtonStyle.swift": {
+    "chars": 0,
+    "distinct": 0,
+    "non_ascii": "",
+    "combining_marks": "",
+    "missing": {
+     "AtkinsonHyperlegible-Regular": "",
+     "AtkinsonHyperlegible-Bold": "",
+     "Lexend-Regular": "",
+     "Lexend-Bold": "",
+     "Literata-Regular": "",
+     "Literata-Bold": ""
+    }
+   },
+   "DyslexiaRead/App/ThemedPanel.swift": {
+    "chars": 0,
+    "distinct": 0,
+    "non_ascii": "",
+    "combining_marks": "",
+    "missing": {
+     "AtkinsonHyperlegible-Regular": "",
+     "AtkinsonHyperlegible-Bold": "",
+     "Lexend-Regular": "",
+     "Lexend-Bold": "",
+     "Literata-Regular": "",
+     "Literata-Bold": ""
+    }
+   },
+   "DyslexiaRead/Library/LibraryImport.swift": {
+    "chars": 253,
+    "distinct": 33,
+    "non_ascii": "",
+    "combining_marks": "",
+    "missing": {
+     "AtkinsonHyperlegible-Regular": "",
+     "AtkinsonHyperlegible-Bold": "",
+     "Lexend-Regular": "",
+     "Lexend-Bold": "",
+     "Literata-Regular": "",
+     "Literata-Bold": ""
+    }
+   },
+   "DyslexiaRead/Library/LibraryModel.swift": {
+    "chars": 313,
+    "distinct": 34,
+    "non_ascii": "“”",
+    "combining_marks": "",
+    "missing": {
+     "AtkinsonHyperlegible-Regular": "",
+     "AtkinsonHyperlegible-Bold": "",
+     "Lexend-Regular": "",
+     "Lexend-Bold": "",
+     "Literata-Regular": "",
+     "Literata-Bold": ""
+    }
+   },
+   "DyslexiaRead/Library/LibraryRows.swift": {
+    "chars": 196,
+    "distinct": 37,
+    "non_ascii": "·“”",
+    "combining_marks": "",
+    "missing": {
+     "AtkinsonHyperlegible-Regular": "",
+     "AtkinsonHyperlegible-Bold": "",
+     "Lexend-Regular": "",
+     "Lexend-Bold": "",
+     "Literata-Regular": "",
+     "Literata-Bold": ""
+    }
+   },
+   "DyslexiaRead/Library/LibraryView.swift": {
+    "chars": 543,
+    "distinct": 39,
+    "non_ascii": "",
+    "combining_marks": "",
+    "missing": {
+     "AtkinsonHyperlegible-Regular": "",
+     "AtkinsonHyperlegible-Bold": "",
+     "Lexend-Regular": "",
+     "Lexend-Bold": "",
+     "Literata-Regular": "",
+     "Literata-Bold": ""
+    }
+   },
+   "DyslexiaRead/Library/PasteView.swift": {
+    "chars": 230,
+    "distinct": 35,
+    "non_ascii": "",
+    "combining_marks": "",
+    "missing": {
+     "AtkinsonHyperlegible-Regular": "",
+     "AtkinsonHyperlegible-Bold": "",
+     "Lexend-Regular": "",
+     "Lexend-Bold": "",
+     "Literata-Regular": "",
+     "Literata-Bold": ""
+    }
+   },
+   "DyslexiaRead/Reader/PageMath.swift": {
+    "chars": 0,
+    "distinct": 0,
+    "non_ascii": "",
+    "combining_marks": "",
+    "missing": {
+     "AtkinsonHyperlegible-Regular": "",
+     "AtkinsonHyperlegible-Bold": "",
+     "Lexend-Regular": "",
+     "Lexend-Bold": "",
+     "Literata-Regular": "",
+     "Literata-Bold": ""
+    }
+   },
+   "DyslexiaRead/Reader/PageTextView.swift": {
+    "chars": 0,
+    "distinct": 0,
+    "non_ascii": "",
+    "combining_marks": "",
+    "missing": {
+     "AtkinsonHyperlegible-Regular": "",
+     "AtkinsonHyperlegible-Bold": "",
+     "Lexend-Regular": "",
+     "Lexend-Bold": "",
+     "Literata-Regular": "",
+     "Literata-Bold": ""
+    }
+   },
+   "DyslexiaRead/Reader/ReaderControls.swift": {
+    "chars": 252,
+    "distinct": 33,
+    "non_ascii": "",
+    "combining_marks": "",
+    "missing": {
+     "AtkinsonHyperlegible-Regular": "",
+     "AtkinsonHyperlegible-Bold": "",
+     "Lexend-Regular": "",
+     "Lexend-Bold": "",
+     "Literata-Regular": "",
+     "Literata-Bold": ""
+    }
+   },
+   "DyslexiaRead/Reader/ReaderLogic.swift": {
+    "chars": 4,
+    "distinct": 2,
+    "non_ascii": "",
+    "combining_marks": "",
+    "missing": {
+     "AtkinsonHyperlegible-Regular": "",
+     "AtkinsonHyperlegible-Bold": "",
+     "Lexend-Regular": "",
+     "Lexend-Bold": "",
+     "Literata-Regular": "",
+     "Literata-Bold": ""
+    }
+   },
+   "DyslexiaRead/Reader/ReaderTypesetter.swift": {
+    "chars": 303,
+    "distinct": 28,
+    "non_ascii": "‘’",
+    "combining_marks": "",
+    "missing": {
+     "AtkinsonHyperlegible-Regular": "",
+     "AtkinsonHyperlegible-Bold": "",
+     "Lexend-Regular": "",
+     "Lexend-Bold": "",
+     "Literata-Regular": "",
+     "Literata-Bold": ""
+    }
+   },
+   "DyslexiaRead/Reader/ReaderView.swift": {
+    "chars": 158,
+    "distinct": 26,
+    "non_ascii": "",
+    "combining_marks": "",
+    "missing": {
+     "AtkinsonHyperlegible-Regular": "",
+     "AtkinsonHyperlegible-Bold": "",
+     "Lexend-Regular": "",
+     "Lexend-Bold": "",
+     "Literata-Regular": "",
+     "Literata-Bold": ""
+    }
+   },
+   "DyslexiaRead/Reader/ReaderViewModel.swift": {
+    "chars": 22,
+    "distinct": 13,
+    "non_ascii": "",
+    "combining_marks": "",
+    "missing": {
+     "AtkinsonHyperlegible-Regular": "",
+     "AtkinsonHyperlegible-Bold": "",
+     "Lexend-Regular": "",
+     "Lexend-Bold": "",
+     "Literata-Regular": "",
+     "Literata-Bold": ""
+    }
+   },
+   "DyslexiaRead/Reader/RulerOverlay.swift": {
+    "chars": 0,
+    "distinct": 0,
+    "non_ascii": "",
+    "combining_marks": "",
+    "missing": {
+     "AtkinsonHyperlegible-Regular": "",
+     "AtkinsonHyperlegible-Bold": "",
+     "Lexend-Regular": "",
+     "Lexend-Bold": "",
+     "Literata-Regular": "",
+     "Literata-Bold": ""
+    }
+   },
+   "DyslexiaRead/Reader/Speaker.swift": {
+    "chars": 3,
+    "distinct": 3,
+    "non_ascii": "",
+    "combining_marks": "",
+    "missing": {
+     "AtkinsonHyperlegible-Regular": "",
+     "AtkinsonHyperlegible-Bold": "",
+     "Lexend-Regular": "",
+     "Lexend-Bold": "",
+     "Literata-Regular": "",
+     "Literata-Bold": ""
+    }
+   },
+   "DyslexiaRead/Settings/CalibrationModel.swift": {
+    "chars": 0,
+    "distinct": 0,
+    "non_ascii": "",
+    "combining_marks": "",
+    "missing": {
+     "AtkinsonHyperlegible-Regular": "",
+     "AtkinsonHyperlegible-Bold": "",
+     "Lexend-Regular": "",
+     "Lexend-Bold": "",
+     "Literata-Regular": "",
+     "Literata-Bold": ""
+    }
+   },
+   "DyslexiaRead/Settings/CalibrationView.swift": {
+    "chars": 956,
+    "distinct": 43,
+    "non_ascii": "",
+    "combining_marks": "",
+    "missing": {
+     "AtkinsonHyperlegible-Regular": "",
+     "AtkinsonHyperlegible-Bold": "",
+     "Lexend-Regular": "",
+     "Lexend-Bold": "",
+     "Literata-Regular": "",
+     "Literata-Bold": ""
+    }
+   },
+   "DyslexiaRead/Settings/SettingsControls.swift": {
+    "chars": 51,
+    "distinct": 20,
+    "non_ascii": "−",
+    "combining_marks": "",
+    "missing": {
+     "AtkinsonHyperlegible-Regular": "",
+     "AtkinsonHyperlegible-Bold": "",
+     "Lexend-Regular": "",
+     "Lexend-Bold": "",
+     "Literata-Regular": "",
+     "Literata-Bold": ""
+    }
+   },
+   "DyslexiaRead/Settings/SettingsFonts.swift": {
+    "chars": 0,
+    "distinct": 0,
+    "non_ascii": "",
+    "combining_marks": "",
+    "missing": {
+     "AtkinsonHyperlegible-Regular": "",
+     "AtkinsonHyperlegible-Bold": "",
+     "Lexend-Regular": "",
+     "Lexend-Bold": "",
+     "Literata-Regular": "",
+     "Literata-Bold": ""
+    }
+   },
+   "DyslexiaRead/Settings/SettingsLogic.swift": {
+    "chars": 0,
+    "distinct": 0,
+    "non_ascii": "",
+    "combining_marks": "",
+    "missing": {
+     "AtkinsonHyperlegible-Regular": "",
+     "AtkinsonHyperlegible-Bold": "",
+     "Lexend-Regular": "",
+     "Lexend-Bold": "",
+     "Literata-Regular": "",
+     "Literata-Bold": ""
+    }
+   },
+   "DyslexiaRead/Settings/SettingsResearch.swift": {
+    "chars": 2201,
+    "distinct": 53,
+    "non_ascii": "",
+    "combining_marks": "",
+    "missing": {
+     "AtkinsonHyperlegible-Regular": "",
+     "AtkinsonHyperlegible-Bold": "",
+     "Lexend-Regular": "",
+     "Lexend-Bold": "",
+     "Literata-Regular": "",
+     "Literata-Bold": ""
+    }
+   },
+   "DyslexiaRead/Settings/SettingsSpeech.swift": {
+    "chars": 4,
+    "distinct": 2,
+    "non_ascii": "",
+    "combining_marks": "",
+    "missing": {
+     "AtkinsonHyperlegible-Regular": "",
+     "AtkinsonHyperlegible-Bold": "",
+     "Lexend-Regular": "",
+     "Lexend-Bold": "",
+     "Literata-Regular": "",
+     "Literata-Bold": ""
+    }
+   },
+   "DyslexiaRead/Settings/SettingsTypography.swift": {
+    "chars": 167,
+    "distinct": 32,
+    "non_ascii": "‘’",
+    "combining_marks": "",
+    "missing": {
+     "AtkinsonHyperlegible-Regular": "",
+     "AtkinsonHyperlegible-Bold": "",
+     "Lexend-Regular": "",
+     "Lexend-Bold": "",
+     "Literata-Regular": "",
+     "Literata-Bold": ""
+    }
+   },
+   "DyslexiaRead/Settings/SettingsView.swift": {
+    "chars": 1784,
+    "distinct": 51,
+    "non_ascii": "",
+    "combining_marks": "",
+    "missing": {
+     "AtkinsonHyperlegible-Regular": "",
+     "AtkinsonHyperlegible-Bold": "",
+     "Lexend-Regular": "",
+     "Lexend-Bold": "",
+     "Literata-Regular": "",
+     "Literata-Bold": ""
+    }
+   }
+  },
+  "distinct": 75,
+  "non_ascii": "·‘’“”−",
+  "missing": {
+   "AtkinsonHyperlegible-Regular": "",
+   "AtkinsonHyperlegible-Bold": "",
+   "Lexend-Regular": "",
+   "Lexend-Bold": "",
+   "Literata-Regular": "",
+   "Literata-Bold": ""
+  }
+ },
+ "string_catalog": null
+}

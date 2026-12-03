@@ -1,0 +1,328 @@
+// ReaderControls.swift
+// The reader's chrome in the "Nordic reader" style: a quiet top line (Back, document title in small muted
+// serif, percent read) and one row of labelled controls along the bottom. Every control has a text label and
+// is at least 44 x 44 pt. With Liquid Glass on, the bottom row is one static glass pill and the Back button a
+// glass capsule (through `chromeGlass`, the app's one glass helper). With glass off, or Reduce Transparency
+// on, they are flat: a hairline above the bar and plain text.
+//
+// Keys on a hardware keyboard: Right / Space / Page Down = next page, Left / Page Up = previous page,
+// Down / J = ruler down, Up / K = ruler up, T = listen or pause, Command-comma = settings.
+//
+// Nothing here animates. The pressed look is an instant tint.
+//
+// App-target code: written for the iOS 17 SDK, unverified until macOS CI.
+
+import SwiftUI
+import DRCore
+
+/// What the controls can do. ReaderView builds one from the view model and the app model.
+struct ReaderActions {
+    var back: () -> Void
+    var previousPage: () -> Void
+    var nextPage: () -> Void
+    var lineUp: () -> Void
+    var lineDown: () -> Void
+    var toggleListening: () -> Void
+    var openSettings: () -> Void
+}
+
+// MARK: - Button style
+
+/// A plain labelled control: 44 pt minimum, instant pressed tint, a ring for keyboard focus.
+struct ReaderControlStyle: ButtonStyle {
+    let theme: Theme
+    /// Label colour. The theme's text colour when nil.
+    var tint: Color?
+
+    func makeBody(configuration: Configuration) -> some View {
+        ReaderControlBody(configuration: configuration, theme: theme, tint: tint)
+    }
+}
+
+private struct ReaderControlBody: View {
+    let configuration: ButtonStyleConfiguration
+    let theme: Theme
+    let tint: Color?
+
+    @Environment(\.isEnabled) private var isEnabled
+    @Environment(\.isFocused) private var isFocused
+
+    var body: some View {
+        let shape = RoundedRectangle(cornerRadius: Metrics.controlRadius, style: .continuous)
+        configuration.label
+            .foregroundStyle(tint ?? theme.textColor)
+            .frame(minWidth: Metrics.minTarget, minHeight: Metrics.minTarget)
+            .overlay {
+                if isFocused {
+                    shape.strokeBorder(theme.textColor, lineWidth: 2)
+                }
+            }
+            .opacity(isEnabled ? (configuration.isPressed ? 0.55 : 1) : 0.4)
+            .contentShape(Rectangle())
+            .focusEffectDisabled()
+    }
+}
+
+// MARK: - Top bar
+
+struct ReaderTopBar: View {
+    let theme: Theme
+    /// `settings.glassChrome`
+    let glass: Bool
+    let title: String
+    let percent: Int
+    let margin: CGFloat
+    let onBack: () -> Void
+
+    var body: some View {
+        VStack(spacing: 0) {
+            HStack(spacing: 16) {
+                backButton
+                Text(verbatim: title)
+                    .font(ChromeFont.serifTitle(.footnote))
+                    .foregroundStyle(theme.mutedColor)
+                    .lineLimit(1)
+                    .truncationMode(.tail)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                Text(Double(percent) / 100, format: .percent)
+                    .font(ChromeFont.label(.footnote))
+                    .foregroundStyle(theme.mutedColor)
+                    .monospacedDigit()
+                    .accessibilityLabel("\(percent) percent read")
+            }
+            .padding(.horizontal, margin)
+            .padding(.vertical, 4)
+            if !glass {
+                Hairline(theme: theme)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var backButton: some View {
+        let button = Button(action: onBack) {
+            HStack(spacing: 6) {
+                Image(systemName: "chevron.left")
+                    .imageScale(.small)
+                    .accessibilityHidden(true)
+                Text("Back")
+                    .font(ChromeFont.label(.body, bold: true))
+            }
+            .padding(.horizontal, glass ? 14 : 0)
+            .frame(minHeight: Metrics.minTarget)
+        }
+        .buttonStyle(ReaderControlStyle(theme: theme, tint: glass ? nil : theme.accentColor))
+        .accessibilityLabel("Back to library")
+
+        if glass {
+            button.chromeGlass(theme, enabled: true, in: Capsule())
+        } else {
+            button
+        }
+    }
+}
+
+// MARK: - Bottom bar
+
+struct ReaderBottomBar: View {
+    let theme: Theme
+    /// `settings.glassChrome`
+    let glass: Bool
+    let margin: CGFloat
+    let isListening: Bool
+    /// False when the ruler is off: the two line buttons would do nothing you can see.
+    let rulerOn: Bool
+    /// False until a page is on show.
+    let hasPage: Bool
+    let actions: ReaderActions
+
+    private enum Control: CaseIterable, Hashable {
+        case previous, lineUp, lineDown, listen, next, settings
+    }
+
+    private struct Spec {
+        var symbol: String
+        var title: Text
+        var spoken: Text
+        var key: KeyboardShortcut
+        /// The other state's symbol and title (Listen / Pause). Laid out invisibly under the current ones, so
+        /// the control is exactly as wide in both states and the bar never changes shape when it is pressed.
+        var alternateSymbol: String? = nil
+        var alternateTitle: Text? = nil
+    }
+
+    var body: some View {
+        let row = ViewThatFits(in: .horizontal) {
+            grid(columns: 6, fixedLabels: true)
+            grid(columns: 3, fixedLabels: true)
+            grid(columns: 2, fixedLabels: false)
+        }
+        if glass {
+            row
+                .padding(.horizontal, 8)
+                .padding(.vertical, 4)
+                .chromeGlass(theme, enabled: true, in: RoundedRectangle(cornerRadius: 28, style: .continuous))
+                .frame(maxWidth: 560)
+                .padding(.horizontal, margin)
+                .padding(.vertical, 8)
+                .frame(maxWidth: .infinity)
+        } else {
+            VStack(spacing: 0) {
+                Hairline(theme: theme)
+                row
+                    .frame(maxWidth: 560)
+                    .padding(.horizontal, margin)
+                    .padding(.vertical, 4)
+                    .frame(maxWidth: .infinity)
+            }
+            .background(theme.bgColor)
+        }
+    }
+
+    private func grid(columns: Int, fixedLabels: Bool) -> some View {
+        let all = Control.allCases
+        let rows: [[Control]] = stride(from: 0, to: all.count, by: columns).map {
+            Array(all[$0..<min($0 + columns, all.count)])
+        }
+        return VStack(spacing: 0) {
+            ForEach(rows.indices, id: \.self) { r in
+                HStack(spacing: 0) {
+                    ForEach(rows[r], id: \.self) { control in
+                        button(control, fixedLabel: fixedLabels)
+                            .frame(maxWidth: .infinity)
+                    }
+                }
+            }
+        }
+    }
+
+    private func button(_ control: Control, fixedLabel: Bool) -> some View {
+        let spec = spec(for: control)
+        return Button(action: action(for: control)) {
+            VStack(spacing: 2) {
+                ZStack {
+                    Image(systemName: spec.symbol)
+                        .imageScale(.large)
+                        .accessibilityHidden(true)
+                    if let other = spec.alternateSymbol {
+                        Image(systemName: other)
+                            .imageScale(.large)
+                            .hidden()
+                    }
+                }
+                ZStack {
+                    spec.title
+                        .font(ChromeFont.label(.caption))
+                        .multilineTextAlignment(.center)
+                        .modifier(FixedLabel(horizontal: fixedLabel))
+                    if let other = spec.alternateTitle {
+                        other
+                            .font(ChromeFont.label(.caption))
+                            .multilineTextAlignment(.center)
+                            .modifier(FixedLabel(horizontal: fixedLabel))
+                            .hidden()
+                    }
+                }
+            }
+            .padding(.horizontal, 4)
+            .padding(.vertical, 6)
+            .frame(maxWidth: .infinity, minHeight: 52)
+        }
+        .buttonStyle(ReaderControlStyle(theme: theme))
+        .keyboardShortcut(spec.key)
+        .disabled(isDisabled(control))
+        .accessibilityLabel(spec.spoken)
+    }
+
+    private func spec(for control: Control) -> Spec {
+        switch control {
+        case .previous:
+            return Spec(symbol: "chevron.left", title: Text("Previous"), spoken: Text("Previous page"),
+                        key: KeyboardShortcut(.leftArrow, modifiers: []))
+        case .lineUp:
+            return Spec(symbol: "chevron.up", title: Text("Line up"), spoken: Text("Previous line"),
+                        key: KeyboardShortcut(.upArrow, modifiers: []))
+        case .lineDown:
+            return Spec(symbol: "chevron.down", title: Text("Line down"), spoken: Text("Next line"),
+                        key: KeyboardShortcut(.downArrow, modifiers: []))
+        case .listen:
+            if isListening {
+                return Spec(symbol: "pause", title: Text("Pause"), spoken: Text("Pause reading aloud"),
+                            key: KeyboardShortcut("t", modifiers: []),
+                            alternateSymbol: "speaker.wave.2", alternateTitle: Text("Listen"))
+            }
+            return Spec(symbol: "speaker.wave.2", title: Text("Listen"), spoken: Text("Read aloud"),
+                        key: KeyboardShortcut("t", modifiers: []),
+                        alternateSymbol: "pause", alternateTitle: Text("Pause"))
+        case .next:
+            return Spec(symbol: "chevron.right", title: Text("Next"), spoken: Text("Next page"),
+                        key: KeyboardShortcut(.rightArrow, modifiers: []))
+        case .settings:
+            return Spec(symbol: "gearshape", title: Text("Settings"), spoken: Text("Settings"),
+                        key: KeyboardShortcut(",", modifiers: .command))
+        }
+    }
+
+    private func action(for control: Control) -> () -> Void {
+        switch control {
+        case .previous: return actions.previousPage
+        case .lineUp: return actions.lineUp
+        case .lineDown: return actions.lineDown
+        case .listen: return actions.toggleListening
+        case .next: return actions.nextPage
+        case .settings: return actions.openSettings
+        }
+    }
+
+    private func isDisabled(_ control: Control) -> Bool {
+        switch control {
+        case .previous, .next, .listen: return !hasPage
+        case .lineUp, .lineDown: return !hasPage || !rulerOn
+        case .settings: return false
+        }
+    }
+}
+
+/// Keeps a label on one line (so `ViewThatFits` can tell when a row is too wide), or lets it wrap.
+private struct FixedLabel: ViewModifier {
+    let horizontal: Bool
+
+    @ViewBuilder
+    func body(content: Content) -> some View {
+        if horizontal {
+            content.fixedSize(horizontal: true, vertical: true)
+        } else {
+            content.fixedSize(horizontal: false, vertical: true)
+        }
+    }
+}
+
+// MARK: - Extra keys
+
+/// Keys that have no visible button: Space and Page Down turn the page, Page Up turns it back, J and K move
+/// the ruler. The buttons of the bottom bar carry the arrow keys and T.
+struct ReaderKeyAliases: View {
+    let actions: ReaderActions
+    let rulerOn: Bool
+
+    var body: some View {
+        ZStack {
+            alias(.space) { actions.nextPage() }
+            alias(.pageDown) { actions.nextPage() }
+            alias(.pageUp) { actions.previousPage() }
+            if rulerOn {
+                alias("j") { actions.lineDown() }
+                alias("k") { actions.lineUp() }
+            }
+        }
+        .frame(width: 0, height: 0)
+        .accessibilityHidden(true)
+    }
+
+    private func alias(_ key: KeyEquivalent, _ action: @escaping () -> Void) -> some View {
+        Button(action: action) { Color.clear }
+            .keyboardShortcut(key, modifiers: [])
+            .frame(width: 0, height: 0)
+            .opacity(0)
+    }
+}

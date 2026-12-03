@@ -1,0 +1,56 @@
+name: ios
+on:
+  push:
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: "Runner label (xcode-27 = iOS 27 SDK, macos-26 = iOS 26 SDK)"
+        default: "xcode-27"
+
+jobs:
+  build:
+    name: Core tests + app build (iOS Simulator)
+    runs-on: ${{ inputs.runner || 'xcode-27' }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Toolchain
+        run: xcodebuild -version && swift --version && xcodebuild -showsdks | grep -i iphone
+      - name: DRCore tests
+        working-directory: Packages/DRCore
+        run: swift test 2>&1 | tail -60
+      - name: Localisation lint
+        run: python3 tools/l10n/lint.py
+        continue-on-error: false
+      - run: brew install xcodegen
+      - run: xcodegen generate
+      - name: Build app (Debug, simulator)
+        run: |
+          set -o pipefail
+          xcodebuild -project DyslexiaRead.xcodeproj -scheme DyslexiaRead \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build -configuration Debug \
+            CODE_SIGNING_ALLOWED=NO build 2>&1 | tee build.log | grep -E "error:|warning:|BUILD (SUCCEEDED|FAILED)" || true
+          grep -q "BUILD SUCCEEDED" build.log
+      - name: Archive (Release, unsigned) to prove the release configuration builds
+        run: |
+          set -o pipefail
+          xcodebuild -project DyslexiaRead.xcodeproj -scheme DyslexiaRead \
+            -destination 'generic/platform=iOS' -configuration Release \
+            -archivePath build/DyslexiaRead.xcarchive \
+            CODE_SIGNING_ALLOWED=NO archive 2>&1 | tee archive.log | grep -E "error:|ARCHIVE (SUCCEEDED|FAILED)" || true
+          grep -q "ARCHIVE SUCCEEDED" archive.log
+      - name: Zip simulator app
+        run: cd build/Build/Products/Debug-iphonesimulator && zip -qr "$GITHUB_WORKSPACE/DyslexiaRead-simulator.zip" DyslexiaRead.app
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DyslexiaRead-simulator-app
+          path: DyslexiaRead-simulator.zip
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-logs
+          path: |
+            build.log
+            archive.log

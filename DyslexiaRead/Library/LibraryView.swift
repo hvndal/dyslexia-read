@@ -1,0 +1,255 @@
+import SwiftUI
+import UIKit
+import UniformTypeIdentifiers
+import DRCore
+
+/// The home screen: your texts, newest first, set as a plain typographic list. Add, open and delete all
+/// happen in place. Hairlines separate rows. The add button is the one control here that may sit on glass.
+@MainActor
+struct LibraryView: View {
+    let model: AppModel
+    let library: LibraryModel
+
+    @State private var addOpen = false
+    @State private var pickingFile = false
+    @State private var pendingDelete: UUID?
+
+    private var theme: Theme { model.settings.theme }
+    private var isEmpty: Bool { library.documents.isEmpty }
+
+    /// Plain text and Markdown. System picker only; the app never reads anything else.
+    private static let importTypes: [UTType] = {
+        var types: [UTType] = [.plainText]
+        if let md = UTType(filenameExtension: "md") { types.append(md) }
+        if let md2 = UTType("net.daringfireball.markdown") { types.append(md2) }
+        return types
+    }()
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 0) {
+                header
+
+                if isEmpty {
+                    emptyState
+                        .padding(.top, AppMetrics.sectionGap)
+                } else {
+                    addControl
+                        .padding(.top, AppMetrics.sectionGap)
+                }
+
+                messages
+
+                if library.isImporting {
+                    Text("Reading the file.")
+                        .font(ChromeFont.label(.body))
+                        .foregroundStyle(theme.mutedColor)
+                        .padding(.top, AppMetrics.grid * 2)
+                }
+
+                if !isEmpty {
+                    documentList
+                        .padding(.top, AppMetrics.sectionGap)
+                }
+
+                fontFinder
+                    .padding(.top, AppMetrics.sectionGap)
+
+                Text("Your texts stay on this device. There are no accounts and no tracking.")
+                    .font(ChromeFont.label(.footnote))
+                    .foregroundStyle(theme.mutedColor)
+                    .lineSpacing(3)
+                    .padding(.top, AppMetrics.sectionGap)
+            }
+            .padding(.vertical, AppMetrics.sectionGap)
+            .screenMargins()
+        }
+        .scrollBounceBehavior(.basedOnSize)
+        .fileImporter(isPresented: $pickingFile, allowedContentTypes: Self.importTypes) { result in
+            handlePicked(result)
+        }
+        .onChange(of: library.errorMessage) { _, message in
+            if let message { UIAccessibility.post(notification: .announcement, argument: message) }
+        }
+        .onChange(of: library.infoMessage) { _, message in
+            if let message { UIAccessibility.post(notification: .announcement, argument: message) }
+        }
+    }
+
+    // MARK: Header
+
+    private var title: some View {
+        Text("Library")
+            .font(ChromeFont.serifTitle(.largeTitle))
+            .foregroundStyle(theme.textColor)
+            .accessibilityAddTraits(.isHeader)
+    }
+
+    private var settingsButton: some View {
+        Button("Settings") { model.go(.settings) }
+            .buttonStyle(ThemedButtonStyle(theme: theme, kind: .quiet))
+    }
+
+    private var header: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(alignment: .firstTextBaseline, spacing: 16) {
+                title
+                Spacer(minLength: 8)
+                settingsButton
+            }
+            VStack(alignment: .leading, spacing: 8) {
+                title
+                settingsButton
+            }
+        }
+    }
+
+    // MARK: Add
+
+    /// The add button (static glass, or the solid fallback) and, when open, the three ways to add a text.
+    private var addControl: some View {
+        let hint: LocalizedStringKey = addOpen ? "Choices shown" : "Choices hidden"
+        return VStack(alignment: .leading, spacing: AppMetrics.grid * 2) {
+            Button {
+                addOpen.toggle()
+            } label: {
+                Label("Add a text", systemImage: addOpen ? "minus" : "plus")
+            }
+            .buttonStyle(ChromeGlassButtonStyle(theme, enabled: model.settings.glassChrome))
+            .accessibilityValue(hint)
+
+            if addOpen {
+                addChoices
+            }
+        }
+    }
+
+    /// Three plain rows. An inline list, not a popup.
+    private var addChoices: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            HairlineRule(theme: theme)
+
+            Button {
+                addOpen = false
+                library.clearMessages()
+                model.go(.paste)
+            } label: {
+                Text("Paste text")
+            }
+            .buttonStyle(ThemedButtonStyle(theme: theme, kind: .row))
+            .accessibilityHint("Opens a page where you paste or type text")
+
+            Button {
+                addOpen = false
+                library.clearMessages()
+                pickingFile = true
+            } label: {
+                Text("Import a file (.txt or .md)")
+            }
+            .buttonStyle(ThemedButtonStyle(theme: theme, kind: .row))
+            .accessibilityHint("Opens the Files picker")
+
+            Button {
+                addOpen = false
+                library.addMissingSamples()
+            } label: {
+                Text("Add sample texts")
+            }
+            .buttonStyle(ThemedButtonStyle(theme: theme, kind: .row))
+            .accessibilityHint("Adds short example texts you can read right away")
+        }
+    }
+
+    // MARK: Empty
+
+    private var emptyState: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            LineIllustration(name: "IllustrationEmptyLibrary", theme: theme)
+                .padding(.bottom, AppMetrics.sectionGap)
+
+            Text("Your library is empty")
+                .font(ChromeFont.serifTitle(.title2))
+                .foregroundStyle(theme.textColor)
+                .accessibilityAddTraits(.isHeader)
+
+            Text("Add a text to start reading.")
+                .font(ChromeFont.label(.body))
+                .foregroundStyle(theme.mutedColor)
+                .lineSpacing(4)
+                .padding(.top, AppMetrics.grid)
+
+            addChoices
+                .padding(.top, AppMetrics.sectionGap)
+        }
+    }
+
+    // MARK: List
+
+    private var documentList: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            HairlineRule(theme: theme)
+            ForEach(library.documents) { doc in
+                DocumentRow(
+                    doc: doc,
+                    theme: theme,
+                    isConfirmingDelete: pendingDelete == doc.id,
+                    open: { model.go(.reader(doc.id)) },
+                    askDelete: { pendingDelete = doc.id },
+                    confirmDelete: {
+                        library.delete(doc.id)
+                        pendingDelete = nil
+                    },
+                    cancelDelete: { pendingDelete = nil }
+                )
+            }
+        }
+    }
+
+    // MARK: Find my fastest font
+
+    private var fontFinder: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            HairlineRule(theme: theme)
+            Button {
+                model.go(.calibration)
+            } label: {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Find my fastest font")
+                        .font(ChromeFont.serifTitle(.title3))
+                        .foregroundStyle(theme.textColor)
+                    Text("A short test of which font you read fastest in.")
+                        .font(ChromeFont.label(.subheadline))
+                        .foregroundStyle(theme.mutedColor)
+                        .lineSpacing(3)
+                }
+            }
+            .buttonStyle(ThemedButtonStyle(theme: theme, kind: .row))
+            .accessibilityLabel("Find my fastest font")
+        }
+    }
+
+    // MARK: Messages
+
+    @ViewBuilder
+    private var messages: some View {
+        if let error = library.errorMessage {
+            MessageBanner(text: error, isError: true, theme: theme) { library.clearMessages() }
+                .padding(.top, AppMetrics.grid * 2)
+        } else if let info = library.infoMessage {
+            MessageBanner(text: info, isError: false, theme: theme) { library.clearMessages() }
+                .padding(.top, AppMetrics.grid * 2)
+        }
+    }
+
+    // MARK: File picker result
+
+    private func handlePicked(_ result: Result<URL, Error>) {
+        switch result {
+        case .success(let url):
+            library.importFile(at: url)
+        case .failure(let error):
+            if (error as? CocoaError)?.code == .userCancelled { return }
+            library.errorMessage = String(localized: "Could not open that file. Try another one.")
+        }
+    }
+}

@@ -1,0 +1,186 @@
+import SwiftUI
+import DRCore
+
+// "What the research says": what the app builds and why, with an honest evidence label, and the things it
+// deliberately does not do. The wording follows docs/RESEARCH.md. Rules for this text:
+//  - say "studies suggest", never "proves"
+//  - no medical claims: the app supports reading comfort, it is not a treatment
+//  - the label says how strong the evidence is, not how good the feature is
+//  - every sentence is a string literal so it lands in the string catalog
+
+/// One thing the app does, why, and how strong the evidence is.
+private struct SettingsBuiltItem {
+    let key: String
+    let title: Text
+    let why: Text
+    let level: EvidenceLevel
+}
+
+/// One thing the app does not do, and why.
+private struct SettingsAvoidedItem {
+    let key: String
+    let title: Text
+    let why: Text
+}
+
+private func settingsEvidenceWord(_ level: EvidenceLevel) -> Text {
+    switch level {
+    case .strong: return Text("Strong")
+    case .moderate: return Text("Moderate")
+    case .experimental: return Text("Experimental")
+    }
+}
+
+/// The body of the "What the research says" section.
+struct SettingsResearchList: View {
+    let theme: Theme
+
+    private static let built: [SettingsBuiltItem] = [
+        SettingsBuiltItem(
+            key: "lines",
+            title: Text("Short lines"),
+            why: Text("Studies suggest lines of about 45 characters are quicker to read and need less going back over words."),
+            level: .strong),
+        SettingsBuiltItem(
+            key: "spacing",
+            title: Text("Looser spacing"),
+            why: Text("Studies suggest a little extra space between letters and lines helps, as long as the gaps between words grow even more."),
+            level: .strong),
+        SettingsBuiltItem(
+            key: "paper",
+            title: Text("Soft cream page"),
+            why: Text("Studies suggest dark text on a light page reads better than light text on dark. We use a soft off-white and never pure white."),
+            level: .moderate),
+        SettingsBuiltItem(
+            key: "bar",
+            title: Text("Reading bar"),
+            why: Text("A soft bar behind one line. It added about 19 words a minute in one study."),
+            level: .moderate),
+        SettingsBuiltItem(
+            key: "aloud",
+            title: Text("Read aloud with a steady highlight"),
+            why: Text("Studies suggest hearing a text while following it helps many people with dyslexia."),
+            level: .moderate),
+        SettingsBuiltItem(
+            key: "font",
+            title: Text("Find my fastest font"),
+            why: Text("In one study of 352 adults, people read up to 35 percent faster in their own fastest font, and the font they liked best was not always the fastest."),
+            level: .moderate),
+        SettingsBuiltItem(
+            key: "motion",
+            title: Text("No motion"),
+            why: Text("Pages change instantly. Nothing slides, fades or scrolls. This follows how motion affects vision more than any reading trial."),
+            level: .moderate),
+        SettingsBuiltItem(
+            key: "focus",
+            title: Text("Gentle focus"),
+            why: Text("Dims the other lines, but never below a readable level. Some readers prefer it, though it was a little slower in one study."),
+            level: .moderate),
+        SettingsBuiltItem(
+            key: "dark",
+            title: Text("Soft dark pages"),
+            why: Text("For people who find bright screens uncomfortable. This rests on reasoning about glare, not on reading trials."),
+            level: .experimental),
+        SettingsBuiltItem(
+            key: "margin",
+            title: Text("Margin guide"),
+            why: Text("Studies suggest it helps your eye land nearer the start of the next line, but it did not make reading faster."),
+            level: .experimental),
+        SettingsBuiltItem(
+            key: "grain",
+            title: Text("Static grain"),
+            why: Text("A frozen, very fine texture. No study has tested it while reading."),
+            level: .experimental),
+    ]
+
+    private static let avoided: [SettingsAvoidedItem] = [
+        SettingsAvoidedItem(
+            key: "flash",
+            title: Text("Flashing single words"),
+            why: Text("Studies suggest it lowers understanding, and a flicker in one spot can bother people with visual snow.")),
+        SettingsAvoidedItem(
+            key: "zebra",
+            title: Text("Zebra stripes"),
+            why: Text("Alternating shaded lines can add a stripe pattern to the page. We found no study showing a benefit.")),
+        SettingsAvoidedItem(
+            key: "blur",
+            title: Text("Blur"),
+            why: Text("Studies suggest blurring the edges slows reading, because you lose sight of the words just ahead.")),
+        SettingsAvoidedItem(
+            key: "drift",
+            title: Text("Drifting text"),
+            why: Text("Studies suggest it is slower to read, and moving text can make some people dizzy.")),
+        SettingsAvoidedItem(
+            key: "turns",
+            title: Text("Animated page turns"),
+            why: Text("Fades and slides add motion across the whole page.")),
+        SettingsAvoidedItem(
+            key: "noise",
+            title: Text("Moving noise"),
+            why: Text("Flickering or shifting grain can bother sensitive eyes. Our grain option never moves.")),
+    ]
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            subheading(Text("What is built, and why"))
+            ForEach(Self.built, id: \.key) { item in
+                builtRow(item)
+                Hairline(theme: theme)
+            }
+
+            subheading(Text("What we deliberately do not do"))
+                .padding(.top, 24)
+            ForEach(Self.avoided, id: \.key) { item in
+                avoidedRow(item)
+                Hairline(theme: theme)
+            }
+
+            Text("This app is for reading comfort. It is not a medical treatment, and it does not diagnose anything.")
+                .font(ChromeFont.label(.footnote))
+                .foregroundStyle(theme.mutedColor)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.top, 16)
+        }
+    }
+
+    private func subheading(_ text: Text) -> some View {
+        text
+            .font(ChromeFont.label(.headline, bold: true))
+            .foregroundStyle(theme.textColor)
+            .accessibilityAddTraits(.isHeader)
+            .padding(.bottom, 8)
+    }
+
+    private func builtRow(_ item: SettingsBuiltItem) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(alignment: .firstTextBaseline, spacing: 12) {
+                item.title
+                    .font(ChromeFont.label(.body, bold: true))
+                    .foregroundStyle(theme.textColor)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                SettingsBadge(theme: theme, text: settingsEvidenceWord(item.level))
+            }
+            item.why
+                .font(ChromeFont.label(.subheadline))
+                .foregroundStyle(theme.mutedColor)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(.vertical, 12)
+        .accessibilityElement(children: .combine)
+    }
+
+    private func avoidedRow(_ item: SettingsAvoidedItem) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            item.title
+                .font(ChromeFont.label(.body, bold: true))
+                .foregroundStyle(theme.textColor)
+            item.why
+                .font(ChromeFont.label(.subheadline))
+                .foregroundStyle(theme.mutedColor)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(.vertical, 12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
+    }
+}

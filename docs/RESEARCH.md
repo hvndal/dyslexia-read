@@ -1,0 +1,89 @@
+# Research basis
+
+This app targets adults with developmental dyslexia and/or Visual Snow Syndrome (VSS).
+The two groups share symptoms (line skipping, fast fatigue) but have different mechanisms,
+so every feature is tagged with which group it serves and how strong the evidence is.
+
+**Source.** The owner supplied a long evidence brief (June 2026). Its S/A/B/C/F tier list
+arrived empty, so the tiers below are **rebuilt from the brief's synthesis table and
+failure-mode sections**. Nothing here is invented beyond that.
+
+**Independent check (2026-12-03).** A paper search confirmed these exist as cited:
+Niklaus, Cai, Bylinskii & Wallace, *Digital Reading Rulers*, CHI 2023; Palmén, Gilbert &
+Crossland, *How bold can we be? The impact of adjusting font grade on readability in light
+and dark polarities*, CHI 2023; Termuende, Larson & Nacenta, *The Impact of Visual
+Segmentation on Lexical Word Recognition*, IEEE VIS 2025. The other cited studies were
+**not** independently re-verified. Treat effect sizes as the brief's reporting.
+
+> **Correction to the brief.** It says no peer-reviewed trial isolated font-grade (GRAD)
+> offsets. Palmén et al. (CHI 2023) did study font grade in light and dark polarity. We read
+> only the abstract-level snippet, not the results. So: the *grade* lever has a real
+> evidence base; the *VSS-specific* claim (negative GRAD suppresses afterimages) is still
+> unvalidated. The app applies a mild grade reduction in soft-dark only, as a heuristic.
+
+> **Honest limits.** Almost no controlled reading trials exist in diagnosed adult VSS.
+> VSS-motivated choices (zero motion, soft-dark, gentle lightbox, static grain) rest on
+> psychophysics and clinical reasoning. This app makes **no medical claims** and is not a
+> treatment.
+
+## Tiers (what we build)
+
+### S: core, built in v1
+| Feature | Serves | Evidence | Rule in the app |
+|---|---|---|---|
+| Narrow columns, 35-55 characters per line (cpl) | dyslexia + VSS | Schneps 2013 (27% faster, regressions 19% to 9%); Dyson & Haselgrove 2001 | Default about 45. "Narrow" preset 25-35. Never below 25. |
+| Coupled letter / word / line spacing | dyslexia + VSS | Zorzi 2012; Marinus 2016; word-spacing study (N=128) | Word spacing grows at least 3.5x as fast as letter spacing. Line height 1.5-1.7. |
+| Zero-animation tap-to-flip pagination | VSS critical, dyslexia helps low working memory | Sanchez & Wiley 2009; motion psychophysics | Page flip is instant. No scroll, no transitions anywhere in the app. |
+| Matte positive polarity (cream) | both | Piepenbrock 2013/2014 | Default `#F3EDE2` / `#1F1F1F`. Never `#FFF` or `#000`. |
+| Soft-dark theme | VSS (photophobia) | Mechanistic; contrast-gain reasoning | `#202020`-`#262626` background, `#CCCCCC`-`#DCDCDC` text, about 9-12:1. |
+| Stepped reading ruler: Grey Bar (default), Shade, Underline | both | Niklaus 2023 (Grey Bar +19 WPM, d=0.27) | Moves by tap or key only. Never follows the pointer. |
+| Text-to-speech with soft word highlight | dyslexia strong, VSS moderate | Wood 2018 meta-analysis (ES 0.35) | Highlight is a steady tint, never flashing. Fallback timer when the voice sends no word events. |
+
+### A: differentiators, built in v1
+- **Gentle Lightbox** (dims outside the active band). Preferred by readers, slightly slower
+  (Niklaus 2023), breaks the roughly 3 cycles-per-degree line grating (Wilkins). Dimming is
+  **capped so dimmed text stays at 4.5:1 or better**, so the active line never becomes a
+  bright slit.
+- **"Find your fastest font" calibration.** Individual adults read up to 35% faster in their
+  personally fastest standard font, and preference does not predict speed (Wallace 2022, N=352).
+  Fonts are bundled locally (all OFL): Atkinson Hyperlegible, Lexend, Literata, Roboto Flex,
+  plus the system sans.
+- **Presets** (Balanced, Light-sensitive, Narrow focus) so a first run needs one tap.
+
+### B: opt-in "Lab" toggles
+- **Margin guide**: a faint left-gutter rule to help return sweeps (Slattery & Vasilev 2019:
+  landing 0.54 characters closer, no speed gain). Expect comfort, not speed.
+- **Static micro-grain**, 2-5% opacity, frozen. Labeled experimental. No concurrent-reading
+  trial exists (Montoya 2023 measured post-adaptation relief only). **Dynamic noise is not built.**
+
+### Deferred (possible later)
+- Visual-syntactic cascading text (Walker 2005; small, mixed RCT gains).
+- Whisper-quiet reading-position anchors beyond the margin guide.
+- Short-wavelength tint presets (clinical VSS evidence; dyslexia overlay evidence is weak).
+
+### F: excluded on purpose
+| Excluded | Why |
+|---|---|
+| Single-word flashing (RSVP) as a default | Lower literal comprehension, higher load, blink suppression (Benedetto 2015); 3-7 Hz at one spot can feed VSS palinopsia. |
+| Alternating line shading in prose ("zebra") | Reinforces the 3 cpd stripe pattern. No supporting trial. |
+| Peripheral / horizontal blur | Removes parafoveal preview; slows reading (Paterson 2012). |
+| Drifting / marquee text | Slower for typical readers; triggers nystagmus and vertigo in VSS. |
+| Animated page turns, fades, slides | Reintroduces full-field motion and ghosting. |
+| Dynamic noise or flicker overlays | Inside the aversive 3-70 Hz band; rebound reported (Montoya 2023). |
+| Pointer-following ruler | Continuous motion across the page. |
+| Bold first words, per-letter b/d highlighting | No benefit shown; adds high-frequency speckle. |
+| OpenDyslexic, Bionic Reading, rainbow gradients | No reliable benefit once spacing is matched (Marinus 2016; Azzarello 2026). |
+| Colored overlays marketed as a dyslexia fix | Reviews find no reliable non-placebo effect. |
+
+## Known evidence gaps
+- No eye-tracking trial compares Grey Bar / Lightbox / Shade / Underline in diagnosed adults.
+- No concurrent-reading trial of grain overlays; settings of 2-5% come from community reports.
+- No RCT of tap-to-flip versus scrolling inside a VSS cohort.
+- Lexend and Atkinson Hyperlegible have no independent peer-reviewed reading-speed trials.
+  They are included as candidates for per-user calibration, not as proven.
+
+## How this maps to tests
+Each S/A rule above has an automated check (see `tests/` and `e2e/`): contrast bounds per
+theme, spacing coupling, lightbox dim cap, characters per line measured in a real browser,
+zero computed transition and animation durations, no page scroll, and ruler moving only on
+key or tap events.

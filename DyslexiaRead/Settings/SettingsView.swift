@@ -1,0 +1,638 @@
+import SwiftUI
+import DRCore
+
+/// Settings. One scrolling page of quiet sections, each under a hairline and a serif title.
+///
+/// Design: "Nordic reader" (docs/CONTRACT-R2.md section 4): type-led, airy, rules instead of boxes, no
+/// shadows or gradients, one oak accent, 24 pt side margins (56 pt on iPad). Everything changes the page at
+/// once and nothing moves. The ScrollView is the only scrolling in the app and is never driven by code.
+///
+/// Controls are plain Buttons (see SettingsControls.swift). A chosen state is a check mark and the word
+/// "Selected" or "On", never colour alone. Liquid Glass appears only on the Done button, through `chromeGlass`.
+///
+/// Written without a compiler on this machine: unverified until macOS CI.
+@MainActor
+struct SettingsView: View {
+    let model: AppModel
+
+    @State private var sampler = SettingsSpeechSampler()
+    @State private var voices: [SettingsVoice] = []
+    @State private var voiceListOpen = false
+
+    @Environment(\.horizontalSizeClass) private var sizeClass
+
+    init(model: AppModel) {
+        self.model = model
+    }
+
+    private var theme: Theme { model.settings.theme }
+    private var settings: ReaderSettings { model.settings }
+
+    private var margin: CGFloat {
+        sizeClass == .regular ? Metrics.marginPad : Metrics.marginPhone
+    }
+
+    var body: some View {
+        GeometryReader { proxy in
+            // Width left for text after the side margins: what the reader is given, and what it measures with.
+            let available = max(120, proxy.size.width - margin * 2)
+            let contentWidth = min(available, Metrics.readingColumn)
+            VStack(spacing: 0) {
+                topBar
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 0) {
+                        previewSection(width: contentWidth)
+                        startPointSection
+                        pageColourSection
+                        fontSection
+                        textSizeSection
+                        lineLengthSection(available: available)
+                        spacingSection
+                        lineHeightSection
+                        readingGuideSection
+                        marginGuideSection
+                        lookSection
+                        speechSection
+                        labSection
+                        researchSection
+                        doneRow
+                    }
+                    .screenMargins()
+                    .padding(.bottom, 24)
+                }
+            }
+        }
+        .background(theme.bgColor.ignoresSafeArea())
+        .onAppear {
+            voices = SettingsVoices.available()
+        }
+        .onDisappear {
+            sampler.shutDown()
+        }
+    }
+
+    // MARK: Bar and Done
+
+    private var topBar: some View {
+        HStack(alignment: .center, spacing: 16) {
+            Text("Settings")
+                .font(ChromeFont.serifTitle(.title))
+                .foregroundStyle(theme.textColor)
+                .accessibilityAddTraits(.isHeader)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            doneButton
+        }
+        .screenMargins()
+        .padding(.vertical, 8)
+        .overlay(alignment: .bottom) {
+            Hairline(theme: theme)
+        }
+    }
+
+    /// The Settings Done button, one of the few places static Liquid Glass is allowed. `ChromeGlassButtonStyle`
+    /// uses the glass when `glassChrome` is on and the flat surface with a hairline otherwise.
+    private var doneButton: some View {
+        Button {
+            model.closeSubscreen()
+        } label: {
+            Text("Done")
+        }
+        .buttonStyle(ChromeGlassButtonStyle(theme, enabled: settings.glassChrome))
+    }
+
+    private var doneRow: some View {
+        HStack {
+            doneButton
+            Spacer(minLength: 0)
+        }
+    }
+
+    // MARK: Live preview
+
+    private func previewSection(width: CGFloat) -> some View {
+        SettingsSection(
+            theme: theme,
+            title: Text("Live preview"),
+            note: Text("This is how the reader will set your text.")
+        ) {
+            SettingsSampleText(
+                text: SettingsText.previewSentence,
+                settings: settings,
+                fontId: settings.fontId,
+                availableWidth: width,
+                maxLines: 4,
+                label: String(localized: "Preview: \(SettingsText.previewSentence)")
+            )
+        }
+    }
+
+    // MARK: Start point
+
+    private var startPointSection: some View {
+        SettingsSection(
+            theme: theme,
+            title: Text("Start point"),
+            note: Text("One tap sets up the page. You can change anything after.")
+        ) {
+            SettingsList(theme: theme, data: Preset.all) { preset in
+                SettingsChoiceRow(
+                    theme: theme,
+                    title: Text(preset.localizedName),
+                    detail: Text(preset.localizedBlurb),
+                    selected: SettingsPresetMatch.isActive(preset, settings: settings)
+                ) {
+                    model.apply(preset)
+                }
+            }
+        }
+    }
+
+    // MARK: Page colour
+
+    private var pageColourSection: some View {
+        SettingsSection(theme: theme, title: Text("Page colour")) {
+            SettingsList(theme: theme, data: Theme.all) { option in
+                SettingsChoiceRow(
+                    theme: theme,
+                    title: Text(option.localizedName),
+                    detail: Text(option.localizedBlurb),
+                    selected: settings.themeId == option.id,
+                    leading: AnyView(swatch(option))
+                ) {
+                    model.settings.themeId = option.id
+                }
+            }
+        }
+    }
+
+    /// The colours of one theme: its page, with "Aa" in its ink.
+    private func swatch(_ option: Theme) -> some View {
+        let shape = RoundedRectangle(cornerRadius: 10)
+        return Text(verbatim: "Aa")
+            .font(ChromeFont.serifTitle(.title3))
+            .foregroundStyle(option.textColor)
+            .lineLimit(1)
+            .minimumScaleFactor(0.5)
+            .frame(width: 52, height: 52)
+            .background(option.bgColor, in: shape)
+            .overlay(shape.strokeBorder(theme.mutedColor, lineWidth: 1))
+            .accessibilityHidden(true)
+    }
+
+    // MARK: Font
+
+    private var fontSection: some View {
+        SettingsSection(theme: theme, title: Text("Font")) {
+            SettingsList(theme: theme, data: ReaderFont.all) { face in
+                SettingsChoiceRow(
+                    theme: theme,
+                    title: Text(face.localizedName),
+                    selected: settings.fontId == face.id,
+                    titleFont: SettingsFont.specimen(fontId: face.id, size: 20, relativeTo: .title3)
+                ) {
+                    model.settings.fontId = face.id
+                }
+            }
+            VStack(alignment: .leading, spacing: 12) {
+                Button {
+                    model.go(.calibration)
+                } label: {
+                    Text("Find my fastest font")
+                }
+                .buttonStyle(ThemedButtonStyle(theme, kind: .secondary))
+                SettingsNote(
+                    theme: theme,
+                    text: Text("Read a few short passages in different fonts and see which one is quickest for you.")
+                )
+            }
+            .padding(.top, 16)
+        }
+    }
+
+    // MARK: Text size
+
+    private var textSizeSection: some View {
+        SettingsSection(theme: theme, title: Text("Text size")) {
+            SettingsStepperRow(
+                theme: theme,
+                title: Text("Text size"),
+                value: Text("\(settings.sizePt) pt"),
+                decreaseLabel: Text("Smaller text"),
+                increaseLabel: Text("Larger text"),
+                canDecrease: settings.sizePt > Typo.sizePt.lowerBound,
+                canIncrease: settings.sizePt < Typo.sizePt.upperBound,
+                onDecrease: { model.settings.sizePt -= 1 },
+                onIncrease: { model.settings.sizePt += 1 }
+            )
+        }
+    }
+
+    // MARK: Line length
+
+    private func lineLengthSection(available: CGFloat) -> some View {
+        // The reader's own measurement, so this number matches what the page really shows.
+        let metrics = ReaderTypesetter.metrics(settings: settings, availableWidth: available)
+        return SettingsSection(
+            theme: theme,
+            title: Text("Line length"),
+            note: Text("Shorter lines are easier to follow. About 45 is a good start.")
+        ) {
+            SettingsStepperRow(
+                theme: theme,
+                title: Text("Characters per line"),
+                value: Text(settings.cpl, format: .number),
+                decreaseLabel: Text("Shorter lines"),
+                increaseLabel: Text("Longer lines"),
+                canDecrease: LineLengthStep.canGoDown(settings.cpl),
+                canIncrease: LineLengthStep.canGoUp(settings.cpl),
+                onDecrease: { model.settings.cpl = LineLengthStep.down(settings.cpl) },
+                onIncrease: { model.settings.cpl = LineLengthStep.up(settings.cpl) }
+            )
+            HStack(spacing: 8) {
+                SettingsPillButton(
+                    theme: theme,
+                    title: Text("Narrow \(LineLengthStep.narrow)"),
+                    selected: settings.cpl == LineLengthStep.narrow
+                ) {
+                    model.settings.cpl = LineLengthStep.narrow
+                }
+                SettingsPillButton(
+                    theme: theme,
+                    title: Text("Standard \(LineLengthStep.standard)"),
+                    selected: settings.cpl == LineLengthStep.standard
+                ) {
+                    model.settings.cpl = LineLengthStep.standard
+                }
+                Spacer(minLength: 0)
+            }
+            SettingsNote(theme: theme, text: Text("About \(metrics.measuredCpl) characters per line on this device"))
+                .padding(.top, 4)
+            if metrics.clamped {
+                SettingsNote(
+                    theme: theme,
+                    text: Text("This screen is narrower than that setting, so lines are a little shorter.")
+                )
+                .padding(.top, 4)
+            }
+        }
+    }
+
+    // MARK: Spacing
+
+    private var spacingSection: some View {
+        SettingsSection(theme: theme, title: Text("Spacing")) {
+            SettingsStepperRow(
+                theme: theme,
+                title: Text("Letter spacing"),
+                note: Text("Gaps between words widen with it, so words stay easy to tell apart."),
+                value: Text(settings.letterEm, format: .percent.precision(.fractionLength(0))),
+                decreaseLabel: Text("Less letter spacing"),
+                increaseLabel: Text("More letter spacing"),
+                canDecrease: SettingsStep.canDecrease(settings.letterEm, lower: Typo.letterEm.lowerBound),
+                canIncrease: SettingsStep.canIncrease(settings.letterEm, upper: Typo.letterEm.upperBound),
+                onDecrease: { nudgeLetterSpacing(by: -1) },
+                onIncrease: { nudgeLetterSpacing(by: 1) }
+            )
+        }
+    }
+
+    private func nudgeLetterSpacing(by delta: Int) {
+        model.settings.letterEm = SettingsStep.moved(
+            settings.letterEm, by: delta,
+            perUnit: SettingsRanges.letterPerUnit,
+            lower: Typo.letterEm.lowerBound, upper: Typo.letterEm.upperBound)
+    }
+
+    // MARK: Line height
+
+    private var lineHeightSection: some View {
+        SettingsSection(theme: theme, title: Text("Line height")) {
+            SettingsStepperRow(
+                theme: theme,
+                title: Text("Space between lines"),
+                value: Text(settings.lineHeight, format: .number.precision(.fractionLength(2))),
+                decreaseLabel: Text("Less space between lines"),
+                increaseLabel: Text("More space between lines"),
+                canDecrease: SettingsStep.canDecrease(settings.lineHeight, lower: Typo.lineHeight.lowerBound),
+                canIncrease: SettingsStep.canIncrease(settings.lineHeight, upper: Typo.lineHeight.upperBound),
+                onDecrease: { nudgeLineHeight(by: -1) },
+                onIncrease: { nudgeLineHeight(by: 1) }
+            )
+        }
+    }
+
+    private func nudgeLineHeight(by delta: Int) {
+        model.settings.lineHeight = SettingsStep.moved(
+            settings.lineHeight, by: delta,
+            perUnit: SettingsRanges.lineHeightPerUnit,
+            lower: Typo.lineHeight.lowerBound, upper: Typo.lineHeight.upperBound)
+    }
+
+    // MARK: Reading guide
+
+    private var readingGuideSection: some View {
+        SettingsSection(
+            theme: theme,
+            title: Text("Reading guide"),
+            note: Text("A guide marks your line. It moves one line at a time, only when you tap or press a key.")
+        ) {
+            SettingsList(theme: theme, data: RulerMode.allCases) { mode in
+                SettingsChoiceRow(
+                    theme: theme,
+                    title: Text(mode.localizedLabel),
+                    detail: Text(mode.localizedBlurb),
+                    selected: settings.ruler == mode
+                ) {
+                    model.settings.ruler = mode
+                }
+            }
+            if settings.ruler == .lightbox {
+                dimStepper
+                    .padding(.top, 8)
+            }
+        }
+    }
+
+    private var dimStepper: some View {
+        let range = SettingsRanges.dimRange(for: theme)
+        return SettingsStepperRow(
+            theme: theme,
+            title: Text("Gentle focus dim"),
+            note: Text("The page colour sets the strongest dimming allowed, so dimmed lines stay readable."),
+            value: Text(settings.lightboxDim, format: .percent.precision(.fractionLength(0))),
+            decreaseLabel: Text("Less dimming"),
+            increaseLabel: Text("More dimming"),
+            canDecrease: SettingsStep.canDecrease(settings.lightboxDim, lower: range.lowerBound),
+            canIncrease: SettingsStep.canIncrease(settings.lightboxDim, upper: range.upperBound),
+            onDecrease: { nudgeDim(by: -1, in: range) },
+            onIncrease: { nudgeDim(by: 1, in: range) }
+        )
+    }
+
+    private func nudgeDim(by delta: Int, in range: ClosedRange<Double>) {
+        model.settings.lightboxDim = SettingsStep.moved(
+            settings.lightboxDim, by: delta,
+            perUnit: SettingsRanges.dimPerUnit,
+            lower: range.lowerBound, upper: range.upperBound)
+    }
+
+    // MARK: Margin guide
+
+    private var marginGuideSection: some View {
+        SettingsSection(theme: theme, title: Text("Margin guide")) {
+            SettingsToggleRow(
+                theme: theme,
+                title: Text("Show a margin guide"),
+                detail: Text("A faint line in the left margin. Studies suggest it helps your eye find the start of each line, but not reading speed."),
+                isOn: settings.marginGuide
+            ) {
+                model.settings.marginGuide.toggle()
+            }
+        }
+    }
+
+    // MARK: Look (Liquid Glass)
+
+    /// Liquid Glass exists on iOS 26 and later. Older systems always show the flat bars, so the choice is
+    /// not offered there.
+    @ViewBuilder
+    private var lookSection: some View {
+        if #available(iOS 26.0, *) {
+            SettingsSection(theme: theme, title: Text("Look")) {
+                SettingsToggleRow(
+                    theme: theme,
+                    title: Text("Liquid Glass bars"),
+                    detail: Text("Static, never animated. Turn off for a flat page."),
+                    isOn: settings.glassChrome
+                ) {
+                    model.settings.glassChrome.toggle()
+                }
+            }
+        }
+    }
+
+    // MARK: Speech
+
+    private var speechSection: some View {
+        SettingsSection(theme: theme, title: Text("Speech")) {
+            voiceSummaryRow
+            if voiceListOpen {
+                Hairline(theme: theme)
+                voiceList
+            }
+            Hairline(theme: theme)
+            speedStepper
+            sampleButton
+                .padding(.top, 16)
+        }
+    }
+
+    private var effectiveVoiceId: String? {
+        SettingsVoices.effectiveId(settings.voiceId, in: voices)
+    }
+
+    private var currentVoice: SettingsVoice? {
+        voices.first { $0.id == effectiveVoiceId }
+    }
+
+    /// The row that shows the chosen voice and opens or closes the list.
+    private var voiceSummaryRow: some View {
+        Button {
+            voiceListOpen.toggle()
+        } label: {
+            HStack(alignment: .center, spacing: 16) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Voice")
+                        .font(ChromeFont.label(.body, bold: true))
+                        .foregroundStyle(theme.textColor)
+                    currentVoiceName
+                        .font(ChromeFont.label(.subheadline))
+                        .foregroundStyle(theme.mutedColor)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                HStack(spacing: 6) {
+                    Image(systemName: voiceListOpen ? "chevron.up" : "chevron.down")
+                        .imageScale(.small)
+                    if voiceListOpen {
+                        Text("Hide")
+                    } else {
+                        Text("Change")
+                    }
+                }
+                .font(ChromeFont.label(.footnote, bold: true))
+                .foregroundStyle(theme.textColor)
+                .accessibilityHidden(true)
+            }
+            .padding(.vertical, 10)
+            .fixedSize(horizontal: false, vertical: true)
+        }
+        .buttonStyle(SettingsRowButtonStyle(theme: theme))
+        .accessibilityHint(Text("Shows or hides the list of voices"))
+    }
+
+    private var currentVoiceName: Text {
+        if let voice = currentVoice {
+            return Text(verbatim: voice.name)
+        }
+        return Text("Device default")
+    }
+
+    /// "Device default" first, then the installed voices for this language and English.
+    private var voiceList: some View {
+        let choices: [SettingsVoice?] = [nil] + voices.map { Optional($0) }
+        return SettingsList(theme: theme, data: choices) { choice in
+            voiceChoiceRow(choice)
+        }
+    }
+
+    @ViewBuilder
+    private func voiceChoiceRow(_ choice: SettingsVoice?) -> some View {
+        if let voice = choice {
+            SettingsChoiceRow(
+                theme: theme,
+                title: Text(verbatim: voice.name),
+                detail: Text(verbatim: voice.languageDescription),
+                selected: effectiveVoiceId == voice.id
+            ) {
+                chooseVoice(voice.id)
+            }
+        } else {
+            SettingsChoiceRow(
+                theme: theme,
+                title: Text("Device default"),
+                selected: effectiveVoiceId == nil
+            ) {
+                chooseVoice(nil)
+            }
+        }
+    }
+
+    private func chooseVoice(_ id: String?) {
+        model.settings.voiceId = id
+        speakSample()
+    }
+
+    private var speedStepper: some View {
+        let range = ReaderSettings.ttsRateRange
+        return SettingsStepperRow(
+            theme: theme,
+            title: Text("Speaking speed"),
+            value: Text(settings.ttsRate, format: .percent.precision(.fractionLength(0))),
+            decreaseLabel: Text("Slower"),
+            increaseLabel: Text("Faster"),
+            canDecrease: SettingsStep.canDecrease(settings.ttsRate, lower: range.lowerBound),
+            canIncrease: SettingsStep.canIncrease(settings.ttsRate, upper: range.upperBound),
+            onDecrease: { nudgeRate(by: -1) },
+            onIncrease: { nudgeRate(by: 1) }
+        )
+    }
+
+    private func nudgeRate(by delta: Int) {
+        let range = ReaderSettings.ttsRateRange
+        model.settings.ttsRate = SettingsStep.moved(
+            settings.ttsRate, by: delta,
+            perUnit: SettingsRanges.ratePerUnit,
+            lower: range.lowerBound, upper: range.upperBound)
+    }
+
+    private var sampleButton: some View {
+        HStack {
+            Button {
+                if sampler.isSpeaking {
+                    sampler.stop()
+                } else {
+                    speakSample()
+                }
+            } label: {
+                HStack(spacing: 8) {
+                    Image(systemName: sampler.isSpeaking ? "stop.fill" : "speaker.wave.2")
+                        .imageScale(.small)
+                    if sampler.isSpeaking {
+                        Text("Stop sample")
+                    } else {
+                        Text("Hear a sample")
+                    }
+                }
+            }
+            .buttonStyle(ThemedButtonStyle(theme, kind: .secondary))
+            Spacer(minLength: 0)
+        }
+    }
+
+    private func speakSample() {
+        sampler.speak(sampleSentence(), voiceId: effectiveVoiceId, ttsRate: settings.ttsRate)
+    }
+
+    private static let englishSample = "This is how the voice sounds at this speed."
+
+    /// The sample is said in the language of the voice: the device language, or English for an English voice.
+    private func sampleSentence() -> String {
+        if let voice = currentVoice, voice.languageCode == "en", AppLanguage.code != "en" {
+            return Self.englishSample
+        }
+        return String(localized: "This is how the voice sounds at this speed.")
+    }
+
+    // MARK: Lab
+
+    private var labSection: some View {
+        SettingsSection(theme: theme, title: Text("Lab")) {
+            HStack(alignment: .firstTextBaseline, spacing: 12) {
+                SettingsBadge(theme: theme, text: Text("Experimental"))
+                Text("No study has tested static grain while reading, so treat it as an experiment.")
+                    .font(ChromeFont.label(.subheadline))
+                    .foregroundStyle(theme.mutedColor)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .padding(.bottom, 8)
+            SettingsToggleRow(
+                theme: theme,
+                title: Text("Static grain"),
+                detail: Text("A fixed, very fine texture over the page. It never moves."),
+                isOn: settings.grain
+            ) {
+                model.settings.grain.toggle()
+            }
+            if settings.grain {
+                Hairline(theme: theme)
+                grainStepper
+            }
+        }
+    }
+
+    private var grainStepper: some View {
+        let range = ReaderSettings.grainOpacityRange
+        return SettingsStepperRow(
+            theme: theme,
+            title: Text("Grain strength"),
+            value: Text(settings.grainOpacity, format: .percent.precision(.fractionLength(0))),
+            decreaseLabel: Text("Weaker grain"),
+            increaseLabel: Text("Stronger grain"),
+            canDecrease: SettingsStep.canDecrease(settings.grainOpacity, lower: range.lowerBound),
+            canIncrease: SettingsStep.canIncrease(settings.grainOpacity, upper: range.upperBound),
+            onDecrease: { nudgeGrain(by: -1) },
+            onIncrease: { nudgeGrain(by: 1) }
+        )
+    }
+
+    private func nudgeGrain(by delta: Int) {
+        let range = ReaderSettings.grainOpacityRange
+        model.settings.grainOpacity = SettingsStep.moved(
+            settings.grainOpacity, by: delta,
+            perUnit: SettingsRanges.grainPerUnit,
+            lower: range.lowerBound, upper: range.upperBound)
+    }
+
+    // MARK: Research
+
+    private var researchSection: some View {
+        SettingsSection(
+            theme: theme,
+            title: Text("What the research says"),
+            note: Text("Each label says how strong the evidence is. It does not say how well something will work for you.")
+        ) {
+            SettingsResearchList(theme: theme)
+        }
+    }
+}
