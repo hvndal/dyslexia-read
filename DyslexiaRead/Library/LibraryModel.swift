@@ -20,6 +20,8 @@ final class LibraryModel {
 
     @ObservationIgnored private let store: DocumentStore?
     @ObservationIgnored private let defaults: UserDefaults
+    @ObservationIgnored private var pendingPositionID: UUID?
+    @ObservationIgnored private var pendingPositionTask: Task<Void, Never>?
 
     static let samplesSeededKey = "dyslexia-read.samplesSeeded.v1"
 
@@ -98,8 +100,27 @@ final class LibraryModel {
         guard let index = documents.firstIndex(where: { $0.id == id }) else { return }
         let clamped = max(0, min(position, documents[index].wordCount))
         guard documents[index].position != clamped else { return }
-        var doc = documents[index]
-        doc.position = clamped
+        // A different document was pending: write it now so no position is lost.
+        if let pending = pendingPositionID, pending != id { flushPendingPosition() }
+        guard let current = documents.firstIndex(where: { $0.id == id }) else { return }
+        documents[current].position = clamped
+        pendingPositionID = id
+        pendingPositionTask?.cancel()
+        // Rewriting a large document file on every page turn is heavy, so save once reading settles.
+        pendingPositionTask = Task { [weak self] in
+            try? await Task.sleep(nanoseconds: 1_000_000_000)
+            guard !Task.isCancelled else { return }
+            self?.flushPendingPosition()
+        }
+    }
+
+    /// Write a remembered position to disk now. Call when the app leaves the foreground.
+    func flushPendingPosition() {
+        pendingPositionTask?.cancel()
+        pendingPositionTask = nil
+        guard let id = pendingPositionID else { return }
+        pendingPositionID = nil
+        guard let doc = documents.first(where: { $0.id == id }) else { return }
         update(doc)
     }
 
@@ -108,6 +129,7 @@ final class LibraryModel {
     }
 
     func delete(_ id: UUID) {
+        if pendingPositionID == id { pendingPositionID = nil }
         documents.removeAll { $0.id == id }
         guard let store else { return }
         do {

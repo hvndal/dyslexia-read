@@ -517,8 +517,11 @@ final class ReaderViewModel {
 
     /// Headphones unplugged: stop, so the voice never jumps out of the speaker. No automatic resume.
     private func audioRouteChanged(reasonRaw: UInt) {
-        guard isListening, ListenInterruption.shouldPauseOnRouteChange(reasonRaw: reasonRaw) else { return }
-        pauseListening()
+        guard ListenInterruption.shouldPauseOnRouteChange(reasonRaw: reasonRaw) else { return }
+        // The system may already have paused the voice (didPause marks that as an interruption). A lost route
+        // is never a reason to carry on by itself later, so forget any pending automatic resume.
+        resumeAfterInterruption = false
+        if isListening { pauseListening() }
     }
 
     /// Speaks the page on show, from `word` when it is on this page, otherwise from the page's first word.

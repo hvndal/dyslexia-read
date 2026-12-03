@@ -1,0 +1,3330 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%lld minutes" : {
+      "comment" : "Text (SettingsListeningOptions). Placeholders in order: %lld = minutes. Plural variations follow the first %lld",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld minute"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld minutes"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld of %lld passages done." : {
+      "comment" : "Text (CalibrationView). Placeholders in order: %lld = run.trialNumber, %lld = run.trialCount",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld of %lld passages done."
+          }
+        }
+      }
+    },
+    "%lld percent read" : {
+      "comment" : "Message built in code and shown in the UI; VoiceOver label (ReaderControls, ReaderViewModel). Placeholders in order: %lld = percent. Plural variations follow the first %lld",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld percent read"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld percent read"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld pt" : {
+      "comment" : "Text (SettingsView). Placeholders in order: %lld = settings.sizePt",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld pt"
+          }
+        }
+      }
+    },
+    "%lld words" : {
+      "comment" : "Text (LibraryRows). Placeholders in order: %lld = doc.wordCount. Plural variations follow the first %lld",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld word"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld words"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld words per minute" : {
+      "comment" : "Text (CalibrationView). Placeholders in order: %lld = Int(wpm.rounded()). Plural variations follow the first %lld",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld word per minute"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld words per minute"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld words, %lld%% read" : {
+      "comment" : "LocalizedStringKey (LibraryRows). Placeholders in order: %lld = doc.wordCount, %lld = percentRead. Plural variations follow the first %lld. Chosen by a conditional in code",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$lld word, %2$lld%% read"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$lld words, %2$lld%% read"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld words, not started" : {
+      "comment" : "LocalizedStringKey (LibraryRows). Placeholders in order: %lld = doc.wordCount. Plural variations follow the first %lld. Chosen by a conditional in code",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld word, not started"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld words, not started"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld%% read" : {
+      "comment" : "Text (LibraryRows). Placeholders in order: %lld = percentRead. Plural variations follow the first %lld",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld%% read"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld%% read"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "A calm suggestion to listen for a while. Short breaks are widely recommended, but the research on them is mostly observational." : {
+      "comment" : "Text (SettingsResearch)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A calm suggestion to listen for a while. Short breaks are widely recommended, but the research on them is mostly observational."
+          }
+        }
+      }
+    },
+    "A calm suggestion to listen instead. Never interrupts." : {
+      "comment" : "Text (SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A calm suggestion to listen instead. Never interrupts."
+          }
+        }
+      }
+    },
+    "A faint line in the left margin. Studies suggest it helps your eye find the start of each line, but it does not make reading faster." : {
+      "comment" : "Text (SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A faint line in the left margin. Studies suggest it helps your eye find the start of each line, but it does not make reading faster."
+          }
+        }
+      }
+    },
+    "A fixed, very fine texture over the page. It never moves." : {
+      "comment" : "Text (SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A fixed, very fine texture over the page. It never moves."
+          }
+        }
+      }
+    },
+    "A frozen, very fine texture. No study has tested it while reading." : {
+      "comment" : "Text (SettingsResearch)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A frozen, very fine texture. No study has tested it while reading."
+          }
+        }
+      }
+    },
+    "A guide marks your line. It moves one line at a time, only when you tap or press a key." : {
+      "comment" : "Text (SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A guide marks your line. It moves one line at a time, only when you tap or press a key."
+          }
+        }
+      }
+    },
+    "A reading-comfort app. Not a medical device." : {
+      "comment" : "Text (OnboardingView, SettingsResearch)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A reading-comfort app. Not a medical device."
+          }
+        }
+      }
+    },
+    "A short test of which font you read fastest in." : {
+      "comment" : "Text (LibraryView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A short test of which font you read fastest in."
+          }
+        }
+      }
+    },
+    "A soft bar behind one line. It added about 19 words a minute in one study." : {
+      "comment" : "Text (SettingsResearch)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A soft bar behind one line. It added about 19 words a minute in one study."
+          }
+        }
+      }
+    },
+    "About %lld characters per line on this device" : {
+      "comment" : "Text (SettingsView). Placeholders in order: %lld = metrics.measuredCpl. Plural variations follow the first %lld",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "About %lld character per line on this device"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "About %lld characters per line on this device"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Add a text" : {
+      "comment" : "Label (LibraryView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add a text"
+          }
+        }
+      }
+    },
+    "Add a text to start reading." : {
+      "comment" : "Text (LibraryView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add a text to start reading."
+          }
+        }
+      }
+    },
+    "Added “%@”." : {
+      "comment" : "Message built in code and shown in the UI (LibraryModel). Placeholders in order: %@ = doc.title",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Added “%@”."
+          }
+        }
+      }
+    },
+    "Adds short example texts you can read right away" : {
+      "comment" : "VoiceOver hint (LibraryView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adds short example texts you can read right away"
+          }
+        }
+      }
+    },
+    "Adds this text to your library" : {
+      "comment" : "VoiceOver hint (PasteView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adds this text to your library"
+          }
+        }
+      }
+    },
+    "All the sample texts are already in your library." : {
+      "comment" : "Message built in code and shown in the UI (LibraryModel)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All the sample texts are already in your library."
+          }
+        }
+      }
+    },
+    "Alternating shaded lines can add a stripe pattern to the page. We found no study showing a benefit." : {
+      "comment" : "Text (SettingsResearch)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alternating shaded lines can add a stripe pattern to the page. We found no study showing a benefit."
+          }
+        }
+      }
+    },
+    "Animated page turns" : {
+      "comment" : "Text (SettingsResearch)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Animated page turns"
+          }
+        }
+      }
+    },
+    "Answer saved" : {
+      "comment" : "Text (CalibrationView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Answer saved"
+          }
+        }
+      }
+    },
+    "Answer was wrong, not counted" : {
+      "comment" : "Text (CalibrationView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Answer was wrong, not counted"
+          }
+        }
+      }
+    },
+    "Applies this setup to the page" : {
+      "comment" : "VoiceOver hint (OnboardingView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Applies this setup to the page"
+          }
+        }
+      }
+    },
+    "Asks you to confirm first" : {
+      "comment" : "VoiceOver hint (LibraryRows)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Asks you to confirm first"
+          }
+        }
+      }
+    },
+    "Back" : {
+      "comment" : "Text (ReaderControls)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back"
+          }
+        }
+      }
+    },
+    "Back to library" : {
+      "comment" : "VoiceOver label (ReaderControls)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back to library"
+          }
+        }
+      }
+    },
+    "Blur" : {
+      "comment" : "Text (SettingsResearch)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blur"
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "comment" : "Button title (LibraryRows, PasteView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel"
+          }
+        }
+      }
+    },
+    "Change" : {
+      "comment" : "Text (SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Change"
+          }
+        }
+      }
+    },
+    "Changes the sleep timer." : {
+      "comment" : "VoiceOver hint (ReaderControls)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Changes the sleep timer."
+          }
+        }
+      }
+    },
+    "Characters per line" : {
+      "comment" : "Text (SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Characters per line"
+          }
+        }
+      }
+    },
+    "Choices hidden" : {
+      "comment" : "LocalizedStringKey (LibraryView). Chosen by a conditional in code",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choices hidden"
+          }
+        }
+      }
+    },
+    "Choices shown" : {
+      "comment" : "LocalizedStringKey (LibraryView). Chosen by a conditional in code",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choices shown"
+          }
+        }
+      }
+    },
+    "Close" : {
+      "comment" : "Text (ReaderControls)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close"
+          }
+        }
+      }
+    },
+    "Close this note" : {
+      "comment" : "LocalizedStringKey (ReaderControls)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close this note"
+          }
+        }
+      }
+    },
+    "Comfortable reading starts here" : {
+      "comment" : "Text (OnboardingView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comfortable reading starts here"
+          }
+        }
+      }
+    },
+    "Continue" : {
+      "comment" : "Button title (OnboardingView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continue"
+          }
+        }
+      }
+    },
+    "Could not delete that text." : {
+      "comment" : "Message built in code and shown in the UI (LibraryModel)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not delete that text."
+          }
+        }
+      }
+    },
+    "Could not open that PDF." : {
+      "comment" : "Message built in code and shown in the UI (LibraryImport)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not open that PDF."
+          }
+        }
+      }
+    },
+    "Could not open that file. Save it as plain text (.txt) and try again." : {
+      "comment" : "Message built in code and shown in the UI (LibraryImport)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not open that file. Save it as plain text (.txt) and try again."
+          }
+        }
+      }
+    },
+    "Could not open that file. Try another one." : {
+      "comment" : "Message built in code and shown in the UI (LibraryView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not open that file. Try another one."
+          }
+        }
+      }
+    },
+    "Could not open your library storage. Texts will not be saved this time." : {
+      "comment" : "Message built in code and shown in the UI (LibraryModel)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not open your library storage. Texts will not be saved this time."
+          }
+        }
+      }
+    },
+    "Could not read your library." : {
+      "comment" : "Message built in code and shown in the UI (LibraryModel)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not read your library."
+          }
+        }
+      }
+    },
+    "Could not save that text." : {
+      "comment" : "Message built in code and shown in the UI (PasteView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not save that text."
+          }
+        }
+      }
+    },
+    "Could not save. Your device may be out of space." : {
+      "comment" : "Message built in code and shown in the UI (LibraryModel)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not save. Your device may be out of space."
+          }
+        }
+      }
+    },
+    "Delete" : {
+      "comment" : "Button title (LibraryRows)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete"
+          }
+        }
+      }
+    },
+    "Delete %@" : {
+      "comment" : "VoiceOver label (LibraryRows). Placeholders in order: %@ = doc.title",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete %@"
+          }
+        }
+      }
+    },
+    "Delete “%@”?" : {
+      "comment" : "Text (LibraryRows). Placeholders in order: %@ = doc.title",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete “%@”?"
+          }
+        }
+      }
+    },
+    "Deletes %@ for good" : {
+      "comment" : "VoiceOver hint (LibraryRows). Placeholders in order: %@ = doc.title",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deletes %@ for good"
+          }
+        }
+      }
+    },
+    "Device default" : {
+      "comment" : "LocalizedStringKey; Message built in code and shown in the UI; Text (CalibrationView, Localized, SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Device default"
+          }
+        }
+      }
+    },
+    "Dims the other lines, but never below a readable level. Some readers prefer it, though it was a little slower in one study." : {
+      "comment" : "Text (SettingsResearch)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dims the other lines, but never below a readable level. Some readers prefer it, though it was a little slower in one study."
+          }
+        }
+      }
+    },
+    "Dismiss" : {
+      "comment" : "Button title (LibraryRows)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dismiss"
+          }
+        }
+      }
+    },
+    "Dismiss message" : {
+      "comment" : "VoiceOver label (LibraryRows)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dismiss message"
+          }
+        }
+      }
+    },
+    "Done" : {
+      "comment" : "Text (CalibrationView, SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Done"
+          }
+        }
+      }
+    },
+    "Drifting text" : {
+      "comment" : "Text (SettingsResearch)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drifting text"
+          }
+        }
+      }
+    },
+    "Each label says how strong the evidence is. It does not say how well something will work for you." : {
+      "comment" : "Text (SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Each label says how strong the evidence is. It does not say how well something will work for you."
+          }
+        }
+      }
+    },
+    "Experimental" : {
+      "comment" : "Text (SettingsResearch, SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Experimental"
+          }
+        }
+      }
+    },
+    "Eyes tired? Listen instead." : {
+      "comment" : "Text (ReaderControls)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eyes tired? Listen instead."
+          }
+        }
+      }
+    },
+    "Fades and slides add motion across the whole page." : {
+      "comment" : "Text (SettingsResearch)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fades and slides add motion across the whole page."
+          }
+        }
+      }
+    },
+    "Faster" : {
+      "comment" : "Text (SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Faster"
+          }
+        }
+      }
+    },
+    "Fastest" : {
+      "comment" : "Text (CalibrationView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fastest"
+          }
+        }
+      }
+    },
+    "Find my fastest font" : {
+      "comment" : "Text; VoiceOver label (CalibrationView, LibraryView, SettingsResearch, SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Find my fastest font"
+          }
+        }
+      }
+    },
+    "Flashing single words" : {
+      "comment" : "Text (SettingsResearch)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flashing single words"
+          }
+        }
+      }
+    },
+    "Flickering or shifting grain can bother sensitive eyes. Our grain option never moves." : {
+      "comment" : "Text (SettingsResearch)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flickering or shifting grain can bother sensitive eyes. Our grain option never moves."
+          }
+        }
+      }
+    },
+    "Font" : {
+      "comment" : "Text (SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Font"
+          }
+        }
+      }
+    },
+    "For sensitive eyes and dim rooms. We use a soft charcoal and never pure black. This rests on reasoning about glare, not on reading trials." : {
+      "comment" : "Text (SettingsResearch)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For sensitive eyes and dim rooms. We use a soft charcoal and never pure black. This rests on reasoning about glare, not on reading trials."
+          }
+        }
+      }
+    },
+    "Gaps between words widen with it, so words stay easy to tell apart." : {
+      "comment" : "Text (SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gaps between words widen with it, so words stay easy to tell apart."
+          }
+        }
+      }
+    },
+    "Gentle focus" : {
+      "comment" : "Text (SettingsResearch)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gentle focus"
+          }
+        }
+      }
+    },
+    "Gentle focus dim" : {
+      "comment" : "Text (SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gentle focus dim"
+          }
+        }
+      }
+    },
+    "Goes back without saving" : {
+      "comment" : "VoiceOver hint (PasteView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Goes back without saving"
+          }
+        }
+      }
+    },
+    "Grain strength" : {
+      "comment" : "Text (SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grain strength"
+          }
+        }
+      }
+    },
+    "Gray bar" : {
+      "comment" : "Text (SettingsResearch)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gray bar"
+          }
+        }
+      }
+    },
+    "Hear a sample" : {
+      "comment" : "Text (SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hear a sample"
+          }
+        }
+      }
+    },
+    "Hear your text read aloud while you follow along." : {
+      "comment" : "Text (SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hear your text read aloud while you follow along."
+          }
+        }
+      }
+    },
+    "Hide" : {
+      "comment" : "Text (SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hide"
+          }
+        }
+      }
+    },
+    "I finished" : {
+      "comment" : "Text (CalibrationView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I finished"
+          }
+        }
+      }
+    },
+    "Import file (txt, md, epub, pdf)" : {
+      "comment" : "Text (LibraryView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import file (txt, md, epub, pdf)"
+          }
+        }
+      }
+    },
+    "In one study of 352 adults, people read up to 35 percent faster in their own fastest font, and the font they liked best was not always the fastest." : {
+      "comment" : "Text (SettingsResearch)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In one study of 352 adults, people read up to 35 percent faster in their own fastest font, and the font they liked best was not always the fastest."
+          }
+        }
+      }
+    },
+    "Keeps %@" : {
+      "comment" : "VoiceOver hint (LibraryRows). Placeholders in order: %@ = doc.title",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keeps %@"
+          }
+        }
+      }
+    },
+    "Keeps this setup and opens your library" : {
+      "comment" : "VoiceOver hint (OnboardingView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keeps this setup and opens your library"
+          }
+        }
+      }
+    },
+    "Lab" : {
+      "comment" : "Text (SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lab"
+          }
+        }
+      }
+    },
+    "Larger text" : {
+      "comment" : "Text (SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Larger text"
+          }
+        }
+      }
+    },
+    "Less dimming" : {
+      "comment" : "Text (SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Less dimming"
+          }
+        }
+      }
+    },
+    "Less letter spacing" : {
+      "comment" : "Text (SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Less letter spacing"
+          }
+        }
+      }
+    },
+    "Less space between lines" : {
+      "comment" : "Text (SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Less space between lines"
+          }
+        }
+      }
+    },
+    "Letter spacing" : {
+      "comment" : "Text (SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letter spacing"
+          }
+        }
+      }
+    },
+    "Library" : {
+      "comment" : "Text (LibraryView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Library"
+          }
+        }
+      }
+    },
+    "Line down" : {
+      "comment" : "Text (ReaderControls)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Line down"
+          }
+        }
+      }
+    },
+    "Line height" : {
+      "comment" : "Text (SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Line height"
+          }
+        }
+      }
+    },
+    "Line length" : {
+      "comment" : "Text (SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Line length"
+          }
+        }
+      }
+    },
+    "Line up" : {
+      "comment" : "Text (ReaderControls)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Line up"
+          }
+        }
+      }
+    },
+    "Liquid Glass bars" : {
+      "comment" : "Text (SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liquid Glass bars"
+          }
+        }
+      }
+    },
+    "Listen" : {
+      "comment" : "Text (ReaderControls)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listen"
+          }
+        }
+      }
+    },
+    "Listen again" : {
+      "comment" : "LocalizedStringKey; Text (ReaderControls)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listen again"
+          }
+        }
+      }
+    },
+    "Listen instead" : {
+      "comment" : "LocalizedStringKey (ReaderControls)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listen instead"
+          }
+        }
+      }
+    },
+    "Listening" : {
+      "comment" : "Text (ReaderControls, SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listening"
+          }
+        }
+      }
+    },
+    "Listening stops by itself after this long. You can change it while listening." : {
+      "comment" : "Text (SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listening stops by itself after this long. You can change it while listening."
+          }
+        }
+      }
+    },
+    "Live preview" : {
+      "comment" : "Text (SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Live preview"
+          }
+        }
+      }
+    },
+    "Longer lines" : {
+      "comment" : "Text (SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Longer lines"
+          }
+        }
+      }
+    },
+    "Look" : {
+      "comment" : "Text (SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Look"
+          }
+        }
+      }
+    },
+    "Looser spacing" : {
+      "comment" : "Text (SettingsResearch)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Looser spacing"
+          }
+        }
+      }
+    },
+    "Margin guide" : {
+      "comment" : "Text (SettingsResearch, SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Margin guide"
+          }
+        }
+      }
+    },
+    "Moderate" : {
+      "comment" : "Text (SettingsResearch)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moderate"
+          }
+        }
+      }
+    },
+    "More dimming" : {
+      "comment" : "Text (SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "More dimming"
+          }
+        }
+      }
+    },
+    "More letter spacing" : {
+      "comment" : "Text (SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "More letter spacing"
+          }
+        }
+      }
+    },
+    "More space between lines" : {
+      "comment" : "Text (SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "More space between lines"
+          }
+        }
+      }
+    },
+    "Moving noise" : {
+      "comment" : "Text (SettingsResearch)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moving noise"
+          }
+        }
+      }
+    },
+    "Narrow %lld" : {
+      "comment" : "Text (SettingsView). Placeholders in order: %lld = LineLengthStep.narrow",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Narrow %lld"
+          }
+        }
+      }
+    },
+    "Next" : {
+      "comment" : "Text (ReaderControls)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next"
+          }
+        }
+      }
+    },
+    "Next line" : {
+      "comment" : "Text; VoiceOver custom action name (ReaderControls, ReaderView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next line"
+          }
+        }
+      }
+    },
+    "Next page" : {
+      "comment" : "Text; VoiceOver custom action name (ReaderControls, ReaderView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next page"
+          }
+        }
+      }
+    },
+    "Next passage" : {
+      "comment" : "Text (CalibrationView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next passage"
+          }
+        }
+      }
+    },
+    "No motion" : {
+      "comment" : "Text (SettingsResearch)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No motion"
+          }
+        }
+      }
+    },
+    "None of your answers were right, so no font could be timed. You can run it again when you are ready." : {
+      "comment" : "Text (CalibrationView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "None of your answers were right, so no font could be timed. You can run it again when you are ready."
+          }
+        }
+      }
+    },
+    "Not now" : {
+      "comment" : "Text (ReaderControls)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not now"
+          }
+        }
+      }
+    },
+    "Not now, keep reading" : {
+      "comment" : "LocalizedStringKey (ReaderControls)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not now, keep reading"
+          }
+        }
+      }
+    },
+    "Not started" : {
+      "comment" : "Text (LibraryRows)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not started"
+          }
+        }
+      }
+    },
+    "Off" : {
+      "comment" : "Text; VoiceOver value (SettingsControls, SettingsListeningOptions)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Off"
+          }
+        }
+      }
+    },
+    "On" : {
+      "comment" : "Text; VoiceOver value (SettingsControls)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On"
+          }
+        }
+      }
+    },
+    "One tap sets up the page. You can change anything after." : {
+      "comment" : "Text (SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One tap sets up the page. You can change anything after."
+          }
+        }
+      }
+    },
+    "Open %@" : {
+      "comment" : "VoiceOver label (LibraryRows). Placeholders in order: %@ = doc.title",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open %@"
+          }
+        }
+      }
+    },
+    "Opens a page where you paste or type text" : {
+      "comment" : "VoiceOver hint (LibraryView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens a page where you paste or type text"
+          }
+        }
+      }
+    },
+    "Opens the Files picker for a text, Markdown, EPUB or PDF file" : {
+      "comment" : "VoiceOver hint (LibraryView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens the Files picker for a text, Markdown, EPUB or PDF file"
+          }
+        }
+      }
+    },
+    "Optional. Leave empty to use the first line" : {
+      "comment" : "VoiceOver hint (PasteView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Optional. Leave empty to use the first line"
+          }
+        }
+      }
+    },
+    "Page color" : {
+      "comment" : "Text (SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Page color"
+          }
+        }
+      }
+    },
+    "Pages change instantly. Nothing slides, fades or scrolls, which is easier on tired or sensitive eyes. This follows how motion affects vision more than any reading trial." : {
+      "comment" : "Text (SettingsResearch)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pages change instantly. Nothing slides, fades or scrolls, which is easier on tired or sensitive eyes. This follows how motion affects vision more than any reading trial."
+          }
+        }
+      }
+    },
+    "Passage %lld of %lld" : {
+      "comment" : "Text (CalibrationView). Placeholders in order: %lld = run.trialNumber, %lld = run.trialCount",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passage %lld of %lld"
+          }
+        }
+      }
+    },
+    "Paste or type here" : {
+      "comment" : "VoiceOver hint (PasteView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paste or type here"
+          }
+        }
+      }
+    },
+    "Paste or type some text first." : {
+      "comment" : "Message built in code and shown in the UI (PasteView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paste or type some text first."
+          }
+        }
+      }
+    },
+    "Paste text" : {
+      "comment" : "Text (LibraryView, PasteView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paste text"
+          }
+        }
+      }
+    },
+    "Pause" : {
+      "comment" : "Text (ReaderControls)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pause"
+          }
+        }
+      }
+    },
+    "Pause reading aloud" : {
+      "comment" : "Text (ReaderControls)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pause reading aloud"
+          }
+        }
+      }
+    },
+    "Pick a starting point and see it on this page. You can change everything later in Settings." : {
+      "comment" : "Text (OnboardingView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pick a starting point and see it on this page. You can change everything later in Settings."
+          }
+        }
+      }
+    },
+    "Preview: %@" : {
+      "comment" : "Message built in code and shown in the UI (SettingsView). Placeholders in order: %@ = SettingsText.previewSentence",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preview: %@"
+          }
+        }
+      }
+    },
+    "Previous" : {
+      "comment" : "Text (ReaderControls)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Previous"
+          }
+        }
+      }
+    },
+    "Previous line" : {
+      "comment" : "Text; VoiceOver custom action name (ReaderControls, ReaderView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Previous line"
+          }
+        }
+      }
+    },
+    "Previous page" : {
+      "comment" : "Text; VoiceOver custom action name (ReaderControls, ReaderView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Previous page"
+          }
+        }
+      }
+    },
+    "Problem" : {
+      "comment" : "Text (LibraryRows, PasteView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Problem"
+          }
+        }
+      }
+    },
+    "Question" : {
+      "comment" : "Text (CalibrationView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Question"
+          }
+        }
+      }
+    },
+    "Read a few short passages in different fonts and see which one is quickest for you." : {
+      "comment" : "Text (SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read a few short passages in different fonts and see which one is quickest for you."
+          }
+        }
+      }
+    },
+    "Read aloud" : {
+      "comment" : "Text (ReaderControls)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read aloud"
+          }
+        }
+      }
+    },
+    "Read at your own pace and tap the button when you are done. We note how long it took and ask one question, so we know you understood." : {
+      "comment" : "Text (CalibrationView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read at your own pace and tap the button when you are done. We note how long it took and ask one question, so we know you understood."
+          }
+        }
+      }
+    },
+    "Read-along listening" : {
+      "comment" : "Text (SettingsResearch)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read-along listening"
+          }
+        }
+      }
+    },
+    "Reading guide" : {
+      "comment" : "Text (SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reading guide"
+          }
+        }
+      }
+    },
+    "Reading the file." : {
+      "comment" : "Text (LibraryView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reading the file."
+          }
+        }
+      }
+    },
+    "Run again" : {
+      "comment" : "Text (CalibrationView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Run again"
+          }
+        }
+      }
+    },
+    "Sample texts added." : {
+      "comment" : "Message built in code and shown in the UI (LibraryModel)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sample texts added."
+          }
+        }
+      }
+    },
+    "Samples" : {
+      "comment" : "Text (LibraryView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Samples"
+          }
+        }
+      }
+    },
+    "Save" : {
+      "comment" : "Button title (PasteView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save"
+          }
+        }
+      }
+    },
+    "Selected" : {
+      "comment" : "Label; Text (OnboardingView, SettingsControls)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selected"
+          }
+        }
+      }
+    },
+    "Settings" : {
+      "comment" : "Button title; Text (LibraryView, ReaderControls, SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Settings"
+          }
+        }
+      }
+    },
+    "Short lines" : {
+      "comment" : "Text (SettingsResearch)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Short lines"
+          }
+        }
+      }
+    },
+    "Shorter lines" : {
+      "comment" : "Text (SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shorter lines"
+          }
+        }
+      }
+    },
+    "Shorter lines are easier to follow. About 45 is a good start." : {
+      "comment" : "Text (SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shorter lines are easier to follow. About 45 is a good start."
+          }
+        }
+      }
+    },
+    "Show a margin guide" : {
+      "comment" : "Text (SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show a margin guide"
+          }
+        }
+      }
+    },
+    "Shows or hides the list of voices" : {
+      "comment" : "VoiceOver hint (SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shows or hides the list of voices"
+          }
+        }
+      }
+    },
+    "Sleep in %lld min" : {
+      "comment" : "Text (ReaderControls). Placeholders in order: %lld = left/sleepMinutes",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sleep in %lld min"
+          }
+        }
+      }
+    },
+    "Sleep timer default" : {
+      "comment" : "Text (SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sleep timer default"
+          }
+        }
+      }
+    },
+    "Sleep timer ended. Listening stopped." : {
+      "comment" : "Text (ReaderControls)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sleep timer ended. Listening stopped."
+          }
+        }
+      }
+    },
+    "Sleep timer is off." : {
+      "comment" : "Text (ReaderControls)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sleep timer is off."
+          }
+        }
+      }
+    },
+    "Sleep timer off" : {
+      "comment" : "Text (ReaderControls)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sleep timer off"
+          }
+        }
+      }
+    },
+    "Sleep timer. %lld minutes left." : {
+      "comment" : "Text (ReaderControls). Placeholders in order: %lld = left. Plural variations follow the first %lld",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Sleep timer. %lld minute left."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Sleep timer. %lld minutes left."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Sleep timer. %lld minutes." : {
+      "comment" : "Text (ReaderControls). Placeholders in order: %lld = sleepMinutes. Plural variations follow the first %lld",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Sleep timer. %lld minute."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Sleep timer. %lld minutes."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Slower" : {
+      "comment" : "Text (SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slower"
+          }
+        }
+      }
+    },
+    "Smaller text" : {
+      "comment" : "Text (SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Smaller text"
+          }
+        }
+      }
+    },
+    "Soft cream pages" : {
+      "comment" : "Text (SettingsResearch)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soft cream pages"
+          }
+        }
+      }
+    },
+    "Soft dark pages" : {
+      "comment" : "Text (SettingsResearch)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soft dark pages"
+          }
+        }
+      }
+    },
+    "Space between lines" : {
+      "comment" : "Text (SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Space between lines"
+          }
+        }
+      }
+    },
+    "Spacing" : {
+      "comment" : "Text (SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spacing"
+          }
+        }
+      }
+    },
+    "Speaking speed" : {
+      "comment" : "Text (SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Speaking speed"
+          }
+        }
+      }
+    },
+    "Specialty fonts and colored overlays" : {
+      "comment" : "Text (SettingsResearch)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Specialty fonts and colored overlays"
+          }
+        }
+      }
+    },
+    "Standard %lld" : {
+      "comment" : "Text (SettingsView). Placeholders in order: %lld = LineLengthStep.standard",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standard %lld"
+          }
+        }
+      }
+    },
+    "Start" : {
+      "comment" : "Text (CalibrationView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start"
+          }
+        }
+      }
+    },
+    "Start point" : {
+      "comment" : "Text (SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start point"
+          }
+        }
+      }
+    },
+    "Static grain" : {
+      "comment" : "Text (SettingsResearch, SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Static grain"
+          }
+        }
+      }
+    },
+    "Static, never animated. Turn off for a flat page." : {
+      "comment" : "Text (SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Static, never animated. Turn off for a flat page."
+          }
+        }
+      }
+    },
+    "Stop" : {
+      "comment" : "Text (CalibrationView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop"
+          }
+        }
+      }
+    },
+    "Stop sample" : {
+      "comment" : "Text (SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop sample"
+          }
+        }
+      }
+    },
+    "Strong" : {
+      "comment" : "Text (SettingsResearch)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Strong"
+          }
+        }
+      }
+    },
+    "Stronger grain" : {
+      "comment" : "Text (SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stronger grain"
+          }
+        }
+      }
+    },
+    "Studies find no reliable benefit once the spacing is right, so we offer a few clear fonts and no tints." : {
+      "comment" : "Text (SettingsResearch)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Studies find no reliable benefit once the spacing is right, so we offer a few clear fonts and no tints."
+          }
+        }
+      }
+    },
+    "Studies have not tested static grain while reading, so treat it as an experiment." : {
+      "comment" : "Text (SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Studies have not tested static grain while reading, so treat it as an experiment."
+          }
+        }
+      }
+    },
+    "Studies suggest a little extra space between letters helps many people read more accurately and faster, as long as the gaps between words grow even more. Adults who already read well gain less, and too much slows them down." : {
+      "comment" : "Text (SettingsResearch)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Studies suggest a little extra space between letters helps many people read more accurately and faster, as long as the gaps between words grow even more. Adults who already read well gain less, and too much slows them down."
+          }
+        }
+      }
+    },
+    "Studies suggest blurring the edges slows reading, because you lose sight of the words just ahead." : {
+      "comment" : "Text (SettingsResearch)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Studies suggest blurring the edges slows reading, because you lose sight of the words just ahead."
+          }
+        }
+      }
+    },
+    "Studies suggest dark text on a light page reads better than light text on dark. We use a soft cream and never pure white." : {
+      "comment" : "Text (SettingsResearch)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Studies suggest dark text on a light page reads better than light text on dark. We use a soft cream and never pure white."
+          }
+        }
+      }
+    },
+    "Studies suggest hearing a text while following it in print helps many people understand more. The effect is small to moderate." : {
+      "comment" : "Text (SettingsResearch)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Studies suggest hearing a text while following it in print helps many people understand more. The effect is small to moderate."
+          }
+        }
+      }
+    },
+    "Studies suggest it helps your eye land nearer the start of the next line, but it did not make reading faster." : {
+      "comment" : "Text (SettingsResearch)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Studies suggest it helps your eye land nearer the start of the next line, but it did not make reading faster."
+          }
+        }
+      }
+    },
+    "Studies suggest it is slower to read, and moving text can make many people dizzy." : {
+      "comment" : "Text (SettingsResearch)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Studies suggest it is slower to read, and moving text can make many people dizzy."
+          }
+        }
+      }
+    },
+    "Studies suggest it lowers understanding, and a flicker in one spot can bother sensitive eyes." : {
+      "comment" : "Text (SettingsResearch)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Studies suggest it lowers understanding, and a flicker in one spot can bother sensitive eyes."
+          }
+        }
+      }
+    },
+    "Studies suggest lines of about 45 characters are quicker to read and need less going back over words." : {
+      "comment" : "Text (SettingsResearch)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Studies suggest lines of about 45 characters are quicker to read and need less going back over words."
+          }
+        }
+      }
+    },
+    "Take your time. When you start, the passage appears and we start timing." : {
+      "comment" : "Text (CalibrationView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Take your time. When you start, the passage appears and we start timing."
+          }
+        }
+      }
+    },
+    "Tap the button as soon as you are done reading." : {
+      "comment" : "Text (CalibrationView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap the button as soon as you are done reading."
+          }
+        }
+      }
+    },
+    "Text size" : {
+      "comment" : "Text (SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text size"
+          }
+        }
+      }
+    },
+    "Text to read" : {
+      "comment" : "VoiceOver label (PasteView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text to read"
+          }
+        }
+      }
+    },
+    "That book could not be read. It may be damaged or protected." : {
+      "comment" : "Message built in code and shown in the UI (EPUBImport)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That book could not be read. It may be damaged or protected."
+          }
+        }
+      }
+    },
+    "That book file looks damaged, so it could not be opened." : {
+      "comment" : "Message built in code and shown in the UI (ZipReader)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That book file looks damaged, so it could not be opened."
+          }
+        }
+      }
+    },
+    "That book is protected or uses a format we cannot read." : {
+      "comment" : "Message built in code and shown in the UI (ZipReader)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That book is protected or uses a format we cannot read."
+          }
+        }
+      }
+    },
+    "That book is too large or too complex to open here." : {
+      "comment" : "Message built in code and shown in the UI (ZipReader)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That book is too large or too complex to open here."
+          }
+        }
+      }
+    },
+    "That file does not look like plain text. Choose a .txt, .md, .epub or .pdf file." : {
+      "comment" : "Message built in code and shown in the UI (LibraryImport)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That file does not look like plain text. Choose a .txt, .md, .epub or .pdf file."
+          }
+        }
+      }
+    },
+    "That file has more text than we can open at once. Try a smaller one." : {
+      "comment" : "Message built in code and shown in the UI (LibraryImport)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That file has more text than we can open at once. Try a smaller one."
+          }
+        }
+      }
+    },
+    "That file has no text in it." : {
+      "comment" : "Message built in code and shown in the UI (LibraryImport)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That file has no text in it."
+          }
+        }
+      }
+    },
+    "That file is bigger than 40 MB. Try a smaller file." : {
+      "comment" : "Message built in code and shown in the UI (LibraryImport)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That file is bigger than 40 MB. Try a smaller file."
+          }
+        }
+      }
+    },
+    "That file is bigger than 5 MB. Try a smaller file, or split it into parts." : {
+      "comment" : "Message built in code and shown in the UI (LibraryImport)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That file is bigger than 5 MB. Try a smaller file, or split it into parts."
+          }
+        }
+      }
+    },
+    "That was too quick to be a real read, so it was not counted. Start again to read this passage." : {
+      "comment" : "Text (CalibrationView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That was too quick to be a real read, so it was not counted. Start again to read this passage."
+          }
+        }
+      }
+    },
+    "The page color sets the strongest dimming allowed, so dimmed lines stay readable." : {
+      "comment" : "Text (SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The page color sets the strongest dimming allowed, so dimmed lines stay readable."
+          }
+        }
+      }
+    },
+    "There are no passages to read." : {
+      "comment" : "Text (CalibrationView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There are no passages to read."
+          }
+        }
+      }
+    },
+    "There is no text to add." : {
+      "comment" : "Message built in code and shown in the UI (LibraryModel)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There is no text to add."
+          }
+        }
+      }
+    },
+    "There is no timer on screen. You can stop at any time." : {
+      "comment" : "Text (CalibrationView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There is no timer on screen. You can stop at any time."
+          }
+        }
+      }
+    },
+    "There is nothing to read here." : {
+      "comment" : "LocalizedStringKey (ReaderView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There is nothing to read here."
+          }
+        }
+      }
+    },
+    "This PDF is a scan; it has no text we can read." : {
+      "comment" : "Message built in code and shown in the UI (LibraryImport)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This PDF is a scan; it has no text we can read."
+          }
+        }
+      }
+    },
+    "This PDF is locked with a password, so we cannot read it." : {
+      "comment" : "Message built in code and shown in the UI (LibraryImport)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This PDF is locked with a password, so we cannot read it."
+          }
+        }
+      }
+    },
+    "This cannot be undone." : {
+      "comment" : "Text (LibraryRows)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This cannot be undone."
+          }
+        }
+      }
+    },
+    "This is how the reader will set your text." : {
+      "comment" : "Text (SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This is how the reader will set your text."
+          }
+        }
+      }
+    },
+    "This is how the voice sounds at this speed." : {
+      "comment" : "Message built in code and shown in the UI (SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This is how the voice sounds at this speed."
+          }
+        }
+      }
+    },
+    "This screen is narrower than that setting, so lines are a little shorter." : {
+      "comment" : "Text (SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This screen is narrower than that setting, so lines are a little shorter."
+          }
+        }
+      }
+    },
+    "This text could not be found." : {
+      "comment" : "LocalizedStringKey (ReaderView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This text could not be found."
+          }
+        }
+      }
+    },
+    "Tired-eyes reminder" : {
+      "comment" : "Text (SettingsResearch, SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tired-eyes reminder"
+          }
+        }
+      }
+    },
+    "Title" : {
+      "comment" : "VoiceOver label (PasteView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Title"
+          }
+        }
+      }
+    },
+    "Title (optional)" : {
+      "comment" : "Text (PasteView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Title (optional)"
+          }
+        }
+      }
+    },
+    "Untitled" : {
+      "comment" : "Message built in code and shown in the UI (LibraryModel)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Untitled"
+          }
+        }
+      }
+    },
+    "Use %@" : {
+      "comment" : "Text (CalibrationView). Placeholders in order: %@ = name",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use %@"
+          }
+        }
+      }
+    },
+    "Use the actions menu to turn the page or move the line." : {
+      "comment" : "VoiceOver hint (ReaderView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use the actions menu to turn the page or move the line."
+          }
+        }
+      }
+    },
+    "Voice" : {
+      "comment" : "Text (SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voice"
+          }
+        }
+      }
+    },
+    "Weaker grain" : {
+      "comment" : "Text (SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weaker grain"
+          }
+        }
+      }
+    },
+    "What is built, and why" : {
+      "comment" : "Text (SettingsResearch)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What is built, and why"
+          }
+        }
+      }
+    },
+    "What the research says" : {
+      "comment" : "Text (SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What the research says"
+          }
+        }
+      }
+    },
+    "What we deliberately do not do" : {
+      "comment" : "Text (SettingsResearch)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What we deliberately do not do"
+          }
+        }
+      }
+    },
+    "You will read %lld short passages. Each one is set in a different font. After each one, you answer a question." : {
+      "comment" : "Text (CalibrationView). Placeholders in order: %lld = run.fontIds.count. Plural variations follow the first %lld",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "You will read %lld short passage. Each one is set in a different font. After each one, you answer a question."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "You will read %lld short passages. Each one is set in a different font. After each one, you answer a question."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Your library is empty" : {
+      "comment" : "Text (LibraryView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your library is empty"
+          }
+        }
+      }
+    },
+    "Your page color, text size, line length and spacing from Settings are used. Only the font changes." : {
+      "comment" : "Text (CalibrationView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your page color, text size, line length and spacing from Settings are used. Only the font changes."
+          }
+        }
+      }
+    },
+    "Your results" : {
+      "comment" : "Text (CalibrationView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your results"
+          }
+        }
+      }
+    },
+    "Your texts stay on this device. There are no accounts and no tracking." : {
+      "comment" : "Text (LibraryView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your texts stay on this device. There are no accounts and no tracking."
+          }
+        }
+      }
+    },
+    "Zebra stripes" : {
+      "comment" : "Text (SettingsResearch)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zebra stripes"
+          }
+        }
+      }
+    },
+    "calibration.caveat" : {
+      "comment" : "Honest caveat under the font test results. Keep it plain and do not promise accuracy",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Each font was tested on a single passage, so this result is noisy and you should run it again to confirm."
+          }
+        }
+      }
+    },
+    "calibration.englishNote" : {
+      "comment" : "Shown when the device language has no calibration passages, so the passages stay in English",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passages are in English."
+          }
+        }
+      }
+    },
+    "preset.balanced.blurb" : {
+      "comment" : "One-line description of a starting preset",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cream page, 45 characters a line, gray reading bar."
+          }
+        }
+      }
+    },
+    "preset.balanced.name" : {
+      "comment" : "Name of a one-tap starting preset",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Balanced"
+          }
+        }
+      }
+    },
+    "preset.light.blurb" : {
+      "comment" : "One-line description of a starting preset",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soft dark page, gentle focus band, no motion."
+          }
+        }
+      }
+    },
+    "preset.light.name" : {
+      "comment" : "Name of a one-tap starting preset",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Light-sensitive"
+          }
+        }
+      }
+    },
+    "preset.narrow.blurb" : {
+      "comment" : "One-line description of a starting preset",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Short lines for crowded text. About 30 characters."
+          }
+        }
+      }
+    },
+    "preset.narrow.name" : {
+      "comment" : "Name of a one-tap starting preset",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Narrow focus"
+          }
+        }
+      }
+    },
+    "ruler.grey.blurb" : {
+      "comment" : "One-line description of a reading guide mode",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A soft bar behind the line. It helped speed in one study."
+          }
+        }
+      }
+    },
+    "ruler.grey.label" : {
+      "comment" : "Short name of a reading guide mode",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gray bar"
+          }
+        }
+      }
+    },
+    "ruler.lightbox.blurb" : {
+      "comment" : "One-line description of a reading guide mode",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dims the other lines, but never to unreadable."
+          }
+        }
+      }
+    },
+    "ruler.lightbox.label" : {
+      "comment" : "Short name of a reading guide mode",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gentle focus"
+          }
+        }
+      }
+    },
+    "ruler.off.blurb" : {
+      "comment" : "One-line description of a reading guide mode",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No guide."
+          }
+        }
+      }
+    },
+    "ruler.off.label" : {
+      "comment" : "Short name of a reading guide mode",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Off"
+          }
+        }
+      }
+    },
+    "ruler.shade.blurb" : {
+      "comment" : "One-line description of a reading guide mode",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lines below the bar fade a little."
+          }
+        }
+      }
+    },
+    "ruler.shade.label" : {
+      "comment" : "Short name of a reading guide mode",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shade"
+          }
+        }
+      }
+    },
+    "ruler.underline.blurb" : {
+      "comment" : "One-line description of a reading guide mode",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A thin rule under the line."
+          }
+        }
+      }
+    },
+    "ruler.underline.label" : {
+      "comment" : "Short name of a reading guide mode",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Underline"
+          }
+        }
+      }
+    },
+    "theme.cream.blurb" : {
+      "comment" : "One-line description of a page color theme (shown under its name)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Default. Warm white paper, no glare."
+          }
+        }
+      }
+    },
+    "theme.cream.name" : {
+      "comment" : "Name of a page color theme",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soft cream"
+          }
+        }
+      }
+    },
+    "theme.oat.blurb" : {
+      "comment" : "One-line description of a page color theme (shown under its name)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lower glare. A deeper oat paper."
+          }
+        }
+      }
+    },
+    "theme.oat.name" : {
+      "comment" : "Name of a page color theme",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oat"
+          }
+        }
+      }
+    },
+    "theme.softDark.blurb" : {
+      "comment" : "One-line description of a page color theme (shown under its name)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For light sensitivity. Charcoal, not black."
+          }
+        }
+      }
+    },
+    "theme.softDark.name" : {
+      "comment" : "Name of a page color theme",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soft dark"
+          }
+        }
+      }
+    },
+    "theme.warmDark.blurb" : {
+      "comment" : "One-line description of a page color theme (shown under its name)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dark with a warm tone, easy at night."
+          }
+        }
+      }
+    },
+    "theme.warmDark.name" : {
+      "comment" : "Name of a page color theme",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warm dark"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

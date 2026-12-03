@@ -170,7 +170,7 @@ struct CalibrationView: View {
             if run.canRun {
                 paragraph(Text("You will read \(run.fontIds.count) short passages. Each one is set in a different font. After each one, you answer a question."))
                 paragraph(Text("Read at your own pace and tap the button when you are done. We note how long it took and ask one question, so we know you understood."))
-                paragraph(Text("Your page colour, text size, line length and spacing from Settings are used. Only the font changes."))
+                paragraph(Text("Your page color, text size, line length and spacing from Settings are used. Only the font changes."))
                 paragraph(Text("There is no timer on screen. You can stop at any time."))
                 if passagesInEnglish {
                     Text(Calibration.localizedEnglishNote)

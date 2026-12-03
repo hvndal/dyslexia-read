@@ -48,7 +48,7 @@ struct SettingsResearchList: View {
             level: .strong),
         SettingsBuiltItem(
             key: "bar",
-            title: Text("Grey bar"),
+            title: Text("Gray bar"),
             why: Text("A soft bar behind one line. It added about 19 words a minute in one study."),
             level: .moderate),
         SettingsBuiltItem(

@@ -1,79 +1,165 @@
 #!/usr/bin/env python3
-"""Lint DyslexiaRead/Resources/Localizable.xcstrings.
+"""Lint DyslexiaRead/Resources/Localizable.xcstrings (and InfoPlist.xcstrings).
 
 Checks: valid JSON; sourceLanguage en; every key has every UI locale; no empty strings;
 placeholders (%lld %@ %f %lf %d, positional %1$@) match the English source in every locale;
-plural variations contain the CLDR categories the locale needs ("other" always).
-Exit code 1 on any problem. Usage: python3 tools/l10n/lint.py [path-to-catalog]
+plural variations contain the CLDR categories the locale needs ("other" always, none that the locale lacks);
+plural-sensitive keys (per source.json) carry plural variations everywhere and others carry none;
+several placeholders inside a plural entry are positional; no string unit in state "new";
+keys match source.json both ways; CFBundleDisplayName is identical in every locale and equals Brand.appName.
+Exit code 1 on any problem.
+
+Usage: python3 tools/l10n/lint.py [path-to-catalog] [--locales en,de | --english-only] [--source source.json]
 """
-import json, re, sys, pathlib
+import argparse
+import json
+import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import locales as L  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-CATALOG = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "DyslexiaRead/Resources/Localizable.xcstrings"
-LOCALES = "en es fr fr-CA de it pt-BR pt-PT nl sv da nb fi pl cs sk hu ro hr ca tr id ms vi et lv lt".split()
-PH = re.compile(r"%(?:\d+\$)?(?:l{0,2}[dDuUxXoO]|l?[fFeEgG]|@|[sScC]|p)")
+CATALOG = ROOT / "DyslexiaRead/Resources/Localizable.xcstrings"
+INFOPLIST = ROOT / "DyslexiaRead/Resources/InfoPlist.xcstrings"
+SOURCE_JSON = ROOT / "tools/l10n/source.json"
+LOCALES = L.LOCALES
+OMITTABLE = {"zero", "one", "two"}
+placeholders = L.placeholders
 
-def norm(ph: str) -> str:
-    # %d / %lld / %ld all count as the same integer slot; keep positional index if present
-    ph = ph.replace("ll", "").replace("l", "")
-    return ph
-
-def placeholders(s: str):
-    return sorted(norm(m) for m in PH.findall(s.replace("%%", "")))
 
 def strings_of(loc_entry):
-    """Yield (variant_name, text) for a localisation entry."""
+    """Yield (variant_name, text, state) for a localisation entry."""
     if "stringUnit" in loc_entry:
-        yield "", loc_entry["stringUnit"].get("value", "")
+        u = loc_entry["stringUnit"]
+        yield "", u.get("value", ""), u.get("state", "translated")
     for kind, groups in (loc_entry.get("variations") or {}).items():
         for cat, sub in groups.items():
-            for name, t in strings_of(sub):
-                yield f"{kind}.{cat}{('.'+name) if name else ''}", t
+            for name, t, st in strings_of(sub):
+                yield f"{kind}.{cat}{('.' + name) if name else ''}", t, st
 
-def main():
-    if not CATALOG.exists():
-        print(f"ERROR: catalog not found: {CATALOG}")
-        return 1
-    data = json.loads(CATALOG.read_text(encoding="utf-8"))
+
+def lint_catalog(data, locales=LOCALES, source=None):
     errors = []
     if data.get("sourceLanguage") != "en":
         errors.append("sourceLanguage must be en")
     strings = data.get("strings", {})
     if not strings:
         errors.append("catalog has no strings")
+    if source is not None:
+        for k in sorted(set(source) - set(strings)):
+            errors.append(f"[{k}] in source.json but not in the catalog")
+        for k in sorted(set(strings) - set(source)):
+            errors.append(f"[{k}] in the catalog but not in source.json")
     for key, entry in strings.items():
         if entry.get("shouldTranslate") is False:
             continue
         locs = entry.get("localizations", {})
         en = locs.get("en")
         # English may be implicit (key == value) for literal keys.
-        en_variants = dict(strings_of(en)) if en else {"": key}
+        en_variants = {v: t for v, t, _ in strings_of(en)} if en else {"": key}
         en_ph = {v: placeholders(t) for v, t in en_variants.items()}
-        for loc in LOCALES:
+        en_plural = bool(en and "variations" in en)
+        src_plural = source[key]["plural"] if source and key in source else None
+        if src_plural is not None and src_plural != en_plural:
+            errors.append(f"[{key}] source.json says plural={src_plural} but English "
+                          f"{'has' if en_plural else 'lacks'} plural variations")
+        base_all = next(iter(en_ph.values())) if en_ph else []
+        for loc in locales:
             if loc == "en" and not en:
                 continue
             e = locs.get(loc)
             if not e:
                 errors.append(f"[{key}] missing locale {loc}")
                 continue
-            got = dict(strings_of(e))
+            got = list(strings_of(e))
             if not got:
                 errors.append(f"[{key}] {loc}: no string")
-            for v, t in got.items():
+            for v, t, state in got:
+                tag = f"{loc}{('/' + v) if v else ''}"
+                if state == "new":
+                    errors.append(f"[{key}] {tag}: state is 'new'")
                 if not t.strip():
-                    errors.append(f"[{key}] {loc}{('/'+v) if v else ''}: empty")
+                    errors.append(f"[{key}] {tag}: empty")
                     continue
-                base = en_ph.get(v) if v in en_ph else (next(iter(en_ph.values())) if en_ph else [])
-                if placeholders(t) != (base or []):
-                    errors.append(f"[{key}] {loc}{('/'+v) if v else ''}: placeholders {placeholders(t)} != English {base}")
+                base = en_ph.get(v) if v in en_ph else base_all
+                ph = placeholders(t)
+                if ph != (base or []):
+                    cat = v.rsplit(".", 1)[-1] if v.startswith("plural.") else ""
+                    trimmed = list(base or [])
+                    if cat in OMITTABLE and "%int" in trimmed:
+                        trimmed.remove("%int")
+                    if ph != trimmed:
+                        errors.append(f"[{key}] {tag}: placeholders {ph} != English {base}")
+                if v.startswith("plural.") and len(base_all) > 1 and not L.all_positional(t):
+                    errors.append(f"[{key}] {tag}: several placeholders in a plural entry must be positional (%1$lld)")
             if "variations" in e:
                 cats = {k for g in e["variations"].values() for k in g}
                 if "other" not in cats:
                     errors.append(f"[{key}] {loc}: plural variations need 'other'")
+                if loc in L.PLURALS:
+                    missing = set(L.required_categories(loc)) - cats
+                    extra = cats - L.allowed_categories(loc)
+                    if missing:
+                        errors.append(f"[{key}] {loc}: plural variations miss {sorted(missing)}")
+                    if extra:
+                        errors.append(f"[{key}] {loc}: plural categories {sorted(extra)} do not exist in {loc}")
+                if src_plural is False:
+                    errors.append(f"[{key}] {loc}: has plural variations but the key is not plural-sensitive")
+            elif src_plural and L.allowed_categories(loc) != {"other"}:
+                errors.append(f"[{key}] {loc}: plural-sensitive key needs plural variations")
+    return errors
+
+
+def lint_infoplist(path=INFOPLIST, brand=None):
+    errors = []
+    if not path.exists():
+        return [f"{path} not found"]
+    data = json.loads(path.read_text(encoding="utf-8"))
+    entry = data.get("strings", {}).get("CFBundleDisplayName")
+    if not entry:
+        return ["InfoPlist.xcstrings has no CFBundleDisplayName"]
+    values = {}
+    for loc in LOCALES:
+        e = entry.get("localizations", {}).get(loc)
+        if not e:
+            errors.append(f"[CFBundleDisplayName] missing locale {loc}")
+        else:
+            values[loc] = e["stringUnit"]["value"]
+    if len(set(values.values())) > 1:
+        errors.append(f"[CFBundleDisplayName] differs between locales: {sorted(set(values.values()))}")
+    if brand and values and set(values.values()) != {brand}:
+        errors.append(f"[CFBundleDisplayName] {sorted(set(values.values()))} != Brand.appName {brand!r}")
+    return errors
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("catalog", nargs="?", type=pathlib.Path, default=CATALOG)
+    ap.add_argument("--locales")
+    ap.add_argument("--english-only", action="store_true")
+    ap.add_argument("--source", type=pathlib.Path, default=SOURCE_JSON)
+    ap.add_argument("--no-source", action="store_true", help="skip the source.json comparison")
+    ap.add_argument("--infoplist", type=pathlib.Path, default=INFOPLIST)
+    a = ap.parse_args(argv)
+    if not a.catalog.exists():
+        print(f"ERROR: catalog not found: {a.catalog}")
+        return 1
+    locales = ["en"] if a.english_only else (a.locales.split(",") if a.locales else LOCALES)
+    data = json.loads(a.catalog.read_text(encoding="utf-8"))
+    source = None
+    if not a.no_source and a.source.exists():
+        source = json.loads(a.source.read_text(encoding="utf-8"))
+    errors = lint_catalog(data, locales, source)
+    if a.infoplist.exists() or a.catalog == CATALOG:
+        import re
+        m = re.search(r'appName\s*=\s*"([^"]+)"', (ROOT / "Packages/DRCore/Sources/DRCore/Brand.swift").read_text())
+        errors += lint_infoplist(a.infoplist, m.group(1) if m else None)
     for e in errors[:200]:
         print("ERROR:", e)
-    print(f"{len(strings)} keys, {len(LOCALES)} locales, {len(errors)} problems")
+    print(f"{len(data.get('strings', {}))} keys, {len(locales)} locales, {len(errors)} problems")
     return 1 if errors else 0
+
 
 if __name__ == "__main__":
     sys.exit(main())

@@ -10,7 +10,7 @@ packages:
     path: Packages/DRCore
 settings:
   base:
-    SWIFT_VERSION: "5.9"
+    SWIFT_VERSION: "5"
     MARKETING_VERSION: "0.1.0"
     CURRENT_PROJECT_VERSION: "1"
 targets:
@@ -86,6 +86,17 @@ targets:
               - net.daringfireball.markdown
               - org.idpf.epub-container
               - com.adobe.pdf
+        UTImportedTypeDeclarations:
+          - UTTypeIdentifier: net.daringfireball.markdown
+            UTTypeDescription: Markdown document
+            UTTypeConformsTo:
+              - public.plain-text
+            UTTypeTagSpecification:
+              public.filename-extension:
+                - md
+                - markdown
+              public.mime-type:
+                - text/markdown
         ITSAppUsesNonExemptEncryption: false
         LSApplicationCategoryType: public.app-category.education
     settings:

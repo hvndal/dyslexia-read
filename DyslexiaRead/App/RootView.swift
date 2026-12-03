@@ -47,7 +47,7 @@ struct RootView: View {
             UIAccessibility.post(notification: .screenChanged, argument: nil)
         }
         .onChange(of: scenePhase) { _, phase in
-            if phase == .active { UIView.setAnimationsEnabled(false) }
+            if phase == .active { UIView.setAnimationsEnabled(false) } else { library.flushPendingPosition() }
         }
     }
 

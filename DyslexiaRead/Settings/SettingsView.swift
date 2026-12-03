@@ -41,21 +41,26 @@ struct SettingsView: View {
                 topBar
                 ScrollView {
                     VStack(alignment: .leading, spacing: 0) {
-                        previewSection(width: contentWidth)
-                        startPointSection
-                        pageColourSection
-                        fontSection
-                        textSizeSection
-                        lineLengthSection(available: available)
-                        spacingSection
-                        lineHeightSection
-                        readingGuideSection
-                        marginGuideSection
-                        lookSection
-                        listeningSection
-                        labSection
-                        researchSection
-                        doneRow
+                        // Two groups: a ViewBuilder block is safest at ten children or fewer.
+                        Group {
+                            previewSection(width: contentWidth)
+                            startPointSection
+                            pageColourSection
+                            fontSection
+                            textSizeSection
+                            lineLengthSection(available: available)
+                            spacingSection
+                            lineHeightSection
+                        }
+                        Group {
+                            readingGuideSection
+                            marginGuideSection
+                            lookSection
+                            listeningSection
+                            labSection
+                            researchSection
+                            doneRow
+                        }
                     }
                     .screenMargins()
                     .padding(.bottom, 24)
@@ -150,7 +155,7 @@ struct SettingsView: View {
     // MARK: Page colour
 
     private var pageColourSection: some View {
-        SettingsSection(theme: theme, title: Text("Page colour")) {
+        SettingsSection(theme: theme, title: Text("Page color")) {
             SettingsList(theme: theme, data: Theme.all) { option in
                 SettingsChoiceRow(
                     theme: theme,
@@ -358,7 +363,7 @@ struct SettingsView: View {
         return SettingsStepperRow(
             theme: theme,
             title: Text("Gentle focus dim"),
-            note: Text("The page colour sets the strongest dimming allowed, so dimmed lines stay readable."),
+            note: Text("The page color sets the strongest dimming allowed, so dimmed lines stay readable."),
             value: Text(settings.lightboxDim, format: .percent.precision(.fractionLength(0))),
             decreaseLabel: Text("Less dimming"),
             increaseLabel: Text("More dimming"),
