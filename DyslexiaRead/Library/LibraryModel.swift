@@ -182,29 +182,52 @@ final class LibraryModel {
 
     // MARK: Importing
 
-    /// Read a .txt or .md file the user picked. Runs off the main thread. Progress and the result are
-    /// reported through `isImporting`, `infoMessage` and `errorMessage`.
-    func importFile(at url: URL) {
+    /// Read a .txt, .md, .epub or .pdf file: one the user picked, or one the system handed over ("Open in"
+    /// from another app or Files). Runs off the main thread. Progress and the result are reported through
+    /// `isImporting`, `infoMessage` and `errorMessage`. `completion` runs on the main actor with the new
+    /// document, or the failure, once the file has been read and saved.
+    func importFile(at url: URL, completion: (@MainActor (Result<Document, ImportFailure>) -> Void)? = nil) {
         clearMessages()
         isImporting = true
         Task { [weak self] in
             let result = await Task.detached(priority: .userInitiated) {
                 LibraryImport.read(url: url)
             }.value
-            self?.finishImport(result)
+            Self.removeInboxCopy(url)
+            guard let self else { return }
+            let outcome = self.finishImport(result)
+            completion?(outcome)
         }
     }
 
-    private func finishImport(_ result: Result<ImportedText, ImportFailure>) {
+    @discardableResult
+    private func finishImport(_ result: Result<ImportedText, ImportFailure>) -> Result<Document, ImportFailure> {
         isImporting = false
         switch result {
         case .failure(let failure):
             errorMessage = failure.message
+            return .failure(failure)
         case .success(let file):
-            if let doc = addDocument(title: "", text: file.text, isMarkdown: file.isMarkdown, filename: file.fileName) {
-                infoMessage = String(localized: "Added \u{201C}\(doc.title)\u{201D}.")
+            guard let doc = addDocument(
+                title: file.title ?? "",
+                text: file.text,
+                isMarkdown: file.isMarkdown,
+                filename: file.fileName
+            ) else {
+                return .failure(.unreadable)
             }
+            infoMessage = String(localized: "Added \u{201C}\(doc.title)\u{201D}.")
+            return .success(doc)
         }
+    }
+
+    /// Files other apps hand over are copied into this app's `Documents/Inbox` folder. Once the text is
+    /// in the library the copy is not needed, so it is removed. Anything outside that folder is left alone.
+    private static func removeInboxCopy(_ url: URL) {
+        guard url.isFileURL else { return }
+        let parts = url.standardizedFileURL.pathComponents
+        guard parts.contains("Inbox"), url.standardizedFileURL.path.hasPrefix(NSHomeDirectory()) else { return }
+        try? FileManager.default.removeItem(at: url)
     }
 
     // MARK: Helpers

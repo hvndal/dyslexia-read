@@ -8,7 +8,7 @@ final class SettingsTests: XCTestCase {
         let s = ReaderSettings()
         XCTAssertEqual(s.themeId, "cream")
         XCTAssertEqual(s.fontId, "atkinson")
-        XCTAssertEqual(s.sizePt, 20)
+        XCTAssertEqual(s.sizePt, 18)
         XCTAssertEqual(s.cpl, 45)
         XCTAssertEqual(s.letterEm, 0.05, accuracy: 1e-12)
         XCTAssertEqual(s.lineHeight, 1.6, accuracy: 1e-12)
@@ -168,7 +168,7 @@ final class SettingsTests: XCTestCase {
     func testDecodingDamagedValuesKeepsTheOthers() throws {
         let json = #"{"sizePt":"huge","ruler":"sparkle","cpl":38,"themeId":"ghost","ttsRate":"fast"}"#
         let s = try JSONDecoder().decode(ReaderSettings.self, from: Data(json.utf8))
-        XCTAssertEqual(s.sizePt, 20)         // wrong type -> default
+        XCTAssertEqual(s.sizePt, 18)         // wrong type -> default
         XCTAssertEqual(s.ruler, .grey)       // unknown enum case -> default
         XCTAssertEqual(s.cpl, 38)            // good value survives
         XCTAssertEqual(s.themeId, "cream")   // unknown theme -> fallback
@@ -467,5 +467,79 @@ final class SettingsTests: XCTestCase {
 
     func testBrand() {
         XCTAssertEqual(Brand.appName, "Dyslexia Read")
+    }
+
+    // MARK: Listening comfort settings (round 3)
+
+    func testNewFieldsDefaultToOff() {
+        let s = ReaderSettings()
+        XCTAssertEqual(s.tiredNudgeMinutes, 0)
+        XCTAssertEqual(s.sleepTimerMinutes, 0)
+        XCTAssertEqual(ReaderSettings.allowedTiredNudgeMinutes, [0, 10, 15, 20, 30, 45])
+        XCTAssertEqual(ReaderSettings.allowedSleepTimerMinutes, [0, 10, 15, 30, 45, 60])
+    }
+
+    func testAllowedValuesSurviveSanitize() {
+        for m in ReaderSettings.allowedTiredNudgeMinutes {
+            var s = ReaderSettings(); s.tiredNudgeMinutes = m; s.sanitize()
+            XCTAssertEqual(s.tiredNudgeMinutes, m)
+        }
+        for m in ReaderSettings.allowedSleepTimerMinutes {
+            var s = ReaderSettings(); s.sleepTimerMinutes = m; s.sanitize()
+            XCTAssertEqual(s.sleepTimerMinutes, m)
+        }
+    }
+
+    func testOddValuesSnapToTheNearestAllowedOne() {
+        var s = ReaderSettings()
+        s.tiredNudgeMinutes = 12; s.sleepTimerMinutes = 25
+        s.sanitize()
+        XCTAssertEqual(s.tiredNudgeMinutes, 10)     // 12 is nearer 10 than 15
+        XCTAssertEqual(s.sleepTimerMinutes, 30)     // 25 is nearer 30 than 15
+        s.tiredNudgeMinutes = 999; s.sleepTimerMinutes = 999
+        s.sanitize()
+        XCTAssertEqual(s.tiredNudgeMinutes, 45)
+        XCTAssertEqual(s.sleepTimerMinutes, 60)
+        s.tiredNudgeMinutes = -4; s.sleepTimerMinutes = Int.min
+        s.sanitize()
+        XCTAssertEqual(s.tiredNudgeMinutes, 0)
+        XCTAssertEqual(s.sleepTimerMinutes, 0)
+        s.tiredNudgeMinutes = Int.max; s.sleepTimerMinutes = 5
+        s.sanitize()
+        XCTAssertEqual(s.tiredNudgeMinutes, 45)
+        XCTAssertEqual(s.sleepTimerMinutes, 0)      // 5 is nearer 0 than 10 (tie goes to the smaller)
+    }
+
+    func testOldSavedSettingsWithoutTheNewKeysStillLoad() throws {
+        let s = try JSONDecoder().decode(ReaderSettings.self, from: Data(#"{"themeId":"softDark","sizePt":24}"#.utf8))
+        XCTAssertEqual(s.tiredNudgeMinutes, 0)
+        XCTAssertEqual(s.sleepTimerMinutes, 0)
+        XCTAssertEqual(s.sizePt, 24)
+    }
+
+    func testNewFieldsRoundTripAndTolerateDamage() throws {
+        var s = ReaderSettings(); s.tiredNudgeMinutes = 20; s.sleepTimerMinutes = 45
+        let back = try JSONDecoder().decode(ReaderSettings.self, from: JSONEncoder().encode(s))
+        XCTAssertEqual(back, s)
+        let bad = try JSONDecoder().decode(ReaderSettings.self, from: Data(#"{"tiredNudgeMinutes":"soon","sleepTimerMinutes":17,"cpl":38}"#.utf8))
+        XCTAssertEqual(bad.tiredNudgeMinutes, 0)
+        XCTAssertEqual(bad.sleepTimerMinutes, 15)   // 17 snaps to 15
+        XCTAssertEqual(bad.cpl, 38)
+    }
+
+    func testPresetsKeepTheListeningComfortChoices() {
+        var s = ReaderSettings(); s.tiredNudgeMinutes = 30; s.sleepTimerMinutes = 15
+        for p in Preset.all {
+            let r = p.applied(to: s)
+            XCTAssertEqual(r.tiredNudgeMinutes, 30, p.id)
+            XCTAssertEqual(r.sleepTimerMinutes, 15, p.id)
+        }
+    }
+
+    func testRound3PresetSizes() {
+        XCTAssertEqual(ReaderSettings().sizePt, 18)
+        XCTAssertEqual(Preset.balanced.applied(to: ReaderSettings()).sizePt, 18)
+        XCTAssertEqual(Preset.light.applied(to: ReaderSettings()).sizePt, 18)
+        XCTAssertEqual(Preset.narrow.applied(to: ReaderSettings()).sizePt, 20)
     }
 }

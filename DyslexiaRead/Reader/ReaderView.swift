@@ -3,6 +3,9 @@
 // turns forward, a tap on the left 30% turns back, and so do the buttons, the keyboard and VoiceOver's
 // custom actions. The page swaps instantly: no scrolling, no dragging, no animation.
 //
+// Listening: the voice keeps going when the screen locks or the app goes to the background (lock screen controls
+// in NowPlaying.swift, sleep timer and tired nudge in the view model, strip above the bottom bar in ReaderControls.swift).
+//
 // Layers, bottom to top: theme background, [grey ruler bar, spoken-word marker, page text, shade/underline/dim], tap zones,
 // optional grain (static, only when switched on in Settings), then the bars (top line and bottom controls).
 // The text column is `cpl` times the measured average character width, centred, with 24 pt side margins on
@@ -39,6 +42,20 @@ struct ReaderView: View {
         var height: CGFloat
     }
 
+    /// The settings the listening timers and the voice depend on.
+    private struct ListenKey: Equatable {
+        var tired: Int
+        var sleep: Int
+        var rate: Double
+        var voice: String?
+        init(_ s: ReaderSettings) {
+            tired = s.tiredNudgeMinutes
+            sleep = s.sleepTimerMinutes
+            rate = s.ttsRate
+            voice = s.voiceId
+        }
+    }
+
     init(documentID: UUID, model: AppModel, library: LibraryModel) {
         self.documentID = documentID
         self.model = model
@@ -63,17 +80,32 @@ struct ReaderView: View {
                          margin: margin, onBack: actions.back)
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
-            ReaderBottomBar(theme: theme, glass: settings.glassChrome, margin: margin,
-                            isListening: vm.isListening, rulerOn: settings.ruler != .off,
-                            hasPage: vm.display != nil, actions: actions)
+            // The strip always keeps its height, so notes and the sleep button never move the text.
+            VStack(spacing: 0) {
+                ListenStripView(theme: theme, margin: margin, content: vm.stripContent,
+                                sleepMinutes: vm.sleepMinutes, minutesLeft: vm.sleepMinutesLeft,
+                                onSleepTimer: { vm.cycleSleepTimer() },
+                                onListen: { vm.startListening(settings: settings) },
+                                onDismissNudge: { vm.dismissTiredNudge() },
+                                onDismissSleepNote: { vm.dismissSleepNote() })
+                ReaderBottomBar(theme: theme, glass: settings.glassChrome, margin: margin,
+                                isListening: vm.isListening, rulerOn: settings.ruler != .off,
+                                hasPage: vm.display != nil, actions: actions)
+            }
         }
-        .onAppear { vm.load() }
+        .onAppear {
+            vm.load()
+            vm.applyListeningSettings(settings)
+        }
         .onDisappear { vm.teardown() }
+        .onChange(of: ListenKey(settings)) { _, _ in vm.applyListeningSettings(model.settings) }
         .onChange(of: scenePhase) { _, phase in
-            // Save the place on inactive and background. Speech stops only on background: inactive also
-            // happens when Control Center or a notification is pulled down.
+            // Save the place whenever the app is not active, and tell the view model whether anyone is looking
+            // (a reading stretch only counts on screen). Speech is NOT stopped on background or lock: the voice
+            // keeps going with the screen off, and the lock screen controls work. Only the user, the sleep
+            // timer, an interruption or the end of the text stop it.
             if phase != .active { vm.persist() }
-            if phase == .background { vm.pauseListening() }
+            vm.setForeground(phase == .active)
         }
     }
 

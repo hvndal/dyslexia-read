@@ -6,6 +6,8 @@ struct ImportedText: Sendable, Equatable {
     /// File name with extension, used by `TextModel.title(from:filename:)`.
     let fileName: String
     let isMarkdown: Bool
+    /// A title from the file's own metadata (EPUB or PDF). `nil` means: use the file name.
+    var title: String? = nil
 }
 
 /// Why a file could not be imported. `message` is plain, friendly, already localised and safe to show inline.
@@ -14,6 +16,13 @@ enum ImportFailure: Error, Sendable, Equatable {
     case empty
     case unreadable
     case notText
+    case tooLargeBook
+    case textTooLong
+    case scannedPDF
+    case lockedPDF
+    case unreadablePDF
+    /// A problem with an EPUB, already localised (see `ZipReadError.message`).
+    case book(String)
 
     var message: String {
         switch self {
@@ -24,19 +33,45 @@ enum ImportFailure: Error, Sendable, Equatable {
         case .unreadable:
             return String(localized: "Could not open that file. Save it as plain text (.txt) and try again.")
         case .notText:
-            return String(localized: "That file does not look like plain text. Choose a .txt or .md file.")
+            return String(localized: "That file does not look like plain text. Choose a .txt, .md, .epub or .pdf file.")
+        case .tooLargeBook:
+            return String(localized: "That file is bigger than 40 MB. Try a smaller file.")
+        case .textTooLong:
+            return String(localized: "That file has more text than we can open at once. Try a smaller one.")
+        case .scannedPDF:
+            return String(localized: "This PDF is a scan; it has no text we can read.")
+        case .lockedPDF:
+            return String(localized: "This PDF is locked with a password, so we cannot read it.")
+        case .unreadablePDF:
+            return String(localized: "Could not open that PDF.")
+        case .book(let text):
+            return text
         }
     }
 }
 
 /// Reads and decodes imported files. Foundation only: no UI, no network, local files only.
 enum LibraryImport {
-    /// Largest file or pasted text the app will take.
+    /// Largest text file or pasted text the app will take.
     static let maxBytes = 5 * 1024 * 1024
+    /// Largest EPUB or PDF file. Books carry images and fonts, so this is higher than for text.
+    static let maxBookBytes = 40 * 1024 * 1024
+
+    enum Kind: Equatable {
+        case text, epub, pdf
+
+        init(url: URL) {
+            switch url.pathExtension.lowercased() {
+            case "epub": self = .epub
+            case "pdf": self = .pdf
+            default: self = .text
+            }
+        }
+    }
 
     static let markdownExtensions: Set<String> = ["md", "markdown", "mdown"]
 
-    /// Read, size-check and decode one file. Safe to call off the main thread.
+    /// Read, size-check and decode one file (.txt, .md, .epub or .pdf). Safe to call off the main thread.
     static func read(url: URL) -> Result<ImportedText, ImportFailure> {
         #if canImport(UIKit)
         // Files from the system picker are outside the app. Ask for access first.
@@ -44,26 +79,50 @@ enum LibraryImport {
         defer { if scoped { url.stopAccessingSecurityScopedResource() } }
         #endif
 
-        switch readData(at: url) {
+        let kind = Kind(url: url)
+        let limit = kind == .text ? maxBytes : maxBookBytes
+        switch readData(at: url, limit: limit, tooLarge: kind == .text ? .tooLarge : .tooLargeBook) {
         case .failure(let failure):
             return .failure(failure)
         case .success(let data):
-            guard let decoded = decode(data) else { return .failure(.unreadable) }
-            let text = normalize(decoded)
-            if text.isEmpty { return .failure(.empty) }
-            if looksBinary(text) { return .failure(.notText) }
-            let ext = url.pathExtension.lowercased()
-            return .success(ImportedText(
-                text: text,
-                fileName: url.lastPathComponent,
-                isMarkdown: markdownExtensions.contains(ext)
-            ))
+            switch kind {
+            case .text:
+                return decodeText(data, url: url)
+            case .epub:
+                return limitText(EPUBImport.extract(data: data, fileName: url.lastPathComponent))
+            case .pdf:
+                #if canImport(PDFKit)
+                return limitText(PDFImport.extract(data: data, fileName: url.lastPathComponent))
+                #else
+                return .failure(.unreadablePDF)
+                #endif
+            }
         }
+    }
+
+    private static func decodeText(_ data: Data, url: URL) -> Result<ImportedText, ImportFailure> {
+        guard let decoded = decode(data) else { return .failure(.unreadable) }
+        let text = normalize(decoded)
+        if text.isEmpty { return .failure(.empty) }
+        if looksBinary(text) { return .failure(.notText) }
+        let ext = url.pathExtension.lowercased()
+        return .success(ImportedText(
+            text: text,
+            fileName: url.lastPathComponent,
+            isMarkdown: markdownExtensions.contains(ext)
+        ))
+    }
+
+    /// Text taken out of a book must fit the same cap as pasted text, because that is what is stored.
+    private static func limitText(_ result: Result<ImportedText, ImportFailure>) -> Result<ImportedText, ImportFailure> {
+        guard case .success(let file) = result else { return result }
+        if file.text.utf8.count > maxBytes { return .failure(.textTooLong) }
+        return result
     }
 
     // MARK: Reading
 
-    private static func readData(at url: URL) -> Result<Data, ImportFailure> {
+    private static func readData(at url: URL, limit: Int, tooLarge: ImportFailure) -> Result<Data, ImportFailure> {
         #if canImport(UIKit)
         // Coordinated read, so files that live in iCloud Drive are downloaded first.
         var coordinationError: NSError?
@@ -73,22 +132,22 @@ enum LibraryImport {
             options: [],
             error: &coordinationError
         ) { readableURL in
-            outcome = readCapped(readableURL)
+            outcome = readCapped(readableURL, limit: limit, tooLarge: tooLarge)
         }
         if coordinationError != nil { return .failure(.unreadable) }
         return outcome
         #else
-        return readCapped(url)
+        return readCapped(url, limit: limit, tooLarge: tooLarge)
         #endif
     }
 
-    /// Reads at most `maxBytes + 1` bytes, so an oversized file is rejected without loading all of it.
-    static func readCapped(_ url: URL) -> Result<Data, ImportFailure> {
+    /// Reads at most `limit + 1` bytes, so an oversized file is rejected without loading all of it.
+    static func readCapped(_ url: URL, limit: Int = maxBytes, tooLarge: ImportFailure = .tooLarge) -> Result<Data, ImportFailure> {
         do {
             let handle = try FileHandle(forReadingFrom: url)
             defer { try? handle.close() }
-            let data = try handle.read(upToCount: maxBytes + 1) ?? Data()
-            return data.count > maxBytes ? .failure(.tooLarge) : .success(data)
+            let data = try handle.read(upToCount: limit + 1) ?? Data()
+            return data.count > limit ? .failure(tooLarge) : .success(data)
         } catch {
             return .failure(.unreadable)
         }

@@ -98,7 +98,7 @@ public enum Ruler {
         return lo
     }
 
-    /// Colour a fully dimmed word ends up as when the page colour is painted over it at `alpha`.
+    /// Color a fully dimmed word ends up as when the page colour is painted over it at `alpha`.
     public static func dimmedTextColor(theme: Theme, alpha: Double) -> UInt32 {
         Contrast.mix(theme.bg, theme.text, alpha: alpha)
     }

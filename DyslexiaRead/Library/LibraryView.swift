@@ -17,9 +17,9 @@ struct LibraryView: View {
     private var theme: Theme { model.settings.theme }
     private var isEmpty: Bool { library.documents.isEmpty }
 
-    /// Plain text and Markdown. System picker only; the app never reads anything else.
+    /// Plain text, Markdown, EPUB and PDF. System picker only; the app never reads anything else.
     private static let importTypes: [UTType] = {
-        var types: [UTType] = [.plainText]
+        var types: [UTType] = [.plainText, .epub, .pdf]
         if let md = UTType(filenameExtension: "md") { types.append(md) }
         if let md2 = UTType("net.daringfireball.markdown") { types.append(md2) }
         return types
@@ -144,16 +144,16 @@ struct LibraryView: View {
                 library.clearMessages()
                 pickingFile = true
             } label: {
-                Text("Import a file (.txt or .md)")
+                Text("Import file (txt, md, epub, pdf)")
             }
             .buttonStyle(ThemedButtonStyle(theme: theme, kind: .row))
-            .accessibilityHint("Opens the Files picker")
+            .accessibilityHint("Opens the Files picker for a text, Markdown, EPUB or PDF file")
 
             Button {
                 addOpen = false
                 library.addMissingSamples()
             } label: {
-                Text("Add sample texts")
+                Text("Samples")
             }
             .buttonStyle(ThemedButtonStyle(theme: theme, kind: .row))
             .accessibilityHint("Adds short example texts you can read right away")

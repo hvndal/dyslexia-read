@@ -212,12 +212,12 @@ struct ReaderBottomBar: View {
                 }
                 ZStack {
                     spec.title
-                        .font(ChromeFont.label(.caption))
+                        .font(ChromeFont.label(.caption, bold: control == .listen))
                         .multilineTextAlignment(.center)
                         .modifier(FixedLabel(horizontal: fixedLabel))
                     if let other = spec.alternateTitle {
                         other
-                            .font(ChromeFont.label(.caption))
+                            .font(ChromeFont.label(.caption, bold: control == .listen))
                             .multilineTextAlignment(.center)
                             .modifier(FixedLabel(horizontal: fixedLabel))
                             .hidden()
@@ -227,8 +227,16 @@ struct ReaderBottomBar: View {
             .padding(.horizontal, 4)
             .padding(.vertical, 6)
             .frame(maxWidth: .infinity, minHeight: 52)
+            .background {
+                // Listen is the main control: a filled block in the accent colour. Static, no animation.
+                if control == .listen {
+                    RoundedRectangle(cornerRadius: Metrics.controlRadius, style: .continuous)
+                        .fill(theme.accentColor)
+                        .padding(.horizontal, 2)
+                }
+            }
         }
-        .buttonStyle(ReaderControlStyle(theme: theme))
+        .buttonStyle(ReaderControlStyle(theme: theme, tint: control == .listen ? theme.accentTextColor : nil))
         .keyboardShortcut(spec.key)
         .disabled(isDisabled(control))
         .accessibilityLabel(spec.spoken)
@@ -324,5 +332,143 @@ struct ReaderKeyAliases: View {
             .keyboardShortcut(key, modifiers: [])
             .frame(width: 0, height: 0)
             .opacity(0)
+    }
+}
+
+// MARK: - Listening strip
+
+/// The strip between the page and the bottom bar. It always takes the same height, so a note or the sleep
+/// button appearing never moves the text or changes the pages. It holds one thing at a time: the listening
+/// bar (with the sleep timer), the "sleep timer ended" note, or the "Eyes tired?" note. Nothing animates.
+struct ListenStripView: View {
+    let theme: Theme
+    let margin: CGFloat
+    let content: ListenStrip.Content
+    /// The sleep timer in minutes, 0 = off.
+    let sleepMinutes: Int
+    /// Whole minutes left while listening, nil when no count is running.
+    let minutesLeft: Int?
+    let onSleepTimer: () -> Void
+    let onListen: () -> Void
+    let onDismissNudge: () -> Void
+    let onDismissSleepNote: () -> Void
+
+    /// Room kept for the strip at all times.
+    static let height: CGFloat = 52
+    private let target: CGFloat = 44
+
+    var body: some View {
+        Color.clear
+            .frame(height: Self.height)
+            .overlay(alignment: .bottom) {
+                inner
+                    .frame(maxWidth: 560)
+                    .padding(.horizontal, margin)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+    }
+
+    @ViewBuilder
+    private var inner: some View {
+        switch content {
+        case .none:
+            EmptyView()
+        case .listening:
+            listeningBar
+        case .tiredNudge:
+            note(Text("Eyes tired? Listen instead."), primary: Text("Listen"), primaryLabel: "Listen instead",
+                 secondary: Text("Not now"), secondaryLabel: "Not now, keep reading",
+                 onPrimary: onListen, onSecondary: onDismissNudge)
+        case .sleepEnded:
+            note(Text("Sleep timer ended. Listening stopped."), primary: Text("Listen again"),
+                 primaryLabel: "Listen again", secondary: Text("Close"), secondaryLabel: "Close this note",
+                 onPrimary: onListen, onSecondary: onDismissSleepNote)
+        }
+    }
+
+    private var listeningBar: some View {
+        HStack(spacing: 12) {
+            Text("Listening")
+                .font(ChromeFont.label(.footnote))
+                .foregroundStyle(theme.mutedColor)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            Button(action: onSleepTimer) {
+                sleepLabel
+                    .font(ChromeFont.label(.footnote, bold: true))
+                    .padding(.horizontal, 14)
+                    .frame(minHeight: target)
+                    .background(theme.surfaceColor, in: Capsule())
+                    .overlay(Capsule().strokeBorder(theme.borderColor, lineWidth: 1))
+            }
+            .buttonStyle(ReaderControlStyle(theme: theme))
+            .accessibilityLabel(sleepSpoken)
+            .accessibilityHint("Changes the sleep timer.")
+        }
+    }
+
+    private var sleepLabel: Text {
+        if let left = minutesLeft { return Text("Sleep in \(left) min") }
+        if sleepMinutes > 0 { return Text("Sleep in \(sleepMinutes) min") }
+        return Text("Sleep timer off")
+    }
+
+    private var sleepSpoken: Text {
+        if let left = minutesLeft { return Text("Sleep timer. \(left) minutes left.") }
+        if sleepMinutes > 0 { return Text("Sleep timer. \(sleepMinutes) minutes.") }
+        return Text("Sleep timer is off.")
+    }
+
+    private func note(_ message: Text, primary: Text, primaryLabel: LocalizedStringKey,
+                      secondary: Text, secondaryLabel: LocalizedStringKey,
+                      onPrimary: @escaping () -> Void, onSecondary: @escaping () -> Void) -> some View {
+        let shape = RoundedRectangle(cornerRadius: 14, style: .continuous)
+        return ViewThatFits(in: .horizontal) {
+            HStack(spacing: 8) {
+                message
+                    .font(ChromeFont.label(.footnote))
+                    .foregroundStyle(theme.textColor)
+                    .fixedSize(horizontal: true, vertical: false)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                noteButtons(primary, primaryLabel, secondary, secondaryLabel, onPrimary, onSecondary)
+            }
+            VStack(alignment: .leading, spacing: 0) {
+                message
+                    .font(ChromeFont.label(.footnote))
+                    .foregroundStyle(theme.textColor)
+                    .multilineTextAlignment(.leading)
+                    .padding(.top, 8)
+                HStack(spacing: 8) {
+                    noteButtons(primary, primaryLabel, secondary, secondaryLabel, onPrimary, onSecondary)
+                }
+            }
+        }
+        .padding(.leading, 14)
+        .padding(.trailing, 6)
+        .background(theme.surfaceColor, in: shape)
+        .overlay(shape.strokeBorder(theme.borderColor, lineWidth: 1))
+        .accessibilityElement(children: .contain)
+    }
+
+    @ViewBuilder
+    private func noteButtons(_ primary: Text, _ primaryLabel: LocalizedStringKey,
+                             _ secondary: Text, _ secondaryLabel: LocalizedStringKey,
+                             _ onPrimary: @escaping () -> Void, _ onSecondary: @escaping () -> Void) -> some View {
+        Button(action: onPrimary) {
+            primary
+                .font(ChromeFont.label(.footnote, bold: true))
+                .padding(.horizontal, 12)
+                .frame(minHeight: target)
+                .background(theme.accentColor, in: Capsule())
+        }
+        .buttonStyle(ReaderControlStyle(theme: theme, tint: theme.accentTextColor))
+        .accessibilityLabel(primaryLabel)
+        Button(action: onSecondary) {
+            secondary
+                .font(ChromeFont.label(.footnote))
+                .padding(.horizontal, 10)
+                .frame(minHeight: target)
+        }
+        .buttonStyle(ReaderControlStyle(theme: theme))
+        .accessibilityLabel(secondaryLabel)
     }
 }

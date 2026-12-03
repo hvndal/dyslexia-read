@@ -87,3 +87,52 @@ Each S/A rule above has an automated check (see `tests/` and `e2e/`): contrast b
 theme, spacing coupling, lightbox dim cap, characters per line measured in a real browser,
 zero computed transition and animation durations, no page scroll, and ruler moving only on
 key or tap events.
+
+## Addendum: second brief (compound reading load)
+
+Added 2026-12-03. The app is now a general reading-comfort app, not a medical product. The first half of
+this file records the original research and still explains the design; in app copy the conditions it names
+are replaced by "many people", "sensitive eyes" and "tired eyes". Summarised from the owner's second brief in
+our own words. As before, effect sizes are the brief's reporting and were not all independently re-checked.
+Evidence labels: **Strong**, **Moderate**, **Experimental**, **Not built**.
+
+### What the second brief supports
+
+| Topic | Finding | Evidence | In the app |
+|---|---|---|---|
+| Letter spacing | Zorzi 2012: about 2.5 pt of extra letter spacing roughly doubled accuracy and gave more than 20 percent speed in dyslexic children. Adults gain little, and too much slows skilled readers. Word gaps must grow with letter gaps. | Strong for children with reading difficulty; Moderate for adults | Spacing is adjustable, word gap always grows faster than letter gap. |
+| Narrow columns | Schneps 2013: shorter lines were faster with fewer regressions. | Strong | About 45 characters by default; 35 to 45 when tired. |
+| Listening with text | Wood 2018 meta-analysis: reading while hearing the text helps comprehension, d = 0.35 (small to moderate). | Moderate | Read-along listening with a steady highlight. |
+| Page colour | Piepenbrock 2013: dark text on a light page beat light on dark. Matte cream is gentler than pure white, soft charcoal than pure black. | Moderate | Cream and oat pages; soft dark pages; never pure white or black. |
+| Rulers and masks | Niklaus 2023: the Grey Bar added about 19 words a minute. | Moderate | Grey bar is the default guide; it only moves one line at a time. |
+| Flicker and bias lighting | Wilkins's work on flicker and stripe patterns supports avoiding both. Industry claims for bias lighting behind a screen are weaker. | Experimental | No flicker, no moving noise. We make no bias-light claim. |
+| Break habits | The 20-20-20 habit is recommended widely, but the support is observational. | Experimental | A calm, optional tired-eyes reminder that suggests listening. It never interrupts. |
+
+### What the second brief does not support (not built)
+
+| Topic | Finding | Decision |
+|---|---|---|
+| Colour tints | Strong results for visual snow appear only in small clinical series. There is no reliable benefit for dyslexia. | **Not built.** No tints or overlays. |
+| Mindfulness, eye-movement therapy | Clinical interventions. | Out of scope for a reading app. |
+| Typefaces | Spacing matters more than letter shape. Atkinson Hyperlegible and Lexend have no independent trials. | Offered as candidates for personal calibration only. |
+| Personality-type material (MBTI/INFJ) | Not validated science. | Excluded. |
+
+Prevalence note. Visual snow affects about 2 percent of people. No study shows it is more common in
+dyslexia. The app does not target either condition and says so nowhere in its copy.
+
+### Numeric specifications the brief suggests
+
+| Property | Suggested | Contract today (DRCore) |
+|---|---|---|
+| Letter spacing | +0.12 to +0.20 em | 0.02 to 0.12 em |
+| Line height | 1.5 to 1.8 | 1.5 to 1.7 |
+| Paragraph gap | at least 2 x font size | about 0.8 line |
+| Text size | 16 to 20 px | 16 to 30 pt |
+| Characters per line | 45 to 60; 35 to 45 when tired | 25 to 55, default 45 |
+| Alignment | left aligned, no hyphenation | left aligned |
+| Styles | avoid italics and all caps | no italics or caps in the reader |
+
+Recommended range changes (for the DRCore owner): letter spacing `0.02...0.20` (the brief's +0.12 to +0.20
+is the useful band, so keep the default near 0.08); line height `1.5...1.8`; paragraph gap raised to 1.0 line
+in the reader, with a settable maximum of 2 x font size; characters per line `25...60` with the tired
+preset at 35. Word spacing must keep growing at least 3.5 x the letter gap across the wider range.

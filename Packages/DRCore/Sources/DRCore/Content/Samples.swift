@@ -43,7 +43,7 @@ Either the well was very deep, or she fell very slowly, for she had plenty of ti
 private let welcomeText = """
 ## Welcome
 
-This is a quiet reader. It shows your text one page at a time, with calm colours, steady spacing and nothing that moves. You can read the samples here or add your own text whenever you like.
+This is a quiet reader. It shows your text one page at a time, with calm colors, steady spacing and nothing that moves. You can read the samples here or add your own text whenever you like.
 
 ## Turning pages
 
@@ -51,7 +51,7 @@ Tap the right side of the page to go to the next page. Tap the left side of the 
 
 ## Keeping your place
 
-The grey bar marks the line you are reading. Move it down or up with the arrow buttons. If you use a keyboard, press the Down key or the Up key. The bar moves one line at a time, and only when you ask it to. It never follows your finger.
+The gray bar marks the line you are reading. Move it down or up with the arrow buttons. If you use a keyboard, press the Down key or the Up key. The bar moves one line at a time, and only when you ask it to. It never follows your finger.
 
 ## Listening
 
@@ -59,7 +59,7 @@ Tap Listen and the page is read aloud. The word being spoken is highlighted with
 
 ## Making it comfortable
 
-Open Settings to change the page colour, the line length, the spacing and the font. Try a few combinations and keep the one that feels easiest. There is no right answer, only what works for you. Settings also has a few ready-made presets if you would like a quick start.
+Open Settings to change the page color, the line length, the spacing and the font. Try a few combinations and keep the one that feels easiest. There is no right answer, only what works for you. Settings also has a few ready-made presets if you would like a quick start.
 
 ## Adding your own text
 

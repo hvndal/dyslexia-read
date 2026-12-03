@@ -91,7 +91,7 @@ final class ContentTests: XCTestCase {
         for paragraph in s.text.components(separatedBy: "\n\n") {
             XCTAssertFalse(paragraph.contains("\n"), "paragraph still has a hard wrap")
         }
-        XCTAssertFalse(s.text.contains("Gutenberg"), "licence header must not be part of the sample text")
+        XCTAssertFalse(s.text.contains("Gutenberg"), "license header must not be part of the sample text")
     }
 
     func testWelcomeIsMarkdownWithHeadings() throws {
@@ -110,7 +110,7 @@ final class ContentTests: XCTestCase {
         let lower = s.text.lowercased()
         XCTAssertTrue(lower.contains("right side"))
         XCTAssertTrue(lower.contains("left side"))
-        XCTAssertTrue(lower.contains("grey bar"))
+        XCTAssertTrue(lower.contains("gray bar"))
         XCTAssertTrue(lower.contains("down key"))
         XCTAssertTrue(lower.contains("up key"))
         XCTAssertTrue(lower.contains("listen"))

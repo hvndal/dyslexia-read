@@ -1,6 +1,6 @@
 import Foundation
 
-/// WCAG 2.x colour maths on `0xRRGGBB` values. Pure functions so every theme can be unit tested.
+/// WCAG 2.x color math on `0xRRGGBB` values. Pure functions so every theme can be unit tested.
 public enum Contrast {
     /// Red, green and blue (0...255) of a `0xRRGGBB` value. Bits above 24 are ignored.
     public static func rgb(_ hex: UInt32) -> (r: Int, g: Int, b: Int) {

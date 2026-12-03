@@ -63,3 +63,7 @@ struct HairlineRule: View {
             .accessibilityHidden(true)
     }
 }
+
+// Short names used by the Reader and Settings screens.
+typealias Metrics = AppMetrics
+typealias Hairline = HairlineRule

@@ -29,18 +29,24 @@ public struct ReaderSettings: Codable, Equatable, Sendable {
     /// Liquid Glass on the reader and settings bars (iOS 26 only; older systems always draw the solid bar).
     /// A static material, never animated. Default on. Pure on/off: `sanitize()` has nothing to clamp.
     public var glassChrome: Bool
+    /// Gentle "time for a break" nudge after this many minutes of reading. 0 = off. See `allowedTiredNudgeMinutes`.
+    public var tiredNudgeMinutes: Int
+    /// Stops listening after this many minutes. 0 = off. See `allowedSleepTimerMinutes`.
+    public var sleepTimerMinutes: Int
 
     // MARK: Limits that are not part of `Typo`
 
     public static let lightboxDimMin: Double = 0.10
     public static let grainOpacityRange: ClosedRange<Double> = 0.02...0.05
     public static let ttsRateRange: ClosedRange<Double> = 0.6...1.4
+    public static let allowedTiredNudgeMinutes: [Int] = [0, 10, 15, 20, 30, 45]
+    public static let allowedSleepTimerMinutes: [Int] = [0, 10, 15, 30, 45, 60]
     public static let storageKey = "dyslexia-read.settings.v1"
 
     public init() {
         themeId = "cream"
         fontId = "atkinson"
-        sizePt = 20
+        sizePt = 18
         cpl = 45
         letterEm = 0.05
         lineHeight = 1.6
@@ -53,6 +59,8 @@ public struct ReaderSettings: Codable, Equatable, Sendable {
         voiceId = nil
         onboarded = false
         glassChrome = true
+        tiredNudgeMinutes = 0
+        sleepTimerMinutes = 0
         sanitize()
     }
 
@@ -72,6 +80,8 @@ public struct ReaderSettings: Codable, Equatable, Sendable {
         ttsRate = Self.clamp(ttsRate, Self.ttsRateRange, fallback: d.ttsRate)
         let maxDim = theme.maxDimAlpha
         lightboxDim = Self.clamp(lightboxDim, min(Self.lightboxDimMin, maxDim)...maxDim, fallback: min(d.lightboxDim, maxDim))
+        tiredNudgeMinutes = Self.snap(tiredNudgeMinutes, to: Self.allowedTiredNudgeMinutes)
+        sleepTimerMinutes = Self.snap(sleepTimerMinutes, to: Self.allowedSleepTimerMinutes)
         if let v = voiceId, v.isEmpty { voiceId = nil }
     }
 
@@ -98,7 +108,7 @@ public struct ReaderSettings: Codable, Equatable, Sendable {
 
     private enum CodingKeys: String, CodingKey {
         case themeId, fontId, sizePt, cpl, letterEm, lineHeight, ruler, lightboxDim, marginGuide
-        case grain, grainOpacity, ttsRate, voiceId, onboarded, glassChrome
+        case grain, grainOpacity, ttsRate, voiceId, onboarded, glassChrome, tiredNudgeMinutes, sleepTimerMinutes
     }
 
     public init(from decoder: Decoder) throws {
@@ -123,6 +133,8 @@ public struct ReaderSettings: Codable, Equatable, Sendable {
         voiceId = get(.voiceId, voiceId)
         onboarded = get(.onboarded, onboarded)
         glassChrome = get(.glassChrome, glassChrome)
+        tiredNudgeMinutes = get(.tiredNudgeMinutes, tiredNudgeMinutes)
+        sleepTimerMinutes = get(.sleepTimerMinutes, sleepTimerMinutes)
         sanitize()
     }
 
@@ -143,6 +155,8 @@ public struct ReaderSettings: Codable, Equatable, Sendable {
         try c.encodeIfPresent(voiceId, forKey: .voiceId)
         try c.encode(onboarded, forKey: .onboarded)
         try c.encode(glassChrome, forKey: .glassChrome)
+        try c.encode(tiredNudgeMinutes, forKey: .tiredNudgeMinutes)
+        try c.encode(sleepTimerMinutes, forKey: .sleepTimerMinutes)
     }
 
     // MARK: Helpers
@@ -150,6 +164,13 @@ public struct ReaderSettings: Codable, Equatable, Sendable {
     /// Pristine defaults, built without running `sanitize()` (which itself needs them as fallbacks).
     private struct DefaultValues { let letterEm = 0.05, lineHeight = 1.6, grainOpacity = 0.03, ttsRate = 1.0, lightboxDim = 0.35 }
     private static let defaultValues = DefaultValues()
+
+    /// Nearest allowed value (ties go to the smaller one). Anything below the list becomes the first entry (off).
+    private static func snap(_ v: Int, to allowed: [Int]) -> Int {
+        if allowed.contains(v) { return v }
+        if v <= allowed[0] { return allowed[0] }
+        return allowed.min { abs($0 - v) < abs($1 - v) || (abs($0 - v) == abs($1 - v) && $0 < $1) } ?? allowed[0]
+    }
 
     private mutating func capDim() {
         let maxDim = theme.maxDimAlpha
@@ -181,7 +202,7 @@ public struct Preset: Identifiable, Equatable, Sendable {
     let values: Values
 
     /// Returns `s` with this preset's look applied. Voice, speech speed, margin guide, grain strength, the
-    /// glass-bars choice and the onboarded flag are kept. Grain is switched off because it is an experimental extra.
+    /// glass-bars choice, the break nudge, the sleep timer and the onboarded flag are kept. Grain is switched off because it is an experimental extra.
     public func applied(to s: ReaderSettings) -> ReaderSettings {
         var r = s
         r.themeId = values.themeId
@@ -199,18 +220,18 @@ public struct Preset: Identifiable, Equatable, Sendable {
 
     public static let balanced = Preset(
         id: "balanced", name: "Balanced",
-        blurb: "Cream page, 45 characters a line, grey reading bar.",
-        values: Values(themeId: "cream", fontId: "atkinson", sizePt: 20, cpl: 45, letterEm: 0.05,
+        blurb: "Cream page, 45 characters a line, gray reading bar.",
+        values: Values(themeId: "cream", fontId: "atkinson", sizePt: 18, cpl: 45, letterEm: 0.05,
                        lineHeight: 1.6, ruler: .grey, lightboxDim: 0.35))
     public static let light = Preset(
         id: "light", name: "Light-sensitive",
         blurb: "Soft dark page, gentle focus band, no motion.",
-        values: Values(themeId: "softDark", fontId: "atkinson", sizePt: 20, cpl: 40, letterEm: 0.06,
+        values: Values(themeId: "softDark", fontId: "atkinson", sizePt: 18, cpl: 40, letterEm: 0.06,
                        lineHeight: 1.65, ruler: .lightbox, lightboxDim: 0.35))
     public static let narrow = Preset(
         id: "narrow", name: "Narrow focus",
         blurb: "Short lines for crowded text. About 30 characters.",
-        values: Values(themeId: "cream", fontId: "lexend", sizePt: 22, cpl: 30, letterEm: 0.07,
+        values: Values(themeId: "cream", fontId: "lexend", sizePt: 20, cpl: 30, letterEm: 0.07,
                        lineHeight: 1.65, ruler: .grey, lightboxDim: 0.35))
 
     public static let all: [Preset] = [balanced, light, narrow]

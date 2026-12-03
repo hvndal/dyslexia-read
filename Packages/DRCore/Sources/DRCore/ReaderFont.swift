@@ -29,4 +29,38 @@ public struct ReaderFont: Identifiable, Equatable, Sendable {
     public static func byId(_ id: String) -> ReaderFont {
         all.first { $0.id == id } ?? atkinson
     }
+
+    // MARK: Language coverage (docs/font-coverage.json, docs/FONTS.md)
+
+    /// Families that lack glyphs for a required letter of a language (primary language subtag).
+    /// Atkinson Hyperlegible has no Vietnamese tonal letters. Lexend, Literata and the system font cover all 27 UI languages.
+    static let unsupportedLanguages: [String: Set<String>] = ["atkinson": ["vi"]]
+
+    /// "vi", "vi-VN", "VI_vn" -> "vi". Empty or odd input returns "".
+    public static func primaryLanguage(_ language: String) -> String {
+        let lower = language.lowercased()
+        let end = lower.firstIndex(where: { $0 == "-" || $0 == "_" }) ?? lower.endIndex
+        return String(lower[..<end])
+    }
+
+    /// False when this font has no glyph for a required letter of `language` (a BCP 47 code such as "vi" or "pt-BR").
+    public func supports(language: String) -> Bool {
+        !(Self.unsupportedLanguages[id]?.contains(Self.primaryLanguage(language)) ?? false)
+    }
+
+    /// Fonts to offer for `language`, in display order. Never empty (the device font covers everything).
+    public static func available(for language: String) -> [ReaderFont] {
+        all.filter { $0.supports(language: language) }
+    }
+
+    /// Atkinson Hyperlegible, or Lexend when Atkinson cannot draw the language.
+    public static func defaultId(for language: String) -> String {
+        atkinson.supports(language: language) ? atkinson.id : lexend.id
+    }
+
+    /// The font to draw with: `id` if it supports `language`, otherwise the default for that language.
+    public static func resolved(id: String, for language: String) -> ReaderFont {
+        let f = byId(id)
+        return f.supports(language: language) ? f : byId(defaultId(for: language))
+    }
 }

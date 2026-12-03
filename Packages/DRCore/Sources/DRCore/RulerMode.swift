@@ -10,7 +10,7 @@ public enum RulerMode: String, CaseIterable, Codable, Identifiable, Sendable {
     public var label: String {
         switch self {
         case .off: return "Off"
-        case .grey: return "Grey bar"
+        case .grey: return "Gray bar"
         case .shade: return "Shade"
         case .underline: return "Underline"
         case .lightbox: return "Gentle focus"

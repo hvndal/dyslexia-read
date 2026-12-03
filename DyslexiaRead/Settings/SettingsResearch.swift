@@ -4,7 +4,7 @@ import DRCore
 // "What the research says": what the app builds and why, with an honest evidence label, and the things it
 // deliberately does not do. The wording follows docs/RESEARCH.md. Rules for this text:
 //  - say "studies suggest", never "proves"
-//  - no medical claims: the app supports reading comfort, it is not a treatment
+//  - no medical claims and no named conditions: say "many people", "sensitive eyes", "tired eyes"
 //  - the label says how strong the evidence is, not how good the feature is
 //  - every sentence is a string literal so it lands in the string catalog
 
@@ -37,39 +37,34 @@ struct SettingsResearchList: View {
 
     private static let built: [SettingsBuiltItem] = [
         SettingsBuiltItem(
+            key: "spacing",
+            title: Text("Looser spacing"),
+            why: Text("Studies suggest a little extra space between letters helps many people read more accurately and faster, as long as the gaps between words grow even more. Adults who already read well gain less, and too much slows them down."),
+            level: .strong),
+        SettingsBuiltItem(
             key: "lines",
             title: Text("Short lines"),
             why: Text("Studies suggest lines of about 45 characters are quicker to read and need less going back over words."),
             level: .strong),
         SettingsBuiltItem(
-            key: "spacing",
-            title: Text("Looser spacing"),
-            why: Text("Studies suggest a little extra space between letters and lines helps, as long as the gaps between words grow even more."),
-            level: .strong),
-        SettingsBuiltItem(
-            key: "paper",
-            title: Text("Soft cream page"),
-            why: Text("Studies suggest dark text on a light page reads better than light text on dark. We use a soft off-white and never pure white."),
-            level: .moderate),
-        SettingsBuiltItem(
             key: "bar",
-            title: Text("Reading bar"),
+            title: Text("Grey bar"),
             why: Text("A soft bar behind one line. It added about 19 words a minute in one study."),
             level: .moderate),
         SettingsBuiltItem(
             key: "aloud",
-            title: Text("Read aloud with a steady highlight"),
-            why: Text("Studies suggest hearing a text while following it helps many people with dyslexia."),
+            title: Text("Read-along listening"),
+            why: Text("Studies suggest hearing a text while following it in print helps many people understand more. The effect is small to moderate."),
+            level: .moderate),
+        SettingsBuiltItem(
+            key: "paper",
+            title: Text("Soft cream pages"),
+            why: Text("Studies suggest dark text on a light page reads better than light text on dark. We use a soft cream and never pure white."),
             level: .moderate),
         SettingsBuiltItem(
             key: "font",
             title: Text("Find my fastest font"),
             why: Text("In one study of 352 adults, people read up to 35 percent faster in their own fastest font, and the font they liked best was not always the fastest."),
-            level: .moderate),
-        SettingsBuiltItem(
-            key: "motion",
-            title: Text("No motion"),
-            why: Text("Pages change instantly. Nothing slides, fades or scrolls. This follows how motion affects vision more than any reading trial."),
             level: .moderate),
         SettingsBuiltItem(
             key: "focus",
@@ -79,7 +74,12 @@ struct SettingsResearchList: View {
         SettingsBuiltItem(
             key: "dark",
             title: Text("Soft dark pages"),
-            why: Text("For people who find bright screens uncomfortable. This rests on reasoning about glare, not on reading trials."),
+            why: Text("For sensitive eyes and dim rooms. We use a soft charcoal and never pure black. This rests on reasoning about glare, not on reading trials."),
+            level: .experimental),
+        SettingsBuiltItem(
+            key: "motion",
+            title: Text("No motion"),
+            why: Text("Pages change instantly. Nothing slides, fades or scrolls, which is easier on tired or sensitive eyes. This follows how motion affects vision more than any reading trial."),
             level: .experimental),
         SettingsBuiltItem(
             key: "margin",
@@ -91,13 +91,18 @@ struct SettingsResearchList: View {
             title: Text("Static grain"),
             why: Text("A frozen, very fine texture. No study has tested it while reading."),
             level: .experimental),
+        SettingsBuiltItem(
+            key: "tired",
+            title: Text("Tired-eyes reminder"),
+            why: Text("A calm suggestion to listen for a while. Short breaks are widely recommended, but the research on them is mostly observational."),
+            level: .experimental),
     ]
 
     private static let avoided: [SettingsAvoidedItem] = [
         SettingsAvoidedItem(
             key: "flash",
             title: Text("Flashing single words"),
-            why: Text("Studies suggest it lowers understanding, and a flicker in one spot can bother people with visual snow.")),
+            why: Text("Studies suggest it lowers understanding, and a flicker in one spot can bother sensitive eyes.")),
         SettingsAvoidedItem(
             key: "zebra",
             title: Text("Zebra stripes"),
@@ -109,7 +114,7 @@ struct SettingsResearchList: View {
         SettingsAvoidedItem(
             key: "drift",
             title: Text("Drifting text"),
-            why: Text("Studies suggest it is slower to read, and moving text can make some people dizzy.")),
+            why: Text("Studies suggest it is slower to read, and moving text can make many people dizzy.")),
         SettingsAvoidedItem(
             key: "turns",
             title: Text("Animated page turns"),
@@ -118,6 +123,10 @@ struct SettingsResearchList: View {
             key: "noise",
             title: Text("Moving noise"),
             why: Text("Flickering or shifting grain can bother sensitive eyes. Our grain option never moves.")),
+        SettingsAvoidedItem(
+            key: "fonts",
+            title: Text("Specialty fonts and colored overlays"),
+            why: Text("Studies find no reliable benefit once the spacing is right, so we offer a few clear fonts and no tints.")),
     ]
 
     var body: some View {
@@ -135,7 +144,7 @@ struct SettingsResearchList: View {
                 Hairline(theme: theme)
             }
 
-            Text("This app is for reading comfort. It is not a medical treatment, and it does not diagnose anything.")
+            Text("A reading-comfort app. Not a medical device.")
                 .font(ChromeFont.label(.footnote))
                 .foregroundStyle(theme.mutedColor)
                 .fixedSize(horizontal: false, vertical: true)

@@ -60,7 +60,7 @@ public enum TextModel {
         var inFence = false
 
         func add(_ text: String, heading: Bool) {
-            let words = text.split(whereSeparator: { $0.isWhitespace }).map(String.init)
+            let words = text.split(whereSeparator: { $0.isWhitespace && $0 != "\u{202F}" }).compactMap(cleanWord)
             guard !words.isEmpty else { return }
             blocks.append(Block(heading: heading, start: count, words: words))
             count += words.count
@@ -192,6 +192,24 @@ public enum TextModel {
         }
         let b = blocks[found]
         return index >= b.start + b.words.count && found + 1 <= blocks.count ? found + 1 : found
+    }
+
+    /// Removes soft hyphens (U+00AD) and turns narrow no-break spaces (U+202F, French "1 234", "Quoi !") into
+    /// no-break spaces (U+00A0), which the bundled fonts have. The no-break space stays inside its word.
+    /// Returns nil when nothing is left.
+    private static func cleanWord(_ w: Substring) -> String? {
+        var scalars = String.UnicodeScalarView()
+        for u in w.unicodeScalars {
+            switch u.value {
+            case 0x00AD: continue
+            case 0x202F: scalars.append(Unicode.Scalar(0x00A0)!)
+            default: scalars.append(u)
+            }
+        }
+        var out = Substring(String(scalars))
+        while let f = out.first, f.isWhitespace { out.removeFirst() }
+        while let l = out.last, l.isWhitespace { out.removeLast() }
+        return out.isEmpty ? nil : String(out)
     }
 
     /// Splits on \n, \r, \r\n, vertical tab, form feed, NEL, LS and PS. Drops a leading BOM.

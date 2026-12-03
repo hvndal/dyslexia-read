@@ -75,6 +75,17 @@ targets:
           - et
           - lv
           - lt
+        UIBackgroundModes:
+          - audio
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: Readable text
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Alternate
+            LSItemContentTypes:
+              - public.plain-text
+              - net.daringfireball.markdown
+              - org.idpf.epub-container
+              - com.adobe.pdf
         ITSAppUsesNonExemptEncryption: false
         LSApplicationCategoryType: public.app-category.education
     settings:

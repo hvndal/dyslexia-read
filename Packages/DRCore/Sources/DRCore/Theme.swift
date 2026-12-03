@@ -1,6 +1,6 @@
 import Foundation
 
-/// A reading theme. Colours are `0xRRGGBB`.
+/// A reading theme. Colors are `0xRRGGBB`.
 ///
 /// Rules (docs/RESEARCH.md): never pure white or black; body text at least 4.5:1; the light themes
 /// sit well above 7:1; dark themes sit in a capped 9...12:1 band so bright text does not glare.
@@ -15,7 +15,7 @@ public struct Theme: Identifiable, Equatable, Sendable {
     public let muted: UInt32
     /// Cards and panels.
     public let surface: UInt32
-    /// Bar behind the active line (Grey bar ruler).
+    /// Bar behind the active line (Gray bar ruler).
     public let bar: UInt32
     /// Steady soft tint behind the word being spoken.
     public let speak: UInt32

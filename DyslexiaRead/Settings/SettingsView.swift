@@ -52,7 +52,7 @@ struct SettingsView: View {
                         readingGuideSection
                         marginGuideSection
                         lookSection
-                        speechSection
+                        listeningSection
                         labSection
                         researchSection
                         doneRow
@@ -383,7 +383,7 @@ struct SettingsView: View {
             SettingsToggleRow(
                 theme: theme,
                 title: Text("Show a margin guide"),
-                detail: Text("A faint line in the left margin. Studies suggest it helps your eye find the start of each line, but not reading speed."),
+                detail: Text("A faint line in the left margin. Studies suggest it helps your eye find the start of each line, but it does not make reading faster."),
                 isOn: settings.marginGuide
             ) {
                 model.settings.marginGuide.toggle()
@@ -411,10 +411,14 @@ struct SettingsView: View {
         }
     }
 
-    // MARK: Speech
+    // MARK: Listening
 
-    private var speechSection: some View {
-        SettingsSection(theme: theme, title: Text("Speech")) {
+    private var listeningSection: some View {
+        SettingsSection(
+            theme: theme,
+            title: Text("Listening"),
+            note: Text("Hear your text read aloud while you follow along.")
+        ) {
             voiceSummaryRow
             if voiceListOpen {
                 Hairline(theme: theme)
@@ -424,6 +428,52 @@ struct SettingsView: View {
             speedStepper
             sampleButton
                 .padding(.top, 16)
+            timerGroup(
+                title: Text("Tired-eyes reminder"),
+                note: Text("A calm suggestion to listen instead. Never interrupts."),
+                options: SettingsListeningOptions.tiredNudge,
+                current: settings.tiredNudgeMinutes
+            ) { minutes in
+                model.settings.tiredNudgeMinutes = minutes
+            }
+            .padding(.top, 24)
+            timerGroup(
+                title: Text("Sleep timer default"),
+                note: Text("Listening stops by itself after this long. You can change it while listening."),
+                options: SettingsListeningOptions.sleepTimer,
+                current: settings.sleepTimerMinutes
+            ) { minutes in
+                model.settings.sleepTimerMinutes = minutes
+            }
+            .padding(.top, 24)
+        }
+    }
+
+    /// A title, a short note and one button row per choice. Plain Buttons, so nothing animates.
+    private func timerGroup(
+        title: Text,
+        note: Text,
+        options: [Int],
+        current: Int,
+        choose: @escaping (Int) -> Void
+    ) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            title
+                .font(ChromeFont.label(.body, bold: true))
+                .foregroundStyle(theme.textColor)
+                .accessibilityAddTraits(.isHeader)
+            SettingsNote(theme: theme, text: note)
+                .padding(.top, 4)
+                .padding(.bottom, 8)
+            SettingsList(theme: theme, data: options) { minutes in
+                SettingsChoiceRow(
+                    theme: theme,
+                    title: SettingsListeningOptions.label(minutes),
+                    selected: current == minutes
+                ) {
+                    choose(minutes)
+                }
+            }
         }
     }
 
@@ -579,7 +629,7 @@ struct SettingsView: View {
         SettingsSection(theme: theme, title: Text("Lab")) {
             HStack(alignment: .firstTextBaseline, spacing: 12) {
                 SettingsBadge(theme: theme, text: Text("Experimental"))
-                Text("No study has tested static grain while reading, so treat it as an experiment.")
+                Text("Studies have not tested static grain while reading, so treat it as an experiment.")
                     .font(ChromeFont.label(.subheadline))
                     .foregroundStyle(theme.mutedColor)
                     .fixedSize(horizontal: false, vertical: true)

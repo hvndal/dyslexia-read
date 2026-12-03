@@ -26,13 +26,13 @@ struct OnboardingView: View {
                 LineIllustration(name: "IllustrationOnboarding", theme: theme)
                     .padding(.top, AppMetrics.sectionGap)
 
-                Text("Pick a starting point")
+                Text("Comfortable reading starts here")
                     .font(ChromeFont.serifTitle(.largeTitle))
                     .foregroundStyle(theme.textColor)
                     .padding(.top, AppMetrics.sectionGap)
                     .accessibilityAddTraits(.isHeader)
 
-                Text("Tap one to see it on this page. You can change everything later in Settings.")
+                Text("Pick a starting point and see it on this page. You can change everything later in Settings.")
                     .font(ChromeFont.label(.body))
                     .foregroundStyle(theme.textColor)
                     .lineSpacing(4)
@@ -58,7 +58,7 @@ struct OnboardingView: View {
                 .accessibilityHint("Keeps this setup and opens your library")
                 .padding(.top, AppMetrics.sectionGap)
 
-                Text("This app supports reading comfort. It is not a medical treatment.")
+                Text("A reading-comfort app. Not a medical device.")
                     .font(ChromeFont.label(.footnote))
                     .foregroundStyle(theme.mutedColor)
                     .lineSpacing(3)
