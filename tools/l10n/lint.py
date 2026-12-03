@@ -10,6 +10,11 @@ keys match source.json both ways; CFBundleDisplayName is identical in every loca
 Exit code 1 on any problem.
 
 Usage: python3 tools/l10n/lint.py [path-to-catalog] [--locales en,de | --english-only] [--source source.json]
+       python3 tools/l10n/lint.py --extension   lint the Share extension catalogs (ShareExtension/*.xcstrings)
+
+--extension checks ShareExtension/Localizable.xcstrings: all 27 locales, no empties, placeholders equal to English,
+every String(localized:) literal in ShareExtension/*.swift present and no unused key; and InfoPlist.xcstrings:
+CFBundleDisplayName in all 27 locales, no empties, at most 24 characters, English equal to project.yml.
 """
 import argparse
 import json
@@ -61,7 +66,10 @@ def lint_catalog(data, locales=LOCALES, source=None):
         en_ph = {v: placeholders(t) for v, t in en_variants.items()}
         en_plural = bool(en and "variations" in en)
         src_plural = source[key]["plural"] if source and key in source else None
-        if src_plural is not None and src_plural != en_plural:
+        if src_plural and not en:
+            errors.append(f"[{key}] no English localization: a plural-sensitive key needs explicit English plural "
+                          f"variations (merge.py always writes English; was this catalog built another way?)")
+        elif src_plural is not None and src_plural != en_plural:
             errors.append(f"[{key}] source.json says plural={src_plural} but English "
                           f"{'has' if en_plural else 'lacks'} plural variations")
         base_all = next(iter(en_ph.values())) if en_ph else []
@@ -133,6 +141,54 @@ def lint_infoplist(path=INFOPLIST, brand=None):
     return errors
 
 
+EXT_DIR = ROOT / "ShareExtension"
+EXT_MAX_NAME = 24   # a share action label under its icon is truncated beyond about this
+
+
+def lint_extension(ext_dir=EXT_DIR, project_yml=ROOT / "project.yml"):
+    """Validate the Share extension's own catalogs. Returns a list of problems."""
+    import re
+    errors = []
+    cat_path, info_path = ext_dir / "Localizable.xcstrings", ext_dir / "InfoPlist.xcstrings"
+    if not cat_path.exists():
+        return [f"{cat_path} not found"]
+    data = json.loads(cat_path.read_text(encoding="utf-8"))
+    errors += lint_catalog(data, LOCALES)
+    keys = set(data.get("strings", {}))
+    used = set()
+    for swift in sorted(ext_dir.glob("*.swift")):
+        used |= set(re.findall(r'String\(localized:\s*"((?:[^"\\]|\\.)*)"', swift.read_text(encoding="utf-8")))
+    for k in sorted(used - keys):
+        errors.append(f"[{k}] used in ShareExtension code but not in the catalog")
+    for k in sorted(keys - used):
+        errors.append(f"[{k}] in the catalog but not used by ShareExtension code")
+    for key, entry in data.get("strings", {}).items():
+        en = entry.get("localizations", {}).get("en", {}).get("stringUnit", {}).get("value")
+        if en != key:
+            errors.append(f"[{key}] English text differs from the key")
+    if not info_path.exists():
+        return errors + [f"{info_path} not found"]
+    info = json.loads(info_path.read_text(encoding="utf-8"))
+    entry = info.get("strings", {}).get("CFBundleDisplayName")
+    if not entry:
+        return errors + ["ShareExtension/InfoPlist.xcstrings has no CFBundleDisplayName"]
+    locs = entry.get("localizations", {})
+    for loc in LOCALES:
+        v = locs.get(loc, {}).get("stringUnit", {}).get("value")
+        if not v or not v.strip():
+            errors.append(f"[CFBundleDisplayName] {loc}: missing or empty")
+        elif len(v) > EXT_MAX_NAME:
+            errors.append(f"[CFBundleDisplayName] {loc}: {len(v)} characters, keep it to {EXT_MAX_NAME} or fewer")
+        elif placeholders(v):
+            errors.append(f"[CFBundleDisplayName] {loc}: must not contain placeholders")
+    en = locs.get("en", {}).get("stringUnit", {}).get("value")
+    if project_yml.exists():
+        names = [x.strip("\"'") for x in re.findall(r"^\s*CFBundleDisplayName:\s*(.+?)\s*$", project_yml.read_text(encoding="utf-8"), re.M)]
+        if en and names and en not in names:
+            errors.append(f"[CFBundleDisplayName] English {en!r} is not a CFBundleDisplayName in project.yml {names}")
+    return errors
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("catalog", nargs="?", type=pathlib.Path, default=CATALOG)
@@ -141,7 +197,16 @@ def main(argv=None):
     ap.add_argument("--source", type=pathlib.Path, default=SOURCE_JSON)
     ap.add_argument("--no-source", action="store_true", help="skip the source.json comparison")
     ap.add_argument("--infoplist", type=pathlib.Path, default=INFOPLIST)
+    ap.add_argument("--extension", action="store_true", help="lint the Share extension catalogs instead")
     a = ap.parse_args(argv)
+    if a.extension:
+        errors = lint_extension()
+        for e in errors[:200]:
+            print("ERROR:", e)
+        cat = EXT_DIR / "Localizable.xcstrings"
+        n = len(json.loads(cat.read_text(encoding="utf-8")).get("strings", {})) if cat.exists() else 0
+        print(f"extension: {n} keys, {len(LOCALES)} locales, {len(errors)} problems")
+        return 1 if errors else 0
     if not a.catalog.exists():
         print(f"ERROR: catalog not found: {a.catalog}")
         return 1

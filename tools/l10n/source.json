@@ -257,6 +257,18 @@
     ],
     "explicit": false
   },
+  "Added from Share: %@": {
+    "en": "Added from Share: %@",
+    "comment": "Message built in code and shown in the UI (LibraryModel). Placeholders in order: %@ = newestTitle",
+    "placeholders": [
+      "%@"
+    ],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Library/LibraryModel.swift"
+    ],
+    "explicit": false
+  },
   "Added “%@”.": {
     "en": "Added “%@”.",
     "comment": "Message built in code and shown in the UI (LibraryModel). Placeholders in order: %@ = doc.title",

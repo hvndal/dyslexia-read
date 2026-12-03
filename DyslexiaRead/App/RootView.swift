@@ -46,8 +46,14 @@ struct RootView: View {
         .onChange(of: model.route) { _, _ in
             UIAccessibility.post(notification: .screenChanged, argument: nil)
         }
-        .onChange(of: scenePhase) { _, phase in
-            if phase == .active { UIView.setAnimationsEnabled(false) } else { library.flushPendingPosition() }
+        .onChange(of: scenePhase, initial: true) { _, phase in
+            if phase == .active {
+                UIView.setAnimationsEnabled(false)
+                // Texts sent from other apps with Share > "Send to reader" land in the library.
+                library.importSharedInbox()
+            } else {
+                library.flushPendingPosition()
+            }
         }
     }
 

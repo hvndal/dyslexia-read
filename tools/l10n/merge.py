@@ -3,7 +3,7 @@
 
   python3 tools/l10n/merge.py                 all 27 locales, strict: any gap is an error, nothing is written
   python3 tools/l10n/merge.py --english-only  catalog with `en` only (works before any translation exists)
-  python3 tools/l10n/merge.py --locales de,fr strict for just those locales
+  python3 tools/l10n/merge.py --locales de,fr strict for just those locales (English is always included)
   python3 tools/l10n/merge.py --template pl   create/extend tools/l10n/work/pl.json with empty entries to fill
 
 Inputs: tools/l10n/source.json (from extract.py) and tools/l10n/work/<locale>.json, a flat object
@@ -236,6 +236,10 @@ def main(argv=None):
         if bad:
             print(f"unknown locales: {bad}")
             return 2
+        if "en" not in locales:
+            # English is always written: without it plural-sensitive keys have no source plural forms
+            # (Xcode and lint.py then report "English lacks plural variations").
+            locales.insert(0, "en")
     else:
         locales = list(L.LOCALES)
     work = {loc: load_work(loc, a.work_dir) for loc in locales if loc != "en"}

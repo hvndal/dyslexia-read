@@ -162,6 +162,36 @@ final class LibraryModel {
         return doc
     }
 
+    // MARK: Share inbox
+
+    /// Adds every text the Share extension has left in the shared inbox ("Send to reader") as a new
+    /// document, oldest first, and removes each item once handled. Sets a quiet inline `infoMessage`
+    /// naming the newest one; it never shows an alert. Does nothing when the App Group is unavailable or
+    /// the library could not be opened. Text over the 5 MB limit is refused by `addDocument` like any other.
+    /// `inbox` is only passed by tests. Returns how many documents were added.
+    @discardableResult
+    func importSharedInbox(from inbox: SharedInbox? = SharedInbox.appGroup()) -> Int {
+        guard store != nil, let inbox, let items = try? inbox.pending(), !items.isEmpty else { return 0 }
+        var added = 0
+        var failed = 0
+        var newestTitle: String?
+        for item in items {
+            if let doc = addDocument(title: item.title, text: item.text, isMarkdown: item.isMarkdown) {
+                added += 1
+                newestTitle = doc.title
+            } else {
+                failed += 1
+            }
+            // Handled either way, so an unusable item is not retried on every launch.
+            try? inbox.remove(item.id)
+        }
+        if let newestTitle {
+            infoMessage = String(localized: "Added from Share: \(newestTitle)")
+            if failed == 0 { errorMessage = nil }
+        }
+        return added
+    }
+
     // MARK: Samples
 
     /// Add any sample text that is not in the library (matched by title). Handy after deleting them.

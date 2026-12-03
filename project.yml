@@ -22,6 +22,12 @@ targets:
         excludes: ["**/*.md", "Info.plist"]
     dependencies:
       - package: DRCore
+      - target: DyslexiaReadShare
+    entitlements:
+      path: DyslexiaRead/DyslexiaRead.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.dyslexiaread.app
     info:
       path: DyslexiaRead/Info.plist
       properties:
@@ -106,6 +112,37 @@ targets:
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         TARGETED_DEVICE_FAMILY: "1,2"
         CODE_SIGN_STYLE: Automatic
+  DyslexiaReadShare:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: ShareExtension
+        excludes: ["**/*.md", "Info.plist"]
+    dependencies:
+      - package: DRCore
+    entitlements:
+      path: ShareExtension/ShareExtension.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.dyslexiaread.app
+    info:
+      path: ShareExtension/Info.plist
+      properties:
+        CFBundleDisplayName: Send to reader
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.share-services
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ShareViewController
+          NSExtensionAttributes:
+            NSExtensionActivationRule:
+              NSExtensionActivationSupportsText: true
+              NSExtensionActivationSupportsWebURLWithMaxCount: 1
+              NSExtensionActivationSupportsImageWithMaxCount: 1
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.dyslexiaread.app.share
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SKIP_INSTALL: YES
+        APPLICATION_EXTENSION_API_ONLY: YES
 schemes:
   DyslexiaRead:
     build:
