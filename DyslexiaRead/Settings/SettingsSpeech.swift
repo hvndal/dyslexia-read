@@ -16,6 +16,8 @@ struct SettingsVoice: Identifiable, Equatable {
     let language: String
     /// 1 default, 2 enhanced, 3 premium.
     let quality: Int
+    /// True for a voice the person recorded on this phone (Personal Voice).
+    let isPersonal: Bool
 
     /// The voice's language in the device language, for example "English (United States)".
     var languageDescription: String {
@@ -28,9 +30,57 @@ struct SettingsVoice: Identifiable, Equatable {
     }
 }
 
+/// Personal Voice access and the voices behind it (iOS 17 and later). docs/CONTRACT-R3.md section 5.
+///
+/// Personal Voice is the person's own voice, recorded on this phone in iOS Settings > Accessibility > Personal
+/// Voice. It stays on the phone. Apps may only use it after the person allows it, which is asked on demand and
+/// never at launch. No network voices, no cloning of anyone else.
+/// The Info.plist needs `NSPersonalVoiceUsageDescription` (project.yml, lead) or the question cannot be shown.
+enum SettingsPersonalVoice {
+    /// What the system says now. Systems before iOS 17 have no Personal Voice.
+    static func access() -> PersonalVoiceAccess {
+        guard #available(iOS 17.0, *) else { return .unsupported }
+        return map(AVSpeechSynthesizer.personalVoiceAuthorizationStatus)
+    }
+
+    /// Shows the system permission question once. `completion` runs on the main actor with the answer.
+    /// A person who already answered gets the same answer straight back, without a second question.
+    static func request(completion: @escaping @MainActor (PersonalVoiceAccess) -> Void) {
+        guard #available(iOS 17.0, *) else {
+            completion(.unsupported)
+            return
+        }
+        AVSpeechSynthesizer.requestPersonalVoiceAuthorization { status in
+            let answer = map(status)
+            Task { @MainActor in completion(answer) }
+        }
+    }
+
+    @available(iOS 17.0, *)
+    private static func map(_ status: AVSpeechSynthesizer.PersonalVoiceAuthorizationStatus) -> PersonalVoiceAccess {
+        switch status {
+        case .notDetermined: return .notDetermined
+        case .denied: return .denied
+        case .unsupported: return .unsupported
+        case .authorized: return .authorized
+        @unknown default: return .unsupported
+        }
+    }
+
+    /// True when `voice` is one of the person's own recorded voices.
+    static func isPersonal(_ voice: AVSpeechSynthesisVoice) -> Bool {
+        guard #available(iOS 17.0, *) else { return false }
+        return voice.voiceTraits.contains(.isPersonalVoice)
+    }
+}
+
 enum SettingsVoices {
-    /// Voices for the device language and for English, best quality first. English is always included because
-    /// most devices have English voices and many texts people read are English.
+    /// Voices for the device language and for English, best first, plus the person's own voices (which appear
+    /// in the system's list only once Personal Voice is allowed). English is always included because most
+    /// devices have English voices and many texts people read are English.
+    ///
+    /// Order: own voices, then the device language, then English; inside a group premium before enhanced before
+    /// default (the same quality order the reader uses), then by language and name.
     static func available() -> [SettingsVoice] {
         let device = AppLanguage.code
         let wanted: Set<String> = [device, "en"]
@@ -39,10 +89,12 @@ enum SettingsVoices {
                 id: voice.identifier,
                 name: voice.name,
                 language: voice.language,
-                quality: voice.quality.rawValue
+                quality: voice.quality.rawValue,
+                isPersonal: SettingsPersonalVoice.isPersonal(voice)
             )
         }
-        let kept = all.filter { wanted.contains($0.languageCode) }
+        // A recorded voice speaks the language it was recorded in, so it is kept whichever language that is.
+        let kept = all.filter { $0.isPersonal || wanted.contains($0.languageCode) }
         return kept.sorted { a, b in
             let ra = rank(a, device: device)
             let rb = rank(b, device: device)
@@ -53,9 +105,10 @@ enum SettingsVoices {
         }
     }
 
-    /// 0 for the device language, 1 for English.
+    /// 0 for the person's own voices, 1 for the device language, 2 for English.
     private static func rank(_ voice: SettingsVoice, device: String) -> Int {
-        voice.languageCode == device ? 0 : 1
+        if voice.isPersonal { return 0 }
+        return voice.languageCode == device ? 1 : 2
     }
 
     /// The saved voice if it is still installed, otherwise nil (the reader then uses the system default,

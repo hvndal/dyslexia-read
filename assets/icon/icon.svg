@@ -1,11 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  Dyslexia Read app icon, master artwork ("Nordic reader" refresh). 1024 x 1024, full bleed, no
-  rounded corners (iOS applies its own mask). Flat colours only: no gradients, no pure white, no
-  pure black, no letters.
-  An open book drawn as two ink-brown line pages on a soft cream ground. ONE soft band (the
+  Dyslexia Read app icon, master artwork ("cream white" refresh, CONTRACT-R3 section 1). 1024 x 1024,
+  full bleed, no rounded corners (iOS applies its own mask). Flat colours only: no gradients, no
+  pure white, no pure black, no letters.
+  An open book drawn as two ink-brown line pages on a cream-white ground. ONE soft band (the
   reading ruler, theme "bar" tone) runs behind a single line of "text". Everything else is air.
   All ink is one stroke weight (20 px, round caps and joins) so the mark reads as one pen.
+  A very faint inner border (the `edge` path, 10 px, #E6DCC2) gives the near-white tile an outline
+  on a white or light-grey wallpaper. It is inset 44 px and follows the iOS squircle corner, so the
+  mask never clips it (assets/icon/edge_path.py prints this path). It is on in the light icon only;
+  render.cjs turns it off for the dark and tinted variants, which stay as they were.
   Colours are CSS classes so render.cjs can restyle the same geometry for the dark and tinted
   App Icon variants. The values below are the default (light / "any") look; keep them in step
   with LIGHT in render.cjs. No transforms: the right page is written out as an explicit mirror.
@@ -14,13 +18,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
   <title>Dyslexia Read icon</title>
   <style>
-    .bg   { fill: #F8F4EA; }  /* soft cream, = Theme.cream bg */
-    .band { fill: #DACDAE; }  /* the ruler band, = Theme.oat bar (cream bar is #E6DCC2, see README) */
+    .bg   { fill: #FBF8F0; }  /* cream white, = Theme.creamWhite bg (never pure white) */
+    .band { fill: #DACDAE; }  /* the ruler band, = Theme.oat bar (creamWhite bar is #E9DFC6, see README) */
     .ink  { fill: none; stroke: #3A2A1A; stroke-width: 20; stroke-linecap: round; stroke-linejoin: round; }
     .dim  { fill: none; stroke: #C9BDA0; stroke-width: 20; stroke-linecap: round; stroke-linejoin: round; }
+    .edge { fill: none; stroke: #E6DCC2; stroke-width: 10; stroke-linejoin: round; }  /* faint tile outline, light icon only */
   </style>
 
   <rect class="bg" x="0" y="0" width="1024" height="1024"/>
+
+  <!-- Faint inner border, 44 px in from the file edge, squircle corners (see edge_path.py). -->
+  <path class="edge" d="M684.00 44.00 C787.61 44.00 839.41 44.00 878.99 64.16 A185.00 185.00 0 0 1 959.84 145.01 C980.00 184.59 980.00 236.39 980.00 340.00 L980.00 684.00 C980.00 787.61 980.00 839.41 959.84 878.99 A185.00 185.00 0 0 1 878.99 959.84 C839.41 980.00 787.61 980.00 684.00 980.00 L340.00 980.00 C236.39 980.00 184.59 980.00 145.01 959.84 A185.00 185.00 0 0 1 64.16 878.99 C44.00 839.41 44.00 787.61 44.00 684.00 L44.00 340.00 C44.00 236.39 44.00 184.59 64.16 145.01 A185.00 185.00 0 0 1 145.01 64.16 C184.59 44.00 236.39 44.00 340.00 44.00 Z"/>
 
   <!-- The ruler band: one rounded bar across the whole spread, drawn first so the gutter line crosses it. -->
   <rect class="band" x="186" y="462" width="652" height="100" rx="30"/>

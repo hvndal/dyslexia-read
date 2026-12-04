@@ -18,9 +18,11 @@ const size = parseInt(sizeArg, 10);
 // paint property the class carries (the page outlines and text lines are strokes, the ground and
 // band are fills), so an override can never force a fill onto an outline.
 // "light" is the SVG's own default and needs no override (keep the two in step).
-const LIGHT = { bg: { fill: '#F8F4EA' }, band: { fill: '#DACDAE' }, ink: { stroke: '#3A2A1A' }, dim: { stroke: '#C9BDA0' } };
-const DARK  = { bg: { fill: '#2A2622' }, band: { fill: '#47403A' }, ink: { stroke: '#EDE5D3' }, dim: { stroke: '#6A6054' } };
+const LIGHT = { bg: { fill: '#FBF8F0' }, band: { fill: '#DACDAE' }, ink: { stroke: '#3A2A1A' }, dim: { stroke: '#C9BDA0' }, edge: { stroke: '#E6DCC2' } };
+// `edge` (the faint tile outline) is a light-icon-only feature: 'none' keeps the dark and tinted PNGs exactly as before.
+const DARK  = { bg: { fill: '#2A2622' }, band: { fill: '#47403A' }, ink: { stroke: '#EDE5D3' }, dim: { stroke: '#6A6054' }, edge: { stroke: 'none' } };
 function gray(hex) {
+  if (!hex.startsWith('#')) return hex;   // 'none' stays 'none'
   const n = parseInt(hex.slice(1), 16);
   const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
   const y = Math.round(0.2126 * r + 0.7152 * g + 0.0722 * b);

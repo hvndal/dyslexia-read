@@ -2,11 +2,13 @@ import Foundation
 
 /// Typography limits and the coupling between letter spacing and word spacing.
 public enum Typo {
-    /// Extra letter spacing, in em.
-    public static let letterEm: ClosedRange<Double> = 0.02...0.12
-    public static let lineHeight: ClosedRange<Double> = 1.5...1.7
+    /// Extra letter spacing, in em. The second research brief (docs/RESEARCH.md addendum) finds +0.12 to +0.20 em
+    /// useful for expanded text, so the range runs to 0.20; the word gap keeps growing faster (see `wordSpacingEm`).
+    public static let letterEm: ClosedRange<Double> = 0.02...0.20
+    /// Line height multiple. The upper end leaves room for stacked accents (see `AccentSupport`) and the comfort filter.
+    public static let lineHeight: ClosedRange<Double> = 1.5...1.8
     /// Target characters per line.
-    public static let cpl: ClosedRange<Int> = 25...55
+    public static let cpl: ClosedRange<Int> = 25...60
     /// Reader body size in points.
     public static let sizePt: ClosedRange<Int> = 16...30
 

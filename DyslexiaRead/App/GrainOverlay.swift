@@ -10,8 +10,12 @@ import DRCore
 /// - It ignores touches and is hidden from VoiceOver.
 ///
 /// Use any of the three forms:
-/// `GrainOverlay(settings: model.settings)`, `GrainOverlay(model: model)`, or `GrainOverlay()`
-/// (reads the AppModel that RootView puts in the environment).
+/// `GrainOverlay(settings: ...)`, `GrainOverlay(model: model)`, or `GrainOverlay()` (reads the AppModel
+/// that RootView puts in the environment).
+///
+/// With the Comfort filter on, the grain is the filter's grain, not the lab setting. `model:` and the
+/// environment form read `model.settings.effective()` themselves. The `settings:` form draws exactly the
+/// settings it is given, so pass `model.settings.effective()` (RootView does).
 @MainActor
 struct GrainOverlay: View {
     private let fixedSettings: ReaderSettings?
@@ -37,8 +41,8 @@ struct GrainOverlay: View {
 
     private var current: ReaderSettings? {
         if let fixedSettings { return fixedSettings }
-        if let modelRef { return modelRef.settings }
-        return environmentModel?.settings
+        if let modelRef { return modelRef.settings.effective() }
+        return environmentModel?.settings.effective()
     }
 
     var body: some View {

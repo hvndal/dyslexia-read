@@ -3,7 +3,7 @@ import Foundation
 /// Everything the reader and settings screens persist. Always call `sanitize()` after editing.
 public struct ReaderSettings: Codable, Equatable, Sendable {
     public var themeId: String {
-        didSet { if themeId != oldValue { capDim() } }
+        didSet { if themeId != oldValue { capDim(); capComfort() } }
     }
     public var fontId: String
     public var sizePt: Int
@@ -33,6 +33,14 @@ public struct ReaderSettings: Codable, Equatable, Sendable {
     public var tiredNudgeMinutes: Int
     /// Stops listening after this many minutes. 0 = off. See `allowedSleepTimerMinutes`.
     public var sleepTimerMinutes: Int
+    /// The one-tap "Comfort filter" switch (CONTRACT-R3 section 2). Off by default. Turning it on or off changes
+    /// nothing else in the stored settings: the reader draws `effective()` and `effectiveTheme`.
+    public var comfortOn: Bool
+    /// The saved bundle the switch applies. Always kept inside what the current theme allows (see
+    /// `ComfortFilter.sanitize(for:)`), including right after the theme changes.
+    public var comfort: ComfortFilter {
+        didSet { capComfort() }
+    }
 
     // MARK: Limits that are not part of `Typo`
 
@@ -44,7 +52,7 @@ public struct ReaderSettings: Codable, Equatable, Sendable {
     public static let storageKey = "dyslexia-read.settings.v1"
 
     public init() {
-        themeId = "cream"
+        themeId = "creamWhite"
         fontId = "atkinson"
         sizePt = 18
         cpl = 45
@@ -61,6 +69,8 @@ public struct ReaderSettings: Codable, Equatable, Sendable {
         glassChrome = true
         tiredNudgeMinutes = 0
         sleepTimerMinutes = 0
+        comfortOn = false
+        comfort = ComfortFilter()
         sanitize()
     }
 
@@ -83,6 +93,7 @@ public struct ReaderSettings: Codable, Equatable, Sendable {
         tiredNudgeMinutes = Self.snap(tiredNudgeMinutes, to: Self.allowedTiredNudgeMinutes)
         sleepTimerMinutes = Self.snap(sleepTimerMinutes, to: Self.allowedSleepTimerMinutes)
         if let v = voiceId, v.isEmpty { voiceId = nil }
+        capComfort()
     }
 
     // MARK: Persistence
@@ -109,6 +120,7 @@ public struct ReaderSettings: Codable, Equatable, Sendable {
     private enum CodingKeys: String, CodingKey {
         case themeId, fontId, sizePt, cpl, letterEm, lineHeight, ruler, lightboxDim, marginGuide
         case grain, grainOpacity, ttsRate, voiceId, onboarded, glassChrome, tiredNudgeMinutes, sleepTimerMinutes
+        case comfortOn, comfort
     }
 
     public init(from decoder: Decoder) throws {
@@ -135,6 +147,8 @@ public struct ReaderSettings: Codable, Equatable, Sendable {
         glassChrome = get(.glassChrome, glassChrome)
         tiredNudgeMinutes = get(.tiredNudgeMinutes, tiredNudgeMinutes)
         sleepTimerMinutes = get(.sleepTimerMinutes, sleepTimerMinutes)
+        comfortOn = get(.comfortOn, comfortOn)
+        comfort = get(.comfort, comfort)      // after themeId, so the filter is limited by the saved theme
         sanitize()
     }
 
@@ -157,6 +171,8 @@ public struct ReaderSettings: Codable, Equatable, Sendable {
         try c.encode(glassChrome, forKey: .glassChrome)
         try c.encode(tiredNudgeMinutes, forKey: .tiredNudgeMinutes)
         try c.encode(sleepTimerMinutes, forKey: .sleepTimerMinutes)
+        try c.encode(comfortOn, forKey: .comfortOn)
+        try c.encode(comfort, forKey: .comfort)
     }
 
     // MARK: Helpers
@@ -175,6 +191,13 @@ public struct ReaderSettings: Codable, Equatable, Sendable {
     private mutating func capDim() {
         let maxDim = theme.maxDimAlpha
         if lightboxDim > maxDim { lightboxDim = maxDim }
+    }
+
+    /// Keeps the comfort filter inside what the current theme allows (assigns only when something changed).
+    private mutating func capComfort() {
+        var limited = comfort
+        limited.sanitize(for: theme)
+        if limited != comfort { comfort = limited }
     }
 
     private static func clamp(_ v: Double, _ r: ClosedRange<Double>, fallback: Double) -> Double {
@@ -202,7 +225,8 @@ public struct Preset: Identifiable, Equatable, Sendable {
     let values: Values
 
     /// Returns `s` with this preset's look applied. Voice, speech speed, margin guide, grain strength, the
-    /// glass-bars choice, the break nudge, the sleep timer and the onboarded flag are kept. Grain is switched off because it is an experimental extra.
+    /// glass-bars choice, the break nudge, the sleep timer, the comfort filter (on or off, and its bundle) and the
+    /// onboarded flag are kept. Grain is switched off because it is an experimental extra.
     public func applied(to s: ReaderSettings) -> ReaderSettings {
         var r = s
         r.themeId = values.themeId
@@ -221,7 +245,7 @@ public struct Preset: Identifiable, Equatable, Sendable {
     public static let balanced = Preset(
         id: "balanced", name: "Balanced",
         blurb: "Cream page, 45 characters a line, gray reading bar.",
-        values: Values(themeId: "cream", fontId: "atkinson", sizePt: 18, cpl: 45, letterEm: 0.05,
+        values: Values(themeId: "creamWhite", fontId: "atkinson", sizePt: 18, cpl: 45, letterEm: 0.05,
                        lineHeight: 1.6, ruler: .grey, lightboxDim: 0.35))
     public static let light = Preset(
         id: "light", name: "Light-sensitive",

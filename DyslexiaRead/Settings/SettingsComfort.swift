@@ -1,0 +1,322 @@
+import SwiftUI
+import DRCore
+
+// The "Comfort filter" section of Settings (docs/CONTRACT-R3.md section 2).
+//
+// One button row switches the whole saved bundle on or off at once. The bundle is a soft tint, a little
+// dimming (light pages only), fine static grain, a gentle focus band and a little extra line spacing. Each part
+// has its own control below the switch. The bundle never overwrites the reader's own settings: it is drawn
+// from `settings.effective()` and `settings.effectiveTheme`, so switching it off puts back exactly what was there.
+//
+// Rules kept here, as everywhere in Settings: plain Buttons only (no system Toggle, Picker or Stepper), a chosen
+// state is a check mark plus a word ("On", "Selected"), colours come from a Theme or from DRCore's tint colour,
+// every target is at least 44 pt, nothing animates.
+//
+// The page you see changes instantly: the pinned preview at the top of Settings and this screen's own colours
+// are both drawn from `effectiveTheme`.
+//
+// Symbols relied on (DRCore, core4): ComfortTint (none, rose, amber; `color`), ComfortFilter (tint, tintStrength,
+// dim, grain, grainOpacity, gentleFocus, extraLineHeight, `init()`), ReaderSettings.comfortOn, .comfort,
+// .effectiveTheme. Written without a compiler on this machine: unverified until macOS CI.
+
+extension ComfortTint {
+    /// The tint's name in the device language. Plain words, shown next to a swatch.
+    var settingsName: Text {
+        switch self {
+        case .none: return Text("None")
+        case .rose: return Text("Rose")
+        case .amber: return Text("Amber")
+        }
+    }
+}
+
+/// The colour of one tint choice: a rounded square filled with the tint, or an empty page-coloured square with
+/// a dash for "None". Hidden from VoiceOver, because the row carries the name.
+struct SettingsTintSwatch: View {
+    let theme: Theme
+    let tint: ComfortTint
+
+    var body: some View {
+        let shape = RoundedRectangle(cornerRadius: 10)
+        ZStack {
+            if tint == .none {
+                shape.fill(theme.bgColor)
+                Text(verbatim: "\u{2013}")
+                    .font(ChromeFont.label(.title3, bold: true))
+                    .foregroundStyle(theme.textColor)
+            } else {
+                shape.fill(Color(hex: tint.color))
+            }
+        }
+        .frame(width: 44, height: 44)
+        .overlay(shape.strokeBorder(theme.mutedColor, lineWidth: 1))
+        .accessibilityHidden(true)
+    }
+}
+
+@MainActor
+struct SettingsComfortSection: View {
+    let model: AppModel
+
+    init(model: AppModel) {
+        self.model = model
+    }
+
+    private var settings: ReaderSettings { model.settings }
+    /// The page as the reader draws it. Chrome on this screen uses it too.
+    private var theme: Theme { settings.effectiveTheme }
+    private var comfort: ComfortFilter { settings.comfort }
+
+    var body: some View {
+        SettingsSection(
+            theme: theme,
+            title: Text("Comfort filter"),
+            note: Text("A calmer page: soft tint, a little dimmer, fine static grain, a gentle focus band. Some people find it easier on tired or light-sensitive eyes. Not a medical treatment.")
+        ) {
+            VStack(alignment: .leading, spacing: 0) {
+                SettingsToggleRow(
+                    theme: theme,
+                    title: Text("Comfort filter"),
+                    detail: Text("One tap turns the whole set on or off. Your own settings stay as they are."),
+                    isOn: settings.comfortOn
+                ) {
+                    model.settings.comfortOn.toggle()
+                }
+                evidenceRow
+                    .padding(.top, 8)
+                if settings.comfortOn {
+                    controls
+                } else {
+                    SettingsNote(
+                        theme: theme,
+                        text: Text("Turn it on to choose the tint, dimming, grain and focus band.")
+                    )
+                    .padding(.top, 8)
+                }
+            }
+        }
+    }
+
+    // MARK: Evidence
+
+    private var evidenceRow: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 12) {
+            SettingsBadge(theme: theme, text: Text("Experimental"))
+            Text("No study has tested this bundle while reading.")
+                .font(ChromeFont.label(.subheadline))
+                .foregroundStyle(theme.mutedColor)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+
+    // MARK: Controls (shown while the filter is on)
+
+    private var controls: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            tintBlock
+            dimBlock
+            Hairline(theme: theme)
+                .padding(.top, 8)
+            grainGroup
+            Hairline(theme: theme)
+            focusRow
+            Hairline(theme: theme)
+            lineSpacingStepper
+            resetButton
+                .padding(.top, 16)
+        }
+        .padding(.top, 24)
+    }
+
+    /// The tint choice, and its strength once a tint is chosen.
+    private var tintBlock: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            tintGroup
+            if comfort.tint != .none {
+                strengthStepper
+                    .padding(.top, 8)
+            }
+        }
+    }
+
+    /// Dimming only exists for light pages, so a dark page shows nothing here.
+    @ViewBuilder
+    private var dimBlock: some View {
+        if ComfortRanges.offersDim(on: settings.theme) {
+            VStack(alignment: .leading, spacing: 0) {
+                Hairline(theme: theme)
+                    .padding(.top, 8)
+                dimStepper
+            }
+        }
+    }
+
+    // MARK: Tint
+
+    private var tintGroup: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            SettingsSubheading(
+                theme: theme,
+                title: Text("Tint"),
+                note: Text("A faint wash of color over the page. Choose None to keep the page plain.")
+            )
+            SettingsList(theme: theme, data: ComfortTint.allCases) { tint in
+                SettingsChoiceRow(
+                    theme: theme,
+                    title: tint.settingsName,
+                    selected: comfort.tint == tint,
+                    leading: AnyView(SettingsTintSwatch(theme: theme, tint: tint))
+                ) {
+                    model.settings.comfort.tint = tint
+                }
+            }
+        }
+    }
+
+    private var strengthStepper: some View {
+        let range = ComfortRanges.tintStrength
+        return SettingsStepperRow(
+            theme: theme,
+            title: Text("Tint strength"),
+            note: Text("How much of the tint shows on the page."),
+            value: Text(comfort.tintStrength, format: .percent.precision(.fractionLength(0))),
+            decreaseLabel: Text("Weaker tint"),
+            increaseLabel: Text("Stronger tint"),
+            canDecrease: SettingsStep.canDecrease(comfort.tintStrength, lower: range.lowerBound),
+            canIncrease: SettingsStep.canIncrease(comfort.tintStrength, upper: range.upperBound),
+            onDecrease: { nudgeStrength(by: -1) },
+            onIncrease: { nudgeStrength(by: 1) }
+        )
+    }
+
+    private func nudgeStrength(by delta: Int) {
+        let range = ComfortRanges.tintStrength
+        model.settings.comfort.tintStrength = SettingsStep.moved(
+            comfort.tintStrength, by: delta,
+            perUnit: ComfortRanges.tintStrengthPerUnit,
+            lower: range.lowerBound, upper: range.upperBound)
+    }
+
+    // MARK: Dim (light pages only)
+
+    private var dimStepper: some View {
+        let range = ComfortRanges.dimRange(for: comfort, theme: settings.theme)
+        return SettingsStepperRow(
+            theme: theme,
+            title: Text("Dim the page"),
+            note: Text("Takes a little brightness off the page."),
+            value: Text(comfort.dim, format: .percent.precision(.fractionLength(0))),
+            decreaseLabel: Text("Dim less"),
+            increaseLabel: Text("Dim more"),
+            canDecrease: SettingsStep.canDecrease(comfort.dim, lower: range.lowerBound),
+            canIncrease: SettingsStep.canIncrease(comfort.dim, upper: range.upperBound),
+            onDecrease: { nudgeDim(by: -1) },
+            onIncrease: { nudgeDim(by: 1) }
+        )
+    }
+
+    private func nudgeDim(by delta: Int) {
+        let range = ComfortRanges.dimRange(for: comfort, theme: settings.theme)
+        model.settings.comfort.dim = SettingsStep.moved(
+            comfort.dim, by: delta,
+            perUnit: ComfortRanges.dimPerUnit,
+            lower: range.lowerBound, upper: range.upperBound)
+    }
+
+    // MARK: Fine grain
+
+    private var grainGroup: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            SettingsToggleRow(
+                theme: theme,
+                title: Text("Fine grain"),
+                detail: Text("A fixed, very fine texture over the page. It never moves."),
+                isOn: comfort.grain
+            ) {
+                model.settings.comfort.grain.toggle()
+            }
+            if comfort.grain {
+                Hairline(theme: theme)
+                grainStepper
+            }
+        }
+    }
+
+    private var grainStepper: some View {
+        let range = ComfortRanges.grainOpacity
+        return SettingsStepperRow(
+            theme: theme,
+            title: Text("Grain strength"),
+            value: Text(comfort.grainOpacity, format: .percent.precision(.fractionLength(0))),
+            decreaseLabel: Text("Weaker grain"),
+            increaseLabel: Text("Stronger grain"),
+            canDecrease: SettingsStep.canDecrease(comfort.grainOpacity, lower: range.lowerBound),
+            canIncrease: SettingsStep.canIncrease(comfort.grainOpacity, upper: range.upperBound),
+            onDecrease: { nudgeGrain(by: -1) },
+            onIncrease: { nudgeGrain(by: 1) }
+        )
+    }
+
+    private func nudgeGrain(by delta: Int) {
+        let range = ComfortRanges.grainOpacity
+        model.settings.comfort.grainOpacity = SettingsStep.moved(
+            comfort.grainOpacity, by: delta,
+            perUnit: ComfortRanges.grainPerUnit,
+            lower: range.lowerBound, upper: range.upperBound)
+    }
+
+    // MARK: Gentle focus
+
+    private var focusRow: some View {
+        SettingsToggleRow(
+            theme: theme,
+            title: Text("Gentle focus"),
+            detail: Text("Dims the lines around the one you are on while you read. It moves one line at a time, only when you tap or press a key."),
+            isOn: comfort.gentleFocus
+        ) {
+            model.settings.comfort.gentleFocus.toggle()
+        }
+    }
+
+    // MARK: Extra line spacing
+
+    private var lineSpacingStepper: some View {
+        let range = ComfortRanges.extraLineHeight
+        return SettingsStepperRow(
+            theme: theme,
+            title: Text("Extra line spacing"),
+            note: Text("Added to your line height while the filter is on."),
+            value: Text(comfort.extraLineHeight, format: .number.precision(.fractionLength(2))),
+            decreaseLabel: Text("Less line spacing"),
+            increaseLabel: Text("More line spacing"),
+            canDecrease: SettingsStep.canDecrease(comfort.extraLineHeight, lower: range.lowerBound),
+            canIncrease: SettingsStep.canIncrease(comfort.extraLineHeight, upper: range.upperBound),
+            onDecrease: { nudgeLineSpacing(by: -1) },
+            onIncrease: { nudgeLineSpacing(by: 1) }
+        )
+    }
+
+    private func nudgeLineSpacing(by delta: Int) {
+        let range = ComfortRanges.extraLineHeight
+        model.settings.comfort.extraLineHeight = SettingsStep.moved(
+            comfort.extraLineHeight, by: delta,
+            perUnit: ComfortRanges.extraLinePerUnit,
+            lower: range.lowerBound, upper: range.upperBound)
+    }
+
+    // MARK: Reset
+
+    /// Puts the filter back to the set DRCore ships (the tint, strength, dimming, grain and focus it starts with).
+    private var resetButton: some View {
+        HStack {
+            Button {
+                model.settings.comfort = ComfortFilter()
+            } label: {
+                Text("Reset the comfort filter")
+            }
+            .buttonStyle(ThemedButtonStyle(theme, kind: .secondary))
+            Spacer(minLength: 0)
+        }
+    }
+}

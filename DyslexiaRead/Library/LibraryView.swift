@@ -14,7 +14,7 @@ struct LibraryView: View {
     @State private var pickingFile = false
     @State private var pendingDelete: UUID?
 
-    private var theme: Theme { model.settings.theme }
+    private var theme: Theme { model.settings.effectiveTheme }
     private var isEmpty: Bool { library.documents.isEmpty }
 
     /// Plain text, Markdown, EPUB and PDF. System picker only; the app never reads anything else.

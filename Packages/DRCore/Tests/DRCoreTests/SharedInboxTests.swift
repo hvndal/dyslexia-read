@@ -84,7 +84,7 @@ final class SharedInboxTests: XCTestCase {
         XCTAssertNil(SharedInbox.appGroupDirectory())
         XCTAssertNil(SharedInbox.appGroup())
         #endif
-        XCTAssertEqual(SharedInbox.appGroupID, "group.com.dyslexiaread.app")
+        XCTAssertEqual(SharedInbox.appGroupID, "group.com.lagomreader.app")
     }
 
     // MARK: ShareText.clean

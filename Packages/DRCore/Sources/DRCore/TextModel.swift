@@ -53,14 +53,22 @@ public enum TextModel {
     /// - With `markdown == true` light markup is stripped: emphasis, inline code, links and images
     ///   (keeping their text), block quote marks, rules, code fences (the code text is kept) and
     ///   backslash escapes. Underscores inside words (`snake_case`) are left alone.
+    /// - Text is first normalised: invisible characters that only break words (zero-width space U+200B, BOM U+FEFF,
+    ///   word joiner U+2060, soft hyphen U+00AD) are removed (zero-width joiner U+200D is kept), then the text is
+    ///   composed to NFC, so decomposed accents ("e" + U+0301, as pasted from some apps and file names) become single
+    ///   characters. Fonts and speech engines then see the same letters whatever the source.
+    /// - French punctuation spacing: a no-break space (U+00A0) before `?` `!` `:` `;` `»` or after `«` keeps that mark
+    ///   in the same word as its neighbour, so no one-character "word" is left to highlight. The narrow no-break
+    ///   space (U+202F) never splits a word. Ordinary spaces still separate words.
     public static func blocks(from raw: String, markdown: Bool) -> [Block] {
+        let source = normalized(raw)
         var blocks: [Block] = []
         var count = 0
         var para: [String] = []
         var inFence = false
 
         func add(_ text: String, heading: Bool) {
-            let words = text.split(whereSeparator: { $0.isWhitespace && $0 != "\u{202F}" }).compactMap(cleanWord)
+            let words = splitWords(text).compactMap(cleanWord)
             guard !words.isEmpty else { return }
             blocks.append(Block(heading: heading, start: count, words: words))
             count += words.count
@@ -72,7 +80,7 @@ public enum TextModel {
             add(markdown ? stripInline(joined) : joined, heading: false)
         }
 
-        for original in splitLines(raw) {
+        for original in splitLines(source) {
             var line = trimmed(original)
 
             if markdown, isFence(line) {
@@ -120,14 +128,15 @@ public enum TextModel {
     /// otherwise the first line of text without heading marks, otherwise "Untitled".
     /// At most 80 characters; long ones are cut at a word and end with an ellipsis.
     public static func title(from raw: String, filename: String?) -> String {
-        if let filename {
+        if var filename {
+            filename = nfc(filename)   // file names from Apple file systems are often decomposed
             let last = filename.split(separator: "/", omittingEmptySubsequences: true).last.map(String.init) ?? filename
             var base = last
             if let dot = base.lastIndex(of: "."), dot != base.startIndex { base = String(base[..<dot]) }
             let spaced = collapse(base.map { $0 == "-" || $0 == "_" ? " " : $0 }.map(String.init).joined())
             if !spaced.isEmpty && !spaced.hasPrefix(".") { return shorten(spaced) }
         }
-        for line in splitLines(raw) {
+        for line in splitLines(normalized(raw)) {
             var t = trimmed(line)
             if t.isEmpty { continue }
             if let h = headingText(t) { t = h }
@@ -194,15 +203,78 @@ public enum TextModel {
         return index >= b.start + b.words.count && found + 1 <= blocks.count ? found + 1 : found
     }
 
-    /// Removes soft hyphens (U+00AD) and turns narrow no-break spaces (U+202F, French "1 234", "Quoi !") into
-    /// no-break spaces (U+00A0), which the bundled fonts have. The no-break space stays inside its word.
+    // MARK: Normalisation
+
+    /// Invisible characters removed from imported text: zero-width space, BOM / zero-width no-break space,
+    /// word joiner and soft hyphen. Zero-width joiner (U+200D) and non-joiner (U+200C) are kept.
+    private static func isStrippedInvisible(_ v: UInt32) -> Bool {
+        v == 0x200B || v == 0xFEFF || v == 0x2060 || v == 0x00AD
+    }
+
+    /// Imported text with invisible characters removed, composed to NFC. Pure ASCII text is returned as it is.
+    static func normalized(_ raw: String) -> String {
+        var needsWork = false
+        for u in raw.unicodeScalars where u.value >= 0x80 { needsWork = true; break }
+        guard needsWork else { return raw }
+        var kept = String.UnicodeScalarView()
+        var removed = false
+        for u in raw.unicodeScalars {
+            if isStrippedInvisible(u.value) { removed = true } else { kept.append(u) }
+        }
+        return nfc(removed ? String(kept) : raw)
+    }
+
+    private static func nfc(_ s: String) -> String {
+        s.precomposedStringWithCanonicalMapping
+    }
+
+    // MARK: Words
+
+    private static let noBreakSpace: UInt32 = 0x00A0
+    private static let narrowNoBreakSpace: UInt32 = 0x202F
+
+    /// Marks French typography keeps next to a no-break space: `?` `!` `:` `;` `»` on its right, `«` on its left.
+    private static func isGluedMarkAfterSpace(_ v: UInt32) -> Bool {
+        v == 0x3F || v == 0x21 || v == 0x3A || v == 0x3B || v == 0xBB
+    }
+
+    /// Splits one paragraph into raw word tokens. Any white space separates words, except a narrow no-break space
+    /// (always inside its word) and a no-break space next to French punctuation (see `blocks(from:markdown:)`).
+    private static func splitWords(_ text: String) -> [String] {
+        let scalars = Array(text.unicodeScalars)
+        var words: [String] = []
+        var current = String.UnicodeScalarView()
+        func flush() {
+            if !current.isEmpty { words.append(String(current)); current = String.UnicodeScalarView() }
+        }
+        for (i, u) in scalars.enumerated() {
+            if u.value == narrowNoBreakSpace { current.append(u); continue }
+            if u.value == noBreakSpace {
+                // Look past a run of no-break spaces for the scalars on either side.
+                var before = i - 1
+                while before >= 0, scalars[before].value == noBreakSpace || scalars[before].value == narrowNoBreakSpace { before -= 1 }
+                var after = i + 1
+                while after < scalars.count, scalars[after].value == noBreakSpace || scalars[after].value == narrowNoBreakSpace { after += 1 }
+                let afterOpeningQuote = before >= 0 && scalars[before].value == 0xAB
+                let beforeMark = after < scalars.count && isGluedMarkAfterSpace(scalars[after].value)
+                if afterOpeningQuote || beforeMark { current.append(u) } else { flush() }
+                continue
+            }
+            if u.properties.isWhitespace { flush() } else { current.append(u) }
+        }
+        flush()
+        return words
+    }
+
+    /// Turns narrow no-break spaces (U+202F, French "1 234", "Quoi !") into no-break spaces (U+00A0), which the
+    /// bundled fonts have, and trims white space off both ends. The no-break space stays inside its word.
     /// Returns nil when nothing is left.
-    private static func cleanWord(_ w: Substring) -> String? {
+    private static func cleanWord(_ w: String) -> String? {
         var scalars = String.UnicodeScalarView()
         for u in w.unicodeScalars {
             switch u.value {
             case 0x00AD: continue
-            case 0x202F: scalars.append(Unicode.Scalar(0x00A0)!)
+            case narrowNoBreakSpace: scalars.append(Unicode.Scalar(noBreakSpace)!)
             default: scalars.append(u)
             }
         }

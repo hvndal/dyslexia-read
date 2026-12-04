@@ -103,9 +103,9 @@ class MergeTests(unittest.TestCase):
         self.assertIn("positional", cm.exception.errors[0])
 
     def test_infoplist_display_name_identical(self):
-        d = mg.build_infoplist("Dyslexia Read")
+        d = mg.build_infoplist("Lagom")
         vals = {v["stringUnit"]["value"] for v in d["strings"]["CFBundleDisplayName"]["localizations"].values()}
-        self.assertEqual(vals, {"Dyslexia Read"})
+        self.assertEqual(vals, {"Lagom"})
         self.assertEqual(set(d["strings"]["CFBundleDisplayName"]["localizations"]), set(L.LOCALES))
 
     def test_template_creates_plural_skeleton(self):

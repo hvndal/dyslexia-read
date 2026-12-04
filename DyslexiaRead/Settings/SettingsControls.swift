@@ -121,6 +121,36 @@ struct SettingsList<Data: RandomAccessCollection, Row: View>: View {
     }
 }
 
+/// A small bold heading inside a section ("Tint", "Tired-eyes reminder"), with an optional muted note.
+struct SettingsSubheading: View {
+    let theme: Theme
+    let title: Text
+    var note: Text?
+
+    init(theme: Theme, title: Text, note: Text? = nil) {
+        self.theme = theme
+        self.title = title
+        self.note = note
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            title
+                .font(ChromeFont.label(.body, bold: true))
+                .foregroundStyle(theme.textColor)
+                .accessibilityAddTraits(.isHeader)
+            if let note = note {
+                note
+                    .font(ChromeFont.label(.subheadline))
+                    .foregroundStyle(theme.mutedColor)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.bottom, 8)
+    }
+}
+
 /// A short muted sentence under a control.
 struct SettingsNote: View {
     let theme: Theme
@@ -237,6 +267,27 @@ struct SettingsChoiceRow: View {
             return title.font(titleFont).fontWeight(selected ? .bold : .regular)
         }
         return title.font(ChromeFont.label(.body, bold: selected))
+    }
+}
+
+/// A muted label on the left and a bold value on the right, read as one line: "On the page   1.65".
+struct SettingsValueLine: View {
+    let theme: Theme
+    let title: Text
+    let value: Text
+
+    var body: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 16) {
+            title
+                .font(ChromeFont.label(.subheadline))
+                .foregroundStyle(theme.mutedColor)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            value
+                .font(ChromeFont.label(.subheadline, bold: true))
+                .foregroundStyle(theme.textColor)
+        }
+        .fixedSize(horizontal: false, vertical: true)
+        .accessibilityElement(children: .combine)
     }
 }
 

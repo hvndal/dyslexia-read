@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ALTERNATE (preview only, not wired into the asset catalog): the inner border is 14 px instead of 10 px (same #E6DCC2).
+  Everything else is identical to ../icon.svg.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>Dyslexia Read icon, alternate D (heavier inner border)</title>
+  <style>
+    .bg   { fill: #FBF8F0; }  /* cream white, = Theme.creamWhite bg (never pure white) */
+    .band { fill: #DACDAE; }  /* the ruler band, = Theme.oat bar (creamWhite bar is #E9DFC6, see README) */
+    .ink  { fill: none; stroke: #3A2A1A; stroke-width: 20; stroke-linecap: round; stroke-linejoin: round; }
+    .dim  { fill: none; stroke: #C9BDA0; stroke-width: 20; stroke-linecap: round; stroke-linejoin: round; }
+    .edge { fill: none; stroke: #E6DCC2; stroke-width: 14; stroke-linejoin: round; }  /* faint tile outline, light icon only */
+  </style>
+
+  <rect class="bg" x="0" y="0" width="1024" height="1024"/>
+
+  <!-- Faint inner border, 44 px in from the file edge, squircle corners (see edge_path.py). -->
+  <path class="edge" d="M684.00 44.00 C787.61 44.00 839.41 44.00 878.99 64.16 A185.00 185.00 0 0 1 959.84 145.01 C980.00 184.59 980.00 236.39 980.00 340.00 L980.00 684.00 C980.00 787.61 980.00 839.41 959.84 878.99 A185.00 185.00 0 0 1 878.99 959.84 C839.41 980.00 787.61 980.00 684.00 980.00 L340.00 980.00 C236.39 980.00 184.59 980.00 145.01 959.84 A185.00 185.00 0 0 1 64.16 878.99 C44.00 839.41 44.00 787.61 44.00 684.00 L44.00 340.00 C44.00 236.39 44.00 184.59 64.16 145.01 A185.00 185.00 0 0 1 145.01 64.16 C184.59 44.00 236.39 44.00 340.00 44.00 Z"/>
+
+  <!-- The ruler band: one rounded bar across the whole spread, drawn first so the gutter line crosses it. -->
+  <rect class="band" x="186" y="462" width="652" height="100" rx="30"/>
+
+  <!-- Two page outlines. The gutter is the shared vertical edge at x = 512. -->
+  <path class="ink" d="M512 308.5 C432.8 264.5 274.4 255.7 133.6 273.3 L133.6 726.5 C274.4 708.9 432.8 717.7 512 761.7 Z"/>
+  <path class="ink" d="M512 308.5 C591.2 264.5 749.6 255.7 890.4 273.3 L890.4 726.5 C749.6 708.9 591.2 717.7 512 761.7 Z"/>
+
+  <!-- The single line of text, sitting in the band on the left page. -->
+  <path class="ink" d="M226 512 H446"/>
+</svg>

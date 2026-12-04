@@ -3,6 +3,8 @@ import XCTest
 
 final class ThemeTests: XCTestCase {
     func testContractColours() {
+        XCTAssertEqual(Theme.creamWhite.bg, 0xFBF8F0)
+        XCTAssertEqual(Theme.creamWhite.text, 0x1F1F1F)
         XCTAssertEqual(Theme.cream.bg, 0xF8F4EA)
         XCTAssertEqual(Theme.cream.text, 0x1F1F1F)
         XCTAssertEqual(Theme.oat.bg, 0xEFE8D8)
@@ -14,14 +16,16 @@ final class ThemeTests: XCTestCase {
     }
 
     func testListAndLookup() {
-        XCTAssertEqual(Theme.all.map(\.id), ["cream", "oat", "softDark", "warmDark"])
+        XCTAssertEqual(Theme.all.map(\.id), ["creamWhite", "cream", "oat", "softDark", "warmDark"])
         XCTAssertEqual(Set(Theme.all.map(\.id)).count, Theme.all.count)
         XCTAssertEqual(Theme.byId("oat"), Theme.oat)
         XCTAssertEqual(Theme.byId("softDark"), Theme.softDark)
         XCTAssertEqual(Theme.byId("warmDark"), Theme.warmDark)
-        XCTAssertEqual(Theme.byId("nope"), Theme.cream)
-        XCTAssertEqual(Theme.byId(""), Theme.cream)
-        XCTAssertEqual(Theme.all.map(\.dark), [false, false, true, true])
+        XCTAssertEqual(Theme.byId("creamWhite"), Theme.creamWhite)
+        XCTAssertEqual(Theme.byId("cream"), Theme.cream)
+        XCTAssertEqual(Theme.byId("nope"), Theme.creamWhite)
+        XCTAssertEqual(Theme.byId(""), Theme.creamWhite)
+        XCTAssertEqual(Theme.all.map(\.dark), [false, false, false, true, true])
     }
 
     func testEveryNameAndBlurbIsPlainText() {
@@ -60,7 +64,7 @@ final class ThemeTests: XCTestCase {
 
     func testLightThemesAreHighContrast() {
         let light = Theme.all.filter { !$0.dark }
-        XCTAssertEqual(light.map(\.id), ["cream", "oat"])
+        XCTAssertEqual(light.map(\.id), ["creamWhite", "cream", "oat"])
         for t in light {
             XCTAssertGreaterThanOrEqual(Contrast.ratio(t.text, t.bg), 7, "\(t.id) text/bg")
             // Secondary text and the accent stay well above the 4.5:1 floor on every light surface they sit on.
@@ -121,8 +125,8 @@ final class ThemeTests: XCTestCase {
         XCTAssertGreaterThanOrEqual(Contrast.ratio(t.text, t.bg), 7, "oat text:bg")
     }
 
-    func testOatAndCreamUseNoPureWhiteOrBlack() {
-        for t in [Theme.oat, Theme.cream] {
+    func testOatAndCreamsUseNoPureWhiteOrBlack() {
+        for t in [Theme.oat, Theme.cream, Theme.creamWhite] {
             for (name, c) in [("bg", t.bg), ("text", t.text), ("muted", t.muted), ("surface", t.surface),
                               ("bar", t.bar), ("speak", t.speak), ("accent", t.accent), ("accentText", t.accentText)] {
                 XCTAssertNotEqual(c, 0xFFFFFF, "\(t.id).\(name)")
@@ -131,17 +135,69 @@ final class ThemeTests: XCTestCase {
         }
     }
 
-    func testCreamIsTheWhiterPageAndOatIsTheLowGlareOne() {
-        // Cream is the whitest page the app offers, yet still off-white; oat sits below it in glare.
-        XCTAssertGreaterThan(Contrast.luminance(Theme.cream.bg), Contrast.luminance(Theme.oat.bg))
-        XCTAssertGreaterThan(Contrast.luminance(Theme.cream.bg), Contrast.luminance(0xF3EDE2), "whiter than the first cream")
-        XCTAssertLessThan(Contrast.luminance(Theme.cream.bg), Contrast.luminance(0xFFFFFF))
+    func testCreamWhiteIsTheWhitestPageThenCreamThenOat() {
+        // Cream white is the whitest page the app offers, yet still off-white; soft cream and oat step down in glare.
+        let l = [Theme.creamWhite, Theme.cream, Theme.oat].map { Contrast.luminance($0.bg) }
+        XCTAssertGreaterThan(l[0], l[1])
+        XCTAssertGreaterThan(l[1], l[2])
+        XCTAssertGreaterThan(l[1], Contrast.luminance(0xF3EDE2), "whiter than the first cream")
+        XCTAssertLessThan(l[0], Contrast.luminance(0xFFFFFF))
+        // Not as hard as pure white against the ink: well under the 21:1 of black on white.
+        XCTAssertLessThan(Contrast.ratio(Theme.creamWhite.text, Theme.creamWhite.bg), 18)
         // The page stays warm: red and green channels clearly above blue.
-        for t in [Theme.cream, Theme.oat] {
+        for t in [Theme.creamWhite, Theme.cream, Theme.oat] {
             let c = Contrast.rgb(t.bg)
-            XCTAssertGreaterThan(c.r, c.b + 0x0C, "\(t.id) warm")
+            XCTAssertGreaterThan(c.r, c.b + 0x0A, "\(t.id) warm")
         }
-        XCTAssertEqual(Theme.byId("cream"), Theme.all.first)
+        XCTAssertEqual(Theme.byId("creamWhite"), Theme.all.first)
+        XCTAssertEqual(Theme.byId("nonsense"), Theme.all.first, "the default page is the first one")
+    }
+
+    func testCreamWhiteHasTheContractPalette() {
+        let t = Theme.creamWhite
+        XCTAssertEqual(t.id, "creamWhite")
+        XCTAssertEqual(t.name, "Cream white")
+        XCTAssertEqual(t.blurb, "Default. Near-white warm paper, soft on the eyes.")
+        XCTAssertFalse(t.dark)
+        XCTAssertEqual(t.bg, 0xFBF8F0)
+        XCTAssertEqual(t.text, 0x1F1F1F)
+        XCTAssertEqual(t.muted, 0x4F4A41)
+        XCTAssertEqual(t.surface, 0xF3EEE2)
+        XCTAssertEqual(t.bar, 0xE9DFC6)
+        XCTAssertEqual(t.speak, 0xEEDDB0)
+        XCTAssertEqual(t.accent, 0x6B4423)
+        XCTAssertEqual(t.accentText, 0xFBF8F0)
+    }
+
+    func testCreamWhiteEveryLabelledPairClears45AndTextClears7() {
+        let t = Theme.creamWhite
+        let pairs: [(String, UInt32, UInt32)] = [
+            ("text/bg", t.text, t.bg), ("muted/bg", t.muted, t.bg),
+            ("text/surface", t.text, t.surface), ("muted/surface", t.muted, t.surface),
+            ("text/bar", t.text, t.bar), ("muted/bar", t.muted, t.bar),
+            ("text/speak", t.text, t.speak), ("muted/speak", t.muted, t.speak),
+            ("accentText/accent", t.accentText, t.accent),
+            ("accent/bg", t.accent, t.bg), ("accent/surface", t.accent, t.surface),
+        ]
+        for (name, fg, bg) in pairs {
+            XCTAssertGreaterThanOrEqual(Contrast.ratio(fg, bg), 4.5, "creamWhite \(name)")
+        }
+        XCTAssertGreaterThanOrEqual(Contrast.ratio(t.text, t.bg), 7)
+        XCTAssertGreaterThanOrEqual(Contrast.ratio(t.text, t.bg), 15, "the ink stays crisp on the whiter page")
+    }
+
+    func testSoftCreamKeepsItsPaletteAsTheSofterOption() {
+        // cream is no longer the default but keeps its id and colours so saved settings still resolve.
+        XCTAssertEqual(Theme.cream.id, "cream")
+        XCTAssertEqual(Theme.cream.bg, 0xF8F4EA)
+        XCTAssertEqual(Theme.cream.name, "Soft cream")
+        XCTAssertFalse(Theme.cream.blurb.hasPrefix("Default"), "only cream white is the default")
+        XCTAssertTrue(Theme.creamWhite.blurb.hasPrefix("Default"))
+    }
+
+    func testEnglishNamesAndBlurbsOfEveryThemeAreUnique() {
+        XCTAssertEqual(Set(Theme.all.map(\.name)).count, Theme.all.count)
+        XCTAssertEqual(Set(Theme.all.map(\.blurb)).count, Theme.all.count)
     }
 
     func testOatMaxDimKeepsDimmedTextReadable() {

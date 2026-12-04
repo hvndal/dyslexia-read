@@ -6,7 +6,7 @@ final class SettingsTests: XCTestCase {
 
     func testDefaultsMatchTheContract() {
         let s = ReaderSettings()
-        XCTAssertEqual(s.themeId, "cream")
+        XCTAssertEqual(s.themeId, "creamWhite")
         XCTAssertEqual(s.fontId, "atkinson")
         XCTAssertEqual(s.sizePt, 18)
         XCTAssertEqual(s.cpl, 45)
@@ -21,7 +21,9 @@ final class SettingsTests: XCTestCase {
         XCTAssertNil(s.voiceId)
         XCTAssertFalse(s.onboarded)
         XCTAssertTrue(s.glassChrome)
-        XCTAssertEqual(s.theme, Theme.cream)
+        XCTAssertEqual(s.theme, Theme.creamWhite)
+        XCTAssertFalse(s.comfortOn)
+        XCTAssertEqual(s.comfort, ComfortFilter())
     }
 
     func testDefaultsAreAlreadySane() {
@@ -40,9 +42,9 @@ final class SettingsTests: XCTestCase {
         s.lightboxDim = 5; s.grainOpacity = 1; s.ttsRate = 10
         s.sanitize()
         XCTAssertEqual(s.sizePt, 30)
-        XCTAssertEqual(s.cpl, 55)
-        XCTAssertEqual(s.letterEm, 0.12, accuracy: 1e-12)
-        XCTAssertEqual(s.lineHeight, 1.7, accuracy: 1e-12)
+        XCTAssertEqual(s.cpl, 60)
+        XCTAssertEqual(s.letterEm, 0.20, accuracy: 1e-12)
+        XCTAssertEqual(s.lineHeight, 1.8, accuracy: 1e-12)
         XCTAssertEqual(s.lightboxDim, s.theme.maxDimAlpha, accuracy: 1e-12)
         XCTAssertEqual(s.grainOpacity, 0.05, accuracy: 1e-12)
         XCTAssertEqual(s.ttsRate, 1.4, accuracy: 1e-12)
@@ -171,7 +173,7 @@ final class SettingsTests: XCTestCase {
         XCTAssertEqual(s.sizePt, 18)         // wrong type -> default
         XCTAssertEqual(s.ruler, .grey)       // unknown enum case -> default
         XCTAssertEqual(s.cpl, 38)            // good value survives
-        XCTAssertEqual(s.themeId, "cream")   // unknown theme -> fallback
+        XCTAssertEqual(s.themeId, "creamWhite")   // unknown theme -> fallback
         XCTAssertEqual(s.ttsRate, 1.0, accuracy: 1e-12)
     }
 
@@ -179,7 +181,7 @@ final class SettingsTests: XCTestCase {
         let json = #"{"sizePt":999,"letterEm":5,"lightboxDim":0.99,"themeId":"softDark"}"#
         let s = try JSONDecoder().decode(ReaderSettings.self, from: Data(json.utf8))
         XCTAssertEqual(s.sizePt, 30)
-        XCTAssertEqual(s.letterEm, 0.12, accuracy: 1e-12)
+        XCTAssertEqual(s.letterEm, 0.20, accuracy: 1e-12)
         XCTAssertLessThanOrEqual(s.lightboxDim, Theme.softDark.maxDimAlpha)
     }
 
@@ -397,7 +399,7 @@ final class SettingsTests: XCTestCase {
     }
 
     func testPresetThemesFollowRevision2() {
-        XCTAssertEqual(Preset.balanced.applied(to: ReaderSettings()).themeId, "cream")
+        XCTAssertEqual(Preset.balanced.applied(to: ReaderSettings()).themeId, "creamWhite")
         XCTAssertEqual(Preset.light.applied(to: ReaderSettings()).themeId, "softDark")
         let narrow = Preset.narrow.applied(to: ReaderSettings())
         XCTAssertEqual(narrow.themeId, "cream")
@@ -411,7 +413,7 @@ final class SettingsTests: XCTestCase {
         // Applying a preset over an oat page switches the page too (the preset owns the whole look).
         var oat = ReaderSettings()
         oat.themeId = "oat"
-        XCTAssertEqual(Preset.balanced.applied(to: oat).themeId, "cream")
+        XCTAssertEqual(Preset.balanced.applied(to: oat).themeId, "creamWhite")
     }
 
     func testPresetValuesAndKeptFields() {
@@ -431,7 +433,7 @@ final class SettingsTests: XCTestCase {
         XCTAssertEqual(narrow.cpl, 30)
         XCTAssertEqual(narrow.themeId, "cream")
         let balanced = Preset.balanced.applied(to: light)
-        XCTAssertEqual(balanced.themeId, "cream")
+        XCTAssertEqual(balanced.themeId, "creamWhite")
         XCTAssertEqual(balanced.ruler, .grey)
         XCTAssertEqual(balanced.cpl, 45)
     }
@@ -466,7 +468,7 @@ final class SettingsTests: XCTestCase {
     }
 
     func testBrand() {
-        XCTAssertEqual(Brand.appName, "Dyslexia Read")
+        XCTAssertEqual(Brand.appName, "Lagom")
     }
 
     // MARK: Listening comfort settings (round 3)

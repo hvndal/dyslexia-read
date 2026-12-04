@@ -27,7 +27,7 @@ public enum SharedInboxError: Error, Equatable {
 /// never fatal. Foundation only.
 public final class SharedInbox: @unchecked Sendable {
     /// App Group shared by the app and the Share extension.
-    public static let appGroupID = "group.com.dyslexiaread.app"
+    public static let appGroupID = "group.com.lagomreader.app"
     /// Largest text (UTF-8 bytes) one item may hold. Matches the library's own import limit.
     public static let maxTextBytes = 5 * 1024 * 1024
 

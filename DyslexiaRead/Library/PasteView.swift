@@ -12,7 +12,7 @@ struct PasteView: View {
     @State private var text = ""
     @State private var problem: String?
 
-    private var theme: Theme { model.settings.theme }
+    private var theme: Theme { model.settings.effectiveTheme }
 
     var body: some View {
         VStack(alignment: .leading, spacing: AppMetrics.grid * 2) {

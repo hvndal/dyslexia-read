@@ -21,18 +21,22 @@ struct RootView: View {
     }
 
     var body: some View {
-        let theme = model.settings.theme
+        // Everything is drawn from the settings as the reader should see them: with the Comfort filter on,
+        // that is the tinted, dimmed theme and the filter's grain. The stored settings are never changed, so
+        // switching the filter off brings back the exact page the person set up.
+        let settings = model.settings.effective()
+        let theme = model.settings.effectiveTheme
         ZStack {
             theme.bgColor.ignoresSafeArea()
             screen
-            if model.settings.grain && !(isReader && Self.readerDrawsOwnGrain) {
-                GrainOverlay(settings: model.settings)
+            if settings.grain && !(isReader && Self.readerDrawsOwnGrain) {
+                GrainOverlay(settings: settings)
             }
         }
         .environment(model)
         .environment(library)
         .environment(\.drTheme, theme)
-        .environment(\.drGlassChrome, model.settings.glassChrome)
+        .environment(\.drGlassChrome, settings.glassChrome)
         .tint(theme.accentColor)
         .preferredColorScheme(theme.colorScheme)
         // Zero motion: no implicit or explicit animation passes through this view.
@@ -40,8 +44,9 @@ struct RootView: View {
             $0.animation = nil
             $0.disablesAnimations = true
         }
-        .onChange(of: model.settings.themeId, initial: true) { _, _ in
-            WindowChrome.apply(model.settings.theme)
+        // Keyed on the whole drawn theme, so a tint or dim change repaints the window too, not only a new theme id.
+        .onChange(of: theme, initial: true) { _, newTheme in
+            WindowChrome.apply(newTheme)
         }
         .onChange(of: model.route) { _, _ in
             UIAccessibility.post(notification: .screenChanged, argument: nil)

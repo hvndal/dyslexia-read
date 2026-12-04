@@ -1,6 +1,6 @@
 name: DyslexiaRead
 options:
-  bundleIdPrefix: com.dyslexiaread
+  bundleIdPrefix: com.lagomreader
   developmentLanguage: en
   createIntermediateGroups: true
   deploymentTarget:
@@ -27,11 +27,11 @@ targets:
       path: DyslexiaRead/DyslexiaRead.entitlements
       properties:
         com.apple.security.application-groups:
-          - group.com.dyslexiaread.app
+          - group.com.lagomreader.app
     info:
       path: DyslexiaRead/Info.plist
       properties:
-        CFBundleDisplayName: Dyslexia Read
+        CFBundleDisplayName: Lagom
         UILaunchScreen:
           UIColorName: LaunchBackground
         UIApplicationSceneManifest:
@@ -107,7 +107,7 @@ targets:
         LSApplicationCategoryType: public.app-category.education
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.dyslexiaread.app
+        PRODUCT_BUNDLE_IDENTIFIER: com.lagomreader.app
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         TARGETED_DEVICE_FAMILY: "1,2"
@@ -124,7 +124,7 @@ targets:
       path: ShareExtension/ShareExtension.entitlements
       properties:
         com.apple.security.application-groups:
-          - group.com.dyslexiaread.app
+          - group.com.lagomreader.app
     info:
       path: ShareExtension/Info.plist
       properties:
@@ -139,7 +139,7 @@ targets:
               NSExtensionActivationSupportsImageWithMaxCount: 1
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.dyslexiaread.app.share
+        PRODUCT_BUNDLE_IDENTIFIER: com.lagomreader.app.share
         TARGETED_DEVICE_FAMILY: "1,2"
         SKIP_INSTALL: YES
         APPLICATION_EXTENSION_API_ONLY: YES

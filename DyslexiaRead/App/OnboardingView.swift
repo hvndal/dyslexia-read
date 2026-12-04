@@ -9,7 +9,7 @@ import DRCore
 struct OnboardingView: View {
     let model: AppModel
 
-    private var theme: Theme { model.settings.theme }
+    private var theme: Theme { model.settings.effectiveTheme }
 
     /// The preset whose look the page has right now, if any. Balanced matches the defaults on a first run.
     private var selectedID: String? {

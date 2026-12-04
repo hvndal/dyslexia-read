@@ -32,9 +32,16 @@ public struct Theme: Identifiable, Equatable, Sendable {
         self.bar = bar; self.speak = speak; self.accent = accent; self.accentText = accentText
     }
 
-    /// Default. Whiter and creamier than the first version (CONTRACT-R2 section 3), still never pure white.
+    /// Default (CONTRACT-R3 section 1). As close to white as we go: about 15:1 against the ink, where pure white
+    /// would be 21:1 and glare. Still never `0xFFFFFF`.
+    public static let creamWhite = Theme(
+        id: "creamWhite", name: "Cream white", blurb: "Default. Near-white warm paper, soft on the eyes.", dark: false,
+        bg: 0xFBF8F0, text: 0x1F1F1F, muted: 0x4F4A41, surface: 0xF3EEE2,
+        bar: 0xE9DFC6, speak: 0xEEDDB0, accent: 0x6B4423, accentText: 0xFBF8F0)
+
+    /// The softer cream (CONTRACT-R2 section 3), one step down from `creamWhite`.
     public static let cream = Theme(
-        id: "cream", name: "Soft cream", blurb: "Default. Warm white paper, no glare.", dark: false,
+        id: "cream", name: "Soft cream", blurb: "A softer cream paper, a little less bright.", dark: false,
         bg: 0xF8F4EA, text: 0x1F1F1F, muted: 0x4F4A41, surface: 0xF0EADD,
         bar: 0xE6DCC2, speak: 0xEBD9A8, accent: 0x6B4423, accentText: 0xF8F4EA)
 
@@ -54,11 +61,11 @@ public struct Theme: Identifiable, Equatable, Sendable {
         bg: 0x2A2622, text: 0xD8D0C4, muted: 0xB5ADA1, surface: 0x34302B,
         bar: 0x443E37, speak: 0x574B3B, accent: 0xD9C7A0, accentText: 0x2A2622)
 
-    public static let all: [Theme] = [cream, oat, softDark, warmDark]
+    public static let all: [Theme] = [creamWhite, cream, oat, softDark, warmDark]
 
-    /// Unknown ids fall back to `cream`.
+    /// Unknown ids fall back to `creamWhite`, the default page.
     public static func byId(_ id: String) -> Theme {
-        all.first { $0.id == id } ?? cream
+        all.first { $0.id == id } ?? creamWhite
     }
 
     /// Lightbox dimming may never push dimmed text below this ratio against the page.

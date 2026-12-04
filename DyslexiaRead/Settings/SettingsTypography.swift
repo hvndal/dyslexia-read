@@ -9,15 +9,21 @@ import DRCore
 // disagree:
 //  - `ReaderTypesetter.baseAttributed` (Reader/ReaderTypesetter.swift): font, kerning = letterEm * size, the
 //    coupled wider space (Typo.wordSpacingEm), line height multiple, paragraph spacing, left aligned, greedy
-//    word wrapping with no hyphens. This file only adds the theme's text colour.
+//    word wrapping with no hyphens. This file only adds the page's text colour.
 //  - `ReaderTypesetter.column(style:cpl:availableWidth:)`: width = cpl * average character width, clamped to the
 //    width that is available.
 //  - `ReaderTypesetter.metrics(settings:availableWidth:)`: the measured characters per line shown in Settings
 //    (SettingsView calls it directly).
-// Symbols relied on: ReaderStyle(_:) with a settable `fontId`, ReaderTypesetter.baseAttributed(_:style:),
-// ReaderTypesetter.averageCharWidth(style:), ReaderTypesetter.column(style:cpl:availableWidth:) returning
-// PageMath.Column (width, clamped), ReaderTypesetter.metrics(settings:availableWidth:) returning ReaderMetrics
-// (measuredCpl, clamped). If the reader renames one, this file and SettingsView are the only places to change.
+// Symbols relied on: ReaderStyle(fontId:sizePt:letterEm:lineHeight:), ReaderTypesetter.baseAttributed(_:style:),
+// ReaderTypesetter.column(style:cpl:availableWidth:) returning PageMath.Column (width, clamped),
+// ReaderTypesetter.metrics(settings:availableWidth:) returning ReaderMetrics (measuredCpl, clamped).
+// If the reader renames one, this file and SettingsView are the only places to change.
+//
+// Round 3: the page is drawn the way the reader draws it with the comfort filter in play.
+//  - Colour: `settings.effectiveTheme` (the tinted and dimmed page when the filter is on, the plain theme when not).
+//  - Line height: `SettingsAccent.lineHeight`, which is `settings.effective().lineHeight` raised to the floor the
+//    text's language needs for its accents (`AccentSupport.minLineHeight(forLanguage:)`).
+// Grain is not drawn here: RootView paints one static grain layer over every screen, the preview included.
 
 /// The column the reader would use on this screen for the current settings.
 struct SettingsColumn: Equatable {
@@ -29,35 +35,40 @@ struct SettingsColumn: Equatable {
 
 enum SettingsText {
     /// One complete sentence from Alice's Adventures in Wonderland (public domain) for the preview.
-    static let previewSentence =
-        "There was nothing so very remarkable in that; nor did Alice think it so very much out of the way to hear the Rabbit say to itself, \u{2018}Oh dear! Oh dear! I shall be late!\u{2019}"
+    static var previewSentence: String { SettingsPreviewSample.plainText }
 
     // MARK: Attributed text
 
     /// `text` set exactly as the reader sets it, in `fontId` (the calibration changes the font and nothing
-    /// else), coloured with the theme's ink.
-    static func attributed(_ text: String, settings: ReaderSettings, fontId: String) -> NSAttributedString {
-        let out = ReaderTypesetter.baseAttributed(text, style: style(settings, fontId: fontId))
-        out.addAttribute(.foregroundColor, value: settings.theme.uiText, range: NSRange(location: 0, length: out.length))
+    /// else), coloured with the ink of the page the reader would draw. `language` is the language of `text`,
+    /// which decides how much line height its accents need.
+    static func attributed(_ text: String, settings: ReaderSettings, fontId: String, language: String) -> NSAttributedString {
+        let out = ReaderTypesetter.baseAttributed(text, style: style(settings, fontId: fontId, language: language))
+        out.addAttribute(.foregroundColor, value: settings.effectiveTheme.uiText, range: NSRange(location: 0, length: out.length))
         return out
     }
 
     // MARK: Measuring
 
     /// The reader's column for these settings in `fontId`, clamped to `available`.
-    static func columnInfo(settings: ReaderSettings, fontId: String, available: CGFloat) -> SettingsColumn {
+    static func columnInfo(settings: ReaderSettings, fontId: String, language: String, available: CGFloat) -> SettingsColumn {
         let column = ReaderTypesetter.column(
-            style: style(settings, fontId: fontId),
+            style: style(settings, fontId: fontId, language: language),
             cpl: settings.cpl,
             availableWidth: max(available, 120)
         )
         return SettingsColumn(width: max(1, CGFloat(column.width)), limitedByScreen: column.clamped)
     }
 
-    private static func style(_ settings: ReaderSettings, fontId: String) -> ReaderStyle {
-        var style = ReaderStyle(settings)
-        style.fontId = fontId
-        return style
+    /// Glyph widths and line breaks depend only on font, size and letter spacing; the line height only moves
+    /// the lines apart, so the measured column does not change with it.
+    private static func style(_ settings: ReaderSettings, fontId: String, language: String) -> ReaderStyle {
+        ReaderStyle(
+            fontId: fontId,
+            sizePt: settings.sizePt,
+            letterEm: settings.letterEm,
+            lineHeight: SettingsAccent.lineHeight(settings: settings, language: language)
+        )
     }
 
     /// Size the text needs in a column `width` wide. `maxLines` of 0 means no limit.
@@ -113,14 +124,16 @@ struct SettingsSampleText: View {
     let text: String
     let settings: ReaderSettings
     let fontId: String
+    /// Language of `text` (a BCP 47 code such as "en" or "fr"), for the accent line-height floor.
+    let language: String
     let availableWidth: CGFloat
     /// 0 means show everything.
     let maxLines: Int
     let label: String
 
     var body: some View {
-        let styled = SettingsText.attributed(text, settings: settings, fontId: fontId)
-        let column = SettingsText.columnInfo(settings: settings, fontId: fontId, available: availableWidth)
+        let styled = SettingsText.attributed(text, settings: settings, fontId: fontId, language: language)
+        let column = SettingsText.columnInfo(settings: settings, fontId: fontId, language: language, available: availableWidth)
         let size = SettingsText.layoutSize(styled, width: column.width, maxLines: maxLines)
         SettingsTextRepresentable(attributed: styled, maxLines: maxLines, label: label)
             .frame(width: size.width, height: size.height, alignment: .topLeading)
