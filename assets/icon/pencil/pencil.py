@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Pencil-on-paper icon concepts for Lagom, drawn procedurally (numpy + Pillow), so they are original and re-renderable.
 
-    python3 pencil.py <out dir>
+    python3 pencil.py <out dir>          # all concepts
+    python3 pencil.py --app-icon D       # install one concept as the app icon (light, dark, tinted)
 
 Each concept is written as a 1024x1024 opaque PNG, plus sheet.png comparing them at large and home-screen sizes.
 Design rules (dyslexia friendly): thick strokes, strong dark-on-cream contrast, shapes that cannot be mirrored into
@@ -192,6 +193,8 @@ def marker(base, x0, y0, x1, y1, seed) -> np.ndarray:
     streak = Image.fromarray((rng.random((90, 1)) * 255).astype(np.uint8)).resize((N, N), Image.BICUBIC)
     density = 0.86 + 0.14 * np.asarray(streak, dtype=np.float32) / 255.0
     alpha = np.clip(m * density, 0, 1)[:, :, None]
+    if CREAM.mean() < 128:  # dark paper: lay the colour on top, multiplying would turn it black
+        return base * (1 - alpha) + OCHRE[None, None, :] * alpha
     return base * (1 - alpha) + (base * (OCHRE[None, None, :] / CREAM[None, None, :])) * alpha
 
 
@@ -343,7 +346,31 @@ def sheet(icons, out: Path):
     board.save(out)
 
 
+def export_app_icon(letter: str, dest: Path):
+    """Write the chosen concept as the app's three icons: light, dark and tinted (grey on dark, iOS adds the tint)."""
+    global CREAM, GRAPHITE, OCHRE
+    make = {c[0]: c[2] for c in CONCEPTS + COMBOS}[letter]
+    saved = CREAM, GRAPHITE, OCHRE
+    palettes = {
+        "AppIcon": saved,
+        "AppIcon-Dark": ((42, 38, 34), (240, 232, 215), (122, 96, 46)),
+        "AppIcon-Tinted": ((39, 39, 39), (244, 244, 244), (104, 104, 104)),
+    }
+    for name, colours in palettes.items():
+        CREAM, GRAPHITE, OCHRE = (np.array(c, dtype=np.float32) for c in colours)
+        icon = Image.fromarray(np.clip(make(), 0, 255).astype(np.uint8), "RGB").resize((1024, 1024), Image.LANCZOS)
+        if name == "AppIcon-Tinted":
+            icon = icon.convert("L").convert("RGB")
+        icon.save(dest / f"{name}.png")
+        print("wrote", dest / f"{name}.png")
+    CREAM, GRAPHITE, OCHRE = saved
+
+
 def main():
+    if len(sys.argv) > 2 and sys.argv[1] == "--app-icon":
+        root = Path(__file__).resolve().parents[3]
+        export_app_icon(sys.argv[2], root / "DyslexiaRead" / "Resources" / "Assets.xcassets" / "AppIcon.appiconset")
+        return
     out = Path(sys.argv[1] if len(sys.argv) > 1 else "out")
     out.mkdir(parents=True, exist_ok=True)
     icons = []
