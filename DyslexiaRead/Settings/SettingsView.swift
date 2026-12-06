@@ -257,7 +257,7 @@ struct SettingsView: View {
                     if PurchaseManager.shared.isPlus {
                         model.go(.calibration)
                     } else {
-                        model.showPlus(.fontTest)
+                        model.showPlus(.fontTest) { model.go(.calibration) }
                     }
                 } label: {
                     Text("Find my fastest font")
@@ -576,7 +576,7 @@ struct SettingsView: View {
                 ) { minutes in
                     // "Off" is always free; a sleep timer needs Plus (the reader ignores it without Plus).
                     if minutes > 0 && !SettingsPlusGate.allows(.sleepTimer) {
-                        model.showPlus(.sleepTimer)
+                        model.showPlus(.sleepTimer) { model.settings.sleepTimerMinutes = minutes }
                     } else {
                         model.settings.sleepTimerMinutes = minutes
                     }
@@ -686,7 +686,7 @@ struct SettingsView: View {
             ) {
                 // The person's own voice needs Plus (the reader does not use it without Plus); other voices are free.
                 if voice.isPersonal && !SettingsPlusGate.allows(.personalVoice) {
-                    model.showPlus(.personalVoice)
+                    model.showPlus(.personalVoice) { chooseVoice(voice.id) }
                 } else {
                     chooseVoice(voice.id)
                 }
@@ -786,7 +786,7 @@ struct SettingsView: View {
     private func usePersonalVoice() {
         // Personal Voice is Lagom Plus: without it, open the Plus screen before asking iOS or choosing the voice.
         guard SettingsPlusGate.allows(.personalVoice) else {
-            model.showPlus(.personalVoice)
+            model.showPlus(.personalVoice) { usePersonalVoice() }
             return
         }
         let status = personalStatus
@@ -819,7 +819,7 @@ struct SettingsView: View {
                 onIncrease: {
                     let next = SettingsSpeed.moved(rate, by: 1)
                     if SettingsSpeed.isPlus(next) && !SettingsPlusGate.allows(.fastSpeech) {
-                        model.showPlus(.fastSpeech)
+                        model.showPlus(.fastSpeech) { model.settings.ttsRate = next }
                     } else {
                         model.settings.ttsRate = next
                     }

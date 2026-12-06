@@ -19,11 +19,11 @@ enum SettingsPlusGate {
     }
 
     /// Runs `apply` when the switch is on (turning it off) or the feature is allowed; otherwise asks for Plus.
-    static func toggle(isOn: Bool, _ feature: LagomFeature, ask: PlusFeature, model: AppModel, apply: () -> Void) {
+    static func toggle(isOn: Bool, _ feature: LagomFeature, ask: PlusFeature, model: AppModel, apply: @escaping () -> Void) {
         if isOn || allows(feature) {
             apply()
         } else {
-            model.showPlus(ask)
+            model.showPlus(ask, then: apply)
         }
     }
 }

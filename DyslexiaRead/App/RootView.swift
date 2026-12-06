@@ -33,6 +33,9 @@ struct RootView: View {
             if settings.grain && !(isReader && Self.readerDrawsOwnGrain) {
                 GrainOverlay(settings: settings)
             }
+            if let feature = model.plusPrompt, !purchases.isPlus {
+                PlusPromptCard(model: model, purchases: purchases, feature: feature, theme: theme)
+            }
         }
         .environment(model)
         .environment(library)
@@ -50,6 +53,7 @@ struct RootView: View {
         .background(WindowPainter(color: theme.uiBg))
         .onChange(of: purchases.isPlus, initial: true) { _, unlocked in
             library.isPlus = unlocked
+            if unlocked { model.plusPromptUnlocked() }
         }
         .onChange(of: model.route) { _, _ in
             UIAccessibility.post(notification: .screenChanged, argument: nil)

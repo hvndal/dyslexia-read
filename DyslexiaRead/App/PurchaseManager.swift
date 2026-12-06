@@ -136,6 +136,11 @@ final class PurchaseManager {
         return isPlus
     }
 
+    /// Drops an old message, so a new offer starts clean.
+    func clearStatus() {
+        if activity == .idle { statusMessage = nil }
+    }
+
     // MARK: Restore
 
     /// "Restore purchase". Asks the App Store to sync (it may ask the person to sign in), then checks again.

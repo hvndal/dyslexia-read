@@ -4,7 +4,10 @@ targets:
   LagomUITests:
     type: bundle.ui-testing
     platform: iOS
-    sources: [UITests]
+    sources:
+      - UITests
+      - path: DyslexiaRead/Resources/Lagom.storekit
+        buildPhase: resources
     dependencies:
       - target: DyslexiaRead
     settings:

@@ -124,7 +124,6 @@ struct ReaderView: View {
             if phase == .background { vm.didEnterBackground() }
             vm.setForeground(phase == .active)
             if phase == .active, vm.takeBackgroundPausePrompt() {
-                vm.teardown()
                 model.showPlus(.lockScreenListening)
             }
         }
@@ -158,8 +157,11 @@ struct ReaderView: View {
                                     if features.sleepTimerAllowed {
                                         vm.cycleSleepTimer()
                                     } else {
-                                        vm.teardown()
-                                        model.showPlus(.sleepTimer)
+                                        model.showPlus(.sleepTimer) {
+                                            vm.apply(ReaderFeatures(settings: model.settings, isPlus: true,
+                                                                    isPersonalVoice: { VoiceCatalog.isPersonalVoice(id: $0) }))
+                                            vm.cycleSleepTimer()
+                                        }
                                     }
                                 },
                                 onListen: { vm.startListening(settings: settings) },
@@ -201,8 +203,7 @@ struct ReaderView: View {
                 case .toggle:
                     model.settings.comfortOn.toggle()
                 case .askForPlus:
-                    vm.teardown()
-                    model.showPlus(.comfortFilter)
+                    model.showPlus(.comfortFilter) { model.settings.comfortOn = true }
                 }
             },
             openOneWord: { vm.openOneWord() }

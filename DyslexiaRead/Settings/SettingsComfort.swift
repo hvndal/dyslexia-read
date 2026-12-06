@@ -93,7 +93,7 @@ struct SettingsComfortSection: View {
                     case .toggle:
                         model.settings.comfortOn.toggle()
                     case .askForPlus:
-                        model.showPlus(.comfortFilter)
+                        model.showPlus(.comfortFilter) { model.settings.comfortOn = true }
                     }
                 }
                 evidenceRow
@@ -115,11 +115,14 @@ struct SettingsComfortSection: View {
     // MARK: Plus
 
     /// Without Plus the filter cannot be on, so changing a part of it would show nothing. Ask for Plus instead.
-    private func edit(_ change: () -> Void) {
+    private func edit(_ change: @escaping () -> Void) {
         if model.settings.comfortOn || SettingsPlusGate.allows(.comfortFilter) {
             change()
         } else {
-            model.showPlus(.comfortFilter)
+            model.showPlus(.comfortFilter) {
+                model.settings.comfortOn = true
+                change()
+            }
         }
     }
 

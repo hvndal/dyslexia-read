@@ -198,7 +198,10 @@ struct PasteView: View {
         guard !isFetching else { return }
         // Fetching from a link is Lagom Plus. Without it nothing is fetched and the Plus screen says why.
         guard library.isPlus else {
-            model.showPlus(.fetchLink)
+            model.showPlus(.fetchLink) {
+                library.isPlus = true
+                startFetch()
+            }
             return
         }
         library.clearMessages()

@@ -40,6 +40,12 @@ final class AppModel {
     /// opened on purpose (from Settings or the library).
     private(set) var plusFeature: PlusFeature?
 
+    /// The Plus feature being offered in a card over the current screen (nil = no card).
+    private(set) var plusPrompt: PlusFeature?
+
+    /// What the tap that raised the card wanted to do. Run once Plus is unlocked, so buying carries straight on.
+    @ObservationIgnored private var plusAction: (() -> Void)?
+
     /// Where "Not now" (and Done, once unlocked) on the Plus screen goes back to.
     private(set) var plusReturnRoute: Route?
 
@@ -72,6 +78,7 @@ final class AppModel {
         // Navigating any way other than `open(_:listening:)` never starts listening. This also clears a flag the
         // reader did not use, so it cannot carry over to a later visit.
         listenOnOpen = false
+        dismissPlusPrompt()
         guard next != route else { return }
         if next == .plus {
             plusReturnRoute = route
@@ -97,13 +104,39 @@ final class AppModel {
         go(returnRoute ?? .library)
     }
 
-    /// Open the Plus screen. `feature` is what the person tapped (nil when they opened it on purpose).
-    /// Instant, like every other screen change. From the Plus screen itself it only updates the reason.
-    func showPlus(_ feature: PlusFeature? = nil) {
+    /// Offer Plus. For a tapped feature this shows a card over the current screen, and `action` runs if the person
+    /// unlocks there. With no feature (opened on purpose) it opens the full Plus screen.
+    func showPlus(_ feature: PlusFeature? = nil, then action: (() -> Void)? = nil) {
+        if let feature, route != .plus {
+            plusPrompt = feature
+            plusAction = action
+            return
+        }
         if route == .plus {
             plusFeature = feature
             return
         }
+        go(.plus)
+        plusFeature = feature
+    }
+
+    /// "Not now" on the card, or a tap outside it.
+    func dismissPlusPrompt() {
+        plusPrompt = nil
+        plusAction = nil
+    }
+
+    /// Plus was bought or restored while the card was up: do what the tap asked for.
+    func plusPromptUnlocked() {
+        guard plusPrompt != nil else { return }
+        let action = plusAction
+        dismissPlusPrompt()
+        action?()
+    }
+
+    /// "What Plus includes" on the card: the full screen, which remembers why you came.
+    func openPlusScreen() {
+        let feature = plusPrompt
         go(.plus)
         plusFeature = feature
     }

@@ -216,7 +216,10 @@ struct LibraryView: View {
                     fetch: {
                         // Fetching from a link is Lagom Plus. Without it the link stays waiting, untouched.
                         guard library.isPlus else {
-                            model.showPlus(.fetchLink)
+                            model.showPlus(.fetchLink) {
+                                library.isPlus = true
+                                Task { await library.fetchPendingLink(link.id) }
+                            }
                             return
                         }
                         Task { await library.fetchPendingLink(link.id) }
@@ -264,7 +267,7 @@ struct LibraryView: View {
                     open: {
                         // Only shared texts past the free ones wait for Plus. Everything else always opens.
                         if library.isWaitingForPlus(doc.id) {
-                            model.showPlus(.shareSaves)
+                            model.showPlus(.shareSaves) { model.go(.reader(doc.id)) }
                         } else {
                             model.go(.reader(doc.id))
                         }
@@ -289,7 +292,7 @@ struct LibraryView: View {
                 if library.isPlus {
                     model.go(.calibration)
                 } else {
-                    model.showPlus(.fontTest)
+                    model.showPlus(.fontTest) { model.go(.calibration) }
                 }
             } label: {
                 VStack(alignment: .leading, spacing: 4) {
@@ -353,7 +356,13 @@ struct LibraryView: View {
         switch result {
         case .success(let url):
             library.importFile(at: url) { outcome in
-                if case .failure(.needsPlus) = outcome { model.showPlus(.books) }
+                if case .failure(.needsPlus) = outcome {
+                    // Once unlocked, offer the file picker again so the book comes straight in.
+                    model.showPlus(.books) {
+                        library.isPlus = true
+                        pickingFile = true
+                    }
+                }
             }
         case .failure(let error):
             if (error as? CocoaError)?.code == .userCancelled { return }
