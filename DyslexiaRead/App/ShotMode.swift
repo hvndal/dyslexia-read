@@ -22,6 +22,7 @@ enum ShotMode {
         switch scene {
         case "comfort": s.comfortOn = true
         case "dark": s.themeId = "softDark"
+        case "word": s.themeId = "oat"
         default: break
         }
         model.settings = s

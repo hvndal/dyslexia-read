@@ -17,6 +17,8 @@ struct DocumentRow: View {
     let confirmDelete: () -> Void
     let cancelDelete: () -> Void
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
     private var progress: Double {
         let p = doc.progress
         guard p.isFinite else { return 0 }
@@ -87,17 +89,21 @@ struct DocumentRow: View {
     private var deleteButton: some View {
         Button("Delete", action: askDelete)
             .buttonStyle(LibraryRowActionStyle(theme: theme))
+            .lineLimit(1)
+            .fixedSize(horizontal: true, vertical: false)
             .accessibilityHint("Asks you to confirm first")
             .accessibilityLabel("Delete \(doc.title)")
     }
 
+    @ViewBuilder
     private var normalContent: some View {
-        ViewThatFits(in: .horizontal) {
-            HStack(alignment: .top, spacing: 8) {
+        if dynamicTypeSize.isAccessibilitySize {
+            VStack(alignment: .leading, spacing: 4) {
                 openButton
                 deleteButton
             }
-            VStack(alignment: .leading, spacing: 4) {
+        } else {
+            HStack(alignment: .top, spacing: 8) {
                 openButton
                 deleteButton
             }

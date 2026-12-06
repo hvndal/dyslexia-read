@@ -1071,4 +1071,57 @@ final class ReaderViewModel {
         wordSpeaker?.shutdown()
         wordSpeaker = nil
     }
+
+    #if DEBUG
+    /// Clears listening state before a shot re-layout so `configure` does not invoke `AVSpeechSynthesizer`.
+    func resetShotListeningBeforeLayout() {
+        isListening = false
+        spokenWord = nil
+        currentRun = nil
+    }
+
+    /// Deterministic listening visual state for the CI screenshot job (no speech audio).
+    func applyShotListening() {
+        guard let window, window.pages.indices.contains(cursor.pageIndex) else { return }
+        let pageWords = window.pages[cursor.pageIndex].words
+        guard !pageWords.isEmpty else { return }
+        let offset = min(14, max(0, pageWords.count - 1))
+        isListening = true
+        showWordHint = false
+        recapText = nil
+        restPrompt = nil
+        wordCard = nil
+        spokenWord = pageWords.lowerBound + offset
+        refreshHighlight()
+        refreshSleepLabel()
+    }
+
+    /// Deterministic Word card visual state for the CI screenshot job.
+    func applyShotWordCard() {
+        guard let window, window.pages.indices.contains(cursor.pageIndex) else { return }
+        let pageWords = window.pages[cursor.pageIndex].words
+        var bestWord: Int?
+        var bestLen = 0
+        for w in pageWords {
+            guard let tok = window.token(forWord: w), tok.count > bestLen else { continue }
+            let alphaCount = tok.unicodeScalars.filter { CharacterSet.letters.contains($0) }.count
+            if alphaCount >= 6 {
+                bestWord = w
+                bestLen = tok.count
+                if alphaCount >= 7 { break }
+            } else if bestWord == nil && alphaCount >= 3 {
+                bestWord = w
+                bestLen = tok.count
+            }
+        }
+        guard let word = bestWord, let token = window.token(forWord: word) else { return }
+        let language = documentLanguage
+        guard let content = WordCardLogic.content(token: token, breaks: { WordSyllables.breaks(in: $0, language: language) })
+        else { return }
+        showWordHint = false
+        recapText = nil
+        restPrompt = nil
+        wordCard = WordCardState(word: word, content: content, canLookUp: true)
+    }
+    #endif
 }

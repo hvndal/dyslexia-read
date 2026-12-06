@@ -72,6 +72,11 @@ struct LibraryView: View {
             .screenMargins()
         }
         .scrollBounceBehavior(.basedOnSize)
+        #if DEBUG
+        .onAppear {
+            if ShotMode.scene == "library" { addOpen = true }
+        }
+        #endif
         .fileImporter(isPresented: $pickingFile, allowedContentTypes: Self.importTypes) { result in
             handlePicked(result)
         }

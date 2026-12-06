@@ -104,7 +104,7 @@ struct ReaderTopBar: View {
                 HStack(spacing: 12) {
                     backButton
                     titleBlock
-                        .frame(minWidth: 0, idealWidth: 48, maxWidth: .infinity, alignment: .leading)
+                        .frame(minWidth: 64, idealWidth: 72, maxWidth: .infinity, alignment: .leading)
                     oneWordButton
                     comfortButton
                 }
@@ -152,7 +152,9 @@ struct ReaderTopBar: View {
                     .accessibilityHidden(true)
                 Text("Back")
                     .font(ChromeFont.label(.body, bold: true))
+                    .lineLimit(1)
             }
+            .fixedSize(horizontal: true, vertical: false)
             .padding(.horizontal, glass ? 14 : 0)
             .frame(minHeight: Metrics.minTarget)
         }
@@ -160,9 +162,12 @@ struct ReaderTopBar: View {
         .accessibilityLabel("Back to library")
 
         if glass {
-            button.chromeGlass(theme, enabled: true, in: Capsule())
+            button
+                .chromeGlass(theme, enabled: true, in: Capsule())
+                .fixedSize(horizontal: true, vertical: false)
         } else {
             button
+                .fixedSize(horizontal: true, vertical: false)
         }
     }
 
@@ -185,9 +190,12 @@ struct ReaderTopBar: View {
             .accessibilityHint("Shows the text one word at a time. A Labs experiment.")
 
             if glass {
-                button.chromeGlass(theme, enabled: true, in: Capsule())
+                button
+                    .chromeGlass(theme, enabled: true, in: Capsule())
+                    .fixedSize(horizontal: true, vertical: false)
             } else {
                 button
+                    .fixedSize(horizontal: true, vertical: false)
             }
         }
     }
@@ -202,6 +210,7 @@ struct ReaderTopBar: View {
                 comfortLabel(on: !comfortOn)
                     .hidden()
             }
+            .fixedSize(horizontal: true, vertical: false)
             .padding(.horizontal, glass ? 14 : 0)
             .frame(minHeight: Metrics.minTarget)
         }
@@ -213,9 +222,12 @@ struct ReaderTopBar: View {
         .accessibilityAddTraits(.isToggle)
 
         if glass {
-            button.chromeGlass(theme, enabled: true, in: Capsule())
+            button
+                .chromeGlass(theme, enabled: true, in: Capsule())
+                .fixedSize(horizontal: true, vertical: false)
         } else {
             button
+                .fixedSize(horizontal: true, vertical: false)
         }
     }
 
@@ -296,10 +308,18 @@ struct ReaderBottomBar: View {
         }
         return VStack(spacing: 0) {
             ForEach(rows.indices, id: \.self) { r in
-                HStack(spacing: 0) {
-                    ForEach(rows[r], id: \.self) { control in
-                        button(control, fixedLabel: fixedLabels)
-                            .frame(maxWidth: .infinity)
+                if fixedLabels {
+                    EqualColumnRow {
+                        ForEach(rows[r], id: \.self) { control in
+                            button(control, fixedLabel: true)
+                        }
+                    }
+                } else {
+                    HStack(spacing: 0) {
+                        ForEach(rows[r], id: \.self) { control in
+                            button(control, fixedLabel: false)
+                                .frame(maxWidth: .infinity)
+                        }
                     }
                 }
             }
@@ -334,7 +354,7 @@ struct ReaderBottomBar: View {
                     }
                 }
             }
-            .padding(.horizontal, 4)
+            .padding(.horizontal, fixedLabel ? 2 : 4)
             .padding(.vertical, 6)
             .frame(maxWidth: .infinity, minHeight: 52)
             .background {
@@ -411,6 +431,30 @@ private struct FixedLabel: ViewModifier {
             content.fixedSize(horizontal: true, vertical: true)
         } else {
             content.fixedSize(horizontal: false, vertical: true)
+        }
+    }
+}
+
+/// Lays out buttons in equal-width columns while reporting `columns * widestIdealButton` as its
+/// ideal width so `ViewThatFits` switches to fewer columns before any label overflows its slot.
+private struct EqualColumnRow: Layout {
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        guard !subviews.isEmpty else { return .zero }
+        let sizes = subviews.map { $0.sizeThatFits(.unspecified) }
+        let maxW = sizes.map(\.width).max() ?? 0
+        let maxH = sizes.map(\.height).max() ?? 0
+        let idealW = maxW * CGFloat(subviews.count)
+        let w = proposal.width.flatMap { $0.isFinite ? $0 : nil } ?? idealW
+        return CGSize(width: w, height: maxH)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        guard !subviews.isEmpty else { return }
+        let colW = bounds.width / CGFloat(subviews.count)
+        let childProposal = ProposedViewSize(width: colW, height: bounds.height)
+        for (index, subview) in subviews.enumerated() {
+            let x = bounds.minX + colW * CGFloat(index)
+            subview.place(at: CGPoint(x: x, y: bounds.minY), anchor: .topLeading, proposal: childProposal)
         }
     }
 }
@@ -543,44 +587,79 @@ struct ListenStripView: View {
     }
 
     private var listeningBar: some View {
-        HStack(spacing: 12) {
-            Text("Listening")
-                .font(ChromeFont.label(.footnote))
-                .foregroundStyle(theme.mutedColor)
-                .lineLimit(1)
-                .frame(maxWidth: .infinity, alignment: .leading)
-            Button(action: onBackFive) {
-                HStack(spacing: 4) {
-                    Image(systemName: "gobackward.5")
-                        .accessibilityHidden(true)
-                    Text("Back 5 s")
-                        .lineLimit(1)
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 12) {
+                listeningLabel
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                backFiveButton
+                if sleepAllowed {
+                    sleepButton
                 }
+            }
+            VStack(alignment: .leading, spacing: 6) {
+                HStack(spacing: 12) {
+                    listeningLabel
+                    Spacer(minLength: 0)
+                    backFiveButton
+                }
+                if sleepAllowed {
+                    HStack {
+                        Spacer(minLength: 0)
+                        sleepButton
+                    }
+                }
+            }
+            .padding(8)
+            .background(theme.surfaceColor, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(theme.borderColor, lineWidth: 1))
+        }
+    }
+
+    private var listeningLabel: some View {
+        Text("Listening")
+            .font(ChromeFont.label(.footnote))
+            .foregroundStyle(theme.mutedColor)
+            .lineLimit(1)
+            .fixedSize(horizontal: true, vertical: false)
+    }
+
+    private var backFiveButton: some View {
+        Button(action: onBackFive) {
+            HStack(spacing: 4) {
+                Image(systemName: "gobackward.5")
+                    .accessibilityHidden(true)
+                Text("Back 5 s")
+                    .lineLimit(1)
+            }
+            .font(ChromeFont.label(.footnote, bold: true))
+            .fixedSize(horizontal: true, vertical: false)
+            .padding(.horizontal, 14)
+            .frame(minHeight: target)
+            .background(theme.surfaceColor, in: Capsule())
+            .overlay(Capsule().strokeBorder(theme.borderColor, lineWidth: 1))
+        }
+        .buttonStyle(ReaderControlStyle(theme: theme))
+        .fixedSize(horizontal: true, vertical: false)
+        .keyboardShortcut("b", modifiers: [])
+        .accessibilityLabel("Back 5 seconds")
+        .accessibilityHint("Goes back a few words and carries on reading aloud.")
+    }
+
+    private var sleepButton: some View {
+        Button(action: onSleepTimer) {
+            sleepLabel
                 .font(ChromeFont.label(.footnote, bold: true))
+                .lineLimit(1)
+                .fixedSize(horizontal: true, vertical: false)
                 .padding(.horizontal, 14)
                 .frame(minHeight: target)
                 .background(theme.surfaceColor, in: Capsule())
                 .overlay(Capsule().strokeBorder(theme.borderColor, lineWidth: 1))
-            }
-            .buttonStyle(ReaderControlStyle(theme: theme))
-            .keyboardShortcut("b", modifiers: [])
-            .accessibilityLabel("Back 5 seconds")
-            .accessibilityHint("Goes back a few words and carries on reading aloud.")
-            if sleepAllowed {
-                Button(action: onSleepTimer) {
-                    sleepLabel
-                        .font(ChromeFont.label(.footnote, bold: true))
-                        .lineLimit(1)
-                        .padding(.horizontal, 14)
-                        .frame(minHeight: target)
-                        .background(theme.surfaceColor, in: Capsule())
-                        .overlay(Capsule().strokeBorder(theme.borderColor, lineWidth: 1))
-                }
-                .buttonStyle(ReaderControlStyle(theme: theme))
-                .accessibilityLabel(sleepSpoken)
-                .accessibilityHint("Changes the sleep timer.")
-            }
         }
+        .buttonStyle(ReaderControlStyle(theme: theme))
+        .fixedSize(horizontal: true, vertical: false)
+        .accessibilityLabel(sleepSpoken)
+        .accessibilityHint("Changes the sleep timer.")
     }
 
     private var sleepLabel: Text {
@@ -634,20 +713,26 @@ struct ListenStripView: View {
         Button(action: onPrimary) {
             primary
                 .font(ChromeFont.label(.footnote, bold: true))
+                .lineLimit(1)
+                .fixedSize(horizontal: true, vertical: false)
                 .padding(.horizontal, 12)
                 .frame(minHeight: target)
                 .background(theme.accentColor, in: Capsule())
         }
         .buttonStyle(ReaderControlStyle(theme: theme, tint: theme.accentTextColor))
+        .fixedSize(horizontal: true, vertical: false)
         .accessibilityLabel(primaryLabel)
         if let secondary, let secondaryLabel {
             Button(action: onSecondary) {
                 secondary
                     .font(ChromeFont.label(.footnote))
+                    .lineLimit(1)
+                    .fixedSize(horizontal: true, vertical: false)
                     .padding(.horizontal, 10)
                     .frame(minHeight: target)
             }
             .buttonStyle(ReaderControlStyle(theme: theme))
+            .fixedSize(horizontal: true, vertical: false)
             .accessibilityLabel(secondaryLabel)
         }
     }

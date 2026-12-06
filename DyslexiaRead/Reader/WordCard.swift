@@ -55,9 +55,19 @@ struct WordCardView: View {
             VStack(alignment: .leading, spacing: 4) {
                 word(fixed: false)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                HStack(spacing: 8) {
-                    buttons
-                    Spacer(minLength: 0)
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 8) {
+                        buttons
+                        Spacer(minLength: 0)
+                    }
+                    VStack(alignment: .leading, spacing: 6) {
+                        HStack(spacing: 8) {
+                            sayAgainButton
+                            if state.canLookUp { lookUpButton }
+                            Spacer(minLength: 0)
+                        }
+                        closeButton
+                    }
                 }
             }
         }
@@ -94,35 +104,54 @@ struct WordCardView: View {
 
     @ViewBuilder
     private var buttons: some View {
+        sayAgainButton
+        if state.canLookUp {
+            lookUpButton
+        }
+        closeButton
+    }
+
+    private var sayAgainButton: some View {
         Button(action: onSayAgain) {
             Text("Say it again")
                 .font(ChromeFont.label(.footnote, bold: true))
+                .lineLimit(1)
+                .fixedSize(horizontal: true, vertical: false)
                 .padding(.horizontal, 14)
                 .frame(minHeight: target)
                 .background(theme.accentColor, in: Capsule())
         }
         .buttonStyle(ReaderControlStyle(theme: theme, tint: theme.accentTextColor))
+        .fixedSize(horizontal: true, vertical: false)
         .accessibilityLabel("Say the word again")
+    }
 
-        if state.canLookUp {
-            Button(action: onLookUp) {
-                Text("Look up")
-                    .font(ChromeFont.label(.footnote, bold: true))
-                    .padding(.horizontal, 12)
-                    .frame(minHeight: target)
-                    .overlay(Capsule().strokeBorder(theme.borderColor, lineWidth: 1))
-            }
-            .buttonStyle(ReaderControlStyle(theme: theme))
-            .accessibilityLabel("Look up the word in the dictionary")
+    private var lookUpButton: some View {
+        Button(action: onLookUp) {
+            Text("Look up")
+                .font(ChromeFont.label(.footnote, bold: true))
+                .lineLimit(1)
+                .fixedSize(horizontal: true, vertical: false)
+                .padding(.horizontal, 12)
+                .frame(minHeight: target)
+                .overlay(Capsule().strokeBorder(theme.borderColor, lineWidth: 1))
         }
+        .buttonStyle(ReaderControlStyle(theme: theme))
+        .fixedSize(horizontal: true, vertical: false)
+        .accessibilityLabel("Look up the word in the dictionary")
+    }
 
+    private var closeButton: some View {
         Button(action: onClose) {
             Text("Close")
                 .font(ChromeFont.label(.footnote))
+                .lineLimit(1)
+                .fixedSize(horizontal: true, vertical: false)
                 .padding(.horizontal, 12)
                 .frame(minHeight: target)
         }
         .buttonStyle(ReaderControlStyle(theme: theme))
+        .fixedSize(horizontal: true, vertical: false)
         .accessibilityLabel("Close the word card")
     }
 

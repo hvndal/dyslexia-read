@@ -128,6 +128,12 @@ struct ReaderView: View {
 
     private func reader(settings: ReaderSettings, theme: Theme, margin: CGFloat, features: ReaderFeatures) -> some View {
         let actions = makeActions(settings)
+        let sleepAllowed: Bool = {
+            #if DEBUG
+            if ShotMode.scene == "listening" { return true }
+            #endif
+            return features.sleepTimerAllowed
+        }()
         return ZStack {
             theme.bgColor.ignoresSafeArea()
             pageArea(settings: settings, theme: theme, margin: margin)
@@ -145,7 +151,7 @@ struct ReaderView: View {
             // The strip always keeps its height, so notes, the sleep button and the Word card never move the text.
             VStack(spacing: 0) {
                 ListenStripView(theme: theme, margin: margin, content: vm.stripContent,
-                                sleepMinutes: vm.sleepMinutes, sleepAllowed: features.sleepTimerAllowed,
+                                sleepMinutes: vm.sleepMinutes, sleepAllowed: sleepAllowed,
                                 recapText: vm.recapText, restPrompt: vm.restPrompt,
                                 minutesLeft: vm.sleepMinutesLeft,
                                 card: vm.wordCard,
@@ -221,7 +227,14 @@ struct ReaderView: View {
             }
             .frame(width: geo.size.width, height: geo.size.height, alignment: .top)
             .onChange(of: key, initial: true) { _, _ in
+                #if DEBUG
+                if ShotMode.scene == "listening" { vm.resetShotListeningBeforeLayout() }
+                #endif
                 vm.configure(settings: settings, textColor: theme.text, available: available, boldStarts: key.boldStarts)
+                #if DEBUG
+                if ShotMode.scene == "listening" { vm.applyShotListening() }
+                else if ShotMode.scene == "word" { vm.applyShotWordCard() }
+                #endif
             }
         }
     }
