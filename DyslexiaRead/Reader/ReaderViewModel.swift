@@ -177,11 +177,20 @@ final class ReaderViewModel {
 
         // A new layout while listening (a rotation, or the app going to the background) must not end the
         // listening: the page is typeset again from the word being spoken and the voice carries on from there.
+        // While paused, the last word spoken is kept as the resume point: the new first page starts at it, so
+        // Listen still carries on from there. The old run's offsets are invalid after re-typesetting.
         let wasListening = isListening && display != nil
-        let anchor = (wasListening ? spokenWord : nil) ?? firstWordOnPage ?? startPosition
+        let pausedAt = wasListening ? nil : spokenWord
+        let anchor = spokenWord ?? firstWordOnPage ?? startPosition
         layout = next
         if wasListening {
             speaker?.stop()
+        } else if pausedAt != nil {
+            speaker?.stop()
+            // Cleared during the load so showPage draws no marker (paused = no marker); restored below.
+            spokenWord = nil
+            currentRun = nil
+            markerRects = []
         } else {
             stopListening(clearHighlight: true)
         }
@@ -193,6 +202,8 @@ final class ReaderViewModel {
         if wasListening {
             spokenWord = nil
             speakPage(resumingAt: nil)
+        } else if let pausedAt, !isListening {
+            spokenWord = pausedAt
         }
     }
 

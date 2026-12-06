@@ -1,4 +1,5 @@
 import Foundation
+import DRCore
 import UIKit
 import ImageIO
 import Vision
@@ -30,6 +31,16 @@ enum ShareLoader {
             if let link = ShareText.linkOnly(cleaned.text) {
                 if sharedLink == nil { sharedLink = link }
                 continue
+            }
+            // A short headline on one line plus a link on its own line ("Headline\nhttps://..."): `clean` drops
+            // the link line, leaving only the headline, which is nothing to read. The link is the content, so it
+            // is kept as a link waiting, straight away, so a preview picture shared alongside is not read instead.
+            // Longer or multi-line text with a trailing link stays text.
+            if let rawLink = ShareText.firstLink(in: raw),
+               !cleaned.text.contains("\n"),
+               cleaned.text == cleaned.title,
+               !cleaned.text.contains(rawLink) {
+                return .link(sharedLink ?? rawLink)
             }
             return .text(title: cleaned.title, body: cleaned.text)
         }

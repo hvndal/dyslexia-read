@@ -39,6 +39,8 @@ final class CalibrationModel {
     private(set) var scores: [FontScore] = []
     /// True right after a finish tap that was too quick to be a real read.
     private(set) var lastFinishWasTooQuick = false
+    /// True right after a passage was dropped because the app left the foreground while it was being read.
+    private(set) var lastReadWasInterrupted = false
     /// Seed used for the current run. A new one is made for every run.
     private(set) var seed: UInt64
 
@@ -94,6 +96,7 @@ final class CalibrationModel {
     func start() {
         guard phase == .ready, currentPassage != nil else { return }
         lastFinishWasTooQuick = false
+        lastReadWasInterrupted = false
         startedAt = now()
         phase = .reading
     }
@@ -110,6 +113,17 @@ final class CalibrationModel {
         }
         pendingSeconds = seconds
         phase = .question
+    }
+
+    /// reading -> ready, when the app leaves the foreground mid-passage. The clock keeps running while the app is
+    /// away, so that time is thrown away rather than paused (the passage stayed on screen meanwhile) and the same
+    /// passage is offered again. Any other phase is left alone: in `.question` the time is already taken.
+    func interrupt() {
+        guard phase == .reading else { return }
+        startedAt = nil
+        lastFinishWasTooQuick = false
+        lastReadWasInterrupted = true
+        phase = .ready
     }
 
     /// question -> next, or question -> results after the last passage.
@@ -153,6 +167,7 @@ final class CalibrationModel {
         startedAt = nil
         pendingSeconds = 0
         lastFinishWasTooQuick = false
+        lastReadWasInterrupted = false
         phase = trials.isEmpty ? .results : .ready
     }
 

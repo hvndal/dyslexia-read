@@ -57,11 +57,11 @@ extension SettingsVoice {
 /// Voice. It stays on the phone. Apps may only use it after the person allows it, which is asked on demand and
 /// never at launch. No network voices, no cloning of anyone else.
 ///
-/// The Info.plist is expected to carry `NSPersonalVoiceUsageDescription` (project.yml is the lead's file). Not
-/// verified: Apple's pages for the request do not name a key, and no source found says what happens without one.
-/// Other protected data ends the app when its usage text is missing, so this code asks only when the key is
-/// there: without it the row says Personal Voice is not available, and nothing breaks. Adding an unused key is
-/// harmless, so the lead can add it either way.
+/// The Info.plist is expected to carry `NSPersonalVoiceUsageDescription` (project.yml is the lead's file; see also
+/// Reader/VoiceCatalog.swift). Not verified: Apple's pages for the request do not name a key, and no source found
+/// says what happens without one. Other protected data ends the app when its usage text is missing, so this code
+/// asks only when the key is there: without it the row says Personal Voice is not available, and nothing breaks.
+/// Adding an unused key is harmless, so the lead can add it either way.
 enum SettingsPersonalVoice {
     static let usageDescriptionKey = "NSPersonalVoiceUsageDescription"
 

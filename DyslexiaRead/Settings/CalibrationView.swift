@@ -30,6 +30,8 @@ struct CalibrationView: View {
     private let passagesInEnglish: Bool
 
     @Environment(\.horizontalSizeClass) private var sizeClass
+    /// Leaving the app mid-passage would add the time away to the read, so that read is dropped.
+    @Environment(\.scenePhase) private var scenePhase
 
     init(model: AppModel) {
         self.model = model
@@ -72,6 +74,9 @@ struct CalibrationView: View {
         .background(theme.bgColor.ignoresSafeArea())
         .onChange(of: run.phase) { _, _ in
             UIAccessibility.post(notification: .screenChanged, argument: nil)
+        }
+        .onChange(of: scenePhase) { _, newPhase in
+            if newPhase != .active { run.interrupt() }
         }
     }
 
@@ -195,7 +200,9 @@ struct CalibrationView: View {
     private var readyContent: some View {
         VStack(alignment: .leading, spacing: 16) {
             heading(Text("Passage \(run.trialNumber) of \(run.trialCount)"))
-            if run.lastFinishWasTooQuick {
+            if run.lastReadWasInterrupted {
+                paragraph(Text("You left the app while reading, so that read was not counted. Start again to read this passage."))
+            } else if run.lastFinishWasTooQuick {
                 paragraph(Text("That was too quick to be a real read, so it was not counted. Start again to read this passage."))
             } else {
                 paragraph(Text("Take your time. When you start, the passage appears and we start timing."))

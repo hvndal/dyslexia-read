@@ -98,6 +98,9 @@ struct SettingsTextRepresentable: UIViewRepresentable {
     let label: String
     /// Language of the text (a BCP 47 code), so VoiceOver reads it in that language.
     let language: String
+    /// The size measured by `SettingsText.layoutSize`. The text view never decides its own size, so a
+    /// non-scrolling UITextView cannot claim its one-line width and spill out of the column.
+    let size: CGSize
 
     func makeUIView(context: Context) -> UITextView {
         let view = UITextView(usingTextLayoutManager: false)
@@ -110,7 +113,13 @@ struct SettingsTextRepresentable: UIViewRepresentable {
         view.textContainer.lineFragmentPadding = 0
         view.isAccessibilityElement = true
         view.accessibilityTraits = UIAccessibilityTraits.staticText
+        view.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+        view.setContentHuggingPriority(.defaultLow, for: .horizontal)
         return view
+    }
+
+    func sizeThatFits(_ proposal: ProposedViewSize, uiView: UITextView, context: Context) -> CGSize? {
+        size
     }
 
     func updateUIView(_ view: UITextView, context: Context) {
@@ -138,7 +147,7 @@ struct SettingsSampleText: View {
         let styled = SettingsText.attributed(text, settings: settings, fontId: fontId, language: language)
         let column = SettingsText.columnInfo(settings: settings, fontId: fontId, language: language, available: availableWidth)
         let size = SettingsText.layoutSize(styled, width: column.width, maxLines: maxLines)
-        SettingsTextRepresentable(attributed: styled, maxLines: maxLines, label: label, language: language)
+        SettingsTextRepresentable(attributed: styled, maxLines: maxLines, label: label, language: language, size: size)
             .frame(width: size.width, height: size.height, alignment: .topLeading)
             .allowsHitTesting(false)
     }
