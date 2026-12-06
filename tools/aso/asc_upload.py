@@ -116,8 +116,17 @@ def make_jwt(key_id: str, issuer_id: str, pem_bytes: bytes) -> str:
 
 
 class ASCClient:
-    def __init__(self, token: str):
-        self.token = token
+    def __init__(self, token_factory):
+        self._factory = token_factory
+        self._token = ""
+        self._made = 0.0
+
+    @property
+    def token(self) -> str:
+        # Tokens last 15 minutes; a full screenshot upload takes longer.
+        if not self._token or time.time() - self._made > 10 * 60:
+            self._token, self._made = self._factory(), time.time()
+        return self._token
 
     def request(self, method: str, path_or_url: str, body: dict | None = None) -> dict:
         url = path_or_url if path_or_url.startswith("http") else f"{API_BASE}{path_or_url}"
@@ -257,7 +266,11 @@ def upload_screenshot_set(
     set_id = target_set["id"]
 
     existing = client.get_all(f"/v1/appScreenshotSets/{set_id}/appScreenshots")
-    if existing and not replace:
+    complete = len(existing) == len(files) and all(
+        (x.get("attributes", {}).get("assetDeliveryState") or {}).get("state") in ("COMPLETE", "UPLOAD_COMPLETE")
+        for x in existing
+    )
+    if complete and not replace:
         return f"kept {len(existing)} existing"
     for item in existing:
         client.request("DELETE", f"/v1/appScreenshots/{item['id']}")
@@ -334,8 +347,8 @@ def run(args: argparse.Namespace) -> int:
     issuer_id = os.environ.get("ASC_ISSUER_ID", "").strip()
     if not key_id or not issuer_id:
         raise RuntimeError("Missing ASC_KEY_ID or ASC_ISSUER_ID environment variables")
-    token = make_jwt(key_id, issuer_id, load_p8_pem())
-    client = ASCClient(token)
+    pem = load_p8_pem()
+    client = ASCClient(lambda: make_jwt(key_id, issuer_id, pem))
 
     apps = client.get_all(f"/v1/apps?filter[bundleId]={urllib.parse.quote(args.bundle_id)}")
     if not apps:
@@ -439,6 +452,12 @@ def run(args: argparse.Namespace) -> int:
                 info_status = "created"
 
             # Version Localization (description, keywords, promotionalText, supportUrl, marketingUrl)
+            # Apple creates it on its own when a new app-info localisation is added, so look again first.
+            if loc not in existing_ver_locs:
+                existing_ver_locs = {
+                    x["attributes"]["locale"]: x
+                    for x in client.get_all(f"/v1/appStoreVersions/{version_id}/appStoreVersionLocalizations")
+                }
             if loc in existing_ver_locs:
                 vloc_id = existing_ver_locs[loc]["id"]
                 client.request(
