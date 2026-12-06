@@ -141,6 +141,35 @@ def glyph(text, font_file, size, centre):
     return Image.fromarray(wobbled)
 
 
+def letters(text, font_file, size, cx, baseline):
+    """Like glyph(), but placed by baseline so separate letters line up."""
+    font = ImageFont.truetype(str(FONTS / font_file), int(size * N / 1000))
+    mask = Image.new("L", (N, N), 0)
+    d = ImageDraw.Draw(mask)
+    box = d.textbbox((0, 0), text, font=font, anchor="ls")
+    d.text((cx * N / 1000 - (box[0] + box[2]) / 2, baseline * N / 1000), text, font=font, fill=255, anchor="ls")
+    rng = np.random.default_rng(99)
+    yy, xx = np.mgrid[0:N, 0:N]
+    dx = ((noise(70, rng) - 0.5) * 12).astype(np.int32)
+    dy = ((noise(70, rng) - 0.5) * 12).astype(np.int32)
+    return Image.fromarray(np.asarray(mask)[np.clip(yy + dy, 0, N - 1), np.clip(xx + dx, 0, N - 1)])
+
+
+def ink(p: "Pencil", mask: Image.Image, width=13):
+    p.hatch(mask, gap=11, strength=0.85, body=0.55)
+    outline(p, mask, width=width)
+
+
+def open_book(p: "Pencil", left=86, right=914, top=262, bottom=778, mid=500, width=34, spine=True):
+    sag = 66
+    for edge, other in ((left, 1), (right, -1)):
+        p.stroke(path([(mid, top + 40), (mid - other * 90, top - 30), (edge + other * 190, top - 34), (edge, top + 6)]), width, strength=0.6)
+        p.stroke(path([(edge, bottom - 34), (edge + other * 190, bottom - sag - 14), (mid - other * 90, bottom - 52), (mid, bottom + 14)]), width, strength=0.6)
+        p.stroke(path([(edge, top + 6), (edge, bottom - 34)]), width, strength=0.6)
+    if spine:
+        p.stroke(path([(mid, top + 40), (mid, bottom + 14)]), width * 0.75, passes=8, strength=0.55)
+
+
 def outline(p: "Pencil", mask: Image.Image, width=9):
     """Two loose passes round the edge of a shape."""
     edge = np.asarray(mask.filter(ImageFilter.MaxFilter(width)), np.int16) - np.asarray(
@@ -231,6 +260,46 @@ CONCEPTS = [("A", "letter", concept_letter), ("B", "book", concept_book), ("C", 
             ("D", "la", concept_la)]
 
 
+def combo_spread():
+    """One letter on each page of the open book, with the reading bar across both."""
+    rng = np.random.default_rng(41)
+    img = marker(paper(rng), 140, 556, 862, 668, 43)
+    p = Pencil(42)
+    open_book(p)
+    ink(p, letters("l", "Literata-Bold.ttf", 430, 298, 652))
+    ink(p, letters("a", "Literata-Bold.ttf", 430, 704, 652))
+    return p.composite(img)
+
+
+def combo_rise():
+    """"la" rising out of an open book."""
+    rng = np.random.default_rng(51)
+    img = marker(paper(rng), 150, 486, 856, 612, 53)
+    p = Pencil(52)
+    ink(p, letters("la", "Literata-Bold.ttf", 540, 504, 626), width=13)
+    for edge, other in ((96, 1), (904, -1)):
+        p.stroke(path([(500, 760), (500 - other * 80, 690), (edge + other * 180, 668), (edge, 700)]), 42, strength=0.62)
+        p.stroke(path([(500, 852), (500 - other * 80, 788), (edge + other * 180, 766), (edge, 800)]), 42, strength=0.62)
+        p.stroke(path([(edge, 700), (edge, 800)]), 36, strength=0.6)
+    p.stroke(path([(500, 760), (500, 852)]), 30, passes=8, strength=0.55)
+    return p.composite(img)
+
+
+def combo_page():
+    """The name on the left page, two quiet lines on the right."""
+    rng = np.random.default_rng(61)
+    img = marker(paper(rng), 140, 520, 862, 640, 63)
+    p = Pencil(62)
+    open_book(p)
+    ink(p, letters("la", "Literata-Bold.ttf", 300, 293, 622), width=11)
+    p.stroke(path([(584, 440), (790, 438)]), 38, strength=0.6)
+    p.stroke(path([(584, 582), (812, 580)]), 38, strength=0.6)
+    return p.composite(img)
+
+
+COMBOS = [("E", "spread", combo_spread), ("F", "rising", combo_rise), ("G", "page", combo_page)]
+
+
 def lockup(mark: Image.Image, out: Path):
     """The mark beside the word, for the website and store art."""
     global N
@@ -286,6 +355,14 @@ def main():
         print("drew", letter, name)
     sheet(icons, out / "sheet.png")
     lockup(icons[0][2], out / "wordmark.png")
+    combos = []
+    for letter, name, make in COMBOS:
+        icon = Image.fromarray(np.clip(make(), 0, 255).astype(np.uint8), "RGB").resize((1024, 1024), Image.LANCZOS)
+        icon.save(out / f"{letter}-{name}.png")
+        combos.append((letter, name, icon))
+        print("drew", letter, name)
+    combos.append(("D", "la (before)", icons[3][2]))
+    sheet(combos, out / "combo-sheet.png")
 
 
 if __name__ == "__main__":
