@@ -20,9 +20,8 @@ enum WordSyllables {
     static func breaks(in word: String, language: String?) -> [Int] {
         let length = word.utf16.count
         guard length >= minimumLength else { return [] }
-        let identifier = NSString(string: localeIdentifier(for: language)) as CFString
-        guard let locale = CFLocaleCreate(kCFAllocatorDefault, identifier),
-              CFStringIsHyphenationAvailableForLocale(locale) else { return [] }
+        let locale = Locale(identifier: localeIdentifier(for: language)) as CFLocale
+        guard CFStringIsHyphenationAvailableForLocale(locale) else { return [] }
 
         // The patterns are written for lower case. Only use the lower-cased copy when it has the same length,
         // so the offsets still fit the original word.
