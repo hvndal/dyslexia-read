@@ -98,7 +98,7 @@ Apple requires screenshots that show the app in use (App Review guideline 2.3.3)
 ## 4. Version, build and review
 | Item | Value |
 |---|---|
-| Version | 1.0 (MARKETING_VERSION in project.yml is 0.1.0 now) |
+| Version | 1.0 (`MARKETING_VERSION` in `project.yml` is `1.0`) |
 | Build | the uploaded build number |
 | Version release | manual release after approval |
 | App Review: sign-in required | No |

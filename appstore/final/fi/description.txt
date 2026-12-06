@@ -28,4 +28,9 @@ Yksityinen
 • Ei tilejä, ei mainoksia, ei seurantaa. Kirjastosi pysyy laitteellasi ja toimii ilman verkkoyhteyttä.
 • Käyttöliittymä 27 kielellä.
 
+Lagom Plus
+• Yksi maksu, ja se on sinun pysyvästi. Ei tilausta. Lukeminen pysyy ilmaisena.
+• Plus-versiolla: Tuo EPUB- ja PDF-kirjoja, Tallenna Jaa-valikosta niin usein kuin haluat, Hae teksti verkkolinkistä, Kuuntele lukitusnäytöltä, uniajastimen kanssa, Ääneen lukeminen nopeammin kuin 1,25x, Mukavuussuodatin, Oma äänesi (Henkilökohtainen ääni), Etsi nopein fonttini, Labs-kokeilut ja taukomuistutus.
+• Perhejako sisältyy. Perhejakoryhmäsi jäsenet saavat myös Plus-version ilman lisämaksua.
+
 Lukemisen mukavuussovellus. Ei lääkinnällinen laite.

@@ -1,0 +1,81 @@
+name: appstore-upload
+# One-shot upload of all 25 App Store Connect localisations (names, subtitles, keywords, descriptions,
+# URLs, categories, and composed screenshots) via the App Store Connect API.
+# Requires the same 4 repository secrets as TestFlight (ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8_BASE64).
+# Never clicks Submit for Review. Start with dry_run=true to preview.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "App Store version string"
+        default: "1.0"
+        required: true
+      privacy_url:
+        description: "Public Privacy Policy URL (required on first setup)"
+        default: ""
+      support_url:
+        description: "Public Support URL (required on first setup)"
+        default: ""
+      marketing_url:
+        description: "Optional Marketing URL"
+        default: ""
+      copyright:
+        description: "Copyright line (e.g. © 2026 Your Name)"
+        default: ""
+      set_categories:
+        description: "Set Primary=Books, Secondary=Productivity"
+        type: boolean
+        default: true
+      upload_screenshots:
+        description: "Upload iPhone 6.9\" and iPad 13\" screenshots per locale"
+        type: boolean
+        default: true
+      replace_screenshots:
+        description: "Replace existing screenshot sets if present"
+        type: boolean
+        default: false
+      dry_run:
+        description: "Dry run only (prints what would be uploaded)"
+        type: boolean
+        default: true
+
+jobs:
+  upload_metadata:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install JWT dependencies
+        if: ${{ !inputs.dry_run }}
+        run: python3 -m pip install --quiet PyJWT cryptography
+      - name: Write API key
+        if: ${{ !inputs.dry_run }}
+        env:
+          KEY: ${{ secrets.ASC_KEY_P8_BASE64 }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/asc"
+          printf '%s' "$KEY" | base64 --decode > "$RUNNER_TEMP/asc/key.p8"
+      - name: Upload all localisations and screenshots
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8_PATH: ${{ runner.temp }}/asc/key.p8
+        run: |
+          args=(
+            --version "${{ inputs.version }}"
+            --privacy-url "${{ inputs.privacy_url }}"
+            --support-url "${{ inputs.support_url }}"
+            --marketing-url "${{ inputs.marketing_url }}"
+            --copyright "${{ inputs.copyright }}"
+          )
+          if [ "${{ inputs.set_categories }}" = "true" ]; then args+=(--set-categories); fi
+          if [ "${{ inputs.upload_screenshots }}" = "true" ]; then args+=(--upload-screenshots); fi
+          if [ "${{ inputs.replace_screenshots }}" = "true" ]; then args+=(--replace-screenshots); fi
+          if [ "${{ inputs.dry_run }}" = "true" ]; then args+=(--dry-run); fi
+          python3 tools/aso/asc_upload.py "${args[@]}"
+      - name: Clean API key
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/asc"

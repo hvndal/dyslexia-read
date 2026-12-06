@@ -9,11 +9,14 @@
 | Specs | `docs/CONTRACT*.md` (R4 is newest), research `docs/RESEARCH.md`, `docs/COMFORT.md` |
 | Store texts, 27 languages | `appstore/metadata` (templates), `appstore/final` (rendered), `appstore/listing.csv`, `appstore/fastlane` |
 | Render store texts | `python3 tools/aso/render.py --brand Lagom --pattern B` |
+| One-shot store upload | `.github/workflows/appstore-upload.yml`, `tools/aso/asc_upload.py`, `tools/aso/set_urls.py` |
+| Privacy & support pages | `site/` (`index.html`, `privacy.html`, `support.html`), `tools/publish_pages.sh` |
 | UI strings | `DyslexiaRead/Resources/Localizable.xcstrings`, pipeline `tools/l10n` |
 | Figma designs | file key `be00zdrpIVzzQCDzI8Ebr0`, exports in `assets/figma`, design store shots in `assets/store` |
 | Native screenshots | GitHub Actions > screenshots > artifact `screenshots` (27 languages x 6 scenes, iPhone 1320x2868 and iPad 2064x2752). Copy of the first run: `/mnt/storage/Downloads/lagom-shots/shots` |
 | Build check | `.github/workflows/ios.yml` (every push) |
 | Screenshots job | `.github/workflows/screenshots.yml`, script `tools/screenshots/shoot.sh`, Debug-only `DyslexiaRead/App/ShotMode.swift` |
+| Store screenshot composer | `tools/screenshots/compose.py` (composes real shots into `assets/store/<locale>/`) |
 | TestFlight upload | `.github/workflows/testflight.yml` (manual, needs the secrets below) |
 
 ## Owner tasks (an LLM cannot do these)

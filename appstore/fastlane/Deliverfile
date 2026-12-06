@@ -1,0 +1,8 @@
+metadata_path("./metadata")
+skip_binary_upload(true)
+skip_app_version_update(true)
+precheck_include_in_app_purchases(false)
+submit_for_review(false)
+force(true)
+primary_category("BOOKS")
+secondary_category("PRODUCTIVITY")
