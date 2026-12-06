@@ -22,6 +22,7 @@
 //   VoiceCatalog.voices(for:)                             voices for a language, own voices first, then best first
 //   VoiceCatalog.personalVoices()                         the person's own voices (empty until authorised)
 //   VoiceCatalog.isPersonal(_:)                           true for one of the person's own voices
+//   VoiceCatalog.isPersonalVoice(id:)                     the same, by identifier
 //   VoiceCatalog.voice(languageCode:preferredId:)         the voice the reader speaks with
 //
 // App-target code (AVFoundation): written for the iOS 17 SDK, unverified until macOS CI.
@@ -51,6 +52,13 @@ enum VoiceCatalog {
     /// True when `voice` is one of the person's own recorded voices.
     static func isPersonal(_ voice: AVSpeechSynthesisVoice) -> Bool {
         voice.voiceTraits.contains(.isPersonalVoice)
+    }
+
+    /// True when the voice with this identifier is installed and is one of the person's own recorded voices. The reader
+    /// uses it to leave a Personal Voice chosen earlier unused while Lagom Plus is not unlocked (CONTRACT-R4 section 6).
+    static func isPersonalVoice(id: String?) -> Bool {
+        guard let id, !id.isEmpty, let voice = AVSpeechSynthesisVoice(identifier: id) else { return false }
+        return isPersonal(voice)
     }
 
     /// True for the joke voices (Bubbles, Zarvox ...).

@@ -87,15 +87,16 @@ enum SettingsRanges {
     /// Text size moves one point at a time.
     static let sizePt = Typo.sizePt
 
-    /// Letter spacing moves two hundredths of an em at a time (0.02, 0.04 ... 0.20): ten stops cover the range.
+    /// Letter spacing moves two hundredths of an em at a time (0.02, 0.04 ... 0.18): nine stops cover the range.
     static let letterPerUnit = 50.0
     /// Line height moves five hundredths at a time (1.50, 1.55 ... 1.80).
     static let lineHeightPerUnit = 20.0
     /// Focus dim moves five hundredths at a time; grain strength one hundredth.
     static let dimPerUnit = 20.0
     static let grainPerUnit = 100.0
-    /// Speech speed moves one tenth at a time.
-    static let ratePerUnit = 10.0
+    /// Speech speed moves five hundredths at a time (Round 4). The step and the Plus threshold live in `SettingsSpeed`
+    /// (SettingsR4Logic.swift); this alias keeps one source.
+    static var ratePerUnit: Double { SettingsSpeed.perUnit }
 
     /// The strongest focus dim allowed on `theme`, and the weakest we offer.
     static func dimRange(for theme: Theme) -> ClosedRange<Double> {

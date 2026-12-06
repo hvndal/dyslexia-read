@@ -16,7 +16,7 @@ final class ThemeTests: XCTestCase {
     }
 
     func testListAndLookup() {
-        XCTAssertEqual(Theme.all.map(\.id), ["creamWhite", "cream", "oat", "softDark", "warmDark"])
+        XCTAssertEqual(Theme.all.map(\.id), ["creamWhite", "cream", "oat", "peach", "softDark", "warmDark"])
         XCTAssertEqual(Set(Theme.all.map(\.id)).count, Theme.all.count)
         XCTAssertEqual(Theme.byId("oat"), Theme.oat)
         XCTAssertEqual(Theme.byId("softDark"), Theme.softDark)
@@ -25,7 +25,8 @@ final class ThemeTests: XCTestCase {
         XCTAssertEqual(Theme.byId("cream"), Theme.cream)
         XCTAssertEqual(Theme.byId("nope"), Theme.creamWhite)
         XCTAssertEqual(Theme.byId(""), Theme.creamWhite)
-        XCTAssertEqual(Theme.all.map(\.dark), [false, false, false, true, true])
+        XCTAssertEqual(Theme.all.map(\.dark), [false, false, false, false, true, true])
+        XCTAssertEqual(Theme.byId("peach"), Theme.peach)
     }
 
     func testEveryNameAndBlurbIsPlainText() {
@@ -64,7 +65,7 @@ final class ThemeTests: XCTestCase {
 
     func testLightThemesAreHighContrast() {
         let light = Theme.all.filter { !$0.dark }
-        XCTAssertEqual(light.map(\.id), ["creamWhite", "cream", "oat"])
+        XCTAssertEqual(light.map(\.id), ["creamWhite", "cream", "oat", "peach"])
         for t in light {
             XCTAssertGreaterThanOrEqual(Contrast.ratio(t.text, t.bg), 7, "\(t.id) text/bg")
             // Secondary text and the accent stay well above the 4.5:1 floor on every light surface they sit on.

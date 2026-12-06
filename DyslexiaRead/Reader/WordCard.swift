@@ -1,8 +1,9 @@
 // WordCard.swift
 // The Word card (CONTRACT-R3 section 4): what the reader sees after pressing and holding a word. The word large,
 // in the reader's own font at twice the reader's size, cut into syllable-style pieces with a still middle dot, and
-// two labelled buttons: "Say it again" and "Close". The word has already been said once by the time the card is
-// drawn. No dictionary, no network.
+// labelled buttons: "Say it again", "Look up" (CONTRACT-R4 section 4: the iPhone's own offline dictionary, shown only
+// when it knows the word; DictionaryLookup.swift) and "Close". The word has already been said once by the time the card
+// is drawn. No network.
 //
 // The card lives in the strip above the bottom bar (ListenStripView), opens and closes instantly, and sits on an
 // opaque theme surface. It is an overlay: it never changes the page, the ruler or any layout. Colours come from the
@@ -18,6 +19,8 @@ import DRCore
 struct WordCardState: Equatable {
     var word: Int
     var content: WordCardContent
+    /// An installed dictionary has an entry for the word, so "Look up" is offered. Checked once, when the card opens.
+    var canLookUp: Bool = false
 }
 
 /// How the card draws the word: the reader's font and letter spacing, at twice the reader's size.
@@ -26,8 +29,8 @@ struct WordCardLook: Equatable {
     var sizePt: Int
     var letterEm: Double
 
-    /// Twice the reader's text size.
-    var wordSize: CGFloat { CGFloat(sizePt) * 2 }
+    /// Twice the reader's text size, with the font's letter height matched like the page's (CONTRACT-R4 section 1).
+    var wordSize: CGFloat { ReaderTypesetter.matchedSize(fontId: fontId, sizePt: sizePt) * 2 }
 }
 
 struct WordCardView: View {
@@ -35,6 +38,7 @@ struct WordCardView: View {
     let state: WordCardState
     let look: WordCardLook
     let onSayAgain: () -> Void
+    var onLookUp: () -> Void = {}
     let onClose: () -> Void
 
     private let target: CGFloat = 44
@@ -99,6 +103,18 @@ struct WordCardView: View {
         }
         .buttonStyle(ReaderControlStyle(theme: theme, tint: theme.accentTextColor))
         .accessibilityLabel("Say the word again")
+
+        if state.canLookUp {
+            Button(action: onLookUp) {
+                Text("Look up")
+                    .font(ChromeFont.label(.footnote, bold: true))
+                    .padding(.horizontal, 12)
+                    .frame(minHeight: target)
+                    .overlay(Capsule().strokeBorder(theme.borderColor, lineWidth: 1))
+            }
+            .buttonStyle(ReaderControlStyle(theme: theme))
+            .accessibilityLabel("Look up the word in the dictionary")
+        }
 
         Button(action: onClose) {
             Text("Close")

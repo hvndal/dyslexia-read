@@ -1,0 +1,39 @@
+{
+  "identifier" : "6C1E2A47-3B7D-4E59-9A0C-5F2D8B1E7A31",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "7.99",
+      "familyShareable" : true,
+      "internalID" : "6743210987",
+      "localizations" : [
+        {
+          "description" : "Books, links and more. One payment.",
+          "displayName" : "Lagom Plus",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.lagomreader.app.plus",
+      "referenceName" : "Lagom Plus",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_askToBuyEnabled" : false,
+    "_failTransactionsEnabled" : false,
+    "_locale" : "en_US",
+    "_storefront" : "USA",
+    "_storeKitErrors" : [
+
+    ]
+  },
+  "subscriptionGroups" : [
+
+  ],
+  "version" : {
+    "major" : 4,
+    "minor" : 0
+  }
+}

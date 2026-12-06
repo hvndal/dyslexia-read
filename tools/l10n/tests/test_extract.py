@@ -35,6 +35,11 @@ struct Row: View {
     func go() { note("Positional", label: "Labelled") }
     let id = "system"
     func f() -> LocalizedStringKey { id == "system" ? LocalizedStringKey("Device default") : LocalizedStringKey(name) }
+    private static let features: [LocalizedStringKey] = [
+        "Array item one",
+        "Array item two",
+    ]
+    let plainList: [String] = ["Not a key in a String array"]
 }
 '''
 
@@ -51,12 +56,13 @@ class ExtractTests(unittest.TestCase):
         for k in ["Plain", "%lld words", "%lld%% read", "Open %@", "About %lf of it", "Save", "Selected",
                   "Show a guide", "Spacing", "Title", "Title (optional)", "Back to library", "Goes back", "On",
                   "Yes", "No", "Could not save.", "None here", "%lld here", "Positional", "Labelled",
-                  "Device default", "One"]:
+                  "Device default", "One", "Array item one", "Array item two"]:
             self.assertIn(k, src, k)
         self.assertNotIn("Two", src)  # second operand of a concatenation is not a key (reported as a violation)
         self.assertNotIn("Skipped verbatim", src)
         self.assertNotIn("checkmark", src)
         self.assertNotIn("system", src)
+        self.assertNotIn("Not a key in a String array", src)
 
     def test_plural_marking(self):
         _, _, _, src, _ = self.build()
@@ -73,6 +79,13 @@ class ExtractTests(unittest.TestCase):
         _, _, _, src, problems = self.build(files, {"interpolations": {"mystery": "%lld"}})
         self.assertEqual(problems, [])
         self.assertIn("%lld things", src)
+
+    def test_format_style_interpolation_is_string(self):
+        files = {"A.swift": 'struct A { func f() -> some View { '
+                            'Text("Pace \\(mystery, format: .number.precision(.fractionLength(1...2))) now") } }'}
+        _, _, _, src, problems = self.build(files)
+        self.assertEqual(problems, [])
+        self.assertIn("Pace %@ now", src)
 
     def test_qualified_member_type(self):
         files = {"A.swift": 'enum Step { static let narrow = 30 }\nenum Other { static let narrow = Preset() }\n'

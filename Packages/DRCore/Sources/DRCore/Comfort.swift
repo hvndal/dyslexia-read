@@ -150,6 +150,7 @@ extension ReaderSettings {
     /// With the filter on:
     /// - `ruler` becomes `.lightbox` when `comfort.gentleFocus` is set;
     /// - `grain` and `grainOpacity` come from the filter;
+    /// - the Labs switches (`labOneWord`, `labBoldStarts`) are off;
     /// - `lineHeight` becomes `min(Typo.lineHeight.upperBound, lineHeight + comfort.extraLineHeight)`;
     /// - `lightboxDim` is capped again against the tinted page (`effectiveTheme.maxDimAlpha`), so dimmed text stays
     ///   at 4.5:1 or better on the page actually drawn.
@@ -162,6 +163,9 @@ extension ReaderSettings {
         f.sanitize(for: theme)
         let drawn = theme.applying(f)
         if f.gentleFocus { r.ruler = .lightbox }
+        // Labs experiments are disabled while the comfort filter is on (CONTRACT-R4 section 5).
+        r.labOneWord = false
+        r.labBoldStarts = false
         r.grain = f.grain
         r.grainOpacity = f.grainOpacity
         r.lineHeight = min(Typo.lineHeight.upperBound, lineHeight + f.extraLineHeight)

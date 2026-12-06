@@ -23,6 +23,8 @@ enum ImportFailure: Error, Sendable, Equatable {
     case unreadablePDF
     /// A problem with an EPUB, already localised (see `ZipReadError.message`).
     case book(String)
+    /// An EPUB or PDF while Lagom Plus is not unlocked. Callers show the Plus screen rather than this message.
+    case needsPlus
 
     var message: String {
         switch self {
@@ -46,6 +48,8 @@ enum ImportFailure: Error, Sendable, Equatable {
             return String(localized: "Could not open that PDF.")
         case .book(let text):
             return text
+        case .needsPlus:
+            return String(localized: "Importing EPUB and PDF books is part of Lagom Plus.")
         }
     }
 }

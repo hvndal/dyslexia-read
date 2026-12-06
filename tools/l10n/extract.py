@@ -219,6 +219,9 @@ class TypeIndex:
             m = re.search(r",\s*specifier:\s*\"([^\"]+)\"", e)
             if m:
                 return m.group(1)
+            if re.search(r",\s*format:", e):
+                # SwiftUI appendInterpolation(_:format:) formats to a String: the catalog key gets %@
+                return "%@"
             e = e.split(",")[0].strip()
             if overrides and e in overrides:
                 return overrides[e]
@@ -314,6 +317,8 @@ def classify(toks, i, ctx, idx):
         return "LocalizedStringKey", {}
     if callee and ctx["arg_index"] in idx.loc_positional.get(callee, ()) and first and label is None:
         return "LocalizedStringKey", {}
+    if _in_localized_array_literal(toks, ctx) and (first or ternary) and label is None:
+        return "LocalizedStringKey", {"ternary": ternary}
     if ctx["call_open"] is None or ctx["brace_open"] is not None:
         if _is_comparison_operand(toks, i):
             return None
@@ -323,6 +328,22 @@ def classify(toks, i, ctx, idx):
         if ctx["brace_open"] is not None and "LocalizedStringKey" in ss.decl_header(toks, ctx["brace_open"]):
             return "LocalizedStringKey", {"ternary": ternary}
     return None
+
+
+def _in_localized_array_literal(toks, ctx):
+    """True when the literal is a top-level element of `let x: [LocalizedStringKey] = [ ... ]`.
+
+    Xcode extracts these (the element type makes each literal a LocalizedStringKey); without this rule
+    a list such as PlusView's feature lists would stay English in every locale.
+    """
+    open_idx = ctx["call_open"]
+    if open_idx is None or toks[open_idx].val != "[" or open_idx == 0 or toks[open_idx - 1].val != "=":
+        return False
+    vals = ss.decl_header(toks, open_idx - 1, span=12)
+    for a in range(len(vals) - 2):
+        if vals[a] == "[" and vals[a + 1] == "LocalizedStringKey" and vals[a + 2] == "]":
+            return True
+    return False
 
 
 def _is_comparison_operand(toks, i):

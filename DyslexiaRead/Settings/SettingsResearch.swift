@@ -48,6 +48,11 @@ struct SettingsResearchList: View {
             why: Text("Studies suggest extra space between letters helped children who find reading hard, and helps adults a little. Too much slows skilled readers, so the gaps between words always grow even more than the gaps between letters."),
             level: .moderate),
         SettingsBuiltItem(
+            key: "relaxed",
+            title: Text("Relaxed spacing to start"),
+            why: Text("A 2024 study (Cai and colleagues) found that the spacing people read best with differs from person to person, so Lagom offers three clear steps instead of one right answer. It starts on Relaxed, the roomiest; Compact and Open are one tap away."),
+            level: .moderate),
+        SettingsBuiltItem(
             key: "bar",
             title: Text("Gray bar"),
             why: Text("A soft bar behind one line. It added about 19 words a minute in one study."),
@@ -61,6 +66,11 @@ struct SettingsResearchList: View {
             key: "paper",
             title: Text("Soft cream pages"),
             why: Text("Studies suggest dark text on a light page reads better than light text on dark. We use a soft cream and never pure white."),
+            level: .moderate),
+        SettingsBuiltItem(
+            key: "peach",
+            title: Text("Peach page"),
+            why: Text("A 2017 study (Rello and Bigham) found that warm page colors such as peach helped people read, and the effect was not limited to one group of readers. Peach is one of the page colors you can choose."),
             level: .moderate),
         SettingsBuiltItem(
             key: "font",
@@ -98,6 +108,21 @@ struct SettingsResearchList: View {
             why: Text("Pages change instantly. Nothing slides, fades or scrolls, which is easier on tired or sensitive eyes. This follows how motion affects vision more than any reading trial."),
             level: .experimental),
         SettingsBuiltItem(
+            key: "dimmer",
+            title: Text("Screen dimmer"),
+            why: Text("A still shade over the whole app, for dim rooms and tired eyes. It is offered for comfort. No reading study has tested it."),
+            level: .experimental),
+        SettingsBuiltItem(
+            key: "oneword",
+            title: Text("One word at a time (Labs)"),
+            why: Text("One small 2025 study (Moussaoui) tried a single-word view as a focus aid. Other studies found that seeing one word at a time can lower understanding, so it stays in Labs, off unless you turn it on, with no flashing beyond the change of word."),
+            level: .experimental),
+        SettingsBuiltItem(
+            key: "boldstarts",
+            title: Text("Bold word starts (Labs)"),
+            why: Text("No study shows that bolding the start of each word helps reading. It is in Labs only because some people like the look."),
+            level: .experimental),
+        SettingsBuiltItem(
             key: "margin",
             title: Text("Margin guide"),
             why: Text("Studies suggest it helps your eye land nearer the start of the next line, but it did not make reading faster."),
@@ -109,16 +134,16 @@ struct SettingsResearchList: View {
             level: .experimental),
         SettingsBuiltItem(
             key: "tired",
-            title: Text("Tired-eyes reminder"),
-            why: Text("A calm suggestion to listen for a while. Short breaks are widely recommended, but the research on them is mostly observational."),
+            title: Text("Tired-eyes and rest reminders"),
+            why: Text("A calm suggestion to listen for a while, or to look up and away for 20 seconds. Short breaks are widely recommended, but the research on them is mostly observational."),
             level: .experimental),
     ]
 
     private static let avoided: [SettingsAvoidedItem] = [
         SettingsAvoidedItem(
             key: "flash",
-            title: Text("Flashing single words"),
-            why: Text("Studies suggest it lowers understanding, and a flicker in one spot can bother sensitive eyes.")),
+            title: Text("Flashing single words as the default"),
+            why: Text("Studies suggest it lowers understanding, and a flicker in one spot can bother sensitive eyes. The one-word view in Labs is opt-in and changes words without any flash.")),
         SettingsAvoidedItem(
             key: "zebra",
             title: Text("Zebra stripes"),

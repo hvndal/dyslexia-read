@@ -13,6 +13,12 @@
 // Press and hold on a word opens the Word card (`openWordCard`), which pauses listening first and never changes the
 // page or the ruler.
 //
+// Round 4 (CONTRACT-R4): what the settings and Lagom Plus allow arrives as one `ReaderFeatures` value
+// (ReaderFeatures.swift). Added here: the sentence band under the sentence being read (`HighlightMode`), double-tap to
+// listen from the start of a sentence, Back 5 s, "Where was I?" (`ResumeRecap`), the rest reminder (`RestReminder`) and
+// One word at a time (OneWordView.swift). The page is typeset with the paragraph spacing, matched letter heights and,
+// in Labs, bold word starts (ReaderTypesetter.swift).
+//
 // App-target code: written for the iOS 17 SDK, unverified until macOS CI.
 
 import Foundation
@@ -68,11 +74,20 @@ final class ReaderViewModel {
     private(set) var wordCard: WordCardState?
     /// The one-time "Press and hold a word to hear it" hint is on show.
     private(set) var showWordHint = false
+    /// Boxes behind the sentence being spoken (the sentence band), in page coordinates. Empty when none is drawn.
+    private(set) var bandRects: [CGRect] = []
+    /// "Where was I?": the last sentences read before the stop point, while the card is on show.
+    private(set) var recapText: String?
+    /// The rest reminder on show, nil when none.
+    private(set) var restPrompt: RestReminder.Prompt?
+    /// One word at a time is on show (Labs). The page is hidden meanwhile.
+    private(set) var oneWord: OneWordPlayer?
 
     /// What the strip above the bottom bar shows.
     var stripContent: ListenStrip.Content {
         ListenStrip.content(listening: isListening, sleepEnded: sleepEnded, tiredNudge: showTiredNudge,
-                            wordCard: wordCard != nil, wordHint: showWordHint)
+                            wordCard: wordCard != nil, wordHint: showWordHint,
+                            recap: recapText != nil, rest: restPrompt != nil)
     }
 
     /// The ruler line on show, always inside the page.
@@ -108,6 +123,17 @@ final class ReaderViewModel {
     @ObservationIgnored private var wordHintOffered = false
     /// Pages turned since the hint appeared. After a few the person has seen the strip, and it goes quiet.
     @ObservationIgnored private var pageTurnsSinceHint = 0
+
+    // Round 4
+    /// What the settings and Lagom Plus allow (speed, voice, highlight, timers, labs).
+    @ObservationIgnored private(set) var features = ReaderFeatures.initial
+    /// Sentences of the typeset window (global word ranges), for the band, double-tap and the rest reminder.
+    @ObservationIgnored private var sentences: [Range<Int>] = []
+    /// The sentence the band is drawn for, so the band is only measured again when the sentence changes.
+    @ObservationIgnored private var bandSentence: Range<Int>?
+    @ObservationIgnored private var restClock = RestReminder()
+    /// When the app last went to the background with this document open (for "Where was I?" on return).
+    @ObservationIgnored private var backgroundedAt: Date?
 
     // Listening extras: timers, lock screen, interruptions.
     @ObservationIgnored private var timers = ListeningTimers(tiredNudgeMinutes: 0, sleepTimerMinutes: 0)
@@ -160,6 +186,7 @@ final class ReaderViewModel {
         startPosition = totalWords > 0 ? min(max(0, doc.position), totalWords - 1) : 0
         documentLanguage = DocumentLanguage.detect(in: doc.text)
         isLoaded = true
+        offerRecap(lastLeft: ReaderLastLeft.date(documentID, defaults: defaults), stop: startPosition)
     }
 
     /// Lays the text out for these settings and this much room (the size left after the side margins and the
@@ -168,11 +195,12 @@ final class ReaderViewModel {
     /// switching the Comfort filter only re-typesets when it changes the line height. Otherwise the window is
     /// typeset again, starting with the first word of the page on show, and listening carries on from the word that
     /// was being spoken.
-    func configure(settings: ReaderSettings, textColor: UInt32, available: CGSize) {
+    func configure(settings: ReaderSettings, textColor: UInt32, available: CGSize, boldStarts: Bool) {
         load()
         guard isLoaded, !isMissing else { return }
         guard available.width > 8, available.height > 8 else { return }
-        let next = LayoutInputs(style: drawnStyle(settings), textColor: textColor, cpl: settings.cpl, available: available)
+        let next = LayoutInputs(style: drawnStyle(settings, boldStarts: boldStarts), textColor: textColor,
+                                cpl: settings.cpl, available: available)
         if next == layout, window != nil { return }
 
         // A new layout while listening (a rotation, or the app going to the background) must not end the
@@ -190,7 +218,7 @@ final class ReaderViewModel {
             // Cleared during the load so showPage draws no marker (paused = no marker); restored below.
             spokenWord = nil
             currentRun = nil
-            markerRects = []
+            clearMarks()
         } else {
             stopListening(clearHighlight: true)
         }
@@ -207,11 +235,13 @@ final class ReaderViewModel {
         }
     }
 
-    /// The style the page is typeset in: the settings' font, size and letter spacing, and the line height raised to
-    /// the floor this document's language needs for its accents (`ReaderLineHeight.drawn`).
-    private func drawnStyle(_ settings: ReaderSettings) -> ReaderStyle {
+    /// The style the page is typeset in: the settings' font, size (letter heights matched across fonts by the
+    /// typesetter), letter and paragraph spacing, the line height raised to the floor this document's language needs
+    /// for its accents (`ReaderLineHeight.drawn`), and Labs' bold word starts when they are allowed.
+    private func drawnStyle(_ settings: ReaderSettings, boldStarts: Bool) -> ReaderStyle {
         ReaderStyle(fontId: settings.fontId, sizePt: settings.sizePt, letterEm: settings.letterEm,
-                    lineHeight: ReaderLineHeight.drawn(settings.lineHeight, language: documentLanguage))
+                    lineHeight: ReaderLineHeight.drawn(settings.lineHeight, language: documentLanguage),
+                    paragraphSpacing: settings.paragraphSpacing, boldStarts: boldStarts)
     }
 
     /// First word of the page on show (what is saved as the reading position).
@@ -230,7 +260,7 @@ final class ReaderViewModel {
     }
 
     private func typeset(_ range: Range<Int>, exactEnd: Bool) -> TypesetWindow {
-        let style = layout?.style ?? ReaderStyle(fontId: "atkinson", sizePt: 20, letterEm: 0.05, lineHeight: 1.6)
+        let style = layout?.style ?? ReaderStyle(ReaderSettings())
         let ink = UIColor(hex: layout?.textColor ?? Theme.creamWhite.text)
         return ReaderTypesetter.typeset(blocks: blocks, words: range, total: totalWords, exactEnd: exactEnd,
                                         style: style, textColor: ink,
@@ -239,6 +269,8 @@ final class ReaderViewModel {
 
     private func install(_ new: TypesetWindow, landing: Landing) {
         window = new
+        sentences = TextModel.sentenceRanges(new.rendered)
+        bandSentence = nil
         isEmpty = new.pages.isEmpty
         guard !new.pages.isEmpty else {
             display = nil
@@ -289,6 +321,7 @@ final class ReaderViewModel {
                               accessibilityText: window.plainText(page: cursor.pageIndex))
         lines = page.lines
         percent = PageMath.percent(endWord: page.words.upperBound, total: totalWords)
+        bandSentence = nil
         refreshHighlight()
         persist()
         publishNowPlaying()
@@ -313,6 +346,7 @@ final class ReaderViewModel {
     /// One ruler step: +1 down, -1 up. Past the last line the page turns forward, before the first it turns back.
     func stepLine(_ delta: Int) {
         guard display != nil else { return }
+        restClock.noteActivity(now: Date())
         var moved = cursor
         let outcome = moved.stepLine(delta)
         apply(outcome, to: moved)
@@ -343,8 +377,9 @@ final class ReaderViewModel {
     /// After any page change: a reader who is listening hears the new page from its first word, otherwise the
     /// old spoken word is forgotten.
     private func pageDidChange() {
-        // The Word card belongs to the page it was opened on.
+        // The Word card belongs to the page it was opened on, and so does the recap.
         closeWordCard()
+        recapText = nil
         if showWordHint {
             pageTurnsSinceHint += 1
             if pageTurnsSinceHint >= Self.hintPageTurns { showWordHint = false }
@@ -355,8 +390,9 @@ final class ReaderViewModel {
         } else {
             spokenWord = nil
             currentRun = nil
-            markerRects = []
+            clearMarks()
         }
+        noteRestAtPageTurn()
         if UIAccessibility.isVoiceOverRunning {
             UIAccessibility.post(notification: .pageScrolled, argument: String(localized: "\(percent) percent read"))
         }
@@ -385,11 +421,9 @@ final class ReaderViewModel {
     }
 
     /// Listen from the same spot: the word last spoken, else the first word of the ruler line (when the ruler
-    /// is on), else the top of the page.
+    /// is on), else the top of the page. The speed and voice are the ones `apply(_:)` was given (Plus allowing).
     func startListening(settings: ReaderSettings) {
         guard display != nil else { return }
-        speechRate = settings.ttsRate
-        speechVoiceId = settings.voiceId
         beginListening(fromRuler: settings.ruler != .off)
     }
 
@@ -400,8 +434,9 @@ final class ReaderViewModel {
         showWordHint = false
         showTiredNudge = false
         sleepEnded = false
+        recapText = nil
         resumeAfterInterruption = false
-        installRemoteControls()
+        if features.lockScreenAllowed { installRemoteControls() }
         observeAudioSession()
         isListening = true
         var from = spokenWord
@@ -417,7 +452,7 @@ final class ReaderViewModel {
         if !forInterruption { resumeAfterInterruption = false }
         speaker?.stop()
         isListening = false
-        markerRects = []
+        clearMarks()
         refreshSleepLabel()
         publishNowPlaying()
     }
@@ -429,7 +464,7 @@ final class ReaderViewModel {
         if clearHighlight {
             spokenWord = nil
             currentRun = nil
-            markerRects = []
+            clearMarks()
         }
         refreshSleepLabel()
         publishNowPlaying()
@@ -456,22 +491,63 @@ final class ReaderViewModel {
 
     // MARK: Timers: sleep timer and tired nudge
 
-    /// Call on appear and whenever the two Settings values (or the speed or voice) change.
-    func applyListeningSettings(_ settings: ReaderSettings) {
-        tiredMinutes = settings.tiredNudgeMinutes
-        defaultSleepMinutes = settings.sleepTimerMinutes
-        speechRate = settings.ttsRate
-        speechVoiceId = settings.voiceId
+    /// Call on appear (before `load()`) and whenever the settings or the Plus unlock change. Takes the speed, voice,
+    /// timers, highlight mode, recap and rest choices and the Labs switches. A change of bold word starts re-typesets
+    /// on the next `configure` (it is part of the style).
+    func apply(_ next: ReaderFeatures) {
+        let old = features
+        features = next
+        tiredMinutes = next.tiredNudgeMinutes
+        defaultSleepMinutes = next.sleepTimerMinutes
+        if !next.sleepTimerAllowed { sleepChoice = nil }
+        speechRate = next.speechRate
+        speechVoiceId = next.voiceId
+        if old.highlight != next.highlight {
+            bandSentence = nil
+            if isListening { refreshHighlight() }
+        }
+        if !next.restReminder { restPrompt = nil }
+        if !next.recapEnabled { recapText = nil }
+        if !next.oneWordAvailable, oneWord != nil { closeOneWord() }
+        if old.lockScreenAllowed, !next.lockScreenAllowed {
+            nowPlaying?.remove()
+            nowPlaying = nil
+        } else if !old.lockScreenAllowed, next.lockScreenAllowed, isListening {
+            installRemoteControls()
+            publishNowPlaying()
+        }
         pushTimerSettings()
         startTicking()
     }
 
     /// The reader says whether the app is on screen. A reading stretch only counts while it is.
+    /// Going away marks the document as left (for "Where was I?"); coming back after 15 minutes or more offers the
+    /// recap of what was read before the page on show.
     func setForeground(_ active: Bool) {
+        let wasForeground = isForeground
         isForeground = active
+        if !active {
+            if wasForeground { backgroundedAt = Date() }
+            ReaderLastLeft.mark(documentID, at: Date(), defaults: defaults)
+        } else if let away = backgroundedAt {
+            backgroundedAt = nil
+            if !isListening, oneWord == nil, let stop = firstWordOnPage {
+                offerRecap(lastLeft: away, stop: stop)
+            }
+        }
     }
 
-    private var effectiveSleepMinutes: Int { sleepChoice ?? defaultSleepMinutes }
+    /// The app went to the background. Without Plus there is no lock-screen listening, so the voice pauses (its
+    /// place is kept). One word at a time always pauses.
+    func didEnterBackground() {
+        oneWord?.pause()
+        guard !features.lockScreenAllowed, isListening else { return }
+        pauseListening()
+    }
+
+    private var effectiveSleepMinutes: Int {
+        features.sleepTimerAllowed ? (sleepChoice ?? defaultSleepMinutes) : 0
+    }
 
     private func pushTimerSettings() {
         timers.configure(tiredNudgeMinutes: tiredMinutes, sleepTimerMinutes: effectiveSleepMinutes)
@@ -482,6 +558,7 @@ final class ReaderViewModel {
     /// The "Sleep in N min" button: steps through off, 10, 15, 30, 45, 60 and back to off. The count starts
     /// again from the moment it is changed.
     func cycleSleepTimer() {
+        guard features.sleepTimerAllowed else { return }
         sleepChoice = SleepTimer.next(after: effectiveSleepMinutes)
         pushTimerSettings()
         tick()
@@ -507,7 +584,7 @@ final class ReaderViewModel {
     }
 
     private func tick() {
-        let reading = isForeground && display != nil && !isListening
+        let reading = isForeground && display != nil && !isListening && oneWord == nil
         let events = timers.tick(now: Date(), reading: reading, listening: isListening)
         if events.contains(.showTiredNudge), !isListening, !nudgeShown {
             nudgeShown = true
@@ -658,17 +735,35 @@ final class ReaderViewModel {
         // The system took the audio (call, Siri, another app). Remember it, so Listen can carry on afterwards.
         if isListening { resumeAfterInterruption = true }
         isListening = false
-        markerRects = []
+        clearMarks()
         refreshSleepLabel()
         publishNowPlaying()
     }
 
+    /// The word mark and the sentence band for the word being spoken, as `HighlightMode` asks (with `.off` nothing is
+    /// drawn and the voice carries on). The band is only measured again when the sentence changes.
     private func refreshHighlight() {
         guard let window, window.pages.indices.contains(cursor.pageIndex), let word = spokenWord else {
-            markerRects = []
+            clearMarks()
             return
         }
-        markerRects = window.markerRects(word: word, page: cursor.pageIndex)
+        markerRects = features.highlight.showsWord ? window.markerRects(word: word, page: cursor.pageIndex) : []
+        if features.highlight.showsSentence, let sentence = TextModel.sentence(containing: word, in: sentences) {
+            if sentence != bandSentence {
+                bandSentence = sentence
+                bandRects = window.bandRects(words: sentence, page: cursor.pageIndex)
+            }
+        } else if bandSentence != nil || !bandRects.isEmpty {
+            bandSentence = nil
+            bandRects = []
+        }
+    }
+
+    /// No word mark and no sentence band.
+    private func clearMarks() {
+        if !markerRects.isEmpty { markerRects = [] }
+        if !bandRects.isEmpty { bandRects = [] }
+        bandSentence = nil
     }
 
     // MARK: Word card (press and hold a word, CONTRACT-R3 section 4)
@@ -706,13 +801,23 @@ final class ReaderViewModel {
         else { return }
         if isListening { pauseListening() }
         showWordHint = false
-        wordCard = WordCardState(word: word, content: content)
+        recapText = nil
+        wordCard = WordCardState(word: word, content: content,
+                                 canLookUp: DictionaryLookup.hasDefinition(content.spoken))
         sayWord()
     }
 
     /// "Say it again".
     func sayWordAgain() {
         sayWord()
+    }
+
+    /// "Look up": the iPhone's own dictionary for the word on the card (DictionaryLookup.swift). The word stops being
+    /// said first; the card stays open underneath.
+    func lookUpWord() {
+        guard let card = wordCard, card.canLookUp else { return }
+        wordSpeaker?.stop()
+        DictionaryLookup.present(card.content.spoken)
     }
 
     /// Closes the card and silences the word. Does nothing when it is not open. `releaseAudio` is false when the
@@ -760,6 +865,171 @@ final class ReaderViewModel {
         showWordHint = true
     }
 
+    // MARK: Double-tap a paragraph (CONTRACT-R4 section 3)
+
+    /// True when a point of the page area is on a word of the page on show (so a tap there may become a double-tap).
+    func isWord(atAreaPoint point: CGPoint, areaSize: CGSize, topInset: CGFloat) -> Bool {
+        word(atAreaPoint: point, areaSize: areaSize, topInset: topInset) != nil
+    }
+
+    /// A double-tap on a word: listen from the start of its sentence (never before the top of the page on show, so the
+    /// page never turns by itself). While listening, the voice jumps there. A tap off the words does nothing.
+    func listenFromSentence(atAreaPoint point: CGPoint, areaSize: CGSize, topInset: CGFloat) {
+        guard let window, window.pages.indices.contains(cursor.pageIndex),
+              let tapped = word(atAreaPoint: point, areaSize: areaSize, topInset: topInset) else { return }
+        let start = SentenceMath.listenStart(tappedWord: tapped, sentences: sentences,
+                                             pageWords: window.pages[cursor.pageIndex].words)
+        closeWordCard(releaseAudio: false)
+        recapText = nil
+        if isListening {
+            speakPage(resumingAt: start)
+        } else {
+            spokenWord = start
+            beginListening(fromRuler: false)
+        }
+    }
+
+    /// VoiceOver's "Listen from this line" (VoiceOver has no double-tap on the page): listen from the start of the
+    /// sentence that holds the first word of the ruler line.
+    func listenFromRulerLine() {
+        guard let window, window.pages.indices.contains(cursor.pageIndex), let first = rulerLineFirstWord() else { return }
+        let start = SentenceMath.listenStart(tappedWord: first, sentences: sentences,
+                                             pageWords: window.pages[cursor.pageIndex].words)
+        closeWordCard(releaseAudio: false)
+        recapText = nil
+        if isListening {
+            speakPage(resumingAt: start)
+        } else {
+            spokenWord = start
+            beginListening(fromRuler: false)
+        }
+    }
+
+    private func word(atAreaPoint point: CGPoint, areaSize: CGSize, topInset: CGFloat) -> Int? {
+        guard let window, window.pages.indices.contains(cursor.pageIndex) else { return nil }
+        let inColumn = WordHit.columnPoint(areaPoint: point, areaWidth: Double(areaSize.width),
+                                           columnWidth: Double(columnWidth), topInset: Double(topInset))
+        return window.word(atColumnPoint: inColumn, page: cursor.pageIndex)
+    }
+
+    // MARK: Back 5 s (CONTRACT-R4 section 3)
+
+    /// Most words looked at when going back. Five seconds is about 15 words even at the slowest speed.
+    private static let backWordsLimit = 80
+
+    /// Goes back about five seconds of listening: the word is found by walking back through the estimated speaking
+    /// time of the words before the one being spoken (`SpeechPlan.wordIndex(goingBack:)`), inside the typeset window.
+    /// The page that holds that word is shown (no new window, so pages stay as they were) and the voice carries on
+    /// from it.
+    func backFiveSeconds() {
+        guard isListening, let window, window.pages.indices.contains(cursor.pageIndex) else { return }
+        let here = spokenWord ?? firstWordOnPage ?? window.firstWord
+        let lo = max(window.firstWord, here - Self.backWordsLimit)
+        guard here > lo else {
+            speakPage(resumingAt: here)
+            return
+        }
+        let tokens = (lo...here).map { window.token(forWord: $0) ?? "" }
+        let durations = SpeechPlan.estimatedDurations(words: tokens, rate: speechRate)
+        let target = lo + SpeechPlan.wordIndex(goingBack: 5, from: here - lo, durations: durations)
+        listen(from: target)
+    }
+
+    /// Shows the page of the window that holds global word `target` (when it is not the page on show) and speaks from
+    /// it. Unlike a page turn, the place to speak from is kept.
+    private func listen(from target: Int) {
+        guard let window, window.pages.indices.contains(cursor.pageIndex) else { return }
+        if !window.pages[cursor.pageIndex].words.contains(target) {
+            let firsts = window.pages.map { $0.words.lowerBound }
+            let index = PageMath.pageIndex(containing: target, firstWords: firsts)
+            guard window.pages.indices.contains(index) else { return }
+            cursor.pageIndex = index
+            cursor.activeLine = 0
+            closeWordCard(releaseAudio: false)
+            recapText = nil
+            showPage()
+        }
+        speakPage(resumingAt: target)
+    }
+
+    // MARK: Where was I? (CONTRACT-R4 section 4)
+
+    /// Offers the recap card when the person has been away 15 minutes or more (`ResumeRecap`): the last two sentences
+    /// read before `stop`, the first word of the page that was on show when they left.
+    private func offerRecap(lastLeft: Date?, stop: Int) {
+        guard ResumeRecap.shouldShow(lastRead: lastLeft, now: Date(), position: stop, enabled: features.recapEnabled),
+              !listenWhenReady,
+              let text = ResumeRecap.recapText(blocks: blocks, before: stop) else { return }
+        recapText = text
+    }
+
+    /// "Continue" on the recap card.
+    func dismissRecap() {
+        recapText = nil
+    }
+
+    // MARK: Rest reminder (CONTRACT-R4 section 4)
+
+    /// At a page turn: keeps the reading time, and offers a rest when one is due, the setting is on, nobody is
+    /// listening, and the new page begins with a new sentence ("never mid-sentence"). A due reminder waits otherwise.
+    private func noteRestAtPageTurn() {
+        // Whole sentences from the document (a window's first sentence may be cut at the window's start).
+        let boundary = firstWordOnPage.map { first in
+            SentenceMath.startsSentence(first, sentences: TextModel.sentenceRanges(blocks, overlapping: first..<(first + 1)))
+        } ?? false
+        let enabled = features.restReminder && !isListening && isForeground
+        if let prompt = restClock.pageTurned(now: Date(), enabled: enabled, atSentenceBoundary: boundary),
+           restPrompt == nil {
+            restPrompt = prompt
+        }
+    }
+
+    /// "Done" on the rest reminder.
+    func restDone() {
+        guard let prompt = restPrompt else { return }
+        restClock.done(prompt, now: Date())
+        restPrompt = nil
+    }
+
+    // MARK: One word at a time (Labs, CONTRACT-R4 section 5)
+
+    /// Hides the page and shows the text one word at a time from the top of the page on show (or the word being
+    /// spoken). Listening stops first. Only when the experiment is allowed (Plus, switched on, Comfort filter off).
+    func openOneWord() {
+        guard features.oneWordAvailable, oneWord == nil, totalWords > 0 else { return }
+        let from = spokenWord ?? firstWordOnPage ?? startPosition
+        if isListening { pauseListening() }
+        closeWordCard()
+        recapText = nil
+        restPrompt = nil
+        let player = OneWordPlayer(blocks: blocks, totalWords: totalWords, start: from, wpm: features.oneWordWPM)
+        oneWord = player
+    }
+
+    /// Back to the page: the page that holds the word last shown (a page of the window on show when it is there,
+    /// otherwise a new window starting at that word).
+    func closeOneWord() {
+        guard let player = oneWord else { return }
+        let at = player.index
+        player.stop()
+        oneWord = nil
+        guard let window, totalWords > 0 else { return }
+        if window.pages.contains(where: { $0.words.contains(at) }) {
+            let firsts = window.pages.map { $0.words.lowerBound }
+            let index = PageMath.pageIndex(containing: at, firstWords: firsts)
+            if window.pages.indices.contains(index), index != cursor.pageIndex {
+                cursor.pageIndex = index
+                cursor.activeLine = 0
+                showPage()
+            }
+        } else {
+            loadForward(start: at)
+        }
+        spokenWord = nil
+        currentRun = nil
+        clearMarks()
+    }
+
     // MARK: Persistence and leaving
 
     /// Saves the first word of the page on show. Cheap: the library ignores an unchanged position.
@@ -771,6 +1041,13 @@ final class ReaderViewModel {
     /// Leaving the reader: save the place, silence the voice, give the audio session back.
     func teardown() {
         persist()
+        if isLoaded { ReaderLastLeft.mark(documentID, at: Date(), defaults: defaults) }
+        oneWord?.stop()
+        oneWord = nil
+        recapText = nil
+        restPrompt = nil
+        bandRects = []
+        bandSentence = nil
         tickTask?.cancel()
         tickTask = nil
         timers.reset()

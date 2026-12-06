@@ -67,7 +67,8 @@ enum SettingsText {
             fontId: fontId,
             sizePt: settings.sizePt,
             letterEm: settings.letterEm,
-            lineHeight: SettingsAccent.lineHeight(settings: settings, language: language)
+            lineHeight: SettingsAccent.lineHeight(settings: settings, language: language),
+            paragraphSpacing: settings.paragraphSpacing
         )
     }
 

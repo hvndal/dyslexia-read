@@ -11,9 +11,10 @@ struct OnboardingView: View {
 
     private var theme: Theme { model.settings.effectiveTheme }
 
-    /// The preset whose look the page has right now, if any. Balanced matches the defaults on a first run.
+    /// The preset whose look the page has right now, if any. Presets are compared with the first-run spacing
+    /// (relaxed) on top, which is how this screen applies them.
     private var selectedID: String? {
-        Preset.all.first { $0.applied(to: model.settings) == model.settings }?.id
+        Preset.all.first { AppModel.onboardingSettings($0, from: model.settings) == model.settings }?.id
     }
 
     var body: some View {
@@ -45,7 +46,7 @@ struct OnboardingView: View {
                             preset: preset,
                             theme: theme,
                             isSelected: selectedID == preset.id,
-                            choose: { model.apply(preset) }
+                            choose: { model.applyOnboardingPreset(preset) }
                         )
                     }
                 }

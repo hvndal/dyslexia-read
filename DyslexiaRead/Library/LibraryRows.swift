@@ -10,6 +10,8 @@ struct DocumentRow: View {
     let doc: Document
     let theme: Theme
     let isConfirmingDelete: Bool
+    /// Came in through Share after the free ones: listed, saved, and opens once Plus is unlocked.
+    var waitingForPlus: Bool = false
     let open: () -> Void
     let askDelete: () -> Void
     let confirmDelete: () -> Void
@@ -67,6 +69,11 @@ struct DocumentRow: View {
                 }
                 .font(ChromeFont.label(.subheadline))
                 .foregroundStyle(theme.mutedColor)
+                if waitingForPlus {
+                    Text("Saved from Share. Opens with Lagom Plus.")
+                        .font(ChromeFont.label(.subheadline))
+                        .foregroundStyle(theme.mutedColor)
+                }
                 LibraryProgressTick(fraction: progress, theme: theme)
             }
             .frame(maxWidth: .infinity, minHeight: AppMetrics.minTarget, alignment: .leading)

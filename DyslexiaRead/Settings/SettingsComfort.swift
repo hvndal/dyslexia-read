@@ -87,9 +87,18 @@ struct SettingsComfortSection: View {
                     detail: Text("One tap turns the whole set on or off. Your own settings stay as they are."),
                     isOn: settings.comfortOn
                 ) {
-                    model.settings.comfortOn.toggle()
+                    // Same rule as the reader's Comfort button: switching on needs Plus, switching off is always free.
+                    let allowed = Entitlement.isAllowed(.comfortFilter, isPlus: PurchaseManager.shared.isPlus)
+                    switch ReaderFeatures.comfortTap(comfortOn: model.settings.comfortOn, allowed: allowed) {
+                    case .toggle:
+                        model.settings.comfortOn.toggle()
+                    case .askForPlus:
+                        model.showPlus(.comfortFilter)
+                    }
                 }
                 evidenceRow
+                    .padding(.top, 8)
+                SettingsPlusNote(theme: theme, text: Text("The Comfort filter is part of Lagom Plus."))
                     .padding(.top, 8)
                 if !settings.comfortOn {
                     SettingsNote(

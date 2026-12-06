@@ -160,6 +160,13 @@ struct PasteView: View {
                 .foregroundStyle(theme.mutedColor)
                 .lineSpacing(3)
 
+            if !library.isPlus {
+                Text("Fetching from a link is part of Lagom Plus.")
+                    .font(ChromeFont.label(.footnote))
+                    .foregroundStyle(theme.mutedColor)
+                    .lineSpacing(3)
+            }
+
             if isFetching {
                 Text("Fetching the text.")
                     .font(ChromeFont.label(.subheadline))
@@ -189,6 +196,11 @@ struct PasteView: View {
     /// because the person asked. On success the text becomes a normal document and the library shows it.
     private func startFetch() {
         guard !isFetching else { return }
+        // Fetching from a link is Lagom Plus. Without it nothing is fetched and the Plus screen says why.
+        guard library.isPlus else {
+            model.showPlus(.fetchLink)
+            return
+        }
         library.clearMessages()
         linkProblem = nil
         isFetching = true

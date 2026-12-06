@@ -15,7 +15,7 @@ final class ComfortContrastTests: XCTestCase {
 
     func testLightThemesKeepTextAtSevenAndEveryLabelledPairAtFourPointFive() {
         let light = Theme.all.filter { !$0.dark }
-        XCTAssertEqual(light.map(\.id), ["creamWhite", "cream", "oat"])
+        XCTAssertEqual(light.map(\.id), ["creamWhite", "cream", "oat", "peach"])
         for t in light {
             XCTAssertGreaterThanOrEqual(Contrast.ratio(t.text, t.bg), 7, "\(t.id) text:bg")
             for p in PageRules.labelledPairs(t) {
@@ -51,7 +51,7 @@ final class ComfortContrastTests: XCTestCase {
                 pages += 1
             }
         }
-        XCTAssertEqual(pages, 5 * 3 * 15 * 14, "5 themes x 3 tints x 15 strengths x 14 dims")
+        XCTAssertEqual(pages, 6 * 3 * 15 * 14, "6 themes x 3 tints x 15 strengths x 14 dims")
     }
 
     func testLightThemesUnderEveryFilterClearSevenOnTextAndFourPointFiveOnEveryPair() {

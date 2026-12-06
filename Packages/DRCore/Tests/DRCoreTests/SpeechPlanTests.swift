@@ -125,23 +125,24 @@ final class SpeechPlanTests: XCTestCase {
     }
 
     func testAVRateIsStrictlyIncreasingAcrossTheRange() {
+        // CONTRACT-R4: 0.7x ... 2.0x in 0.05 steps (27 steps), every step faster than the one before.
         var last: Float = -1
-        var r = 0.6
-        while r <= 1.4001 {
+        for step in 0...26 {
+            let r = 0.7 + Double(step) * 0.05
             let v = SpeechPlan.avRate(for: r)
             XCTAssertGreaterThan(v, last, "rate \(r)")
-            XCTAssertGreaterThanOrEqual(v, 0.1)
-            XCTAssertLessThanOrEqual(v, 0.65)
+            XCTAssertTrue(SpeechPlan.avRateBounds.contains(v), "rate \(r)")
             last = v
-            r += 0.01
         }
-        XCTAssertLessThan(SpeechPlan.avRate(for: 0.6), 0.5)
-        XCTAssertGreaterThan(SpeechPlan.avRate(for: 1.4), 0.5)
+        XCTAssertLessThan(SpeechPlan.avRate(for: 0.7), 0.5)
+        XCTAssertGreaterThan(SpeechPlan.avRate(for: 2.0), 0.5)
+        XCTAssertEqual(SpeechPlan.avRate(for: 0.7), 0.38, accuracy: 1e-6)
+        XCTAssertEqual(SpeechPlan.avRate(for: 2.0), 0.75, accuracy: 1e-6)
     }
 
     func testAVRateIsClampedAndNeverNaN() {
-        XCTAssertEqual(SpeechPlan.avRate(for: 100), 0.65)
-        XCTAssertEqual(SpeechPlan.avRate(for: -100), 0.1)
+        XCTAssertEqual(SpeechPlan.avRate(for: 100), SpeechPlan.avRate(for: 2.0))
+        XCTAssertEqual(SpeechPlan.avRate(for: -100), SpeechPlan.avRate(for: 0.7))
         XCTAssertEqual(SpeechPlan.avRate(for: .nan), 0.5)
         XCTAssertEqual(SpeechPlan.avRate(for: .infinity), 0.5)
     }

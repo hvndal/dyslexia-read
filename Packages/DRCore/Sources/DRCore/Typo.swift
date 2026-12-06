@@ -2,15 +2,18 @@ import Foundation
 
 /// Typography limits and the coupling between letter spacing and word spacing.
 public enum Typo {
-    /// Extra letter spacing, in em. The second research brief (docs/RESEARCH.md addendum) finds +0.12 to +0.20 em
-    /// useful for expanded text, so the range runs to 0.20; the word gap keeps growing faster (see `wordSpacingEm`).
-    public static let letterEm: ClosedRange<Double> = 0.02...0.20
+    /// Extra letter spacing, in em. CONTRACT-R4 section 1 caps it at 0.18 (the second brief's useful band starts at
+    /// +0.12 em; more than that slows skilled readers). The word gap keeps growing faster (see `wordSpacingEm`).
+    public static let letterEm: ClosedRange<Double> = 0.02...0.18
     /// Line height multiple. The upper end leaves room for stacked accents (see `AccentSupport`) and the comfort filter.
     public static let lineHeight: ClosedRange<Double> = 1.5...1.8
     /// Target characters per line.
     public static let cpl: ClosedRange<Int> = 25...60
-    /// Reader body size in points.
-    public static let sizePt: ClosedRange<Int> = 16...30
+    /// Reader body size in points (CONTRACT-R4: 16...36, default 21). This is the size of Atkinson Hyperlegible;
+    /// other fonts are scaled to the same x-height (see `ReaderFont.matchedPointSize`).
+    public static let sizePt: ClosedRange<Int> = 16...36
+    /// Gap after a paragraph, in line heights (CONTRACT-R4: 0.5...2.0). 1.0 with line height 1.5-1.6 is about 1.5x text size.
+    public static let paragraphSpacing: ClosedRange<Double> = 0.5...2.0
 
     /// WCAG 1.4.12 word spacing floor, in em.
     public static let wcagWordSpacingEm: Double = 0.16

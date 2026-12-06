@@ -27,7 +27,7 @@ final class Speaker {
         var words: [String]
         /// UTF-16 start of each word inside `text`.
         var wordOffsets: [Int]
-        /// Settings speed, 0.6...1.4 (1.0 is the normal voice speed).
+        /// Settings speed, 0.7...2.0 (1.0 is the normal voice speed), already limited to the free range without Plus.
         var rate: Double
         /// `AVSpeechSynthesisVoice.identifier` chosen in Settings, if any.
         var voiceId: String?

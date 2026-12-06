@@ -34,7 +34,7 @@ final class WordSpeaker {
 
     /// Says `word` once, replacing anything this speaker is saying.
     /// - Parameters:
-    ///   - rate: Settings speed, 0.6...1.4 (1.0 is the normal voice speed).
+    ///   - rate: Settings speed, 0.7...2.0 (1.0 is the normal voice speed), already limited to the free range without Plus.
     ///   - voiceId: `AVSpeechSynthesisVoice.identifier` chosen in Settings, if any.
     ///   - languageCode: primary language of the document ("en", "de"), if known.
     func speak(_ word: String, rate: Double, voiceId: String?, languageCode: String?) {

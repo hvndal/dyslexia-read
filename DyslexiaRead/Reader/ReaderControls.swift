@@ -13,7 +13,8 @@
 // Command-comma = settings.
 //
 // The strip above the bottom bar keeps one fixed height (so no note ever moves the text). It holds one thing at a
-// time: the Word card, the listening bar, a note, or the one-time hint. Anything taller than the strip grows UPWARD
+// time: the Word card, the listening bar (with Back 5 s and, with Lagom Plus, the sleep timer), the "Where was I?"
+// card, the rest reminder, a note, or the one-time hint. Anything taller than the strip grows UPWARD
 // over the page from the strip's bottom edge, on an opaque surface, without changing any layout.
 //
 // Nothing here animates. The pressed look is an instant tint.
@@ -32,8 +33,10 @@ struct ReaderActions {
     var lineDown: () -> Void
     var toggleListening: () -> Void
     var openSettings: () -> Void
-    /// Switches the Comfort filter on or off.
+    /// Switches the Comfort filter on or off (or asks for Lagom Plus).
     var toggleComfort: () -> Void
+    /// Labs: One word at a time. Only offered when the experiment is allowed.
+    var openOneWord: () -> Void = {}
 }
 
 // MARK: - Button style
@@ -84,8 +87,13 @@ struct ReaderTopBar: View {
     let margin: CGFloat
     /// The Comfort filter is on (`settings.comfortOn`).
     let comfortOn: Bool
+    /// Labs' One word at a time is allowed and switched on: a labelled "One word" button is shown.
+    var oneWordAvailable: Bool = false
+    /// False until a page is on show (the One word button is there, but disabled, so the bar never changes shape).
+    var hasPage: Bool = true
     let onBack: () -> Void
     let onToggleComfort: () -> Void
+    var onOneWord: () -> Void = {}
 
     var body: some View {
         VStack(spacing: 0) {
@@ -97,12 +105,14 @@ struct ReaderTopBar: View {
                     backButton
                     titleBlock
                         .frame(minWidth: 0, idealWidth: 48, maxWidth: .infinity, alignment: .leading)
+                    oneWordButton
                     comfortButton
                 }
                 VStack(alignment: .leading, spacing: 0) {
                     HStack(spacing: 12) {
                         backButton
                         Spacer(minLength: 0)
+                        oneWordButton
                         comfortButton
                     }
                     titleBlock
@@ -153,6 +163,32 @@ struct ReaderTopBar: View {
             button.chromeGlass(theme, enabled: true, in: Capsule())
         } else {
             button
+        }
+    }
+
+    /// Labs: "One word", shown only while the experiment is allowed (a setting, so the bar never changes while reading).
+    @ViewBuilder
+    private var oneWordButton: some View {
+        if oneWordAvailable {
+            let button = Button(action: onOneWord) {
+                Text("One word")
+                    .font(ChromeFont.label(.body))
+                    .lineLimit(1)
+                    .fixedSize(horizontal: true, vertical: false)
+                    .padding(.horizontal, glass ? 14 : 0)
+                    .frame(minHeight: Metrics.minTarget)
+            }
+            .buttonStyle(ReaderControlStyle(theme: theme, tint: glass ? nil : theme.accentColor))
+            .keyboardShortcut("o", modifiers: [])
+            .disabled(!hasPage)
+            .accessibilityLabel("One word at a time")
+            .accessibilityHint("Shows the text one word at a time. A Labs experiment.")
+
+            if glass {
+                button.chromeGlass(theme, enabled: true, in: Capsule())
+            } else {
+                button
+            }
         }
     }
 
@@ -423,6 +459,12 @@ struct ListenStripView: View {
     let content: ListenStrip.Content
     /// The sleep timer in minutes, 0 = off.
     let sleepMinutes: Int
+    /// Lagom Plus: the sleep timer is offered. Without it the button is not shown.
+    var sleepAllowed: Bool = true
+    /// "Where was I?": the last sentences read, while the recap card is on show.
+    var recapText: String? = nil
+    /// The rest reminder on show.
+    var restPrompt: RestReminder.Prompt? = nil
     /// Whole minutes left while listening, nil when no count is running.
     let minutesLeft: Int?
     /// The word on the Word card (used while `content` is `.wordCard`).
@@ -436,6 +478,10 @@ struct ListenStripView: View {
     let onSayAgain: () -> Void
     let onCloseCard: () -> Void
     let onDismissHint: () -> Void
+    var onLookUp: () -> Void = {}
+    var onBackFive: () -> Void = {}
+    var onContinueRecap: () -> Void = {}
+    var onRestDone: () -> Void = {}
 
     /// Room kept for the strip at all times.
     static let height: CGFloat = 52
@@ -469,12 +515,30 @@ struct ListenStripView: View {
                  onPrimary: onListen, onSecondary: onDismissSleepNote)
         case .wordCard:
             if let card {
-                WordCardView(theme: theme, state: card, look: cardLook, onSayAgain: onSayAgain, onClose: onCloseCard)
+                WordCardView(theme: theme, state: card, look: cardLook, onSayAgain: onSayAgain, onLookUp: onLookUp,
+                             onClose: onCloseCard)
             }
         case .wordHint:
             note(Text("Press and hold a word to hear it"), primary: Text("Got it"), primaryLabel: "Got it",
                  secondary: nil, secondaryLabel: nil,
                  onPrimary: onDismissHint, onSecondary: {})
+        case .recap:
+            if let recapText {
+                RecapCardView(theme: theme, text: recapText, onContinue: onContinueRecap)
+            }
+        case .rest:
+            switch restPrompt {
+            case .longBreak:
+                note(Text("You have read for a long time. A longer break may feel good."), primary: Text("Done"),
+                     primaryLabel: "Done, keep reading", secondary: nil, secondaryLabel: nil,
+                     onPrimary: onRestDone, onSecondary: {})
+            case .lookAway:
+                note(Text("Look up and away for 20 seconds"), primary: Text("Done"),
+                     primaryLabel: "Done, keep reading", secondary: nil, secondaryLabel: nil,
+                     onPrimary: onRestDone, onSecondary: {})
+            case nil:
+                EmptyView()
+            }
         }
     }
 
@@ -483,18 +547,39 @@ struct ListenStripView: View {
             Text("Listening")
                 .font(ChromeFont.label(.footnote))
                 .foregroundStyle(theme.mutedColor)
+                .lineLimit(1)
                 .frame(maxWidth: .infinity, alignment: .leading)
-            Button(action: onSleepTimer) {
-                sleepLabel
-                    .font(ChromeFont.label(.footnote, bold: true))
-                    .padding(.horizontal, 14)
-                    .frame(minHeight: target)
-                    .background(theme.surfaceColor, in: Capsule())
-                    .overlay(Capsule().strokeBorder(theme.borderColor, lineWidth: 1))
+            Button(action: onBackFive) {
+                HStack(spacing: 4) {
+                    Image(systemName: "gobackward.5")
+                        .accessibilityHidden(true)
+                    Text("Back 5 s")
+                        .lineLimit(1)
+                }
+                .font(ChromeFont.label(.footnote, bold: true))
+                .padding(.horizontal, 14)
+                .frame(minHeight: target)
+                .background(theme.surfaceColor, in: Capsule())
+                .overlay(Capsule().strokeBorder(theme.borderColor, lineWidth: 1))
             }
             .buttonStyle(ReaderControlStyle(theme: theme))
-            .accessibilityLabel(sleepSpoken)
-            .accessibilityHint("Changes the sleep timer.")
+            .keyboardShortcut("b", modifiers: [])
+            .accessibilityLabel("Back 5 seconds")
+            .accessibilityHint("Goes back a few words and carries on reading aloud.")
+            if sleepAllowed {
+                Button(action: onSleepTimer) {
+                    sleepLabel
+                        .font(ChromeFont.label(.footnote, bold: true))
+                        .lineLimit(1)
+                        .padding(.horizontal, 14)
+                        .frame(minHeight: target)
+                        .background(theme.surfaceColor, in: Capsule())
+                        .overlay(Capsule().strokeBorder(theme.borderColor, lineWidth: 1))
+                }
+                .buttonStyle(ReaderControlStyle(theme: theme))
+                .accessibilityLabel(sleepSpoken)
+                .accessibilityHint("Changes the sleep timer.")
+            }
         }
     }
 
@@ -564,6 +649,75 @@ struct ListenStripView: View {
             }
             .buttonStyle(ReaderControlStyle(theme: theme))
             .accessibilityLabel(secondaryLabel)
+        }
+    }
+}
+
+// MARK: - Where was I?
+
+/// The calm "Where was I?" card (CONTRACT-R4 section 4): the last sentences read before the stop point, in the reader's
+/// chrome type, and "Continue". It sits in the strip like the Word card (grows upward over the page on an opaque surface,
+/// never changes the layout) and opens and closes instantly.
+struct RecapCardView: View {
+    let theme: Theme
+    let text: String
+    let onContinue: () -> Void
+
+    private let target: CGFloat = 44
+
+    var body: some View {
+        let shape = RoundedRectangle(cornerRadius: 14, style: .continuous)
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Where was I?")
+                .font(ChromeFont.serifTitle(.headline))
+                .foregroundStyle(theme.textColor)
+            Text(verbatim: text)
+                .font(ChromeFont.label(.callout))
+                .foregroundStyle(theme.mutedColor)
+                .lineLimit(6)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            Button(action: onContinue) {
+                Text("Continue")
+                    .font(ChromeFont.label(.footnote, bold: true))
+                    .padding(.horizontal, 14)
+                    .frame(minHeight: target)
+                    .background(theme.accentColor, in: Capsule())
+            }
+            .buttonStyle(ReaderControlStyle(theme: theme, tint: theme.accentTextColor))
+            .accessibilityLabel("Continue reading")
+        }
+        .padding(14)
+        .background(theme.surfaceColor, in: shape)
+        .overlay(shape.strokeBorder(theme.borderColor, lineWidth: 1))
+        .contentShape(shape)
+        .accessibilityElement(children: .contain)
+    }
+}
+
+// MARK: - On-screen dimmer
+
+/// The on-screen dimmer (CONTRACT-R4 section 2): one static scrim of `opacity` (0...0.6) over everything the app draws,
+/// so the screen can be dimmer than the hardware brightness allows while the backlight stays higher. It takes no
+/// touches, is hidden from VoiceOver and never animates. Its colour is the darker of the theme's ink and page (the ink on
+/// light pages, the charcoal page on dark ones), so it comes from the theme and is never pure black.
+/// RootView can draw the same view over the other screens; the reader draws its own (`ReaderView.drawsOwnDimmer`).
+struct DimmerScrim: View {
+    let theme: Theme
+    let opacity: Double
+
+    static func color(for theme: Theme) -> UInt32 {
+        Contrast.luminance(theme.text) < Contrast.luminance(theme.bg) ? theme.text : theme.bg
+    }
+
+    var body: some View {
+        if opacity > 0.001 {
+            Rectangle()
+                .fill(Color(hex: Self.color(for: theme)))
+                .opacity(min(opacity, ReaderSettings.dimmerRange.upperBound))
+                .ignoresSafeArea()
+                .allowsHitTesting(false)
+                .accessibilityHidden(true)
         }
     }
 }

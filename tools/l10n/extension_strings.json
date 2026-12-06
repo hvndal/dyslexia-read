@@ -289,6 +289,38 @@
         "lt": "Išsaugota. Atidarykite programą ir skaitykite."
       }
     },
+    "Saved. Shared texts after the first 3 open with Lagom Plus.": {
+      "comment": "Message in the share sheet after saving when the free shared texts are used up.",
+      "values": {
+        "en": "Saved. Shared texts after the first 3 open with Lagom Plus.",
+        "es": "Guardado. Los textos compartidos después de los 3 primeros se abren con Lagom Plus.",
+        "fr": "Enregistré. Les textes partagés après les 3 premiers s’ouvrent avec Lagom Plus.",
+        "fr-CA": "Enregistré. Les textes partagés après les 3 premiers s’ouvrent avec Lagom Plus.",
+        "pt-BR": "Salvo. Os textos compartilhados depois dos 3 primeiros abrem com o Lagom Plus.",
+        "pt-PT": "Guardado. Os textos partilhados depois dos 3 primeiros abrem com o Lagom Plus.",
+        "da": "Gemt. Delte tekster efter de første 3 åbner med Lagom Plus.",
+        "nb": "Lagret. Delte tekster etter de første 3 åpnes med Lagom Plus.",
+        "fi": "Tallennettu. Kolmen ensimmäisen jälkeen jaetut tekstit avautuvat Lagom Plus -versiolla.",
+        "pl": "Zapisano. Udostępnione teksty po pierwszych 3 otwierają się z Lagom Plus.",
+        "cs": "Uloženo. Sdílené texty po prvních 3 se otevírají s Lagom Plus.",
+        "sk": "Uložené. Zdieľané texty po prvých 3 sa otvárajú s Lagom Plus.",
+        "ca": "Desat. Els textos compartits després dels 3 primers s’obren amb Lagom Plus.",
+        "lv": "Saglabāts. Kopīgotie teksti pēc pirmajiem 3 atveras ar Lagom Plus.",
+        "lt": "Išsaugota. Bendrinti tekstai po pirmųjų 3 atidaromi su Lagom Plus.",
+        "tr": "Kaydedildi. İlk 3’ten sonraki paylaşılan metinler Lagom Plus ile açılır.",
+        "id": "Tersimpan. Teks yang dibagikan setelah 3 yang pertama terbuka dengan Lagom Plus.",
+        "ms": "Disimpan. Teks yang dikongsi selepas 3 yang pertama dibuka dengan Lagom Plus.",
+        "de": "Gesichert. Geteilte Texte nach den ersten 3 lassen sich mit Lagom Plus öffnen.",
+        "nl": "Bewaard. Gedeelde teksten na de eerste 3 open je met Lagom Plus.",
+        "sv": "Sparat. Delade texter efter de första 3 öppnas med Lagom Plus.",
+        "vi": "Đã lưu. Các văn bản được chia sẻ sau 3 văn bản đầu tiên sẽ mở được với Lagom Plus.",
+        "et": "Salvestatud. Pärast esimest 3 jagatud teksti avanevad järgmised Lagom Plusiga.",
+        "it": "Salvato. I testi condivisi dopo i primi 3 si aprono con Lagom Plus.",
+        "hu": "Mentve. Az első 3 utáni megosztott szövegek megnyitásához Lagom Plus szükséges.",
+        "ro": "Salvat. Textele distribuite după primele 3 se deschid cu Lagom Plus.",
+        "hr": "Spremljeno. Podijeljeni tekstovi nakon prva 3 otvaraju se uz Lagom Plus."
+      }
+    },
     "That text is too long to save.": {
       "comment": "Message when the shared text is above the size limit.",
       "values": {

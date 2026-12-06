@@ -53,17 +53,39 @@ public enum SpeechPlan {
         }
     }
 
-    /// Maps the app's `ttsRate` (0.6...1.4, 1.0 = normal) onto `AVSpeechUtterance.rate`.
-    /// 1.0 gives exactly 0.5, the system default (`AVSpeechUtteranceDefaultSpeechRate`). The mapping is
-    /// increasing and clamped to 0.1...0.65 so speech stays understandable.
+    /// `AVSpeechUtteranceMinimumSpeechRate` and `AVSpeechUtteranceMaximumSpeechRate` (0 and 1 on every iOS so far).
+    public static let avRateBounds: ClosedRange<Float> = 0...1
+
+    /// Maps the app's `ttsRate` (0.7...2.0 in 0.05 steps, 1.0 = normal; CONTRACT-R4 section 3) onto
+    /// `AVSpeechUtterance.rate`. 1.0 gives exactly 0.5, the system default (`AVSpeechUtteranceDefaultSpeechRate`).
+    /// AVSpeech's scale is not linear in words per minute (above 0.5 it speeds up quickly), so slower speeds use a
+    /// steeper slope (0.4 per 1x: 0.7 -> 0.38) than faster ones (0.25 per 1x: 2.0 -> 0.75). Strictly increasing over
+    /// the whole app range; input outside it is clamped to it first, and the result always lies in `avRateBounds`.
     public static func avRate(for ttsRate: Double) -> Float {
         guard ttsRate.isFinite else { return 0.5 }
-        let v = 0.5 + (ttsRate - 1.0) * 0.3
-        return Float(min(0.65, max(0.1, v)))
+        let range = ReaderSettings.ttsRateRange
+        let r = min(max(ttsRate, range.lowerBound), range.upperBound)
+        let v = r <= 1 ? 0.5 - (1 - r) * 0.4 : 0.5 + (r - 1) * 0.25
+        return Float(min(Double(avRateBounds.upperBound), max(Double(avRateBounds.lowerBound), v)))
+    }
+
+    /// Word to restart from for "Back 5 s" (CONTRACT-R4 section 3): walks back from `index` through the estimated
+    /// `durations` (see `estimatedDurations`) until at least `seconds` of speech lie between the result and `index`.
+    /// Never below 0; an empty `durations` or non-positive `seconds` returns `index` clamped into the word list.
+    public static func wordIndex(goingBack seconds: Double, from index: Int, durations: [Double]) -> Int {
+        guard !durations.isEmpty else { return max(0, index) }
+        var i = min(max(0, index), durations.count - 1)
+        guard seconds.isFinite, seconds > 0 else { return i }
+        var total = 0.0
+        while i > 0 && total < seconds {
+            i -= 1
+            total += max(0, durations[i])
+        }
+        return i
     }
 
     // Last character that is not a closing quote or bracket: `done.")` ends in ".".
-    private static func lastMeaningfulCharacter(_ word: String) -> Character? {
+    static func lastMeaningfulCharacter(_ word: String) -> Character? {
         let closers: Set<Character> = ["\"", "'", ")", "]", "}", "”", "’", "»", "›", "」", "』", "）", "】"]
         var idx = word.endIndex
         while idx > word.startIndex {

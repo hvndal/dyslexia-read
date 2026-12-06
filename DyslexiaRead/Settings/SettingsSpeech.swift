@@ -57,34 +57,20 @@ extension SettingsVoice {
 /// Voice. It stays on the phone. Apps may only use it after the person allows it, which is asked on demand and
 /// never at launch. No network voices, no cloning of anyone else.
 ///
-/// The Info.plist is expected to carry `NSPersonalVoiceUsageDescription` (project.yml is the lead's file; see also
-/// Reader/VoiceCatalog.swift). Not verified: Apple's pages for the request do not name a key, and no source found
-/// says what happens without one. Other protected data ends the app when its usage text is missing, so this code
-/// asks only when the key is there: without it the row says Personal Voice is not available, and nothing breaks.
-/// Adding an unused key is harmless, so the lead can add it either way.
+/// No Info.plist key gates this: Apple documents no usage-description key for
+/// `AVSpeechSynthesizer.requestPersonalVoiceAuthorization`, so the question is always asked when the person taps.
+/// (An earlier version asked only when an `NSPersonalVoiceUsageDescription` key was present; no project file sets
+/// one, so the row always said "not available".) Unverified on a device: check before release that the request
+/// shows the system question and does not end the app. Adding such a key to the Info.plist would be harmless.
 enum SettingsPersonalVoice {
-    static let usageDescriptionKey = "NSPersonalVoiceUsageDescription"
-
-    /// True when the Info.plist explains why the app wants Personal Voice, so the system may ask.
-    static var canAsk: Bool {
-        guard let text = Bundle.main.object(forInfoDictionaryKey: usageDescriptionKey) as? String else { return false }
-        return !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-    }
-
-    /// What the system says now. A question that cannot be asked (see above) counts as not available.
+    /// What the system says now.
     static func access() -> PersonalVoiceAccess {
-        let now = map(VoiceCatalog.authorizationStatus)
-        if now == .notDetermined && !canAsk { return .unsupported }
-        return now
+        map(VoiceCatalog.authorizationStatus)
     }
 
     /// Shows the system permission question once. `completion` runs on the main actor with the answer.
     /// A person who already answered gets the same answer straight back, without a second question.
     static func request(completion: @escaping @MainActor (PersonalVoiceAccess) -> Void) {
-        guard canAsk else {
-            Task { @MainActor in completion(.unsupported) }
-            return
-        }
         VoiceCatalog.requestAuthorization { status in
             completion(SettingsPersonalVoice.map(status))
         }

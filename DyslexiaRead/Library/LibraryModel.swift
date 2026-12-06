@@ -26,12 +26,27 @@ final class LibraryModel {
     /// Why the last fetch of a waiting link failed, to show inline on its row. In memory only.
     private(set) var linkFailures: [UUID: LinkFetchFailure] = [:]
 
+    /// True when Lagom Plus is unlocked. Starts from the cached unlock; RootView keeps it in step with
+    /// `PurchaseManager.isPlus`. This model never talks to StoreKit itself.
+    var isPlus: Bool
+
+    /// Ids of documents that came in through Share after the free ones and wait for Plus (docs/CONTRACT-R4.md
+    /// section 6). They are saved and listed like any other text; opening one shows the Plus screen instead.
+    /// Empty once Plus is unlocked.
+    var waitingForPlusIDs: Set<UUID> {
+        _ = allowanceVersion
+        return isPlus ? [] : sharedAllowance.waitingIDs
+    }
+
     @ObservationIgnored private let store: DocumentStore?
     @ObservationIgnored private let linkStore: PendingLinkStore?
     @ObservationIgnored private let fetcher: any LinkFetching
     @ObservationIgnored private let defaults: UserDefaults
     @ObservationIgnored private var pendingPositionID: UUID?
     @ObservationIgnored private var pendingPositionTask: Task<Void, Never>?
+    @ObservationIgnored private let sharedAllowance: SharedAllowance
+    /// Bumped when the waiting list changes, so views that read `waitingForPlusIDs` redraw.
+    private var allowanceVersion = 0
 
     static let samplesSeededKey = "dyslexia-read.samplesSeeded.v1"
 
@@ -44,9 +59,13 @@ final class LibraryModel {
         store: DocumentStore? = nil,
         defaults: UserDefaults = .standard,
         linkStore: PendingLinkStore? = nil,
-        fetcher: (any LinkFetching)? = nil
+        fetcher: (any LinkFetching)? = nil,
+        isPlus: Bool? = nil,
+        sharedAllowance: SharedAllowance? = nil
     ) {
         self.defaults = defaults
+        self.isPlus = isPlus ?? PlusEntitlementCache(defaults: defaults).isPlus
+        self.sharedAllowance = sharedAllowance ?? SharedAllowance(defaults: defaults)
         var opened = store
         var openFailed = false
         if opened == nil {
@@ -64,6 +83,13 @@ final class LibraryModel {
     }
 
     // MARK: Reading
+
+    /// True when `id` came in through Share after the free ones and Plus is not unlocked. The reader is never
+    /// blocked for anything else.
+    func isWaitingForPlus(_ id: UUID) -> Bool {
+        _ = allowanceVersion
+        return sharedAllowance.isWaiting(id, isPlus: isPlus)
+    }
 
     func document(_ id: UUID) -> Document? {
         documents.first { $0.id == id }
@@ -153,6 +179,10 @@ final class LibraryModel {
 
     func delete(_ id: UUID) {
         if pendingPositionID == id { pendingPositionID = nil }
+        if sharedAllowance.waitingIDs.contains(id) {
+            sharedAllowance.forget(id)
+            allowanceVersion += 1
+        }
         documents.removeAll { $0.id == id }
         guard let store else { return }
         do {
@@ -204,6 +234,7 @@ final class LibraryModel {
         var newestTitle: String?
         var newestLinkHost: String?
         var linkProblem: String?
+        var waitedForPlus = 0
         for item in items {
             switch item.kind {
             case .link:
@@ -218,6 +249,11 @@ final class LibraryModel {
                 if let doc = addDocument(title: item.title, text: item.text, isMarkdown: item.isMarkdown) {
                     added += 1
                     newestTitle = doc.title
+                    // The first few shared texts are free; later ones are kept and wait for Plus.
+                    if !sharedAllowance.register(doc.id, isPlus: isPlus) {
+                        waitedForPlus += 1
+                        allowanceVersion += 1
+                    }
                 } else {
                     failed += 1
                 }
@@ -225,7 +261,10 @@ final class LibraryModel {
             // Handled either way, so an unusable item is not retried on every launch.
             try? inbox.remove(item.id)
         }
-        if let newestTitle {
+        if waitedForPlus > 0 {
+            // Honest and gentle: it is saved, nothing is lost, and Plus opens it.
+            infoMessage = String(localized: "Saved from Share. Shared texts after the first 3 open with Lagom Plus.")
+        } else if let newestTitle {
             infoMessage = String(localized: "Added from Share: \(newestTitle)")
         } else if let newestLinkHost {
             infoMessage = String(localized: "Link added from Share: \(newestLinkHost)")
@@ -381,6 +420,12 @@ final class LibraryModel {
     /// document, or the failure, once the file has been read and saved.
     func importFile(at url: URL, completion: (@MainActor (Result<Document, ImportFailure>) -> Void)? = nil) {
         clearMessages()
+        // EPUB and PDF are Lagom Plus. Checked before the file is read; the person is shown the Plus screen.
+        if LibraryImport.Kind(url: url) != .text && !isPlus {
+            Self.removeInboxCopy(url)
+            completion?(.failure(.needsPlus))
+            return
+        }
         isImporting = true
         Task { [weak self] in
             let result = await Task.detached(priority: .userInitiated) {

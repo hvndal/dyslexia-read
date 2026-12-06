@@ -10,6 +10,8 @@ struct DyslexiaReadApp: App {
     init() {
         // Zero motion app-wide. RootView also clears SwiftUI animations on every transaction.
         UIView.setAnimationsEnabled(false)
+        // Lagom Plus: listen for App Store transactions from launch and confirm the cached unlock.
+        PurchaseManager.shared.start()
     }
 
     var body: some Scene {
@@ -30,6 +32,7 @@ struct DyslexiaReadApp: App {
             guard !setupPending else { return }
             switch result {
             case .success(let doc): model.go(.reader(doc.id))
+            case .failure(.needsPlus): model.showPlus(.books)
             case .failure: model.go(.library)
             }
         }

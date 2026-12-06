@@ -11,16 +11,18 @@ final class TypoTests: XCTestCase {
     }
 
     func testRanges() {
-        // CONTRACT-R3 section 3: the second research brief widens letter spacing, line height and line length.
-        XCTAssertEqual(Typo.letterEm, 0.02...0.20)
+        // CONTRACT-R3 section 3 widened line height and line length; CONTRACT-R4 caps letter spacing at 0.18
+        // and lets the text size reach 36.
+        XCTAssertEqual(Typo.letterEm, 0.02...0.18)
         XCTAssertEqual(Typo.lineHeight, 1.5...1.8)
         XCTAssertEqual(Typo.cpl, 25...60)
-        XCTAssertEqual(Typo.sizePt, 16...30)
+        XCTAssertEqual(Typo.sizePt, 16...36)
+        XCTAssertEqual(Typo.paragraphSpacing, 0.5...2.0)
     }
 
     func testSweepCoversTheWholeRangeIncludingBothEnds() {
         let values = sweep()
-        XCTAssertEqual(values.count, 37, "0.02 ... 0.20 in 0.005 steps")
+        XCTAssertEqual(values.count, 33, "0.02 ... 0.18 in 0.005 steps")
         XCTAssertEqual(values.first!, Typo.letterEm.lowerBound, accuracy: 1e-12)
         XCTAssertEqual(values.last!, Typo.letterEm.upperBound, accuracy: 1e-12)
     }
@@ -40,7 +42,7 @@ final class TypoTests: XCTestCase {
             checked += 1
             if abs(l - Typo.letterEm.upperBound) < 1e-9 { reachedTheUpperEnd = true }
         }
-        XCTAssertEqual(checked, 37)
+        XCTAssertEqual(checked, 33)
         XCTAssertTrue(reachedTheUpperEnd, "the sweep must test the widest letter spacing the sliders allow")
     }
 

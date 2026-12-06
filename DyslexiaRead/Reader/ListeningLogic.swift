@@ -97,6 +97,10 @@ enum ListenStrip {
         case wordCard
         /// The one-time "Press and hold a word to hear it" hint.
         case wordHint
+        /// "Where was I?": the last sentences read before the stop point, with "Continue" (CONTRACT-R4 section 4).
+        case recap
+        /// The rest reminder offered at a page turn (CONTRACT-R4 section 4).
+        case rest
     }
 
     /// One thing at a time, in this order:
@@ -105,10 +109,15 @@ enum ListenStrip {
     /// 3. the sleep note (only when the voice is stopped),
     /// 4. the tired nudge (never while listening),
     /// 5. the one-time hint, which is the quietest and gives way to everything else.
+    /// Round 4: the recap card comes right after the listening bar (it is offered when a text is opened, and listening
+    /// closes it), and the rest reminder right after the recap (it only appears at a page turn, never while listening).
     static func content(listening: Bool, sleepEnded: Bool, tiredNudge: Bool,
-                        wordCard: Bool = false, wordHint: Bool = false) -> Content {
+                        wordCard: Bool = false, wordHint: Bool = false,
+                        recap: Bool = false, rest: Bool = false) -> Content {
         if wordCard { return .wordCard }
         if listening { return .listening }
+        if recap { return .recap }
+        if rest { return .rest }
         if sleepEnded { return .sleepEnded }
         if tiredNudge { return .tiredNudge }
         if wordHint { return .wordHint }

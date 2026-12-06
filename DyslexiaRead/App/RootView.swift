@@ -7,6 +7,7 @@ import DRCore
 struct RootView: View {
     let model: AppModel
     let library: LibraryModel
+    var purchases: PurchaseManager = .shared
 
     @Environment(\.scenePhase) private var scenePhase
 
@@ -35,6 +36,7 @@ struct RootView: View {
         }
         .environment(model)
         .environment(library)
+        .environment(purchases)
         .environment(\.drTheme, theme)
         .environment(\.drGlassChrome, settings.glassChrome)
         .tint(theme.accentColor)
@@ -48,12 +50,17 @@ struct RootView: View {
         .onChange(of: theme, initial: true) { _, newTheme in
             WindowChrome.apply(newTheme)
         }
+        .onChange(of: purchases.isPlus, initial: true) { _, unlocked in
+            library.isPlus = unlocked
+        }
         .onChange(of: model.route) { _, _ in
             UIAccessibility.post(notification: .screenChanged, argument: nil)
         }
         .onChange(of: scenePhase, initial: true) { _, phase in
             if phase == .active {
                 UIView.setAnimationsEnabled(false)
+                // Shared texts past the free ones wait for Plus; the library needs to know before it imports them.
+                library.isPlus = purchases.isPlus
                 // Texts sent from other apps with Share > "Send to reader" land in the library.
                 library.importSharedInbox()
             } else {
@@ -78,6 +85,8 @@ struct RootView: View {
             SettingsView(model: model)
         case .calibration:
             CalibrationView(model: model)
+        case .plus:
+            PlusView(model: model, purchases: purchases)
         }
     }
 }

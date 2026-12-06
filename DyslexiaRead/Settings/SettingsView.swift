@@ -71,9 +71,12 @@ struct SettingsView: View {
                         Group {
                             readingGuideSection
                             marginGuideSection
+                            SettingsEyeComfortSection(model: model, theme: theme)
                             lookSection
                             listeningSection
-                            labSection
+                            SettingsRecapSection(model: model, theme: theme)
+                            SettingsLabsSection(model: model, theme: theme)
+                            SettingsPlusSection(model: model, theme: theme)
                             researchSection
                             doneRow
                         }
@@ -250,7 +253,12 @@ struct SettingsView: View {
             }
             VStack(alignment: .leading, spacing: 12) {
                 Button {
-                    model.go(.calibration)
+                    // The font test is Lagom Plus (CONTRACT-R4 section 6), the same check as the Library's button.
+                    if PurchaseManager.shared.isPlus {
+                        model.go(.calibration)
+                    } else {
+                        model.showPlus(.fontTest)
+                    }
                 } label: {
                     Text("Find my fastest font")
                 }
@@ -259,6 +267,7 @@ struct SettingsView: View {
                     theme: theme,
                     text: Text("Read a few short passages in different fonts and see which one is quickest for you.")
                 )
+                SettingsPlusNote(theme: theme, text: Text("The fastest-font test is part of Lagom Plus."))
             }
             .padding(.top, 16)
         }
@@ -334,20 +343,31 @@ struct SettingsView: View {
 
     // MARK: Spacing
 
+    /// Three density cards (Compact, Open, Relaxed; docs/CONTRACT-R4.md section 1), then the fine controls.
     private var spacingSection: some View {
-        SettingsSection(theme: theme, title: Text("Spacing")) {
-            SettingsStepperRow(
-                theme: theme,
-                title: Text("Letter spacing"),
-                note: Text("Gaps between words widen with it, so words stay easy to tell apart."),
-                value: Text(settings.letterEm, format: .percent.precision(.fractionLength(0))),
-                decreaseLabel: Text("Less letter spacing"),
-                increaseLabel: Text("More letter spacing"),
-                canDecrease: SettingsStep.canDecrease(settings.letterEm, lower: Typo.letterEm.lowerBound),
-                canIncrease: SettingsStep.canIncrease(settings.letterEm, upper: Typo.letterEm.upperBound),
-                onDecrease: { nudgeLetterSpacing(by: -1) },
-                onIncrease: { nudgeLetterSpacing(by: 1) }
-            )
+        SettingsSection(
+            theme: theme,
+            title: Text("Spacing"),
+            note: Text("Pick a starting point, then fine-tune it below.")
+        ) {
+            SettingsDensityCards(model: model, theme: theme)
+            VStack(alignment: .leading, spacing: 0) {
+                SettingsStepperRow(
+                    theme: theme,
+                    title: Text("Letter spacing"),
+                    note: Text("Gaps between words widen with it, so words stay easy to tell apart."),
+                    value: Text(settings.letterEm, format: .percent.precision(.fractionLength(0))),
+                    decreaseLabel: Text("Less letter spacing"),
+                    increaseLabel: Text("More letter spacing"),
+                    canDecrease: SettingsStep.canDecrease(settings.letterEm, lower: Typo.letterEm.lowerBound),
+                    canIncrease: SettingsStep.canIncrease(settings.letterEm, upper: Typo.letterEm.upperBound),
+                    onDecrease: { nudgeLetterSpacing(by: -1) },
+                    onIncrease: { nudgeLetterSpacing(by: 1) }
+                )
+                Hairline(theme: theme)
+                SettingsParagraphStepper(model: model, theme: theme)
+            }
+            .padding(.top, 16)
         }
     }
 
@@ -442,26 +462,39 @@ struct SettingsView: View {
         }
     }
 
+    /// The strongest focus dim the reader will draw: the chosen theme's limit (what `ReaderSettings.sanitize()`
+    /// clamps the stored value against) and, while the Comfort filter is on, also the tinted page's limit
+    /// (what `effective()` caps against). Found by asking `effective()` itself, so the two can never disagree.
+    private var dimCap: Double {
+        var probe = settings
+        probe.lightboxDim = 1 // `didSet` caps this at the chosen theme's limit.
+        return probe.effective().lightboxDim
+    }
+
     private var dimStepper: some View {
-        // Limits come from the chosen theme: that is what `ReaderSettings.sanitize()` clamps the stored dim against.
-        let range = SettingsRanges.dimRange(for: baseTheme)
+        // The value and limits are the ones the reader draws, so every step changes the page.
+        let cap = dimCap
+        let range = min(ReaderSettings.lightboxDimMin, cap)...cap
+        let shown = settings.effective().lightboxDim
         return SettingsStepperRow(
             theme: theme,
             title: Text("Gentle focus dim"),
             note: Text("The page color sets the strongest dimming allowed, so dimmed lines stay readable."),
-            value: Text(settings.lightboxDim, format: .percent.precision(.fractionLength(0))),
+            value: Text(shown, format: .percent.precision(.fractionLength(0))),
             decreaseLabel: Text("Less dimming"),
             increaseLabel: Text("More dimming"),
-            canDecrease: SettingsStep.canDecrease(settings.lightboxDim, lower: range.lowerBound),
-            canIncrease: SettingsStep.canIncrease(settings.lightboxDim, upper: range.upperBound),
-            onDecrease: { nudgeDim(by: -1, in: range) },
-            onIncrease: { nudgeDim(by: 1, in: range) }
+            canDecrease: SettingsStep.canDecrease(shown, lower: range.lowerBound),
+            canIncrease: SettingsStep.canIncrease(shown, upper: range.upperBound),
+            onDecrease: { nudgeDim(by: -1, from: shown, in: range) },
+            onIncrease: { nudgeDim(by: 1, from: shown, in: range) }
         )
     }
 
-    private func nudgeDim(by delta: Int, in range: ClosedRange<Double>) {
+    /// Steps from the value the reader draws (not the stored one, which may sit above the tinted page's limit),
+    /// so a step down is never swallowed by the cap.
+    private func nudgeDim(by delta: Int, from shown: Double, in range: ClosedRange<Double>) {
         model.settings.lightboxDim = SettingsStep.moved(
-            settings.lightboxDim, by: delta,
+            shown, by: delta,
             perUnit: SettingsRanges.dimPerUnit,
             lower: range.lowerBound, upper: range.upperBound)
     }
@@ -516,28 +549,42 @@ struct SettingsView: View {
             }
             Hairline(theme: theme)
             personalVoiceBlock
+            SettingsPlusNote(theme: theme, text: Text("Personal Voice is part of Lagom Plus."))
+                .padding(.bottom, 10)
             Hairline(theme: theme)
             speedStepper
             sampleButton
                 .padding(.top, 16)
-            timerGroup(
-                title: Text("Tired-eyes reminder"),
-                note: Text("A calm suggestion to listen instead. Never interrupts."),
-                options: SettingsListeningOptions.tiredNudge,
-                current: settings.tiredNudgeMinutes
-            ) { minutes in
-                model.settings.tiredNudgeMinutes = minutes
+            SettingsHighlightGroup(model: model, theme: theme)
+                .padding(.top, 24)
+            // One child for the timers keeps this ViewBuilder block at ten children or fewer.
+            VStack(alignment: .leading, spacing: 0) {
+                timerGroup(
+                    title: Text("Tired-eyes reminder"),
+                    note: Text("A calm suggestion to listen instead. Never interrupts."),
+                    options: SettingsListeningOptions.tiredNudge,
+                    current: settings.tiredNudgeMinutes
+                ) { minutes in
+                    model.settings.tiredNudgeMinutes = minutes
+                }
+                .padding(.top, 24)
+                timerGroup(
+                    title: Text("Sleep timer default"),
+                    note: Text("Listening stops by itself after this long. You can change it while listening."),
+                    options: SettingsListeningOptions.sleepTimer,
+                    current: settings.sleepTimerMinutes
+                ) { minutes in
+                    // "Off" is always free; a sleep timer needs Plus (the reader ignores it without Plus).
+                    if minutes > 0 && !SettingsPlusGate.allows(.sleepTimer) {
+                        model.showPlus(.sleepTimer)
+                    } else {
+                        model.settings.sleepTimerMinutes = minutes
+                    }
+                }
+                .padding(.top, 24)
+                SettingsPlusNote(theme: theme, text: Text("The sleep timer is part of Lagom Plus."))
+                    .padding(.top, 8)
             }
-            .padding(.top, 24)
-            timerGroup(
-                title: Text("Sleep timer default"),
-                note: Text("Listening stops by itself after this long. You can change it while listening."),
-                options: SettingsListeningOptions.sleepTimer,
-                current: settings.sleepTimerMinutes
-            ) { minutes in
-                model.settings.sleepTimerMinutes = minutes
-            }
-            .padding(.top, 24)
         }
     }
 
@@ -637,7 +684,12 @@ struct SettingsView: View {
                 detail: voice.isPersonal ? Text("Your own voice") : Text(verbatim: voice.languageDescription),
                 selected: effectiveVoiceId == voice.id
             ) {
-                chooseVoice(voice.id)
+                // The person's own voice needs Plus (the reader does not use it without Plus); other voices are free.
+                if voice.isPersonal && !SettingsPlusGate.allows(.personalVoice) {
+                    model.showPlus(.personalVoice)
+                } else {
+                    chooseVoice(voice.id)
+                }
             }
         } else {
             SettingsChoiceRow(
@@ -732,6 +784,11 @@ struct SettingsView: View {
 
     /// Asks once when the question has not been answered; otherwise uses the person's own voice.
     private func usePersonalVoice() {
+        // Personal Voice is Lagom Plus: without it, open the Plus screen before asking iOS or choosing the voice.
+        guard SettingsPlusGate.allows(.personalVoice) else {
+            model.showPlus(.personalVoice)
+            return
+        }
         let status = personalStatus
         if status.canAsk {
             SettingsPersonalVoice.request { answer in
@@ -743,27 +800,28 @@ struct SettingsView: View {
         }
     }
 
+    /// 0.7x to 2.0x in steps of 0.05 (docs/CONTRACT-R4.md section 3). Speeds above 1.25x are marked Plus; Settings
+    /// never blocks or clamps a speed because of Plus.
     private var speedStepper: some View {
-        let range = ReaderSettings.ttsRateRange
-        return SettingsStepperRow(
-            theme: theme,
-            title: Text("Speaking speed"),
-            value: Text(settings.ttsRate, format: .percent.precision(.fractionLength(0))),
-            decreaseLabel: Text("Slower"),
-            increaseLabel: Text("Faster"),
-            canDecrease: SettingsStep.canDecrease(settings.ttsRate, lower: range.lowerBound),
-            canIncrease: SettingsStep.canIncrease(settings.ttsRate, upper: range.upperBound),
-            onDecrease: { nudgeRate(by: -1) },
-            onIncrease: { nudgeRate(by: 1) }
-        )
-    }
-
-    private func nudgeRate(by delta: Int) {
-        let range = ReaderSettings.ttsRateRange
-        model.settings.ttsRate = SettingsStep.moved(
-            settings.ttsRate, by: delta,
-            perUnit: SettingsRanges.ratePerUnit,
-            lower: range.lowerBound, upper: range.upperBound)
+        let range = SettingsSpeed.range
+        let rate = settings.ttsRate
+        return VStack(alignment: .leading, spacing: 4) {
+            SettingsStepperRow(
+                theme: theme,
+                title: Text("Speaking speed"),
+                note: Text("1.0\u{00D7} is the voice's normal pace."),
+                value: Text("\(rate, format: .number.precision(.fractionLength(1...2)))\u{00D7}"),
+                decreaseLabel: Text("Slower"),
+                increaseLabel: Text("Faster"),
+                canDecrease: SettingsStep.canDecrease(rate, lower: range.lowerBound),
+                canIncrease: SettingsStep.canIncrease(rate, upper: range.upperBound),
+                onDecrease: { model.settings.ttsRate = SettingsSpeed.moved(rate, by: -1) },
+                onIncrease: { model.settings.ttsRate = SettingsSpeed.moved(rate, by: 1) }
+            )
+            if SettingsSpeed.isPlus(rate) {
+                SettingsPlusNote(theme: theme, text: Text("Speeds above 1.25\u{00D7} are part of Lagom Plus."))
+            }
+        }
     }
 
     private var sampleButton: some View {
@@ -791,7 +849,9 @@ struct SettingsView: View {
     }
 
     private func speakSample() {
-        sampler.speak(sampleSentence(), voiceId: effectiveVoiceId, ttsRate: settings.ttsRate)
+        // The speed the reader would really use: above 1.25x only with Plus (same rule as ReaderFeatures).
+        let rate = Entitlement.allowedTTSRate(settings.ttsRate, isPlus: PurchaseManager.shared.isPlus)
+        sampler.speak(sampleSentence(), voiceId: effectiveVoiceId, ttsRate: rate)
     }
 
     private static let englishSample = "This is how the voice sounds at this speed."
@@ -802,64 +862,6 @@ struct SettingsView: View {
             return Self.englishSample
         }
         return String(localized: "This is how the voice sounds at this speed.")
-    }
-
-    // MARK: Lab
-
-    private var labSection: some View {
-        SettingsSection(theme: theme, title: Text("Lab")) {
-            HStack(alignment: .firstTextBaseline, spacing: 12) {
-                SettingsBadge(theme: theme, text: Text("Experimental"))
-                Text("Studies have not tested static grain while reading, so treat it as an experiment.")
-                    .font(ChromeFont.label(.subheadline))
-                    .foregroundStyle(theme.mutedColor)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-            }
-            .padding(.bottom, 8)
-            SettingsToggleRow(
-                theme: theme,
-                title: Text("Static grain"),
-                detail: Text("A fixed, very fine texture over the page. It never moves."),
-                isOn: settings.grain
-            ) {
-                model.settings.grain.toggle()
-            }
-            if settings.grain {
-                Hairline(theme: theme)
-                grainStepper
-            }
-            if settings.comfortOn {
-                SettingsNote(
-                    theme: theme,
-                    text: Text("While the comfort filter is on, it uses its own grain setting. This one comes back when you turn the filter off.")
-                )
-                .padding(.top, 8)
-            }
-        }
-    }
-
-    private var grainStepper: some View {
-        let range = ReaderSettings.grainOpacityRange
-        return SettingsStepperRow(
-            theme: theme,
-            title: Text("Grain strength"),
-            value: Text(settings.grainOpacity, format: .percent.precision(.fractionLength(0))),
-            decreaseLabel: Text("Weaker grain"),
-            increaseLabel: Text("Stronger grain"),
-            canDecrease: SettingsStep.canDecrease(settings.grainOpacity, lower: range.lowerBound),
-            canIncrease: SettingsStep.canIncrease(settings.grainOpacity, upper: range.upperBound),
-            onDecrease: { nudgeGrain(by: -1) },
-            onIncrease: { nudgeGrain(by: 1) }
-        )
-    }
-
-    private func nudgeGrain(by delta: Int) {
-        let range = ReaderSettings.grainOpacityRange
-        model.settings.grainOpacity = SettingsStep.moved(
-            settings.grainOpacity, by: delta,
-            perUnit: SettingsRanges.grainPerUnit,
-            lower: range.lowerBound, upper: range.upperBound)
     }
 
     // MARK: Research

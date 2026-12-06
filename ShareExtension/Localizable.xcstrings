@@ -1345,6 +1345,174 @@
         }
       }
     },
+    "Saved. Shared texts after the first 3 open with Lagom Plus." : {
+      "comment" : "Message in the share sheet after saving when the free shared texts are used up.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desat. Els textos compartits després dels 3 primers s’obren amb Lagom Plus."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uloženo. Sdílené texty po prvních 3 se otevírají s Lagom Plus."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gemt. Delte tekster efter de første 3 åbner med Lagom Plus."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gesichert. Geteilte Texte nach den ersten 3 lassen sich mit Lagom Plus öffnen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saved. Shared texts after the first 3 open with Lagom Plus."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardado. Los textos compartidos después de los 3 primeros se abren con Lagom Plus."
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salvestatud. Pärast esimest 3 jagatud teksti avanevad järgmised Lagom Plusiga."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tallennettu. Kolmen ensimmäisen jälkeen jaetut tekstit avautuvat Lagom Plus -versiolla."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistré. Les textes partagés après les 3 premiers s’ouvrent avec Lagom Plus."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistré. Les textes partagés après les 3 premiers s’ouvrent avec Lagom Plus."
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spremljeno. Podijeljeni tekstovi nakon prva 3 otvaraju se uz Lagom Plus."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mentve. Az első 3 utáni megosztott szövegek megnyitásához Lagom Plus szükséges."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tersimpan. Teks yang dibagikan setelah 3 yang pertama terbuka dengan Lagom Plus."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salvato. I testi condivisi dopo i primi 3 si aprono con Lagom Plus."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Išsaugota. Bendrinti tekstai po pirmųjų 3 atidaromi su Lagom Plus."
+          }
+        },
+        "lv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saglabāts. Kopīgotie teksti pēc pirmajiem 3 atveras ar Lagom Plus."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disimpan. Teks yang dikongsi selepas 3 yang pertama dibuka dengan Lagom Plus."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lagret. Delte tekster etter de første 3 åpnes med Lagom Plus."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bewaard. Gedeelde teksten na de eerste 3 open je met Lagom Plus."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zapisano. Udostępnione teksty po pierwszych 3 otwierają się z Lagom Plus."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salvo. Os textos compartilhados depois dos 3 primeiros abrem com o Lagom Plus."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardado. Os textos partilhados depois dos 3 primeiros abrem com o Lagom Plus."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salvat. Textele distribuite după primele 3 se deschid cu Lagom Plus."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uložené. Zdieľané texty po prvých 3 sa otvárajú s Lagom Plus."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sparat. Delade texter efter de första 3 öppnas med Lagom Plus."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaydedildi. İlk 3’ten sonraki paylaşılan metinler Lagom Plus ile açılır."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đã lưu. Các văn bản được chia sẻ sau 3 văn bản đầu tiên sẽ mở được với Lagom Plus."
+          }
+        }
+      }
+    },
     "That text is too long to save." : {
       "comment" : "Message when the shared text is above the size limit.",
       "extractionState" : "manual",

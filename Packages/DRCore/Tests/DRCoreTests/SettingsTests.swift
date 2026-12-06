@@ -8,10 +8,12 @@ final class SettingsTests: XCTestCase {
         let s = ReaderSettings()
         XCTAssertEqual(s.themeId, "creamWhite")
         XCTAssertEqual(s.fontId, "atkinson")
-        XCTAssertEqual(s.sizePt, 18)
+        XCTAssertEqual(s.sizePt, 21)                               // CONTRACT-R4 section 1
         XCTAssertEqual(s.cpl, 45)
-        XCTAssertEqual(s.letterEm, 0.05, accuracy: 1e-12)
-        XCTAssertEqual(s.lineHeight, 1.6, accuracy: 1e-12)
+        XCTAssertEqual(s.letterEm, 0.06, accuracy: 1e-12)          // first run = relaxed density
+        XCTAssertEqual(s.lineHeight, 1.65, accuracy: 1e-12)
+        XCTAssertEqual(s.paragraphSpacing, 1.2, accuracy: 1e-12)
+        XCTAssertEqual(s.spacingDensity, .relaxed)
         XCTAssertEqual(s.ruler, .grey)
         XCTAssertEqual(s.lightboxDim, 0.35, accuracy: 1e-12)
         XCTAssertFalse(s.marginGuide)
@@ -41,13 +43,13 @@ final class SettingsTests: XCTestCase {
         s.sizePt = 500; s.cpl = 900; s.letterEm = 4; s.lineHeight = 9
         s.lightboxDim = 5; s.grainOpacity = 1; s.ttsRate = 10
         s.sanitize()
-        XCTAssertEqual(s.sizePt, 30)
+        XCTAssertEqual(s.sizePt, 36)
         XCTAssertEqual(s.cpl, 60)
-        XCTAssertEqual(s.letterEm, 0.20, accuracy: 1e-12)
+        XCTAssertEqual(s.letterEm, 0.18, accuracy: 1e-12)
         XCTAssertEqual(s.lineHeight, 1.8, accuracy: 1e-12)
         XCTAssertEqual(s.lightboxDim, s.theme.maxDimAlpha, accuracy: 1e-12)
         XCTAssertEqual(s.grainOpacity, 0.05, accuracy: 1e-12)
-        XCTAssertEqual(s.ttsRate, 1.4, accuracy: 1e-12)
+        XCTAssertEqual(s.ttsRate, 2.0, accuracy: 1e-12)
     }
 
     func testSanitizeClampsEveryFieldLow() {
@@ -61,15 +63,15 @@ final class SettingsTests: XCTestCase {
         XCTAssertEqual(s.lineHeight, 1.5, accuracy: 1e-12)
         XCTAssertEqual(s.lightboxDim, 0.10, accuracy: 1e-12)
         XCTAssertEqual(s.grainOpacity, 0.02, accuracy: 1e-12)
-        XCTAssertEqual(s.ttsRate, 0.6, accuracy: 1e-12)
+        XCTAssertEqual(s.ttsRate, 0.7, accuracy: 1e-12)
     }
 
     func testSanitizeReplacesNonFiniteNumbersWithDefaults() {
         var s = ReaderSettings()
         s.letterEm = .nan; s.lineHeight = .infinity; s.lightboxDim = .nan; s.grainOpacity = -.infinity; s.ttsRate = .nan
         s.sanitize()
-        XCTAssertEqual(s.letterEm, 0.05, accuracy: 1e-12)
-        XCTAssertEqual(s.lineHeight, 1.6, accuracy: 1e-12)
+        XCTAssertEqual(s.letterEm, 0.06, accuracy: 1e-12)
+        XCTAssertEqual(s.lineHeight, 1.65, accuracy: 1e-12)
         XCTAssertEqual(s.lightboxDim, 0.35, accuracy: 1e-12)
         XCTAssertEqual(s.grainOpacity, 0.03, accuracy: 1e-12)
         XCTAssertEqual(s.ttsRate, 1.0, accuracy: 1e-12)
@@ -153,7 +155,12 @@ final class SettingsTests: XCTestCase {
 
     func testDecodingEmptyObjectGivesDefaults() throws {
         let s = try JSONDecoder().decode(ReaderSettings.self, from: Data("{}".utf8))
-        XCTAssertEqual(s, ReaderSettings())
+        // A save without a paragraph gap predates CONTRACT-R4 and keeps the contract default 1.0 line
+        // (a fresh install starts relaxed, 1.2). Everything else is the default.
+        var expected = ReaderSettings()
+        expected.paragraphSpacing = ReaderSettings.legacyParagraphSpacing
+        XCTAssertEqual(s, expected)
+        XCTAssertEqual(s.paragraphSpacing, 1.0, accuracy: 1e-12)
     }
 
     func testDecodingKeepsKnownKeysAndDefaultsMissingOnes() throws {
@@ -170,7 +177,7 @@ final class SettingsTests: XCTestCase {
     func testDecodingDamagedValuesKeepsTheOthers() throws {
         let json = #"{"sizePt":"huge","ruler":"sparkle","cpl":38,"themeId":"ghost","ttsRate":"fast"}"#
         let s = try JSONDecoder().decode(ReaderSettings.self, from: Data(json.utf8))
-        XCTAssertEqual(s.sizePt, 18)         // wrong type -> default
+        XCTAssertEqual(s.sizePt, 21)         // wrong type -> default
         XCTAssertEqual(s.ruler, .grey)       // unknown enum case -> default
         XCTAssertEqual(s.cpl, 38)            // good value survives
         XCTAssertEqual(s.themeId, "creamWhite")   // unknown theme -> fallback
@@ -180,8 +187,8 @@ final class SettingsTests: XCTestCase {
     func testDecodingSanitizesOutOfRangeValues() throws {
         let json = #"{"sizePt":999,"letterEm":5,"lightboxDim":0.99,"themeId":"softDark"}"#
         let s = try JSONDecoder().decode(ReaderSettings.self, from: Data(json.utf8))
-        XCTAssertEqual(s.sizePt, 30)
-        XCTAssertEqual(s.letterEm, 0.20, accuracy: 1e-12)
+        XCTAssertEqual(s.sizePt, 36)
+        XCTAssertEqual(s.letterEm, 0.18, accuracy: 1e-12)
         XCTAssertLessThanOrEqual(s.lightboxDim, Theme.softDark.maxDimAlpha)
     }
 
@@ -539,9 +546,11 @@ final class SettingsTests: XCTestCase {
     }
 
     func testRound3PresetSizes() {
-        XCTAssertEqual(ReaderSettings().sizePt, 18)
-        XCTAssertEqual(Preset.balanced.applied(to: ReaderSettings()).sizePt, 18)
-        XCTAssertEqual(Preset.light.applied(to: ReaderSettings()).sizePt, 18)
+        // CONTRACT-R4: default 21, presets 20-22.
+        XCTAssertEqual(ReaderSettings().sizePt, 21)
+        XCTAssertEqual(Preset.balanced.applied(to: ReaderSettings()).sizePt, 21)
+        XCTAssertEqual(Preset.light.applied(to: ReaderSettings()).sizePt, 22)
         XCTAssertEqual(Preset.narrow.applied(to: ReaderSettings()).sizePt, 20)
+        for p in Preset.all { XCTAssertTrue((20...22).contains(p.applied(to: ReaderSettings()).sizePt), p.id) }
     }
 }

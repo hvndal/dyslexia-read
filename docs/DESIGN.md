@@ -2,12 +2,55 @@
 
 Figma file: https://www.figma.com/design/be00zdrpIVzzQCDzI8Ebr0 (file key `be00zdrpIVzzQCDzI8Ebr0`, name "Dyslexia Read").
 Written by agent "figma2" on 2026-12-03 against `docs/CONTRACT.md` and `docs/CONTRACT-R2.md`; revised by "figma3" on 2026-12-04
-against `docs/CONTRACT-R3.md` (R3 wins): five themes with Cream white as the default, comfort-filter variants, the new screens,
-the app name Lagom (store name "Lagom: Reading Aid") and the localized store screenshots.
+against `docs/CONTRACT-R3.md` (R3 wins); updated by "figma7" on 2026-12-05 for `docs/CONTRACT-R4.md` (see the R4 section first).
+R3 brought five themes with Cream white as the default, comfort-filter variants, new screens and the app name Lagom;
+R4 adds Peach, 21 pt relaxed text, the listening band, Back 5 s, Look up, Where was I?, Lagom Plus, Labs, an iPhone Duo spread and
+a new six-screen store set.
 
 The file is variable-driven. A scripted audit of every page found **0 solid fills or strokes that are not bound to a
 variable** (so no pure white or black can leak in) and only three font families in use: Literata, Atkinson Hyperlegible
 and Lexend (Lexend only where a reading sample or the calibration passage needs it).
+
+
+## CONTRACT-R4 update (agent "figma7", 2026-12-05)
+
+R4 wins over everything below where they differ. Brand **Lagom**, store name "Lagom: Reading Aid".
+
+**Variables changed.** Theme collection has an 8th mode **Peach** (`144:0`), aliasing new primitives `peach/*`
+(values = `Theme.peach` in `Theme.swift`; border = `mix(muted, bg, 0.7)` = 7C6E5E). Measured: text on bg 12.9:1, muted on
+bg 7.7, text on bar 10.4. Type collection: `reader/size/default` and `reader/size/phone` 21, `reader/lineHeightMultiple` 1.65,
+`reader/letterEm` 0.06 (the relaxed preset), new `reader/paragraphSpacing` 1.2 (in line heights).
+
+**Reader at R4 defaults.** 21 pt Atkinson Hyperlegible, relaxed spacing: letter spacing 6%, spaces at 22% (Figma has no word
+spacing), line height 34.65 pt, paragraph gap 41.6 pt (1.2 lines). On the 392 pt iPhone column this gives about 31-34
+characters per line; iPad uses a 560 pt column (about 47). Lines are separate text nodes broken greedily with measured
+widths, so the gray bar, sentence band and word mark sit on real line geometry.
+
+**Reader bar.** New variant `Speaking=Listening` (`145:2`) in the Reader bar set: Previous, **Back 5 s**, Pause, Speed
+(shows "1.0×"), Next. Five 77 pt slots; leave room for longer translations (`lineLimit(2)`, `minimumScaleFactor(0.85)`).
+
+**Listening highlight.** Sentence band = `theme.speak` at 40% under every line of the sentence (one rectangle per line,
+4 pt radius, 3 pt padding); word = `theme.speak` at 100% on top. Static, no animation.
+
+### New frames
+| Page | Frame | Node ID |
+|---|---|---|
+| iPhone screens, section `R4 screens 31-37 (CONTRACT-R4)` `148:611` | 31 Reader: Peach, 21 pt relaxed, gray bar | `148:612` |
+| | 32 Reader: comfort filter on, Cream white (relaxed, gentle focus, grain) | `148:676` |
+| | 33 Reader: listening, sentence band and word, Cream white | `148:742` |
+| | 34 Reader: word card with Look up, Oat (Say it again, Look up, Close; card sits above the bar, page text ends above it) | `148:815` |
+| | 35 Reader: Where was I? card, Peach (last two sentences, Continue, Not now) | `148:881` |
+| | 36 Lagom Plus (one-time unlock, free vs Plus lists, Restore, Family Sharing, no printed price) | `149:791` |
+| | 37 Settings R4: size, spacing density, Peach, dimmer, highlight mode, speed, Comfort filter, rest reminder, Where was I?, eye-exam note, **Labs** (One word at a time, Bold word starts; "No study shows these help"; off while Comfort filter is on), 440 x 1745 | `149:845` |
+| | 38 Library: add text (Paste text, Open a file, Fetch from link (online), Share sheet note) | `149:972` |
+| iPad screens, section `R4 iPad and iPhone Duo screens` `150:74` | 41 iPad reader: Peach, gray bar, 1032 x 1376 | `150:75` |
+| | 42 iPad reader: listening, sentence band and word | `150:149` |
+| | 43 iPhone Duo unfolded: two-page spread, Peach, 872.6 x 1240.4 (2007 x 2853 at 2.3x); hairline fold, 48 pt gutters | `150:228` |
+| | 44 iPhone Duo unfolded: comfort filter, gentle focus on the right page | `150:1328` |
+
+Copy notes: no condition names anywhere (scripted text search; the only hits are the "Not a medical treatment" disclaimers).
+"Bold word starts" is not called Bionic. Lagom Plus shows no price: the App Store sheet shows the local price.
+Settings and Lagom Plus are full screens reached by navigation, not sheets.
 
 ## Direction in one paragraph
 Calm, airy, typographic: a well-set paperback, not a dashboard. Literata (serif) for titles, Atkinson Hyperlegible for
@@ -48,7 +91,7 @@ Screens sit in named **sections** on each page (sections are layout only; the fr
 | | 22 iPad reader: listening, Oat | `127:105` |
 | | 23 iPad share extension: text saved | `127:204` |
 | Illustrations (`35:69`) | Illustrations board; components `IllustrationOnboarding` `43:2`, `IllustrationEmptyLibrary` `43:3`, `IllustrationFinish` `43:4` (unchanged this round) | `35:71` |
-| Store art (`35:70`) | 35 store frames, see "Store screenshots" below | sections `130:1004`..`130:1015`, `129:1010`, `129:1011` |
+| Store art (`35:70`) | 40 R4 store frames (R3 frames deleted), see "Store screenshots (R4, Lagom)" below | sections `151:1004`, `151:1405`, `151:1597`, `151:2129`, `151:2332`, `151:2535`, `151:2738`, `151:2941` |
 
 Screen 13 and the Word card show the comfort filter and the word card as the contract describes them. The comfort-filter
 copy is the hint from CONTRACT-R3 section 2; the only mentions of "medical" are the required "Not a medical treatment"
@@ -77,6 +120,7 @@ comfort-filter variants **Comfort: cream white** and **Comfort: soft dark**). Al
 | Warm dark | 2A2622 | D8D0C4 | B5ADA1 | 34302B | 443E37 | 574B3B | D9C7A0 | 2A2622 | 8B857B |
 | Comfort: cream white | E9E0D8 | 1F1F1F | 4F4A41 | E3D7CD | DBCCB6 | DFCAA5 | 6B4423 | FBF8F0 | 7D776E |
 | Comfort: soft dark | 252121 | D4D4D4 | B3B3B3 | 2F2B2A | 3E3938 | 504A4D | D9C7A0 | 222222 | 888787 |
+| **Peach** (R4, mode 8) | F2DCC2 | 1C1B18 | 4A3F33 | EAD2B5 | E2C4A0 | E7C79A | 6B3A1C | F2DCC2 | 7C6E5E |
 
 **Comfort modes** are what `Theme.applying(ComfortFilter())` should produce with the defaults (rose tint 0xE9B8B0 at 16%,
 dim 6% on light themes): bg, surface, bar and speak are mixed toward the tint and then dimmed, while text, muted, accent and
@@ -124,7 +168,7 @@ point. Note for builders: Figma drops the paint opacity of a variable-bound fill
 80% is set on the main components; some instances and clones may read as 100% surface. It only matters if text sits behind a
 bar, which the reader layout never does.
 
-## Reader numbers (important for the reader and settings agents)
+## Reader numbers (R3, 17 pt; superseded by the R4 section above for the default)
 Measured in Figma with Atkinson Hyperlegible, 5% letter spacing and the extra 0.16 em on spaces (Figma has no word
 spacing, so the design sets the spaces at 21% letter spacing; the app does it with kerning on space characters).
 Average character width: 8.67 pt at 17 pt, 10.20 pt at 20 pt.
@@ -176,52 +220,43 @@ segments by Figma, which renders the same.
 Each `Contents.json` has `preserves-vector-representation: true` and `template-rendering-intent: template`. Display at
 160 x 160 pt (`LineIllustration` already caps the height at 160) so the stroke stays 1.5 pt; scaling it scales the stroke.
 
-## Store screenshots (6.9 in iPhone and 13 in iPad)
+## Store screenshots (R4, Lagom)
 
-Page **Store art** (`35:70`). 30 iPhone frames (1320 x 2868: 6 caption languages x 5 screens) and 5 iPad frames (2064 x 2752,
-English). Frame names are `Store 6.9in <locale> NN: <name>` and `Store 13in en NN: <name>`. Sections group them for export:
-`130:1004` en 01-03, `130:1005` en 04-05, `130:1006/1007` es, `130:1008/1009` fr, `130:1010/1011` de, `130:1012/1013` it,
-`130:1014/1015` pt-BR, `129:1010` iPad 01-03, `129:1011` iPad 04-05.
+Page **Store art** (`35:70`). The R3 store sections were deleted. Sections: `R4 Store 6.9in en` `151:1004`, `es` `151:2129`,
+`fr` `151:2332`, `de` `151:2535`, `it` `151:2738`, `pt-BR` `151:2941` (6 frames each, 1320 x 2868), `R4 Store 13in en`
+`151:1405` (2 frames, 2064 x 2752), `R4 Store Duo inner en` `151:1597` (2 frames, 2007 x 2853). Each frame = `Caption`
+(Literata), `Screen` (a scaled clone of the R4 screen frame: 2.3x iPhone, 1.4x iPad, 1.645x Duo; 1 pt hairline outline),
+`brand` ("Lagom", bottom left) and `store-url` (`{{STORE_URL}}`, bottom right, faint).
 
-| Screen | Frame (en 6.9 in) | iPad (en) | Content |
-|---|---|---|---|
-| 01 reading-page | `125:977` | `128:908` | Reader, Cream white |
-| 02 gray-bar | `125:1050` | `128:1012` | Reader with the gray bar |
-| 03 comfort-filter | `125:1123` | `128:1092` | Reader, Comfort: cream white |
-| 04 listen | `125:1197` | `128:1197` | Reader, Oat, spoken word, Pause state |
-| 05 share | `125:1270` | `128:1301` | Share extension: "Saved. Open the app to read." |
+| NN-name (iPhone) | Source screen | en frame |
+|---|---|---|
+| 01-reading-page | 31 | `151:1005` |
+| 02-comfort-filter | 32 | `151:1070` |
+| 03-listening | 33 | `151:1137` |
+| 04-hear-a-word | 34 | `151:1211` |
+| 05-share-import | 38 | `151:1275` |
+| 06-lagom-plus | 36 | `151:1330` |
 
-Other locale frames: es `126:153 225 298 372 445`, fr `126:466 538 611 685 758`, de `126:779 851 924 998 1071`,
-it `126:1092 1164 1237 1311 1384`, pt-BR `126:1405 1477 1550 1624 1697`.
-
-Every frame has a layer `Caption` (Literata, a large line at the top), a layer **`brand`** (bottom left, "Lagom", Literata, 85%
-opacity) and a layer **`store-url`** (bottom right, `{{STORE_URL}}`, 32 px, 35% opacity). `assets/store/README.md` explains how to
-swap them. Captions are the five lines in `appstore/metadata/<locale>/screenshot_captions.txt` written by the aso agent (they
-were already there; nothing was invented). No caption names or implies a condition. Screen content (the Alice excerpt) stays
-English in every locale.
+iPad: `151:1406` 01-reading-page (41), `151:1499` 02-listening (42). Duo: `151:1598` 01-two-page-spread (43),
+`151:1731` 02-comfort-filter (44). Captions and the swap procedure: `assets/store/README.md` (captions for 04 and 06 are
+provisional until the aso agent adds them).
 
 ## What was exported where
 | Path | What |
 |---|---|
-| `DyslexiaRead/Resources/Assets.xcassets/Illustration{Onboarding,EmptyLibrary,Finish}.imageset/` | SVG + Contents.json (unchanged this round) |
-| `assets/figma/illustrations/`, `assets/figma/svg-src/` | the same three SVGs and their source |
-| `assets/figma/screens/01..19-*.png`, `21..23-*.png` | 22 screen frames at 1x (440 x 956; 06 is 440 x 3566, 13 is 440 x 1551; iPad 1032 x 1376), opaque RGB. There is no screen 20. |
-| `assets/store/<locale>/NN-name.png` | `en es fr de it pt-BR`: 1320 x 2868, opaque RGB, five files each (`01-reading-page`, `02-gray-bar`, `03-comfort-filter`, `04-listen`, `05-share`) |
-| `assets/store/en/ipad/NN-name.png` | 2064 x 2752, opaque RGB, five files |
-| `assets/store/README.md` | how to swap the `brand` and `store-url` layers |
+| `assets/store/<locale>/iphone/NN-name.png` | en es fr de it pt-BR, 6 each, 1320 x 2868 RGB |
+| `assets/store/en/ipad/NN-name.png`, `assets/store/en/duo/NN-name.png` | 2 each, 2064 x 2752 and 2007 x 2853 RGB |
+| `assets/figma/screens/31..38-*.png`, `43-duo-two-page-spread.png` | R4 screens at 1x (440 wide; 37 is 440 x 1745; 43 is 873 x 1241) |
+| `assets/figma/screens/01..23-*.png` | R3 screens (17 pt, kept for reference; superseded where R4 differs) |
+| Illustration imagesets, `assets/figma/illustrations/`, `assets/figma/svg-src/` | unchanged this round |
 
-The five first-round PNGs in `assets/store/` root (soft-cream "iphone-6.9in-*" and the single iPad file) were removed: they showed
-the old four-theme look and no app name.
-
-Checks run on the exported store PNGs: size and mode (all RGB, none with alpha), and a pixel count for `#FFFFFF` and `#000000`
-(none in any file). I looked at contact sheets of the English set, a mixed-language set and the iPad set; no clipped captions or
-overlaps were visible at that size.
-
-Adobe: the Adobe Express tools were not used. The lettering and compositing were done in Figma with the Literata font, and the
-Adobe processing tools take presigned URLs or asset IDs, which local files on this Linux machine cannot supply.
+All exported PNGs: zero `#FFFFFF` and zero `#000000` pixels, opaque RGB.
 
 ## Known gaps
-- Screen 19 (link saved) and the share-extension copy are provisional until the extension code lands.
-- The comfort-mode hex values are computed in Figma; confirm them against `Theme.applying` once DRCore output is checked.
-- The four Section backgrounds on the iPhone page use Figma's default white fill (layout containers only, never exported).
-- The 6.5 in (1284 x 2778) store size from CONTRACT-R2 is still not made.
+- Store UI text is the English mockup in every locale; replace with real-UI captures once the app builds.
+- Captions 04 and 06 are figma7's provisional lines (the captions file still has 5 lines).
+- The iPhone Duo size (2007 x 2853) is taken from the task, not from an Apple spec page; verify before upload.
+- R4 screens not drawn: One word at a time running view, rest reminder line, dimmer in action, the share-extension "3 free
+  items" prompt, Soft dark versions of the new screens.
+- The comfort-mode hex values are still Figma's computation; confirm against `Theme.applying` output.
+- The 6.5 in (1284 x 2778) store size is still not made.

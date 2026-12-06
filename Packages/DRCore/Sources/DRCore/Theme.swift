@@ -51,6 +51,12 @@ public struct Theme: Identifiable, Equatable, Sendable {
         bg: 0xEFE8D8, text: 0x1F1F1F, muted: 0x4A453D, surface: 0xE6DECB,
         bar: 0xDACDAE, speak: 0xE1CD98, accent: 0x5B3A1E, accentText: 0xEFE8D8)
 
+    /// A warm peach paper (CONTRACT-R4 section 2). About 13:1 text on page, every labelled pair at least 6:1.
+    public static let peach = Theme(
+        id: "peach", name: "Peach", blurb: "A warm peach paper, calm and low glare.", dark: false,
+        bg: 0xF2DCC2, text: 0x1C1B18, muted: 0x4A3F33, surface: 0xEAD2B5,
+        bar: 0xE2C4A0, speak: 0xE7C79A, accent: 0x6B3A1C, accentText: 0xF2DCC2)
+
     public static let softDark = Theme(
         id: "softDark", name: "Soft dark", blurb: "For light sensitivity. Charcoal, not black.", dark: true,
         bg: 0x222222, text: 0xD4D4D4, muted: 0xB3B3B3, surface: 0x2C2C2C,
@@ -61,7 +67,7 @@ public struct Theme: Identifiable, Equatable, Sendable {
         bg: 0x2A2622, text: 0xD8D0C4, muted: 0xB5ADA1, surface: 0x34302B,
         bar: 0x443E37, speak: 0x574B3B, accent: 0xD9C7A0, accentText: 0x2A2622)
 
-    public static let all: [Theme] = [creamWhite, cream, oat, softDark, warmDark]
+    public static let all: [Theme] = [creamWhite, cream, oat, peach, softDark, warmDark]
 
     /// Unknown ids fall back to `creamWhite`, the default page.
     public static func byId(_ id: String) -> Theme {
@@ -88,4 +94,11 @@ public struct Theme: Identifiable, Equatable, Sendable {
         while steps > 0 && dimmedRatio(Double(steps) / 100) < Theme.minDimmedContrast { steps -= 1 }
         return Double(steps) / 100
     }
+
+    /// Strength of the sentence band (CONTRACT-R4 section 3): `speak` at about 40% over the page.
+    public static let sentenceBandAlpha: Double = 0.4
+
+    /// The soft tint under the whole sentence being spoken. A steady colour, never animated. Text stays well above
+    /// 4.5:1 on it because it sits between the page and the spoken-word tint, which both keep that contrast.
+    public var sentenceBand: UInt32 { Contrast.mix(speak, bg, alpha: Theme.sentenceBandAlpha) }
 }

@@ -109,7 +109,21 @@ final class ShareViewController: UIViewController {
             showProblem(String(localized: "Could not save. Open the app once and try again."))
             return
         }
-        finishSaved(String(localized: "Saved. Open the app to read."))
+        if Self.freeSharesUsedUp {
+            // Still saved, so nothing is lost. Said plainly, once, with no pressure.
+            finishSaved(String(localized: "Saved. Shared texts after the first 3 open with Lagom Plus."))
+        } else {
+            finishSaved(String(localized: "Saved. Open the app to read."))
+        }
+    }
+
+    /// True when Lagom Plus is not unlocked and the 3 free shared texts are used. Read from the values the app keeps
+    /// in the App Group (PlusAccess.swift in the app: "lagom.plus.unlocked.v1", "lagom.shared.freeUsed.v1").
+    /// Only changes the wording here; the app decides what opens.
+    private static var freeSharesUsedUp: Bool {
+        guard let group = UserDefaults(suiteName: SharedInbox.appGroupID) else { return false }
+        if group.bool(forKey: "lagom.plus.unlocked.v1") { return false }
+        return group.integer(forKey: "lagom.shared.freeUsed.v1") >= 3
     }
 
     /// A link and nothing to read. It is saved as a link waiting. Nothing is fetched here: the person taps

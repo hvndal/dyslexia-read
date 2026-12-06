@@ -162,7 +162,14 @@ struct LibraryView: View {
                 library.clearMessages()
                 pickingFile = true
             } label: {
-                Text("Import file (txt, md, epub, pdf)")
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Import file (txt, md, epub, pdf)")
+                    if !library.isPlus {
+                        Text("EPUB and PDF come with Lagom Plus.")
+                            .font(ChromeFont.label(.subheadline))
+                            .foregroundStyle(theme.mutedColor)
+                    }
+                }
             }
             .buttonStyle(ThemedButtonStyle(theme: theme, kind: .row))
             .accessibilityHint("Opens the Files picker for a text, Markdown, EPUB or PDF file")
@@ -201,7 +208,14 @@ struct LibraryView: View {
                     theme: theme,
                     isFetching: library.fetchingLinkIDs.contains(link.id),
                     failure: library.linkFailures[link.id],
-                    fetch: { Task { await library.fetchPendingLink(link.id) } },
+                    fetch: {
+                        // Fetching from a link is Lagom Plus. Without it the link stays waiting, untouched.
+                        guard library.isPlus else {
+                            model.showPlus(.fetchLink)
+                            return
+                        }
+                        Task { await library.fetchPendingLink(link.id) }
+                    },
                     remove: { library.removePendingLink(link.id) }
                 )
             }
@@ -241,7 +255,15 @@ struct LibraryView: View {
                     doc: doc,
                     theme: theme,
                     isConfirmingDelete: pendingDelete == doc.id,
-                    open: { model.go(.reader(doc.id)) },
+                    waitingForPlus: library.isWaitingForPlus(doc.id),
+                    open: {
+                        // Only shared texts past the free ones wait for Plus. Everything else always opens.
+                        if library.isWaitingForPlus(doc.id) {
+                            model.showPlus(.shareSaves)
+                        } else {
+                            model.go(.reader(doc.id))
+                        }
+                    },
                     askDelete: { pendingDelete = doc.id },
                     confirmDelete: {
                         library.delete(doc.id)
@@ -259,7 +281,11 @@ struct LibraryView: View {
         VStack(alignment: .leading, spacing: 0) {
             HairlineRule(theme: theme)
             Button {
-                model.go(.calibration)
+                if library.isPlus {
+                    model.go(.calibration)
+                } else {
+                    model.showPlus(.fontTest)
+                }
             } label: {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Find my fastest font")
@@ -269,10 +295,37 @@ struct LibraryView: View {
                         .font(ChromeFont.label(.subheadline))
                         .foregroundStyle(theme.mutedColor)
                         .lineSpacing(3)
+                    if !library.isPlus {
+                        Text("Part of Lagom Plus.")
+                            .font(ChromeFont.label(.subheadline))
+                            .foregroundStyle(theme.mutedColor)
+                    }
                 }
             }
             .buttonStyle(ThemedButtonStyle(theme: theme, kind: .row))
             .accessibilityLabel("Find my fastest font")
+
+            Button {
+                model.showPlus()
+            } label: {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Lagom Plus")
+                        .font(ChromeFont.serifTitle(.title3))
+                        .foregroundStyle(theme.textColor)
+                    if library.isPlus {
+                        Text("Unlocked. Thank you.")
+                            .font(ChromeFont.label(.subheadline))
+                            .foregroundStyle(theme.mutedColor)
+                    } else {
+                        Text("Books, links and more, for one payment. Reading stays free.")
+                            .font(ChromeFont.label(.subheadline))
+                            .foregroundStyle(theme.mutedColor)
+                            .lineSpacing(3)
+                    }
+                }
+            }
+            .buttonStyle(ThemedButtonStyle(theme: theme, kind: .row))
+            .accessibilityLabel("Lagom Plus")
         }
     }
 
@@ -294,7 +347,9 @@ struct LibraryView: View {
     private func handlePicked(_ result: Result<URL, Error>) {
         switch result {
         case .success(let url):
-            library.importFile(at: url)
+            library.importFile(at: url) { outcome in
+                if case .failure(.needsPlus) = outcome { model.showPlus(.books) }
+            }
         case .failure(let error):
             if (error as? CocoaError)?.code == .userCancelled { return }
             library.errorMessage = String(localized: "Could not open that file. Try another one.")

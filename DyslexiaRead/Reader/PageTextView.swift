@@ -68,16 +68,25 @@ struct PageTextView: UIViewRepresentable {
     }
 }
 
-/// A steady block of the theme's "speak" colour behind the word being read. It is drawn by SwiftUI in the
-/// page's coordinates, under the transparent text view, so marking a word never touches the text layout.
+/// A steady block of the theme's "speak" colour behind the word being read, over a softer band (the theme's
+/// `sentenceBand`, the speak colour at about 40% over the page) behind the whole sentence being read
+/// (CONTRACT-R4 section 3; which of the two is drawn follows `HighlightMode`). Drawn by SwiftUI in the page's
+/// coordinates, under the transparent text view, so marking never touches the text layout. Steady: nothing animates.
 struct SpeechMarkerLayer: View {
     let rects: [CGRect]
+    var bandRects: [CGRect] = []
     let theme: Theme
     let columnWidth: CGFloat
     let pageHeight: CGFloat
 
     var body: some View {
         ZStack(alignment: .topLeading) {
+            ForEach(Array(bandRects.enumerated()), id: \.offset) { _, rect in
+                RoundedRectangle(cornerRadius: 3, style: .continuous)
+                    .fill(Color(hex: theme.sentenceBand))
+                    .frame(width: max(0, rect.width), height: max(0, rect.height))
+                    .offset(x: rect.minX, y: rect.minY)
+            }
             ForEach(Array(rects.enumerated()), id: \.offset) { _, rect in
                 RoundedRectangle(cornerRadius: 3, style: .continuous)
                     .fill(theme.speakColor)

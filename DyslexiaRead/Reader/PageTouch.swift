@@ -8,7 +8,19 @@
 //   - a press and hold of 0.35 s (`UILongPressGestureRecognizer`): "hear this word". The press is reported once, at
 //     the moment it begins. Nothing follows the finger afterwards: no drag, no pan, no continuous tracking.
 // The tap waits for the long press to fail (`require(toFail:)`). A long press fails the moment the finger lifts
-// before 0.35 s, so a tap is turned into a page turn at touch-up and never feels delayed.
+// before 0.35 s, so a tap is turned into a page turn at touch-up.
+//
+// Double-tap a paragraph (CONTRACT-R4 section 3): listen from the start of the tapped sentence. There is NO second
+// UITapGestureRecognizer with `require(toFail:)`: that would hold back EVERY single tap for the system's multi-tap
+// timeout (about a third of a second, not settable) and every page turn would lag. Instead (`DoubleTapRule`):
+//   - a tap that is NOT on a word (margins, blank space, the gap between paragraphs) turns the page at once;
+//   - a tap ON a word waits 0.25 s after the finger lifts. If a finger comes DOWN again within that time and 30 pt
+//     (measured like iOS does: first lift to second touch-down, seen in `touchesBegan`), the page does not turn; when
+//     that second tap ends it is a double-tap: listen from the sentence. If the second touch never ends as a tap (it
+//     becomes a press and hold, or is cancelled) a 0.5 s safety timer turns the page after all, unless a press began.
+//     Otherwise the page turns when the 0.25 s are up (or at once, when a second tap lands elsewhere, and that second
+//     tap is then handled on its own).
+// So page turns from the text area are delayed by at most 0.25 s, and from the margins not at all.
 //
 // `TypesetWindow.word(atColumnPoint:page:)` maps a point of the page to a character with the layout manager
 // (glyph under the point, then its character), to a word with `RenderedText.wordRanges`, and only accepts it when the
@@ -33,11 +45,16 @@ struct PageTouchSurface: UIViewRepresentable {
     let onTurn: (PageTapZone) -> Void
     /// A press and hold began at this point of the surface (in the surface's coordinates), which has this size.
     let onPress: (CGPoint, CGSize) -> Void
+    /// True when a point of the surface (of this size) is on a word, so a tap there may become a double-tap.
+    var isOnWord: (CGPoint, CGSize) -> Bool = { _, _ in false }
+    /// A double-tap at this point (the first tap's) of the surface, which has this size.
+    var onDoubleTap: (CGPoint, CGSize) -> Void = { _, _ in }
 
     func makeCoordinator() -> Coordinator { Coordinator() }
 
-    func makeUIView(context: Context) -> UIView {
-        let view = UIView(frame: CGRect.zero)
+    func makeUIView(context: Context) -> PageTouchView {
+        let view = PageTouchView(frame: CGRect.zero)
+        view.onTouchDown = { [weak coordinator = context.coordinator] point in coordinator?.touchDown(at: point) }
         view.backgroundColor = UIColor.clear
         view.isOpaque = false
         view.isMultipleTouchEnabled = false
@@ -54,29 +71,112 @@ struct PageTouchSurface: UIViewRepresentable {
 
         context.coordinator.onTurn = onTurn
         context.coordinator.onPress = onPress
+        context.coordinator.isOnWord = isOnWord
+        context.coordinator.onDoubleTap = onDoubleTap
         return view
     }
 
-    func updateUIView(_ view: UIView, context: Context) {
+    func updateUIView(_ view: PageTouchView, context: Context) {
         context.coordinator.onTurn = onTurn
         context.coordinator.onPress = onPress
+        context.coordinator.isOnWord = isOnWord
+        context.coordinator.onDoubleTap = onDoubleTap
+    }
+
+    static func dismantleUIView(_ view: PageTouchView, coordinator: Coordinator) {
+        // A tap still waiting for a possible second tap belongs to a page that is going away: drop it.
+        coordinator.cancelPending()
     }
 
     @MainActor
     final class Coordinator: NSObject {
         var onTurn: (PageTapZone) -> Void = { _ in }
         var onPress: (CGPoint, CGSize) -> Void = { _, _ in }
+        var isOnWord: (CGPoint, CGSize) -> Bool = { _, _ in false }
+        var onDoubleTap: (CGPoint, CGSize) -> Void = { _, _ in }
+
+        /// Safety: a second touch that came down in time but never ends as a tap turns the page after this long.
+        static let secondTouchTimeout: TimeInterval = 0.5
+
+        /// A tap on a word that waits up to `DoubleTapRule.interval` for a second touch.
+        private struct Pending {
+            var point: CGPoint
+            var size: CGSize
+            /// When the first tap's finger lifted.
+            var time: TimeInterval
+            var zone: PageTapZone
+            var work: DispatchWorkItem
+            /// A second finger came down in time and close by: the next tap that ends is the double-tap.
+            var secondDown = false
+        }
+        private var pending: Pending?
+
+        /// A finger came down on the surface (from `PageTouchView.touchesBegan`, before any recogniser decides).
+        func touchDown(at point: CGPoint) {
+            guard var first = pending, !first.secondDown else { return }
+            let now = ProcessInfo.processInfo.systemUptime
+            guard DoubleTapRule.isSecondTap(firstAt: first.time, first.point, secondAt: now, point) else { return }
+            // Hold the page turn until this touch ends (a double-tap) or the safety timer gives up.
+            first.work.cancel()
+            let zone = first.zone
+            let work = DispatchWorkItem { [weak self] in
+                MainActor.assumeIsolated {
+                    guard let self, self.pending != nil else { return }
+                    self.pending = nil
+                    self.onTurn(zone)
+                }
+            }
+            first.work = work
+            first.secondDown = true
+            pending = first
+            DispatchQueue.main.asyncAfter(deadline: .now() + Self.secondTouchTimeout, execute: work)
+        }
 
         @objc func tapped(_ gesture: UITapGestureRecognizer) {
             guard gesture.state == .ended, let view = gesture.view else { return }
             let point = gesture.location(in: view)
-            onTurn(PageTapZone.zone(x: Double(point.x), width: Double(view.bounds.width)))
+            let size = view.bounds.size
+            let now = ProcessInfo.processInfo.systemUptime
+            let zone = PageTapZone.zone(x: Double(point.x), width: Double(size.width))
+
+            if let first = pending {
+                first.work.cancel()
+                pending = nil
+                if first.secondDown {
+                    onDoubleTap(first.point, first.size)
+                    return
+                }
+                // The second finger came down too late or too far away: the first tap was a page turn after all.
+                // Turn now, then treat this tap on its own.
+                onTurn(first.zone)
+            }
+
+            guard isOnWord(point, size) else {
+                onTurn(zone)
+                return
+            }
+            let work = DispatchWorkItem { [weak self] in
+                MainActor.assumeIsolated {
+                    guard let self, let waiting = self.pending else { return }
+                    self.pending = nil
+                    self.onTurn(waiting.zone)
+                }
+            }
+            pending = Pending(point: point, size: size, time: now, zone: zone, work: work)
+            DispatchQueue.main.asyncAfter(deadline: .now() + DoubleTapRule.interval, execute: work)
         }
 
         @objc func pressed(_ gesture: UILongPressGestureRecognizer) {
             // Only the moment the press begins counts. Later states (the finger moving or lifting) are ignored.
             guard gesture.state == .began, let view = gesture.view else { return }
+            // A press is never the second half of a double-tap: a waiting tap is dropped (no page turn under a press).
+            cancelPending()
             onPress(gesture.location(in: view), view.bounds.size)
+        }
+
+        func cancelPending() {
+            pending?.work.cancel()
+            pending = nil
         }
     }
 }
@@ -132,5 +232,20 @@ extension TypesetWindow {
         let boxes = markerRects(word: word, page: index)
         guard boxes.contains(where: { WordHit.isNear(point, box: $0) }) else { return nil }
         return word
+    }
+}
+
+// MARK: - The view
+
+/// The touch surface's view. It reports every finger that comes down (before the gesture recognisers decide), so the
+/// double-tap window can be measured from the first lift to the second touch-down, as iOS measures its own.
+final class PageTouchView: UIView {
+    var onTouchDown: (@MainActor (CGPoint) -> Void)?
+
+    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
+        if let touch = touches.first {
+            onTouchDown?(touch.location(in: self))
+        }
+        super.touchesBegan(touches, with: event)
     }
 }
