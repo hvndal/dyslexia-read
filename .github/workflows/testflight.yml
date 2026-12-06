@@ -21,27 +21,33 @@ jobs:
           mkdir -p ~/private_keys
           echo "$KEY" | base64 --decode > ~/private_keys/AuthKey_${{ secrets.ASC_KEY_ID }}.p8
       - run: xcodegen generate
-      - name: Archive (signed, automatic signing through the API key)
+      # Automatic *development* signing needs a registered device. So archive unsigned, stamp the entitlements with an
+      # ad-hoc signature (otherwise the App Group is lost), and let the export step do App Store distribution signing.
+      - name: Archive (unsigned)
         run: |
           set -o pipefail
           xcodebuild -project DyslexiaRead.xcodeproj -scheme DyslexiaRead \
             -destination 'generic/platform=iOS' -configuration Release \
-            -archivePath build/Lagom.xcarchive \
-            DEVELOPMENT_TEAM=${{ secrets.APPLE_TEAM_ID }} CURRENT_PROJECT_VERSION=${{ inputs.build_number }} \
-            -allowProvisioningUpdates \
-            -authenticationKeyPath ~/private_keys/AuthKey_${{ secrets.ASC_KEY_ID }}.p8 \
-            -authenticationKeyID ${{ secrets.ASC_KEY_ID }} \
-            -authenticationKeyIssuerID ${{ secrets.ASC_ISSUER_ID }} archive | tail -n 40
-      - name: Export and upload to TestFlight
+            -archivePath build/Lagom.xcarchive CURRENT_PROJECT_VERSION=${{ inputs.build_number }} \
+            CODE_SIGNING_ALLOWED=NO archive | tail -n 40
+      - name: Stamp entitlements (extension first, then app)
+        run: |
+          APP=build/Lagom.xcarchive/Products/Applications/DyslexiaRead.app
+          for x in "$APP"/PlugIns/*.appex; do
+            codesign -f -s - --entitlements ShareExtension/ShareExtension.entitlements "$x"
+          done
+          codesign -f -s - --entitlements DyslexiaRead/DyslexiaRead.entitlements "$APP"
+      - name: Export with App Store distribution signing
         run: |
           set -o pipefail
-          mkdir -p build
           cat > build/export.plist <<PL
           <?xml version="1.0" encoding="UTF-8"?>
           <plist version="1.0"><dict>
             <key>method</key><string>app-store-connect</string>
-            <key>destination</key><string>upload</string>
+            <key>destination</key><string>export</string>
+            <key>signingStyle</key><string>automatic</string>
             <key>teamID</key><string>${{ secrets.APPLE_TEAM_ID }}</string>
+            <key>manageAppVersionAndBuildNumber</key><false/>
           </dict></plist>
           PL
           xcodebuild -exportArchive -archivePath build/Lagom.xcarchive -exportOptionsPlist build/export.plist \
@@ -49,6 +55,21 @@ jobs:
             -authenticationKeyPath ~/private_keys/AuthKey_${{ secrets.ASC_KEY_ID }}.p8 \
             -authenticationKeyID ${{ secrets.ASC_KEY_ID }} \
             -authenticationKeyIssuerID ${{ secrets.ASC_ISSUER_ID }} | tail -n 40
+      - name: Check the signed app kept the App Group (app and share extension)
+        run: |
+          unzip -q build/out/*.ipa -d build/check
+          APP=$(echo build/check/Payload/*.app)
+          for b in "$APP" "$APP"/PlugIns/*.appex; do
+            codesign -d --entitlements - --xml "$b" 2>/dev/null | grep -q "group.com.lagomreader.app" \
+              || { echo "App Group missing in $b"; exit 1; }
+            /usr/libexec/PlistBuddy -c "Print CFBundleShortVersionString" -c "Print CFBundleVersion" "$b/Info.plist"
+          done
+      - name: Upload to TestFlight
+        run: |
+          set -o pipefail
+          xcrun altool --upload-app -f build/out/*.ipa -t ios \
+            --apiKey ${{ secrets.ASC_KEY_ID }} --apiIssuer ${{ secrets.ASC_ISSUER_ID }} 2>&1 | tee upload.log | tail -n 30
+          ! grep -qE "UPLOAD FAILED|ERROR ITMS|Failed to upload" upload.log
       - name: Remove the key
         if: always()
         run: rm -rf ~/private_keys

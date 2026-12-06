@@ -31,6 +31,8 @@ targets:
     info:
       path: DyslexiaRead/Info.plist
       properties:
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         CFBundleDisplayName: Lagom
         UILaunchScreen:
           UIColorName: LaunchBackground
@@ -129,6 +131,8 @@ targets:
     info:
       path: ShareExtension/Info.plist
       properties:
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         CFBundleDisplayName: Send to reader
         NSExtension:
           NSExtensionPointIdentifier: com.apple.share-services
