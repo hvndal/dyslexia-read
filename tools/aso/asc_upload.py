@@ -75,6 +75,7 @@ ASSET_LOCALE_MAP = {
 }
 
 DISPLAY_TYPES = {
+    "iphone-medium": "APP_IPHONE_61",
     "iphone": "APP_IPHONE_67",
     "ipad": "APP_IPAD_PRO_3GEN_129",
 }
