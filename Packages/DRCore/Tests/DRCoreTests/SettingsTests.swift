@@ -79,7 +79,7 @@ final class SettingsTests: XCTestCase {
         var s = ReaderSettings()
         s.themeId = "neon"; s.fontId = "comic"
         s.sanitize()
-        XCTAssertEqual(s.themeId, "cream")
+        XCTAssertEqual(s.themeId, "creamWhite", "an unknown page falls back to the default page")
         XCTAssertEqual(s.fontId, "atkinson")
     }
 

@@ -1,0 +1,88 @@
+{
+  "locale": "tr",
+  "language": "Turkish",
+  "dyslexia": {
+    "main": "Disleksi",
+    "main_placement": "subtitle",
+    "keyword_alternates": [
+      "disleksik"
+    ],
+    "why": "Yaygın Türkçe sözcük; alt başlıkta hedef kitle ifadesi olarak, tedavi vaadi olmadan. Anahtar kelimeler 'disleksik' ekler."
+  },
+  "visual_snow": {
+    "term": "visual snow",
+    "placement": "keywords",
+    "confidence": "low",
+    "why": "No confident Turkish phrase; people searching for it mostly type the English name. Keywords only; native check advised."
+  },
+  "terms": [
+    {
+      "concept": "tired_eyes",
+      "words": [
+        "yorgun gözler"
+      ],
+      "placement": "subtitle",
+      "confidence": "high",
+      "why": "Audience line: people who want something gentler to read on when their eyes are tired. Audience wording, not a claim."
+    },
+    {
+      "concept": "tts",
+      "words": [
+        "sesli",
+        "metin",
+        "konuşma",
+        "seslendirme",
+        "okuyucu"
+      ],
+      "placement": "keywords",
+      "confidence": "medium",
+      "why": "Core feature and the largest search cluster: text to speech and read aloud, with the spoken word highlighted."
+    },
+    {
+      "concept": "pdf",
+      "words": [
+        "pdf"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "File format the app imports (PDFs with real text); searched by format name."
+    },
+    {
+      "concept": "epub",
+      "words": [
+        "epub"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "File format the app imports; people search for EPUB readers by format name."
+    },
+    {
+      "concept": "audiobook",
+      "words": [
+        "kitap"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "Audiobook searchers also look for apps that read their own texts aloud."
+    },
+    {
+      "concept": "accessible",
+      "words": [
+        "erişilebilir"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "Accessibility searches; the app is built for readers who need a calmer, more adjustable page."
+    },
+    {
+      "concept": "font",
+      "words": [
+        "font"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "People look for a readable font or typeface; the app offers clear fonts and a quick font test."
+    }
+  ],
+  "review": "Check: 'Okuma Yardımcısı', 'disleksik', 'Kişisel Ses' (Apple's iOS term), the 'Open in' wording (left out on purpose, term unverified), 'çevrimdışı', and the formal 'siz' register (matches the app). The subtitle ends in 'için' as natural Turkish word order."
+}

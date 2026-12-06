@@ -1,0 +1,31 @@
+Lagom è un’app di lettura tranquilla per persone con dislessia, per occhi stanchi o sensibili e per chi ama una pagina più serena.
+
+Le pagine cambiano all’istante. Niente scorre, sfuma o scivola.
+
+Leggi
+• Un lettore a pagine: niente scorrimento, niente animazioni.
+• Cinque colori di pagina: bianco crema, crema morbido, avena, scuro morbido e scuro caldo. Mai bianco puro né nero puro.
+• Regola la lunghezza della riga, la spaziatura tra lettere e righe, la dimensione del testo e il carattere. Un breve test ti aiuta a trovare il carattere più veloce per te.
+• Una barra grigia segna la tua riga e avanza di una riga alla volta, solo quando tocchi o premi un tasto. Ci sono anche ombra, sottolineatura e messa a fuoco morbida.
+
+Ascolta
+• Lettura ad alta voce con la parola pronunciata evidenziata. Scegli voce e velocità.
+• Continua con lo schermo bloccato, con controlli nella schermata di blocco e timer di spegnimento.
+• Promemoria occhi stanchi: dopo il tempo che scegli, un suggerimento calmo per ascoltare invece di leggere. Non interrompe mai.
+• Tieni premuta una parola per sentirla e vederla ingrandita, con le sillabe quando disponibili.
+• Supporto per Voce personale: ascolta con la tua voce, se il tuo dispositivo lo offre.
+
+Filtro comfort
+• Un tocco per una pagina più calma: una tinta morbida, un po’ di attenuazione, una grana sottile e ferma e una fascia di messa a fuoco morbida. Un altro tocco e tornano le tue impostazioni.
+
+Porta i tuoi testi
+• Importa file EPUB, PDF, testo e Markdown, oppure incolla del testo. I PDF devono contenere testo vero; le scansioni non sono supportate.
+• Usa “Apri in” da altre app, oppure condividi testo con Lagom dal foglio di condivisione.
+• Condividi uno screenshot e il testo al suo interno viene riconosciuto sul tuo dispositivo.
+• Facoltativo: recupera un articolo pubblico dal suo link. Succede solo quando tocchi, mai in background.
+
+Privata
+• Nessun account, nessuna pubblicità, nessun tracciamento. La tua libreria resta sul tuo dispositivo e funziona offline.
+• Interfaccia in 27 lingue.
+
+Un’app per leggere con più comodità. Non è un dispositivo medico.

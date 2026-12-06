@@ -1,0 +1,6 @@
+{
+  "A": "{{BRAND}}",
+  "B": "{{BRAND}}: Lesehjelp",
+  "C": null,
+  "C_reason": "'Lesehjelp ved dysleksi' is 22 characters, so '{{BRAND}}: Lesehjelp ved dysleksi' fits brands of up to 6 characters only (the rule is 10). With a short brand such as 'Lagom' it would read 'Lagom: Lesehjelp ved dysleksi' (29 characters). Switch C on by hand only for a short brand, and rewrite the subtitle then."
+}

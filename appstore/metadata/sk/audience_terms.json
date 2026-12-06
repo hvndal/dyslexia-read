@@ -1,0 +1,97 @@
+{
+  "locale": "sk",
+  "language": "Slovak",
+  "dyslexia": {
+    "main": "Dyslexia",
+    "main_placement": "subtitle",
+    "keyword_alternates": [
+      "dyslektikov"
+    ],
+    "why": "Základné slovenské slovo, v podtitule v 1. páde, lebo tak sa hľadá; ako označenie publika, bez sľubu liečby. Kľúčové slová pridávajú 'dyslektikov' ('pre dyslektikov')."
+  },
+  "visual_snow": {
+    "term": "visual snow",
+    "placement": "keywords",
+    "confidence": "low",
+    "why": "No confident Slovak phrase; people searching for it mostly type the English name. Keywords only; native check advised."
+  },
+  "terms": [
+    {
+      "concept": "tired_eyes",
+      "words": [
+        "unavené oči"
+      ],
+      "placement": "subtitle",
+      "confidence": "high",
+      "why": "Audience line: people who want something gentler to read on when their eyes are tired. Audience wording, not a claim."
+    },
+    {
+      "concept": "tts",
+      "words": [
+        "predčítanie",
+        "čítačka",
+        "nahlas",
+        "text",
+        "reč"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "Core feature and the largest search cluster: text to speech and read aloud, with the spoken word highlighted."
+    },
+    {
+      "concept": "pdf",
+      "words": [
+        "pdf"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "File format the app imports (PDFs with real text); searched by format name."
+    },
+    {
+      "concept": "epub",
+      "words": [
+        "epub"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "File format the app imports; people search for EPUB readers by format name."
+    },
+    {
+      "concept": "audiobook",
+      "words": [
+        "audiokniha"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "Audiobook searchers also look for apps that read their own texts aloud."
+    },
+    {
+      "concept": "eye_strain",
+      "words": [
+        "únava"
+      ],
+      "placement": "keywords",
+      "confidence": "medium",
+      "why": "Need term: people search for ways to read on a screen with less eye strain. Keyword only, never stated as a benefit."
+    },
+    {
+      "concept": "font",
+      "words": [
+        "písmo"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "People look for a readable font or typeface; the app offers clear fonts and a quick font test."
+    },
+    {
+      "concept": "ruler",
+      "words": [
+        "pravítko"
+      ],
+      "placement": "keywords",
+      "confidence": "medium",
+      "why": "Reading ruler or line guide searches; the app has a gray reading bar that marks one line."
+    }
+  ],
+  "review": "Check: 'Pomoc pri čítaní', 'dyslektikov', 'predčítanie', 'Osobný hlas' and 'Otvoriť v' (Apple's iOS terms), and the formal 'vy' register (matches the app)."
+}

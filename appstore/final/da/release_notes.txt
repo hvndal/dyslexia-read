@@ -1,0 +1,1 @@
+Første version. Lagom er en rolig sidelæser med bløde sider, en grå læsebjælke, oplæsning med det talte ord markeret, et komfortfilter og en sovetimer. Dit bibliotek bliver på din enhed.

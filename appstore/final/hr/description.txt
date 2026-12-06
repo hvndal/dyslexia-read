@@ -1,0 +1,31 @@
+Lagom je mirna aplikacija za čitanje za osobe s disleksijom, za umorne ili osjetljive oči i za sve koji vole mirniju stranicu.
+
+Stranice se mijenjaju odmah. Ništa ne klizi, ne blijedi i ne pomiče se.
+
+Čitanje
+• Čitač po stranicama: bez pomicanja, bez animacija.
+• Pet boja stranice: krem bijela, mekana krem, zob, mekana tamna i topla tamna. Nikad čisto bijela ni čisto crna.
+• Podesite duljinu retka, razmak između slova i redaka, veličinu teksta i font. Kratki test pomaže vam pronaći najbrži font.
+• Siva traka označava vaš redak i pomiče se po jedan redak, samo kad dodirnete ili pritisnete tipku. Tu su i sjena, podcrtavanje i blagi fokus.
+
+Slušanje
+• Čitanje naglas s istaknutom izgovorenom riječi. Odaberite glas i brzinu.
+• Nastavlja svirati i sa zaključanim zaslonom, uz kontrole na zaključanom zaslonu i timer za spavanje.
+• Podsjetnik za umorne oči: nakon vremena koje odaberete, mirni prijedlog da slušate umjesto da čitate. Nikad ne prekida.
+• Dodirnite i držite riječ da je čujete i vidite veliku, uz slogove gdje je moguće.
+• Podrška za Osobni glas: slušajte vlastitim glasom ako vaš uređaj to nudi.
+
+Filtar ugode
+• Jedan dodir za mirniju stranicu: blaga nijansa, malo prigušenja, fino nepomično zrno i traka blagog fokusa. Još jedan dodir i vaše postavke vraćaju se.
+
+Donesite svoje tekstove
+• Uvezite EPUB, PDF, tekstualne i Markdown datoteke ili zalijepite tekst. PDF mora sadržavati pravi tekst; skenovi nisu podržani.
+• Koristite Otvori u iz drugih aplikacija ili podijelite tekst s aplikacijom Lagom putem lista za dijeljenje.
+• Podijelite snimku zaslona, a tekst na njoj prepoznaje se na vašem uređaju.
+• Neobavezno: dohvatite javni članak s njegove poveznice. To se događa samo kad dodirnete, nikad u pozadini.
+
+Privatno
+• Bez računa, bez oglasa, bez praćenja. Vaša knjižnica ostaje na uređaju i radi offline.
+• Sučelje na 27 jezika.
+
+Aplikacija za ugodnije čitanje. Nije medicinski uređaj.

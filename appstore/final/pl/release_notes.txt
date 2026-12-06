@@ -1,0 +1,1 @@
+Pierwsza wersja. Lagom to spokojny czytnik stronami z miękkimi stronami, szarym paskiem czytania, czytaniem na głos z podświetlonym słowem, filtrem komfortu i wyłącznikiem czasowym. Twoja biblioteka zostaje na urządzeniu.

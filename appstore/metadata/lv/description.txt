@@ -1,0 +1,31 @@
+{{BRAND}} ir mierīga lasīšanas lietotne cilvēkiem ar disleksiju, nogurušām vai jutīgām acīm un ikvienam, kam patīk mierīgāka lapa.
+
+Lapas mainās uzreiz. Nekas neslīd, neizgaist un neritinās.
+
+Lasīšana
+• Lapu lasītājs: bez ritināšanas, bez animācijām.
+• Piecas lapas krāsas: krēmbalta, maiga krēmkrāsa, auzu, maigi tumša un silti tumša. Nekad tīri balta vai tīri melna.
+• Iestatiet rindas garumu, atstarpes starp burtiem un rindām, teksta izmēru un fontu. Īss tests palīdz atrast jūsu ātrāko fontu.
+• Pelēka josla iezīmē jūsu rindu un pārvietojas pa vienai rindai, tikai tad, kad pieskaraties vai nospiežat taustiņu. Ir arī ēna, pasvītrojums un maigs fokuss.
+
+Klausīšanās
+• Lasīšana skaļi ar izceltu izrunāto vārdu. Izvēlieties balsi un ātrumu.
+• Turpina skanēt ar bloķētu ekrānu, ar vadību bloķēšanas ekrānā un miega taimeri.
+• Atgādinājums par nogurušām acīm: pēc jūsu izvēlētā laika mierīgs ieteikums klausīties lasīšanas vietā. Nekad nepārtrauc.
+• Turiet nospiestu vārdu, lai to dzirdētu un redzētu lielu, ar zilbēm, ja iespējams.
+• Atbalsta Personal Voice: klausieties ar savu balsi, ja jūsu ierīce to piedāvā.
+
+Komforta filtrs
+• Viens pieskāriens mierīgākai lapai: maiga nokrāsa, nedaudz aptumšojuma, smalks nekustīgs graudainums un maiga fokusa josla. Pieskarieties vēlreiz, un jūsu iestatījumi atgriežas.
+
+Ienesiet savus tekstus
+• Importējiet EPUB, PDF, teksta un Markdown failus vai ielīmējiet tekstu. PDF jābūt īstam tekstam; skenējumi netiek atbalstīti.
+• Atveriet failus no citām lietotnēm vai kopīgojiet tekstu ar {{BRAND}} no kopīgošanas lapas.
+• Kopīgojiet ekrānuzņēmumu, un tajā esošais teksts tiek atpazīts jūsu ierīcē.
+• Pēc izvēles: iegūstiet publisku rakstu no tā saites. Tas notiek tikai tad, kad pieskaraties, nekad fonā.
+
+Privāti
+• Bez kontiem, bez reklāmām, bez izsekošanas. Jūsu bibliotēka paliek jūsu ierīcē un darbojas bezsaistē.
+• Saskarne 27 valodās.
+
+Lasīšanas komforta lietotne. Nav medicīnas ierīce.

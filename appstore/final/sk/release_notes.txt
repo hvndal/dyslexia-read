@@ -1,0 +1,1 @@
+Prvá verzia. Lagom je pokojná čítačka po stranách s jemnými stranami, sivým čítacím pruhom, predčítaním so zvýrazneným slovom, komfortným filtrom a časovačom spánku. Vaša knižnica zostáva vo vašom zariadení.

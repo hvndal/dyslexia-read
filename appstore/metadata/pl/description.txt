@@ -1,0 +1,31 @@
+{{BRAND}} to spokojna aplikacja do czytania dla osób z dysleksją, dla zmęczonych lub wrażliwych oczu i dla wszystkich, którzy lubią spokojniejszą stronę.
+
+Strony zmieniają się natychmiast. Nic się nie przesuwa, nie zanika i nie przewija.
+
+Czytanie
+• Czytnik stronami: bez przewijania i bez animacji.
+• Pięć kolorów strony: kremowa biel, miękki krem, owies, miękka ciemność i ciepła ciemność. Nigdy czysta biel ani czysta czerń.
+• Ustaw długość linijki, odstępy między literami i wierszami, rozmiar tekstu i czcionkę. Krótki test pomoże znaleźć Twoją najszybszą czcionkę.
+• Szary pasek wskazuje Twój wiersz i przesuwa się o jeden wiersz naraz, tylko gdy stukniesz lub naciśniesz klawisz. Są też cień, podkreślenie i łagodne skupienie.
+
+Słuchanie
+• Czytanie na głos z podświetlonym wypowiadanym słowem. Wybierz głos i tempo.
+• Gra dalej przy zablokowanym ekranie, z elementami sterowania na ekranie blokady i wyłącznikiem czasowym.
+• Przypomnienie o zmęczonych oczach: po wybranym czasie spokojna sugestia, by słuchać zamiast czytać. Nigdy nie przerywa.
+• Przytrzymaj słowo, aby je usłyszeć i zobaczyć w dużym rozmiarze, w miarę możliwości z podziałem na sylaby.
+• Obsługa Głosu osobistego: słuchaj własnym głosem, jeśli Twoje urządzenie to oferuje.
+
+Filtr komfortu
+• Jedno stuknięcie dla spokojniejszej strony: miękki odcień, lekkie przyciemnienie, drobne nieruchome ziarno i łagodne pasmo skupienia. Stuknij ponownie, a wrócą Twoje ustawienia.
+
+Wprowadź swoje teksty
+• Importuj pliki EPUB, PDF, tekstowe i Markdown albo wklej tekst. PDF musi zawierać prawdziwy tekst; skany nie są obsługiwane.
+• Użyj opcji Otwórz w z innych aplikacji albo udostępnij tekst aplikacji {{BRAND}} z arkusza udostępniania.
+• Udostępnij zrzut ekranu, a tekst z niego zostanie rozpoznany na Twoim urządzeniu.
+• Opcjonalnie: pobierz publiczny artykuł z linku. Dzieje się to tylko po stuknięciu, nigdy w tle.
+
+Prywatność
+• Bez kont, bez reklam, bez śledzenia. Twoja biblioteka zostaje na urządzeniu i działa offline.
+• Interfejs w 27 językach.
+
+Aplikacja dla wygody czytania. To nie jest urządzenie medyczne.

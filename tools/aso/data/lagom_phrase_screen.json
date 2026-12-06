@@ -1,0 +1,5611 @@
+{
+ "fetched": "2026-12-03",
+ "terms": {
+  "Lagom Reading Aid": {
+   "us": {
+    "resultCount": 23,
+    "top": [
+     {
+      "trackId": 1542456934,
+      "trackName": "Basmo.Reading Tracker,Book Log",
+      "sellerName": "Book Vitals Inc.",
+      "artistName": "Book Vitals Inc.",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 1502,
+      "averageUserRating": 4.60519,
+      "userRatingCountForCurrentVersion": 1502,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Productivity"
+      ],
+      "bundleId": "com.underline.booktracker",
+      "trackViewUrl": "https://apps.apple.com/us/app/basmo-reading-tracker-book-log/id1542456934?uo=4",
+      "releaseDate": "2020-12-18T08:00:00Z",
+      "currentVersionReleaseDate": "2026-11-29T18:47:38Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "DA",
+       "EN",
+       "FI",
+       "FR",
+       "DE",
+       "IT",
+       "NB",
+       "RO",
+       "RU",
+       "ES",
+       "SV"
+      ]
+     },
+     {
+      "trackId": 1567599761,
+      "trackName": "Readwise Reader",
+      "sellerName": "Readwise, Inc",
+      "artistName": "Readwise, Inc",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 601,
+      "averageUserRating": 4.61064,
+      "userRatingCountForCurrentVersion": 601,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "Education"
+      ],
+      "bundleId": "io.readwise.read",
+      "trackViewUrl": "https://apps.apple.com/us/app/readwise-reader/id1567599761?uo=4",
+      "releaseDate": "2022-12-11T08:00:00Z",
+      "currentVersionReleaseDate": "2026-12-02T19:56:31Z",
+      "contentAdvisoryRating": "17+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1455086092,
+      "trackName": "GLASSES - Reading Magnifier",
+      "sellerName": "Philip Broder",
+      "artistName": "Philip Broder",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 264,
+      "averageUserRating": 4.82197,
+      "userRatingCountForCurrentVersion": 264,
+      "primaryGenreName": "Medical",
+      "genres": [
+       "Medical",
+       "Utilities"
+      ],
+      "bundleId": "com.philipbroder.glasses",
+      "trackViewUrl": "https://apps.apple.com/us/app/glasses-reading-magnifier/id1455086092?uo=4",
+      "releaseDate": "2019-03-10T14:07:15Z",
+      "currentVersionReleaseDate": "2019-10-31T23:51:19Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 877697552,
+      "trackName": "ReadMe! (Spritz & BeeLine)",
+      "sellerName": "Spritz Holding LLC",
+      "artistName": "Spritz Holding LLC",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 3,
+      "averageUserRating": 3.66667,
+      "userRatingCountForCurrentVersion": 3,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Productivity"
+      ],
+      "bundleId": "com.diavisoo.ReadMe",
+      "trackViewUrl": "https://apps.apple.com/us/app/readme-spritz-beeline/id877697552?uo=4",
+      "releaseDate": "2014-06-12T13:24:14Z",
+      "currentVersionReleaseDate": "2026-10-20T13:47:14Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "AR",
+       "BN",
+       "CA",
+       "CS",
+       "DA",
+       "NL",
+       "EN",
+       "FI",
+       "FR",
+       "DE",
+       "EL",
+       "GU",
+       "HE",
+       "HI",
+       "HU",
+       "IS",
+       "ID",
+       "IT",
+       "JA",
+       "KN",
+       "KO",
+       "MS",
+       "ML",
+       "MR",
+       "NB",
+       "PL",
+       "PT",
+       "PA",
+       "RO",
+       "RU",
+       "ZH",
+       "ES",
+       "SV",
+       "TA",
+       "TE",
+       "TH",
+       "ZH",
+       "TR",
+       "UK",
+       "UR",
+       "VI"
+      ]
+     },
+     {
+      "trackId": 1644658030,
+      "trackName": "Bionic Reading®",
+      "sellerName": "Bionic Reading AG",
+      "artistName": "Bionic Reading AG",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 159,
+      "averageUserRating": 2.45912,
+      "userRatingCountForCurrentVersion": 159,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Magazines & Newspapers"
+      ],
+      "bundleId": "com.bionic-reading.ios",
+      "trackViewUrl": "https://apps.apple.com/us/app/bionic-reading/id1644658030?uo=4",
+      "releaseDate": "2022-09-15T07:00:00Z",
+      "currentVersionReleaseDate": "2026-08-18T20:28:17Z",
+      "contentAdvisoryRating": "17+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 6470811151,
+      "trackName": "SwiftRead - Speed Reading",
+      "sellerName": "S10G Technologies LLC",
+      "artistName": "SwiftRead",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 44,
+      "averageUserRating": 4.22727,
+      "userRatingCountForCurrentVersion": 44,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "Utilities"
+      ],
+      "bundleId": "com.swiftread.universal",
+      "trackViewUrl": "https://apps.apple.com/us/app/swiftread-speed-reading/id6470811151?uo=4",
+      "releaseDate": "2024-05-31T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-27T18:25:54Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1161662515,
+      "trackName": "Dolphin EasyReader",
+      "sellerName": "Dolphin Computer Access Ltd",
+      "artistName": "Dolphin Computer Access Ltd",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 128,
+      "averageUserRating": 3.96875,
+      "userRatingCountForCurrentVersion": 128,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Education"
+      ],
+      "bundleId": "com.yourdolphin.EasyReader",
+      "trackViewUrl": "https://apps.apple.com/us/app/dolphin-easyreader/id1161662515?uo=4",
+      "releaseDate": "2017-05-31T12:27:46Z",
+      "currentVersionReleaseDate": "2026-11-03T09:49:51Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "AR",
+       "DA",
+       "NL",
+       "EN",
+       "FI",
+       "FR",
+       "DE",
+       "HE",
+       "IT",
+       "NB",
+       "PL",
+       "RU",
+       "ES",
+       "SV",
+       "TR"
+      ]
+     },
+     {
+      "trackId": 1198406327,
+      "trackName": "Luka Reading",
+      "sellerName": "Luka Technology Co.,Ltd",
+      "artistName": "Luka Technology Co., Ltd",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 42,
+      "averageUserRating": 2.28571,
+      "userRatingCountForCurrentVersion": 42,
+      "primaryGenreName": "Education",
+      "genres": [
+       "Education",
+       "Books"
+      ],
+      "bundleId": "ai.ling.luka",
+      "trackViewUrl": "https://apps.apple.com/us/app/luka-reading/id1198406327?uo=4",
+      "releaseDate": "2017-05-26T07:22:50Z",
+      "currentVersionReleaseDate": "2026-11-17T01:37:10Z",
+      "contentAdvisoryRating": "17+",
+      "languageCodesISO2A": [
+       "EN",
+       "KO",
+       "ZH",
+       "ES"
+      ]
+     },
+     {
+      "trackId": 1018584176,
+      "trackName": "KyBook 2 Ebook Reader",
+      "sellerName": "Konstantin Bukreev",
+      "artistName": "Konstantin Bukreev",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 2359,
+      "averageUserRating": 4.68928,
+      "userRatingCountForCurrentVersion": 2359,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Education"
+      ],
+      "bundleId": "com.kolyvan.rocket",
+      "trackViewUrl": "https://apps.apple.com/us/app/kybook-2-ebook-reader/id1018584176?uo=4",
+      "releaseDate": "2016-09-30T03:32:38Z",
+      "currentVersionReleaseDate": "2018-12-18T02:19:06Z",
+      "contentAdvisoryRating": "17+",
+      "languageCodesISO2A": [
+       "EN",
+       "DE",
+       "EL",
+       "RU"
+      ]
+     },
+     {
+      "trackId": 6762222761,
+      "trackName": "Bookadoro: Reading Timer",
+      "sellerName": "Noten ICT",
+      "artistName": "Loki Labs",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 8,
+      "averageUserRating": 5,
+      "userRatingCountForCurrentVersion": 8,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Productivity"
+      ],
+      "bundleId": "com.bookadoro.bookadoro",
+      "trackViewUrl": "https://apps.apple.com/us/app/bookadoro-reading-timer/id6762222761?uo=4",
+      "releaseDate": "2026-05-01T07:00:00Z",
+      "currentVersionReleaseDate": "2026-12-03T18:38:38Z",
+      "contentAdvisoryRating": "9+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 739280962,
+      "trackName": "Text to Speech: AI Book Reader",
+      "sellerName": "Dzionis Brek",
+      "artistName": "Dzionis Brek",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 667,
+      "averageUserRating": 4.37781,
+      "userRatingCountForCurrentVersion": 667,
+      "primaryGenreName": "Utilities",
+      "genres": [
+       "Utilities",
+       "Travel"
+      ],
+      "bundleId": "com.dzionis.Text-To-Speech",
+      "trackViewUrl": "https://apps.apple.com/us/app/text-to-speech-ai-book-reader/id739280962?uo=4",
+      "releaseDate": "2013-11-19T22:40:31Z",
+      "currentVersionReleaseDate": "2026-04-27T16:11:15Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "AR",
+       "NL",
+       "EN",
+       "FR",
+       "DE",
+       "HI",
+       "ID",
+       "IT",
+       "JA",
+       "KO",
+       "NB",
+       "PL",
+       "PT",
+       "RU",
+       "ZH",
+       "ES",
+       "SV",
+       "TR",
+       "VI"
+      ]
+     },
+     {
+      "trackId": 754061898,
+      "trackName": "Text to Speech - Speaky",
+      "sellerName": "Sandratra Razafindralambo",
+      "artistName": "Sandratra Razafindralambo",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 867,
+      "averageUserRating": 4.53057,
+      "userRatingCountForCurrentVersion": 867,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "News"
+      ],
+      "bundleId": "com.sandratrarazafindralambo.Speaky",
+      "trackViewUrl": "https://apps.apple.com/us/app/text-to-speech-speaky/id754061898?uo=4",
+      "releaseDate": "2013-11-21T23:37:27Z",
+      "currentVersionReleaseDate": "2026-11-17T07:57:27Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "FR",
+       "DE",
+       "IT",
+       "ES"
+      ]
+     },
+     {
+      "trackId": 6781104908,
+      "trackName": "Lomo: Reading Journal",
+      "sellerName": "SEBASTIAN CASTANEDA",
+      "artistName": "SEBASTIAN CASTANEDA",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 12,
+      "averageUserRating": 5,
+      "userRatingCountForCurrentVersion": 12,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Productivity"
+      ],
+      "bundleId": "com.casta.lomo",
+      "trackViewUrl": "https://apps.apple.com/us/app/lomo-reading-journal/id6781104908?uo=4",
+      "releaseDate": "2026-06-30T07:00:00Z",
+      "currentVersionReleaseDate": "2026-12-01T19:15:05Z",
+      "contentAdvisoryRating": "12+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 6758457945,
+      "trackName": "Leaf - Book & Reading Tracker",
+      "sellerName": "Vincent Ballut",
+      "artistName": "Vincent Ballut",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 12,
+      "averageUserRating": 4.91667,
+      "userRatingCountForCurrentVersion": 12,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Lifestyle"
+      ],
+      "bundleId": "com.leafpowerreader.app",
+      "trackViewUrl": "https://apps.apple.com/us/app/leaf-book-reading-tracker/id6758457945?uo=4",
+      "releaseDate": "2026-03-11T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-25T23:38:16Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "AR",
+       "EN",
+       "FR",
+       "DE",
+       "HI",
+       "IT",
+       "JA",
+       "KO",
+       "PL",
+       "PT",
+       "RU",
+       "ZH",
+       "ES",
+       "TR"
+      ]
+     },
+     {
+      "trackId": 6746293272,
+      "trackName": "Spoken Content  - AI Reader",
+      "sellerName": "MICHAEL KENTROCK",
+      "artistName": "MICHAEL KENTROCK",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 0,
+      "averageUserRating": 0,
+      "userRatingCountForCurrentVersion": 0,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "Education"
+      ],
+      "bundleId": "com.kentrock.spokencontent",
+      "trackViewUrl": "https://apps.apple.com/us/app/spoken-content-ai-reader/id6746293272?uo=4",
+      "releaseDate": "2026-08-21T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-28T23:44:59Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 6752959425,
+      "trackName": "Magnifying glass: Magnifier AI",
+      "sellerName": "Artem Aderikho",
+      "artistName": "Artem Aderikho",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 17,
+      "averageUserRating": 4.94118,
+      "userRatingCountForCurrentVersion": 17,
+      "primaryGenreName": "Utilities",
+      "genres": [
+       "Utilities"
+      ],
+      "bundleId": "com.magnifying.glassai",
+      "trackViewUrl": "https://apps.apple.com/us/app/magnifying-glass-magnifier-ai/id6752959425?uo=4",
+      "releaseDate": "2025-10-10T07:00:00Z",
+      "currentVersionReleaseDate": "2026-09-03T21:29:41Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "DE",
+       "PT",
+       "ES"
+      ]
+     },
+     {
+      "trackId": 6822099387,
+      "trackName": "FirstPage: Reading App Blocker",
+      "sellerName": "Ramy Gomaa",
+      "artistName": "Ramy Gomaa",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 1,
+      "averageUserRating": 5,
+      "userRatingCountForCurrentVersion": 1,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "Books"
+      ],
+      "bundleId": "app.tryfirstpage",
+      "trackViewUrl": "https://apps.apple.com/us/app/firstpage-reading-app-blocker/id6822099387?uo=4",
+      "releaseDate": "2026-11-16T08:00:00Z",
+      "currentVersionReleaseDate": "2026-12-01T21:47:47Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "AR",
+       "EN",
+       "FR",
+       "DE",
+       "JA",
+       "PL"
+      ]
+     },
+     {
+      "trackId": 6759094568,
+      "trackName": "Text to Speech Reader－Speechee",
+      "sellerName": "LARAUN LIMITED",
+      "artistName": "Laraun",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 319,
+      "averageUserRating": 4.54545,
+      "userRatingCountForCurrentVersion": 319,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "Business"
+      ],
+      "bundleId": "com.productivity.speechee",
+      "trackViewUrl": "https://apps.apple.com/us/app/text-to-speech-reader-speechee/id6759094568?uo=4",
+      "releaseDate": "2026-05-14T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-23T07:58:58Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 6801546949,
+      "trackName": "Narra: AI Book Reader",
+      "sellerName": "Mikhail Naer",
+      "artistName": "Mikhail Naer",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 5,
+      "averageUserRating": 4.59999,
+      "userRatingCountForCurrentVersion": 5,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Entertainment"
+      ],
+      "bundleId": "com.mishanaer.narra",
+      "trackViewUrl": "https://apps.apple.com/us/app/narra-ai-book-reader/id6801546949?uo=4",
+      "releaseDate": "2026-10-06T07:00:00Z",
+      "currentVersionReleaseDate": "2026-10-07T18:07:52Z",
+      "contentAdvisoryRating": "17+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 6783195818,
+      "trackName": "Readify AI: Text to Speech",
+      "sellerName": "Deepreads LLC",
+      "artistName": "DeepReads LLC",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 151,
+      "averageUserRating": 4.74834,
+      "userRatingCountForCurrentVersion": 151,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Productivity"
+      ],
+      "bundleId": "com.deepreads.reader",
+      "trackViewUrl": "https://apps.apple.com/us/app/readify-ai-text-to-speech/id6783195818?uo=4",
+      "releaseDate": "2026-06-30T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-18T02:21:29Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "FR",
+       "HI",
+       "JA",
+       "KO",
+       "RU",
+       "ZH",
+       "ES",
+       "ZH"
+      ]
+     },
+     {
+      "trackId": 1052643016,
+      "trackName": "Reader+",
+      "sellerName": "Pearson Education, Inc. (Curriculum Group)",
+      "artistName": "Pearson Education, Inc.",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 1111,
+      "averageUserRating": 4.81188,
+      "userRatingCountForCurrentVersion": 1111,
+      "primaryGenreName": "Education",
+      "genres": [
+       "Education",
+       "Books"
+      ],
+      "bundleId": "com.pearsoned.readerplus",
+      "trackViewUrl": "https://apps.apple.com/us/app/reader/id1052643016?uo=4",
+      "releaseDate": "2015-11-14T02:01:15Z",
+      "currentVersionReleaseDate": "2026-11-23T22:04:55Z",
+      "contentAdvisoryRating": "9+",
+      "languageCodesISO2A": [
+       "AR",
+       "NL",
+       "EN",
+       "FR",
+       "DE",
+       "ID",
+       "IT",
+       "JA",
+       "KO",
+       "PL",
+       "PT",
+       "RU",
+       "ZH",
+       "ES",
+       "ZH",
+       "TR"
+      ]
+     },
+     {
+      "trackId": 1505698833,
+      "trackName": "Boitoi - Bangla eBook reader",
+      "sellerName": "Ridmik Inc",
+      "artistName": "Ridmik Labs",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 63,
+      "averageUserRating": 3.39683,
+      "userRatingCountForCurrentVersion": 63,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books"
+      ],
+      "bundleId": "ridmik.boitoi",
+      "trackViewUrl": "https://apps.apple.com/us/app/boitoi-bangla-ebook-reader/id1505698833?uo=4",
+      "releaseDate": "2020-05-06T07:00:00Z",
+      "currentVersionReleaseDate": "2026-09-21T20:24:19Z",
+      "contentAdvisoryRating": "12+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 6753079181,
+      "trackName": "Reading Glasses: Magnifier",
+      "sellerName": "Cherrysoft limited",
+      "artistName": "Cherrysoft limited",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 36,
+      "averageUserRating": 4.63889,
+      "userRatingCountForCurrentVersion": 36,
+      "primaryGenreName": "Utilities",
+      "genres": [
+       "Utilities",
+       "Photo & Video"
+      ],
+      "bundleId": "com.cherrysoft.readingglasses",
+      "trackViewUrl": "https://apps.apple.com/us/app/reading-glasses-magnifier/id6753079181?uo=4",
+      "releaseDate": "2025-10-06T07:00:00Z",
+      "currentVersionReleaseDate": "2026-10-07T14:32:13Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "FR",
+       "DE",
+       "JA",
+       "PT",
+       "ES",
+       "TR"
+      ]
+     }
+    ],
+    "collisions": {
+     "exact": [],
+     "near": []
+    }
+   },
+   "ca": {
+    "resultCount": 22,
+    "top": [
+     {
+      "trackId": 1542456934,
+      "trackName": "Basmo.Reading Tracker,Book Log",
+      "sellerName": "Book Vitals Inc.",
+      "artistName": "Book Vitals Inc.",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 86,
+      "averageUserRating": 4.51163,
+      "userRatingCountForCurrentVersion": 86,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Productivity"
+      ],
+      "bundleId": "com.underline.booktracker",
+      "trackViewUrl": "https://apps.apple.com/ca/app/basmo-reading-tracker-book-log/id1542456934?uo=4",
+      "releaseDate": "2020-12-18T08:00:00Z",
+      "currentVersionReleaseDate": "2026-11-29T18:47:38Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "DA",
+       "EN",
+       "FI",
+       "FR",
+       "DE",
+       "IT",
+       "NB",
+       "RO",
+       "RU",
+       "ES",
+       "SV"
+      ]
+     },
+     {
+      "trackId": 1567599761,
+      "trackName": "Readwise Reader",
+      "sellerName": "Readwise, Inc",
+      "artistName": "Readwise, Inc",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 94,
+      "averageUserRating": 4.56383,
+      "userRatingCountForCurrentVersion": 94,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "Education"
+      ],
+      "bundleId": "io.readwise.read",
+      "trackViewUrl": "https://apps.apple.com/ca/app/readwise-reader/id1567599761?uo=4",
+      "releaseDate": "2022-12-11T08:00:00Z",
+      "currentVersionReleaseDate": "2026-12-02T19:56:31Z",
+      "contentAdvisoryRating": "17+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1644658030,
+      "trackName": "Bionic Reading®",
+      "sellerName": "Bionic Reading AG",
+      "artistName": "Bionic Reading AG",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 27,
+      "averageUserRating": 1.74074,
+      "userRatingCountForCurrentVersion": 27,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Magazines & Newspapers"
+      ],
+      "bundleId": "com.bionic-reading.ios",
+      "trackViewUrl": "https://apps.apple.com/ca/app/bionic-reading/id1644658030?uo=4",
+      "releaseDate": "2022-09-15T07:00:00Z",
+      "currentVersionReleaseDate": "2026-08-18T20:28:17Z",
+      "contentAdvisoryRating": "17+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 821910943,
+      "trackName": "Dyslexia Reading Test",
+      "sellerName": "Online Reading Tutor Services Inc.",
+      "artistName": "Online Reading Tutor Services Inc.",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 15,
+      "averageUserRating": 4.46666,
+      "userRatingCountForCurrentVersion": 15,
+      "primaryGenreName": "Education",
+      "genres": [
+       "Education",
+       "Health & Fitness"
+      ],
+      "bundleId": "com.onlinereadingtutor",
+      "trackViewUrl": "https://apps.apple.com/ca/app/dyslexia-reading-test/id821910943?uo=4",
+      "releaseDate": "2014-02-22T01:53:58Z",
+      "currentVersionReleaseDate": "2026-10-31T17:03:04Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 877697552,
+      "trackName": "ReadMe! (Spritz & BeeLine)",
+      "sellerName": "Spritz Holding LLC",
+      "artistName": "Spritz Holding LLC",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 0,
+      "averageUserRating": 0,
+      "userRatingCountForCurrentVersion": 0,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Productivity"
+      ],
+      "bundleId": "com.diavisoo.ReadMe",
+      "trackViewUrl": "https://apps.apple.com/ca/app/readme-spritz-beeline/id877697552?uo=4",
+      "releaseDate": "2014-06-12T13:24:14Z",
+      "currentVersionReleaseDate": "2026-10-20T13:47:14Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "AR",
+       "BN",
+       "CA",
+       "CS",
+       "DA",
+       "NL",
+       "EN",
+       "FI",
+       "FR",
+       "DE",
+       "EL",
+       "GU",
+       "HE",
+       "HI",
+       "HU",
+       "IS",
+       "ID",
+       "IT",
+       "JA",
+       "KN",
+       "KO",
+       "MS",
+       "ML",
+       "MR",
+       "NB",
+       "PL",
+       "PT",
+       "PA",
+       "RO",
+       "RU",
+       "ZH",
+       "ES",
+       "SV",
+       "TA",
+       "TE",
+       "TH",
+       "ZH",
+       "TR",
+       "UK",
+       "UR",
+       "VI"
+      ]
+     },
+     {
+      "trackId": 1161662515,
+      "trackName": "Dolphin EasyReader",
+      "sellerName": "Dolphin Computer Access Ltd",
+      "artistName": "Dolphin Computer Access Ltd",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 160,
+      "averageUserRating": 4.03125,
+      "userRatingCountForCurrentVersion": 160,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Education"
+      ],
+      "bundleId": "com.yourdolphin.EasyReader",
+      "trackViewUrl": "https://apps.apple.com/ca/app/dolphin-easyreader/id1161662515?uo=4",
+      "releaseDate": "2017-05-31T12:27:46Z",
+      "currentVersionReleaseDate": "2026-11-03T09:49:51Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "AR",
+       "DA",
+       "NL",
+       "EN",
+       "FI",
+       "FR",
+       "DE",
+       "HE",
+       "IT",
+       "NB",
+       "PL",
+       "RU",
+       "ES",
+       "SV",
+       "TR"
+      ]
+     },
+     {
+      "trackId": 6470811151,
+      "trackName": "SwiftRead - Speed Reading",
+      "sellerName": "S10G Technologies LLC",
+      "artistName": "SwiftRead",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 2,
+      "averageUserRating": 5,
+      "userRatingCountForCurrentVersion": 2,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "Utilities"
+      ],
+      "bundleId": "com.swiftread.universal",
+      "trackViewUrl": "https://apps.apple.com/ca/app/swiftread-speed-reading/id6470811151?uo=4",
+      "releaseDate": "2024-05-31T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-27T18:25:54Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 368974482,
+      "trackName": "Reading Machine – Full Install",
+      "sellerName": "Diana Sharp",
+      "artistName": "Diana Sharp Consulting",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 2,
+      "averageUserRating": 5,
+      "userRatingCountForCurrentVersion": 2,
+      "primaryGenreName": "Education",
+      "genres": [
+       "Education",
+       "Reference"
+      ],
+      "bundleId": "com.dianasharpconsulting.readingmachine",
+      "trackViewUrl": "https://apps.apple.com/ca/app/reading-machine-full-install/id368974482?uo=4",
+      "releaseDate": "2010-07-29T18:25:08Z",
+      "currentVersionReleaseDate": "2017-09-29T06:39:10Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1455086092,
+      "trackName": "GLASSES - Reading Magnifier",
+      "sellerName": "Philip Broder",
+      "artistName": "Philip Broder",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 35,
+      "averageUserRating": 4.71429,
+      "userRatingCountForCurrentVersion": 35,
+      "primaryGenreName": "Medical",
+      "genres": [
+       "Medical",
+       "Utilities"
+      ],
+      "bundleId": "com.philipbroder.glasses",
+      "trackViewUrl": "https://apps.apple.com/ca/app/glasses-reading-magnifier/id1455086092?uo=4",
+      "releaseDate": "2019-03-10T14:07:15Z",
+      "currentVersionReleaseDate": "2019-10-31T23:51:19Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1482819813,
+      "trackName": "Scholarly - Smart Reading AI",
+      "sellerName": "Ryan Schefske",
+      "artistName": "Ryan Schefske",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 0,
+      "averageUserRating": 0,
+      "userRatingCountForCurrentVersion": 0,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "Reference"
+      ],
+      "bundleId": "com.ryanschefske.Reader",
+      "trackViewUrl": "https://apps.apple.com/ca/app/scholarly-smart-reading-ai/id1482819813?uo=4",
+      "releaseDate": "2019-11-09T08:00:00Z",
+      "currentVersionReleaseDate": "2025-12-04T01:28:45Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 6444707860,
+      "trackName": "Mentava Reading",
+      "sellerName": "Mentava, Inc.",
+      "artistName": "Mentava",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 1,
+      "averageUserRating": 5,
+      "userRatingCountForCurrentVersion": 1,
+      "primaryGenreName": "Education",
+      "genres": [
+       "Education"
+      ],
+      "bundleId": "com.mentava.learn2read",
+      "trackViewUrl": "https://apps.apple.com/ca/app/mentava-reading/id6444707860?uo=4",
+      "releaseDate": "2024-04-10T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-02T17:34:04Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 6781104908,
+      "trackName": "Lomo: Reading Journal",
+      "sellerName": "SEBASTIAN CASTANEDA",
+      "artistName": "SEBASTIAN CASTANEDA",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 2,
+      "averageUserRating": 5,
+      "userRatingCountForCurrentVersion": 2,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Productivity"
+      ],
+      "bundleId": "com.casta.lomo",
+      "trackViewUrl": "https://apps.apple.com/ca/app/lomo-reading-journal/id6781104908?uo=4",
+      "releaseDate": "2026-06-30T07:00:00Z",
+      "currentVersionReleaseDate": "2026-12-01T19:15:05Z",
+      "contentAdvisoryRating": "12+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1018584176,
+      "trackName": "KyBook 2 Ebook Reader",
+      "sellerName": "Konstantin Bukreev",
+      "artistName": "Konstantin Bukreev",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 347,
+      "averageUserRating": 4.61095,
+      "userRatingCountForCurrentVersion": 347,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Education"
+      ],
+      "bundleId": "com.kolyvan.rocket",
+      "trackViewUrl": "https://apps.apple.com/ca/app/kybook-2-ebook-reader/id1018584176?uo=4",
+      "releaseDate": "2016-09-15T01:15:15Z",
+      "currentVersionReleaseDate": "2018-12-18T02:19:06Z",
+      "contentAdvisoryRating": "17+",
+      "languageCodesISO2A": [
+       "EN",
+       "DE",
+       "EL",
+       "RU"
+      ]
+     },
+     {
+      "trackId": 1462633104,
+      "trackName": "Speed Reading App: Wordex",
+      "sellerName": "ALEKSANDR NESTEROV, IE",
+      "artistName": "Aleksandr Nesterov",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 2,
+      "averageUserRating": 4,
+      "userRatingCountForCurrentVersion": 2,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Productivity"
+      ],
+      "bundleId": "id.bnv.WordeX",
+      "trackViewUrl": "https://apps.apple.com/ca/app/speed-reading-app-wordex/id1462633104?uo=4",
+      "releaseDate": "2019-05-29T23:18:14Z",
+      "currentVersionReleaseDate": "2026-10-05T08:19:33Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "NL",
+       "EN",
+       "FR",
+       "DE",
+       "IT",
+       "PT",
+       "RU",
+       "ZH",
+       "ES",
+       "TH",
+       "ZH",
+       "TR",
+       "VI"
+      ]
+     },
+     {
+      "trackId": 6752959425,
+      "trackName": "Magnifying glass: Magnifier AI",
+      "sellerName": "Artem Aderikho",
+      "artistName": "Artem Aderikho",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 1,
+      "averageUserRating": 1,
+      "userRatingCountForCurrentVersion": 1,
+      "primaryGenreName": "Utilities",
+      "genres": [
+       "Utilities"
+      ],
+      "bundleId": "com.magnifying.glassai",
+      "trackViewUrl": "https://apps.apple.com/ca/app/magnifying-glass-magnifier-ai/id6752959425?uo=4",
+      "releaseDate": "2025-10-10T07:00:00Z",
+      "currentVersionReleaseDate": "2026-09-03T21:29:41Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "DE",
+       "PT",
+       "ES"
+      ]
+     },
+     {
+      "trackId": 1198406327,
+      "trackName": "Luka Reading",
+      "sellerName": "Luka Technology Co.,Ltd",
+      "artistName": "Luka Technology Co., Ltd",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 6,
+      "averageUserRating": 2.33333,
+      "userRatingCountForCurrentVersion": 6,
+      "primaryGenreName": "Education",
+      "genres": [
+       "Education",
+       "Books"
+      ],
+      "bundleId": "ai.ling.luka",
+      "trackViewUrl": "https://apps.apple.com/ca/app/luka-reading/id1198406327?uo=4",
+      "releaseDate": "2017-05-26T07:22:50Z",
+      "currentVersionReleaseDate": "2026-11-17T01:37:10Z",
+      "contentAdvisoryRating": "17+",
+      "languageCodesISO2A": [
+       "EN",
+       "KO",
+       "ZH",
+       "ES"
+      ]
+     },
+     {
+      "trackId": 6758457945,
+      "trackName": "Leaf - Book & Reading Tracker",
+      "sellerName": "Vincent Ballut",
+      "artistName": "Vincent Ballut",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 3,
+      "averageUserRating": 5,
+      "userRatingCountForCurrentVersion": 3,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Lifestyle"
+      ],
+      "bundleId": "com.leafpowerreader.app",
+      "trackViewUrl": "https://apps.apple.com/ca/app/leaf-book-reading-tracker/id6758457945?uo=4",
+      "releaseDate": "2026-03-11T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-25T23:38:16Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "AR",
+       "EN",
+       "FR",
+       "DE",
+       "HI",
+       "IT",
+       "JA",
+       "KO",
+       "PL",
+       "PT",
+       "RU",
+       "ZH",
+       "ES",
+       "TR"
+      ]
+     },
+     {
+      "trackId": 6477852735,
+      "trackName": "Readmo - Book reading tracker",
+      "sellerName": "Miras Karazhigitov",
+      "artistName": "Miras Karazhigitov",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 0,
+      "averageUserRating": 0,
+      "userRatingCountForCurrentVersion": 0,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "Education"
+      ],
+      "bundleId": "com.MK..smart-is-sexy",
+      "trackViewUrl": "https://apps.apple.com/ca/app/readmo-book-reading-tracker/id6477852735?uo=4",
+      "releaseDate": "2024-03-26T07:00:00Z",
+      "currentVersionReleaseDate": "2024-06-12T10:33:55Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1631151308,
+      "trackName": "Scan And Speak: Easy reading",
+      "sellerName": "Erik Andresen",
+      "artistName": "Erik Andresen",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 0,
+      "averageUserRating": 0,
+      "userRatingCountForCurrentVersion": 0,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "Utilities"
+      ],
+      "bundleId": "com.userh309.ScanAndSpeak",
+      "trackViewUrl": "https://apps.apple.com/ca/app/scan-and-speak-easy-reading/id1631151308?uo=4",
+      "releaseDate": "2022-06-25T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-13T02:25:23Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1505698833,
+      "trackName": "Boitoi - Bangla eBook reader",
+      "sellerName": "Ridmik Inc",
+      "artistName": "Ridmik Labs",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 11,
+      "averageUserRating": 3.18182,
+      "userRatingCountForCurrentVersion": 11,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books"
+      ],
+      "bundleId": "ridmik.boitoi",
+      "trackViewUrl": "https://apps.apple.com/ca/app/boitoi-bangla-ebook-reader/id1505698833?uo=4",
+      "releaseDate": "2020-05-06T07:00:00Z",
+      "currentVersionReleaseDate": "2026-09-21T20:24:19Z",
+      "contentAdvisoryRating": "12+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 6783195818,
+      "trackName": "Readify AI: Text to Speech",
+      "sellerName": "Deepreads LLC",
+      "artistName": "DeepReads LLC",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 23,
+      "averageUserRating": 4.6087,
+      "userRatingCountForCurrentVersion": 23,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Productivity"
+      ],
+      "bundleId": "com.deepreads.reader",
+      "trackViewUrl": "https://apps.apple.com/ca/app/readify-ai-text-to-speech/id6783195818?uo=4",
+      "releaseDate": "2026-06-30T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-18T02:21:29Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "FR",
+       "HI",
+       "JA",
+       "KO",
+       "RU",
+       "ZH",
+       "ES",
+       "ZH"
+      ]
+     },
+     {
+      "trackId": 6753079181,
+      "trackName": "Reading Glasses: Magnifier",
+      "sellerName": "Cherrysoft limited",
+      "artistName": "Cherrysoft limited",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 10,
+      "averageUserRating": 4.7,
+      "userRatingCountForCurrentVersion": 10,
+      "primaryGenreName": "Utilities",
+      "genres": [
+       "Utilities",
+       "Photo & Video"
+      ],
+      "bundleId": "com.cherrysoft.readingglasses",
+      "trackViewUrl": "https://apps.apple.com/ca/app/reading-glasses-magnifier/id6753079181?uo=4",
+      "releaseDate": "2025-10-06T07:00:00Z",
+      "currentVersionReleaseDate": "2026-10-07T14:32:13Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "FR",
+       "DE",
+       "JA",
+       "PT",
+       "ES",
+       "TR"
+      ]
+     }
+    ],
+    "collisions": {
+     "exact": [],
+     "near": []
+    }
+   },
+   "gb": {
+    "resultCount": 24,
+    "top": [
+     {
+      "trackId": 1542456934,
+      "trackName": "Basmo.Reading Tracker,Book Log",
+      "sellerName": "Book Vitals Inc.",
+      "artistName": "Book Vitals Inc.",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 466,
+      "averageUserRating": 4.57725,
+      "userRatingCountForCurrentVersion": 466,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Productivity"
+      ],
+      "bundleId": "com.underline.booktracker",
+      "trackViewUrl": "https://apps.apple.com/gb/app/basmo-reading-tracker-book-log/id1542456934?uo=4",
+      "releaseDate": "2020-12-18T08:00:00Z",
+      "currentVersionReleaseDate": "2026-11-29T18:47:38Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "DA",
+       "EN",
+       "FI",
+       "FR",
+       "DE",
+       "IT",
+       "NB",
+       "RO",
+       "RU",
+       "ES",
+       "SV"
+      ]
+     },
+     {
+      "trackId": 1161662515,
+      "trackName": "Dolphin EasyReader",
+      "sellerName": "Dolphin Computer Access Ltd",
+      "artistName": "Dolphin Computer Access Ltd",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 564,
+      "averageUserRating": 4.31206,
+      "userRatingCountForCurrentVersion": 564,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Education"
+      ],
+      "bundleId": "com.yourdolphin.EasyReader",
+      "trackViewUrl": "https://apps.apple.com/gb/app/dolphin-easyreader/id1161662515?uo=4",
+      "releaseDate": "2017-05-31T12:27:46Z",
+      "currentVersionReleaseDate": "2026-11-03T09:49:51Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "AR",
+       "DA",
+       "NL",
+       "EN",
+       "FI",
+       "FR",
+       "DE",
+       "HE",
+       "IT",
+       "NB",
+       "PL",
+       "RU",
+       "ES",
+       "SV",
+       "TR"
+      ]
+     },
+     {
+      "trackId": 1567599761,
+      "trackName": "Readwise Reader",
+      "sellerName": "Readwise, Inc",
+      "artistName": "Readwise, Inc",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 86,
+      "averageUserRating": 4.62791,
+      "userRatingCountForCurrentVersion": 86,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "Education"
+      ],
+      "bundleId": "io.readwise.read",
+      "trackViewUrl": "https://apps.apple.com/gb/app/readwise-reader/id1567599761?uo=4",
+      "releaseDate": "2022-12-11T08:00:00Z",
+      "currentVersionReleaseDate": "2026-12-02T19:56:31Z",
+      "contentAdvisoryRating": "17+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 6470811151,
+      "trackName": "SwiftRead - Speed Reading",
+      "sellerName": "S10G Technologies LLC",
+      "artistName": "SwiftRead",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 5,
+      "averageUserRating": 4.2,
+      "userRatingCountForCurrentVersion": 5,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "Utilities"
+      ],
+      "bundleId": "com.swiftread.universal",
+      "trackViewUrl": "https://apps.apple.com/gb/app/swiftread-speed-reading/id6470811151?uo=4",
+      "releaseDate": "2024-05-31T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-27T18:25:54Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1644658030,
+      "trackName": "Bionic Reading®",
+      "sellerName": "Bionic Reading AG",
+      "artistName": "Bionic Reading AG",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 43,
+      "averageUserRating": 2.65116,
+      "userRatingCountForCurrentVersion": 43,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Magazines & Newspapers"
+      ],
+      "bundleId": "com.bionic-reading.ios",
+      "trackViewUrl": "https://apps.apple.com/gb/app/bionic-reading/id1644658030?uo=4",
+      "releaseDate": "2022-09-15T07:00:00Z",
+      "currentVersionReleaseDate": "2026-08-18T20:28:17Z",
+      "contentAdvisoryRating": "17+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 877697552,
+      "trackName": "ReadMe! (Spritz & BeeLine)",
+      "sellerName": "Spritz Holding LLC",
+      "artistName": "Spritz Holding LLC",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 1,
+      "averageUserRating": 5,
+      "userRatingCountForCurrentVersion": 1,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Productivity"
+      ],
+      "bundleId": "com.diavisoo.ReadMe",
+      "trackViewUrl": "https://apps.apple.com/gb/app/readme-spritz-beeline/id877697552?uo=4",
+      "releaseDate": "2014-06-12T13:24:14Z",
+      "currentVersionReleaseDate": "2026-10-20T13:47:14Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "AR",
+       "BN",
+       "CA",
+       "CS",
+       "DA",
+       "NL",
+       "EN",
+       "FI",
+       "FR",
+       "DE",
+       "EL",
+       "GU",
+       "HE",
+       "HI",
+       "HU",
+       "IS",
+       "ID",
+       "IT",
+       "JA",
+       "KN",
+       "KO",
+       "MS",
+       "ML",
+       "MR",
+       "NB",
+       "PL",
+       "PT",
+       "PA",
+       "RO",
+       "RU",
+       "ZH",
+       "ES",
+       "SV",
+       "TA",
+       "TE",
+       "TH",
+       "ZH",
+       "TR",
+       "UK",
+       "UR",
+       "VI"
+      ]
+     },
+     {
+      "trackId": 1455086092,
+      "trackName": "GLASSES - Reading Magnifier",
+      "sellerName": "Philip Broder",
+      "artistName": "Philip Broder",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 19,
+      "averageUserRating": 4.84211,
+      "userRatingCountForCurrentVersion": 19,
+      "primaryGenreName": "Medical",
+      "genres": [
+       "Medical",
+       "Utilities"
+      ],
+      "bundleId": "com.philipbroder.glasses",
+      "trackViewUrl": "https://apps.apple.com/gb/app/glasses-reading-magnifier/id1455086092?uo=4",
+      "releaseDate": "2019-03-10T14:07:15Z",
+      "currentVersionReleaseDate": "2019-10-31T23:51:19Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 821910943,
+      "trackName": "Dyslexia Reading Test",
+      "sellerName": "Online Reading Tutor Services Inc.",
+      "artistName": "Online Reading Tutor Services Inc.",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 4,
+      "averageUserRating": 2.75,
+      "userRatingCountForCurrentVersion": 4,
+      "primaryGenreName": "Education",
+      "genres": [
+       "Education",
+       "Health & Fitness"
+      ],
+      "bundleId": "com.onlinereadingtutor",
+      "trackViewUrl": "https://apps.apple.com/gb/app/dyslexia-reading-test/id821910943?uo=4",
+      "releaseDate": "2014-02-22T01:53:58Z",
+      "currentVersionReleaseDate": "2026-10-31T17:03:04Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 6759094568,
+      "trackName": "Text-to-Voice Reader: Speechee",
+      "sellerName": "LARAUN LIMITED",
+      "artistName": "Laraun",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 53,
+      "averageUserRating": 4.64151,
+      "userRatingCountForCurrentVersion": 53,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "Business"
+      ],
+      "bundleId": "com.productivity.speechee",
+      "trackViewUrl": "https://apps.apple.com/gb/app/text-to-voice-reader-speechee/id6759094568?uo=4",
+      "releaseDate": "2026-05-14T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-23T07:58:58Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 6752959425,
+      "trackName": "Magnifying glass: Magnifier AI",
+      "sellerName": "Artem Aderikho",
+      "artistName": "Artem Aderikho",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 0,
+      "averageUserRating": 0,
+      "userRatingCountForCurrentVersion": 0,
+      "primaryGenreName": "Utilities",
+      "genres": [
+       "Utilities"
+      ],
+      "bundleId": "com.magnifying.glassai",
+      "trackViewUrl": "https://apps.apple.com/gb/app/magnifying-glass-magnifier-ai/id6752959425?uo=4",
+      "releaseDate": "2025-10-10T07:00:00Z",
+      "currentVersionReleaseDate": "2026-09-03T21:29:41Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "DE",
+       "PT",
+       "ES"
+      ]
+     },
+     {
+      "trackId": 6758457945,
+      "trackName": "Leaf - Book & Reading Tracker",
+      "sellerName": "Vincent Ballut",
+      "artistName": "Vincent Ballut",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 5,
+      "averageUserRating": 4.8,
+      "userRatingCountForCurrentVersion": 5,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Lifestyle"
+      ],
+      "bundleId": "com.leafpowerreader.app",
+      "trackViewUrl": "https://apps.apple.com/gb/app/leaf-book-reading-tracker/id6758457945?uo=4",
+      "releaseDate": "2026-03-11T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-25T23:38:16Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "AR",
+       "EN",
+       "FR",
+       "DE",
+       "HI",
+       "IT",
+       "JA",
+       "KO",
+       "PL",
+       "PT",
+       "RU",
+       "ZH",
+       "ES",
+       "TR"
+      ]
+     },
+     {
+      "trackId": 1482819813,
+      "trackName": "Scholarly - Smart Reading AI",
+      "sellerName": "Ryan Schefske",
+      "artistName": "Ryan Schefske",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 1,
+      "averageUserRating": 5,
+      "userRatingCountForCurrentVersion": 1,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "Reference"
+      ],
+      "bundleId": "com.ryanschefske.Reader",
+      "trackViewUrl": "https://apps.apple.com/gb/app/scholarly-smart-reading-ai/id1482819813?uo=4",
+      "releaseDate": "2019-11-09T08:00:00Z",
+      "currentVersionReleaseDate": "2025-12-04T01:28:45Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 368974482,
+      "trackName": "Reading Machine – Full Install",
+      "sellerName": "Diana Sharp",
+      "artistName": "Diana Sharp Consulting",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 1,
+      "averageUserRating": 1,
+      "userRatingCountForCurrentVersion": 1,
+      "primaryGenreName": "Education",
+      "genres": [
+       "Education",
+       "Reference"
+      ],
+      "bundleId": "com.dianasharpconsulting.readingmachine",
+      "trackViewUrl": "https://apps.apple.com/gb/app/reading-machine-full-install/id368974482?uo=4",
+      "releaseDate": "2010-07-29T18:25:08Z",
+      "currentVersionReleaseDate": "2017-09-29T06:39:10Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1505698833,
+      "trackName": "Boitoi - Bangla eBook reader",
+      "sellerName": "Ridmik Inc",
+      "artistName": "Ridmik Labs",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 10,
+      "averageUserRating": 4.09999,
+      "userRatingCountForCurrentVersion": 10,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books"
+      ],
+      "bundleId": "ridmik.boitoi",
+      "trackViewUrl": "https://apps.apple.com/gb/app/boitoi-bangla-ebook-reader/id1505698833?uo=4",
+      "releaseDate": "2020-05-06T07:00:00Z",
+      "currentVersionReleaseDate": "2026-09-21T20:24:19Z",
+      "contentAdvisoryRating": "12+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 6755689071,
+      "trackName": "Voice to Text: Converter App",
+      "sellerName": "Joe Sanson",
+      "artistName": "Joe Sanson",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 0,
+      "averageUserRating": 0,
+      "userRatingCountForCurrentVersion": 0,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "Utilities"
+      ],
+      "bundleId": "com.readingapp.text.app",
+      "trackViewUrl": "https://apps.apple.com/gb/app/voice-to-text-converter-app/id6755689071?uo=4",
+      "releaseDate": "2026-05-27T07:00:00Z",
+      "currentVersionReleaseDate": "2026-05-27T13:48:38Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1589138053,
+      "trackName": "Helperbird",
+      "sellerName": "Coffee & Fun LLC",
+      "artistName": "Coffee & Fun LLC",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 3,
+      "averageUserRating": 3.33333,
+      "userRatingCountForCurrentVersion": 3,
+      "primaryGenreName": "Education",
+      "genres": [
+       "Education",
+       "Productivity"
+      ],
+      "bundleId": "com.helperbird.Helperbird",
+      "trackViewUrl": "https://apps.apple.com/gb/app/helperbird/id1589138053?uo=4",
+      "releaseDate": "2022-01-31T08:00:00Z",
+      "currentVersionReleaseDate": "2026-11-02T18:30:02Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1570401477,
+      "trackName": "VIIO - Text reader",
+      "sellerName": "Otonye Bestman",
+      "artistName": "Otonye Bestman",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 171,
+      "averageUserRating": 4.87134,
+      "userRatingCountForCurrentVersion": 171,
+      "primaryGenreName": "Education",
+      "genres": [
+       "Education",
+       "Productivity"
+      ],
+      "bundleId": "com.viio.viioai",
+      "trackViewUrl": "https://apps.apple.com/gb/app/viio-text-reader/id1570401477?uo=4",
+      "releaseDate": "2021-06-05T07:00:00Z",
+      "currentVersionReleaseDate": "2026-12-03T18:35:45Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1462633104,
+      "trackName": "Speed Reading App: Wordex",
+      "sellerName": "ALEKSANDR NESTEROV, IE",
+      "artistName": "Aleksandr Nesterov",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 8,
+      "averageUserRating": 4,
+      "userRatingCountForCurrentVersion": 8,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Productivity"
+      ],
+      "bundleId": "id.bnv.WordeX",
+      "trackViewUrl": "https://apps.apple.com/gb/app/speed-reading-app-wordex/id1462633104?uo=4",
+      "releaseDate": "2019-05-29T23:18:14Z",
+      "currentVersionReleaseDate": "2026-10-05T08:19:33Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "NL",
+       "EN",
+       "FR",
+       "DE",
+       "IT",
+       "PT",
+       "RU",
+       "ZH",
+       "ES",
+       "TH",
+       "ZH",
+       "TR",
+       "VI"
+      ]
+     },
+     {
+      "trackId": 6477852735,
+      "trackName": "Readmo - Book reading tracker",
+      "sellerName": "Miras Karazhigitov",
+      "artistName": "Miras Karazhigitov",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 1,
+      "averageUserRating": 3,
+      "userRatingCountForCurrentVersion": 1,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "Education"
+      ],
+      "bundleId": "com.MK..smart-is-sexy",
+      "trackViewUrl": "https://apps.apple.com/gb/app/readmo-book-reading-tracker/id6477852735?uo=4",
+      "releaseDate": "2024-03-26T07:00:00Z",
+      "currentVersionReleaseDate": "2024-06-12T10:33:55Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 6753079181,
+      "trackName": "Reading Glasses: Magnifier",
+      "sellerName": "Cherrysoft limited",
+      "artistName": "Cherrysoft limited",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 12,
+      "averageUserRating": 4.58333,
+      "userRatingCountForCurrentVersion": 12,
+      "primaryGenreName": "Utilities",
+      "genres": [
+       "Utilities",
+       "Photo & Video"
+      ],
+      "bundleId": "com.cherrysoft.readingglasses",
+      "trackViewUrl": "https://apps.apple.com/gb/app/reading-glasses-magnifier/id6753079181?uo=4",
+      "releaseDate": "2025-10-06T07:00:00Z",
+      "currentVersionReleaseDate": "2026-10-07T14:32:13Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "FR",
+       "DE",
+       "JA",
+       "PT",
+       "ES",
+       "TR"
+      ]
+     },
+     {
+      "trackId": 1198406327,
+      "trackName": "Luka Reading",
+      "sellerName": "Luka Technology Co.,Ltd",
+      "artistName": "Luka Technology Co., Ltd",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 1,
+      "averageUserRating": 1,
+      "userRatingCountForCurrentVersion": 1,
+      "primaryGenreName": "Education",
+      "genres": [
+       "Education",
+       "Books"
+      ],
+      "bundleId": "ai.ling.luka",
+      "trackViewUrl": "https://apps.apple.com/gb/app/luka-reading/id1198406327?uo=4",
+      "releaseDate": "2017-05-26T07:22:50Z",
+      "currentVersionReleaseDate": "2026-11-17T01:37:10Z",
+      "contentAdvisoryRating": "17+",
+      "languageCodesISO2A": [
+       "EN",
+       "KO",
+       "ZH",
+       "ES"
+      ]
+     },
+     {
+      "trackId": 1018584176,
+      "trackName": "KyBook 2 Ebook Reader",
+      "sellerName": "Konstantin Bukreev",
+      "artistName": "Konstantin Bukreev",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 350,
+      "averageUserRating": 4.74286,
+      "userRatingCountForCurrentVersion": 350,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Education"
+      ],
+      "bundleId": "com.kolyvan.rocket",
+      "trackViewUrl": "https://apps.apple.com/gb/app/kybook-2-ebook-reader/id1018584176?uo=4",
+      "releaseDate": "2016-09-15T01:15:15Z",
+      "currentVersionReleaseDate": "2018-12-18T02:19:06Z",
+      "contentAdvisoryRating": "17+",
+      "languageCodesISO2A": [
+       "EN",
+       "DE",
+       "EL",
+       "RU"
+      ]
+     },
+     {
+      "trackId": 994933713,
+      "trackName": "Claro ScanPen",
+      "sellerName": "Claro Software Limited",
+      "artistName": "Claro Software Limited",
+      "price": 9.99,
+      "formattedPrice": "£9.99",
+      "userRatingCount": 60,
+      "averageUserRating": 3.85,
+      "userRatingCountForCurrentVersion": 60,
+      "primaryGenreName": "Education",
+      "genres": [
+       "Education",
+       "Productivity"
+      ],
+      "bundleId": "com.clarosoftware.ClaroPen.engb",
+      "trackViewUrl": "https://apps.apple.com/gb/app/claro-scanpen/id994933713?uo=4",
+      "releaseDate": "2015-09-22T10:41:08Z",
+      "currentVersionReleaseDate": "2023-10-16T09:32:03Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "DA",
+       "NL",
+       "EN",
+       "FR",
+       "DE",
+       "IT",
+       "NB",
+       "PT",
+       "ES",
+       "SV"
+      ]
+     },
+     {
+      "trackId": 6761271180,
+      "trackName": "Read Along",
+      "sellerName": "Eric Tee",
+      "artistName": "Eric Tee",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 0,
+      "averageUserRating": 0,
+      "userRatingCountForCurrentVersion": 0,
+      "primaryGenreName": "Education",
+      "genres": [
+       "Education",
+       "Utilities"
+      ],
+      "bundleId": "com.da-real-sg-bono.mobile",
+      "trackViewUrl": "https://apps.apple.com/gb/app/read-along/id6761271180?uo=4",
+      "releaseDate": "2026-04-08T07:00:00Z",
+      "currentVersionReleaseDate": "2026-04-08T08:25:48Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     }
+    ],
+    "collisions": {
+     "exact": [],
+     "near": []
+    }
+   },
+   "au": {
+    "resultCount": 23,
+    "top": [
+     {
+      "trackId": 1567599761,
+      "trackName": "Readwise Reader",
+      "sellerName": "Readwise, Inc",
+      "artistName": "Readwise, Inc",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 42,
+      "averageUserRating": 4.21429,
+      "userRatingCountForCurrentVersion": 42,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "Education"
+      ],
+      "bundleId": "io.readwise.read",
+      "trackViewUrl": "https://apps.apple.com/au/app/readwise-reader/id1567599761?uo=4",
+      "releaseDate": "2022-12-11T08:00:00Z",
+      "currentVersionReleaseDate": "2026-12-02T19:56:31Z",
+      "contentAdvisoryRating": "17+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1542456934,
+      "trackName": "Basmo.Reading Tracker,Book Log",
+      "sellerName": "Book Vitals Inc.",
+      "artistName": "Book Vitals Inc.",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 44,
+      "averageUserRating": 4.18182,
+      "userRatingCountForCurrentVersion": 44,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Productivity"
+      ],
+      "bundleId": "com.underline.booktracker",
+      "trackViewUrl": "https://apps.apple.com/au/app/basmo-reading-tracker-book-log/id1542456934?uo=4",
+      "releaseDate": "2020-12-18T08:00:00Z",
+      "currentVersionReleaseDate": "2026-11-29T18:47:38Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "DA",
+       "EN",
+       "FI",
+       "FR",
+       "DE",
+       "IT",
+       "NB",
+       "RO",
+       "RU",
+       "ES",
+       "SV"
+      ]
+     },
+     {
+      "trackId": 1644658030,
+      "trackName": "Bionic Reading®",
+      "sellerName": "Bionic Reading AG",
+      "artistName": "Bionic Reading AG",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 17,
+      "averageUserRating": 2.70588,
+      "userRatingCountForCurrentVersion": 17,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Magazines & Newspapers"
+      ],
+      "bundleId": "com.bionic-reading.ios",
+      "trackViewUrl": "https://apps.apple.com/au/app/bionic-reading/id1644658030?uo=4",
+      "releaseDate": "2022-09-15T07:00:00Z",
+      "currentVersionReleaseDate": "2026-08-18T20:28:17Z",
+      "contentAdvisoryRating": "17+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1052643016,
+      "trackName": "Reader+",
+      "sellerName": "Pearson Education, Inc. (Curriculum Group)",
+      "artistName": "Pearson Education, Inc.",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 236,
+      "averageUserRating": 4.40254,
+      "userRatingCountForCurrentVersion": 236,
+      "primaryGenreName": "Education",
+      "genres": [
+       "Education",
+       "Books"
+      ],
+      "bundleId": "com.pearsoned.readerplus",
+      "trackViewUrl": "https://apps.apple.com/au/app/reader/id1052643016?uo=4",
+      "releaseDate": "2015-11-14T02:01:15Z",
+      "currentVersionReleaseDate": "2026-11-23T22:04:55Z",
+      "contentAdvisoryRating": "9+",
+      "languageCodesISO2A": [
+       "AR",
+       "NL",
+       "EN",
+       "FR",
+       "DE",
+       "ID",
+       "IT",
+       "JA",
+       "KO",
+       "PL",
+       "PT",
+       "RU",
+       "ZH",
+       "ES",
+       "ZH",
+       "TR"
+      ]
+     },
+     {
+      "trackId": 368974482,
+      "trackName": "Reading Machine – Full Install",
+      "sellerName": "Diana Sharp",
+      "artistName": "Diana Sharp Consulting",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 1,
+      "averageUserRating": 5,
+      "userRatingCountForCurrentVersion": 1,
+      "primaryGenreName": "Education",
+      "genres": [
+       "Education",
+       "Reference"
+      ],
+      "bundleId": "com.dianasharpconsulting.readingmachine",
+      "trackViewUrl": "https://apps.apple.com/au/app/reading-machine-full-install/id368974482?uo=4",
+      "releaseDate": "2010-07-29T18:25:08Z",
+      "currentVersionReleaseDate": "2017-09-29T06:39:10Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1510565499,
+      "trackName": "Dyslexia reading font install",
+      "sellerName": "michael dardol",
+      "artistName": "michael dardol",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 52,
+      "averageUserRating": 4.46154,
+      "userRatingCountForCurrentVersion": 52,
+      "primaryGenreName": "Education",
+      "genres": [
+       "Education",
+       "Productivity"
+      ],
+      "bundleId": "fr.caliapps.OpenDyslexicFont",
+      "trackViewUrl": "https://apps.apple.com/au/app/dyslexia-reading-font-install/id1510565499?uo=4",
+      "releaseDate": "2020-04-29T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-26T13:44:05Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "CA",
+       "HR",
+       "CS",
+       "DA",
+       "NL",
+       "EN",
+       "FI",
+       "FR",
+       "DE",
+       "HU",
+       "ID",
+       "IT",
+       "MS",
+       "NB",
+       "PL",
+       "PT",
+       "RO",
+       "SK",
+       "ES",
+       "SV",
+       "TR",
+       "VI"
+      ]
+     },
+     {
+      "trackId": 877697552,
+      "trackName": "ReadMe! (Spritz & BeeLine)",
+      "sellerName": "Spritz Holding LLC",
+      "artistName": "Spritz Holding LLC",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 0,
+      "averageUserRating": 0,
+      "userRatingCountForCurrentVersion": 0,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Productivity"
+      ],
+      "bundleId": "com.diavisoo.ReadMe",
+      "trackViewUrl": "https://apps.apple.com/au/app/readme-spritz-beeline/id877697552?uo=4",
+      "releaseDate": "2014-06-12T13:24:14Z",
+      "currentVersionReleaseDate": "2026-10-20T13:47:14Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "AR",
+       "BN",
+       "CA",
+       "CS",
+       "DA",
+       "NL",
+       "EN",
+       "FI",
+       "FR",
+       "DE",
+       "EL",
+       "GU",
+       "HE",
+       "HI",
+       "HU",
+       "IS",
+       "ID",
+       "IT",
+       "JA",
+       "KN",
+       "KO",
+       "MS",
+       "ML",
+       "MR",
+       "NB",
+       "PL",
+       "PT",
+       "PA",
+       "RO",
+       "RU",
+       "ZH",
+       "ES",
+       "SV",
+       "TA",
+       "TE",
+       "TH",
+       "ZH",
+       "TR",
+       "UK",
+       "UR",
+       "VI"
+      ]
+     },
+     {
+      "trackId": 6470811151,
+      "trackName": "SwiftRead - Speed Reading",
+      "sellerName": "S10G Technologies LLC",
+      "artistName": "SwiftRead",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 0,
+      "averageUserRating": 0,
+      "userRatingCountForCurrentVersion": 0,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "Utilities"
+      ],
+      "bundleId": "com.swiftread.universal",
+      "trackViewUrl": "https://apps.apple.com/au/app/swiftread-speed-reading/id6470811151?uo=4",
+      "releaseDate": "2024-05-31T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-27T18:25:54Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 821910943,
+      "trackName": "Dyslexia Reading Test",
+      "sellerName": "Online Reading Tutor Services Inc.",
+      "artistName": "Online Reading Tutor Services Inc.",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 0,
+      "averageUserRating": 0,
+      "userRatingCountForCurrentVersion": 0,
+      "primaryGenreName": "Education",
+      "genres": [
+       "Education",
+       "Health & Fitness"
+      ],
+      "bundleId": "com.onlinereadingtutor",
+      "trackViewUrl": "https://apps.apple.com/au/app/dyslexia-reading-test/id821910943?uo=4",
+      "releaseDate": "2014-02-22T01:53:58Z",
+      "currentVersionReleaseDate": "2026-10-31T17:03:04Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 6752959425,
+      "trackName": "Magnifying glass: Magnifier AI",
+      "sellerName": "Artem Aderikho",
+      "artistName": "Artem Aderikho",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 1,
+      "averageUserRating": 5,
+      "userRatingCountForCurrentVersion": 1,
+      "primaryGenreName": "Utilities",
+      "genres": [
+       "Utilities"
+      ],
+      "bundleId": "com.magnifying.glassai",
+      "trackViewUrl": "https://apps.apple.com/au/app/magnifying-glass-magnifier-ai/id6752959425?uo=4",
+      "releaseDate": "2025-10-10T07:00:00Z",
+      "currentVersionReleaseDate": "2026-09-03T21:29:41Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "DE",
+       "PT",
+       "ES"
+      ]
+     },
+     {
+      "trackId": 1455086092,
+      "trackName": "GLASSES - Reading Magnifier",
+      "sellerName": "Philip Broder",
+      "artistName": "Philip Broder",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 14,
+      "averageUserRating": 4.85714,
+      "userRatingCountForCurrentVersion": 14,
+      "primaryGenreName": "Medical",
+      "genres": [
+       "Medical",
+       "Utilities"
+      ],
+      "bundleId": "com.philipbroder.glasses",
+      "trackViewUrl": "https://apps.apple.com/au/app/glasses-reading-magnifier/id1455086092?uo=4",
+      "releaseDate": "2019-03-10T14:07:15Z",
+      "currentVersionReleaseDate": "2019-10-31T23:51:19Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1505698833,
+      "trackName": "Boitoi - Bangla eBook reader",
+      "sellerName": "Ridmik Inc",
+      "artistName": "Ridmik Labs",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 2,
+      "averageUserRating": 5,
+      "userRatingCountForCurrentVersion": 2,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books"
+      ],
+      "bundleId": "ridmik.boitoi",
+      "trackViewUrl": "https://apps.apple.com/au/app/boitoi-bangla-ebook-reader/id1505698833?uo=4",
+      "releaseDate": "2020-05-06T07:00:00Z",
+      "currentVersionReleaseDate": "2026-09-21T20:24:19Z",
+      "contentAdvisoryRating": "12+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1198406327,
+      "trackName": "Luka Reading",
+      "sellerName": "Luka Technology Co.,Ltd",
+      "artistName": "Luka Technology Co., Ltd",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 4,
+      "averageUserRating": 2.5,
+      "userRatingCountForCurrentVersion": 4,
+      "primaryGenreName": "Education",
+      "genres": [
+       "Education",
+       "Books"
+      ],
+      "bundleId": "ai.ling.luka",
+      "trackViewUrl": "https://apps.apple.com/au/app/luka-reading/id1198406327?uo=4",
+      "releaseDate": "2017-05-26T07:22:50Z",
+      "currentVersionReleaseDate": "2026-11-17T01:37:10Z",
+      "contentAdvisoryRating": "17+",
+      "languageCodesISO2A": [
+       "EN",
+       "KO",
+       "ZH",
+       "ES"
+      ]
+     },
+     {
+      "trackId": 6444707860,
+      "trackName": "Mentava Reading",
+      "sellerName": "Mentava, Inc.",
+      "artistName": "Mentava",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 0,
+      "averageUserRating": 0,
+      "userRatingCountForCurrentVersion": 0,
+      "primaryGenreName": "Education",
+      "genres": [
+       "Education"
+      ],
+      "bundleId": "com.mentava.learn2read",
+      "trackViewUrl": "https://apps.apple.com/au/app/mentava-reading/id6444707860?uo=4",
+      "releaseDate": "2024-04-10T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-02T17:34:04Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1018584176,
+      "trackName": "KyBook 2 Ebook Reader",
+      "sellerName": "Konstantin Bukreev",
+      "artistName": "Konstantin Bukreev",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 247,
+      "averageUserRating": 4.61943,
+      "userRatingCountForCurrentVersion": 247,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Education"
+      ],
+      "bundleId": "com.kolyvan.rocket",
+      "trackViewUrl": "https://apps.apple.com/au/app/kybook-2-ebook-reader/id1018584176?uo=4",
+      "releaseDate": "2016-09-15T01:15:15Z",
+      "currentVersionReleaseDate": "2018-12-18T02:19:06Z",
+      "contentAdvisoryRating": "17+",
+      "languageCodesISO2A": [
+       "EN",
+       "DE",
+       "EL",
+       "RU"
+      ]
+     },
+     {
+      "trackId": 1161662515,
+      "trackName": "Dolphin EasyReader",
+      "sellerName": "Dolphin Computer Access Ltd",
+      "artistName": "Dolphin Computer Access Ltd",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 5,
+      "averageUserRating": 4,
+      "userRatingCountForCurrentVersion": 5,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Education"
+      ],
+      "bundleId": "com.yourdolphin.EasyReader",
+      "trackViewUrl": "https://apps.apple.com/au/app/dolphin-easyreader/id1161662515?uo=4",
+      "releaseDate": "2017-05-31T12:27:46Z",
+      "currentVersionReleaseDate": "2026-11-03T09:49:51Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "AR",
+       "DA",
+       "NL",
+       "EN",
+       "FI",
+       "FR",
+       "DE",
+       "HE",
+       "IT",
+       "NB",
+       "PL",
+       "RU",
+       "ES",
+       "SV",
+       "TR"
+      ]
+     },
+     {
+      "trackId": 1462633104,
+      "trackName": "Speed Reading App: Wordex",
+      "sellerName": "ALEKSANDR NESTEROV, IE",
+      "artistName": "Aleksandr Nesterov",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 2,
+      "averageUserRating": 5,
+      "userRatingCountForCurrentVersion": 2,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Productivity"
+      ],
+      "bundleId": "id.bnv.WordeX",
+      "trackViewUrl": "https://apps.apple.com/au/app/speed-reading-app-wordex/id1462633104?uo=4",
+      "releaseDate": "2019-05-29T23:18:14Z",
+      "currentVersionReleaseDate": "2026-10-05T08:19:33Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "NL",
+       "EN",
+       "FR",
+       "DE",
+       "IT",
+       "PT",
+       "RU",
+       "ZH",
+       "ES",
+       "TH",
+       "ZH",
+       "TR",
+       "VI"
+      ]
+     },
+     {
+      "trackId": 6759094568,
+      "trackName": "Speechee: Text to Speech",
+      "sellerName": "LARAUN LIMITED",
+      "artistName": "Laraun",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 17,
+      "averageUserRating": 4.23529,
+      "userRatingCountForCurrentVersion": 17,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "Business"
+      ],
+      "bundleId": "com.productivity.speechee",
+      "trackViewUrl": "https://apps.apple.com/au/app/speechee-text-to-speech/id6759094568?uo=4",
+      "releaseDate": "2026-05-14T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-23T07:58:58Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1638554625,
+      "trackName": "Reading tracker BookNotes",
+      "sellerName": "Yugo Matsuda",
+      "artistName": "Yugo Matsuda",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 2,
+      "averageUserRating": 4,
+      "userRatingCountForCurrentVersion": 2,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Utilities"
+      ],
+      "bundleId": "com.ugo.bookNote",
+      "trackViewUrl": "https://apps.apple.com/au/app/reading-tracker-booknotes/id1638554625?uo=4",
+      "releaseDate": "2022-08-09T07:00:00Z",
+      "currentVersionReleaseDate": "2022-10-08T14:42:31Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "JA"
+      ]
+     },
+     {
+      "trackId": 994933713,
+      "trackName": "Claro ScanPen",
+      "sellerName": "Claro Software Limited",
+      "artistName": "Claro Software Limited",
+      "price": 14.99,
+      "formattedPrice": "$14.99",
+      "userRatingCount": 30,
+      "averageUserRating": 4.2,
+      "userRatingCountForCurrentVersion": 30,
+      "primaryGenreName": "Education",
+      "genres": [
+       "Education",
+       "Productivity"
+      ],
+      "bundleId": "com.clarosoftware.ClaroPen.engb",
+      "trackViewUrl": "https://apps.apple.com/au/app/claro-scanpen/id994933713?uo=4",
+      "releaseDate": "2015-09-22T10:41:08Z",
+      "currentVersionReleaseDate": "2023-10-16T09:32:03Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "DA",
+       "NL",
+       "EN",
+       "FR",
+       "DE",
+       "IT",
+       "NB",
+       "PT",
+       "ES",
+       "SV"
+      ]
+     },
+     {
+      "trackId": 6761271180,
+      "trackName": "Read Along",
+      "sellerName": "Eric Tee",
+      "artistName": "Eric Tee",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 0,
+      "averageUserRating": 0,
+      "userRatingCountForCurrentVersion": 0,
+      "primaryGenreName": "Education",
+      "genres": [
+       "Education",
+       "Utilities"
+      ],
+      "bundleId": "com.da-real-sg-bono.mobile",
+      "trackViewUrl": "https://apps.apple.com/au/app/read-along/id6761271180?uo=4",
+      "releaseDate": "2026-04-08T07:00:00Z",
+      "currentVersionReleaseDate": "2026-04-08T08:25:48Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1570401477,
+      "trackName": "VIIO - Text reader",
+      "sellerName": "Otonye Bestman",
+      "artistName": "Otonye Bestman",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 24,
+      "averageUserRating": 4.91667,
+      "userRatingCountForCurrentVersion": 24,
+      "primaryGenreName": "Education",
+      "genres": [
+       "Education",
+       "Productivity"
+      ],
+      "bundleId": "com.viio.viioai",
+      "trackViewUrl": "https://apps.apple.com/au/app/viio-text-reader/id1570401477?uo=4",
+      "releaseDate": "2021-06-05T07:00:00Z",
+      "currentVersionReleaseDate": "2026-12-03T18:35:45Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 6785971510,
+      "trackName": "Readerr: Speed Reading & RSVP",
+      "sellerName": "Kirils Jegorovs",
+      "artistName": "Kirils Jegorovs",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 0,
+      "averageUserRating": 0,
+      "userRatingCountForCurrentVersion": 0,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "Education"
+      ],
+      "bundleId": "com.readerr.rsvpreader",
+      "trackViewUrl": "https://apps.apple.com/au/app/readerr-speed-reading-rsvp/id6785971510?uo=4",
+      "releaseDate": "2026-07-08T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-02T13:45:43Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     }
+    ],
+    "collisions": {
+     "exact": [],
+     "near": []
+    }
+   },
+   "de": {
+    "resultCount": 0,
+    "top": [],
+    "collisions": {
+     "exact": [],
+     "near": []
+    }
+   }
+  },
+  "Lagom Reader": {
+   "us": {
+    "resultCount": 24,
+    "top": [
+     {
+      "trackId": 562211012,
+      "trackName": "Yomu EBook Reader",
+      "sellerName": "Beat Raess",
+      "artistName": "Beat Raess",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 1655,
+      "averageUserRating": 4.76435,
+      "userRatingCountForCurrentVersion": 1655,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Reference"
+      ],
+      "bundleId": "net.cecinestpasparis.yomu",
+      "trackViewUrl": "https://apps.apple.com/us/app/yomu-ebook-reader/id562211012?uo=4",
+      "releaseDate": "2013-01-05T01:44:13Z",
+      "currentVersionReleaseDate": "2026-11-02T19:04:09Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "FR",
+       "DE",
+       "IT",
+       "ES"
+      ]
+     },
+     {
+      "trackId": 381260755,
+      "trackName": "Ebook Reader",
+      "sellerName": "EBOOKS.COM PTY LIMITED",
+      "artistName": "EBOOKS.COM PTY LIMITED",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 585,
+      "averageUserRating": 3.39145,
+      "userRatingCountForCurrentVersion": 585,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Education"
+      ],
+      "bundleId": "com.ebooks.ebookreader",
+      "trackViewUrl": "https://apps.apple.com/us/app/ebook-reader/id381260755?uo=4",
+      "releaseDate": "2010-08-12T07:00:46Z",
+      "currentVersionReleaseDate": "2026-10-20T04:35:49Z",
+      "contentAdvisoryRating": "12+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1489172068,
+      "trackName": "eBoox - fb2 ePub book reader",
+      "sellerName": "REDIT, OOO",
+      "artistName": "REDIT, OOO",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 3894,
+      "averageUserRating": 4.76348,
+      "userRatingCountForCurrentVersion": 3894,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Productivity"
+      ],
+      "bundleId": "com.reader.books",
+      "trackViewUrl": "https://apps.apple.com/us/app/eboox-fb2-epub-book-reader/id1489172068?uo=4",
+      "releaseDate": "2019-12-23T08:00:00Z",
+      "currentVersionReleaseDate": "2026-12-02T13:00:31Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "BE",
+       "EN",
+       "FR",
+       "DE",
+       "IT",
+       "PT",
+       "RU",
+       "ZH",
+       "ES",
+       "ZH",
+       "UK",
+       "VI"
+      ]
+     },
+     {
+      "trackId": 1018584176,
+      "trackName": "KyBook 2 Ebook Reader",
+      "sellerName": "Konstantin Bukreev",
+      "artistName": "Konstantin Bukreev",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 2359,
+      "averageUserRating": 4.68928,
+      "userRatingCountForCurrentVersion": 2359,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Education"
+      ],
+      "bundleId": "com.kolyvan.rocket",
+      "trackViewUrl": "https://apps.apple.com/us/app/kybook-2-ebook-reader/id1018584176?uo=4",
+      "releaseDate": "2016-09-30T03:32:38Z",
+      "currentVersionReleaseDate": "2018-12-18T02:19:06Z",
+      "contentAdvisoryRating": "17+",
+      "languageCodesISO2A": [
+       "EN",
+       "DE",
+       "EL",
+       "RU"
+      ]
+     },
+     {
+      "trackId": 1067172178,
+      "trackName": "FBReader: ePub and fb2 reader",
+      "sellerName": "FBReader.ORG Limited",
+      "artistName": "FBReader.ORG Limited",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 129,
+      "averageUserRating": 3.69767,
+      "userRatingCountForCurrentVersion": 129,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Utilities"
+      ],
+      "bundleId": "com.fbreader",
+      "trackViewUrl": "https://apps.apple.com/us/app/fbreader-epub-and-fb2-reader/id1067172178?uo=4",
+      "releaseDate": "2017-08-31T00:52:15Z",
+      "currentVersionReleaseDate": "2026-02-25T22:50:10Z",
+      "contentAdvisoryRating": "12+",
+      "languageCodesISO2A": [
+       "CS",
+       "EN",
+       "FR",
+       "DE",
+       "IT",
+       "PL",
+       "PT",
+       "RU",
+       "ZH",
+       "ES",
+       "ZH",
+       "UK"
+      ]
+     },
+     {
+      "trackId": 1567599761,
+      "trackName": "Readwise Reader",
+      "sellerName": "Readwise, Inc",
+      "artistName": "Readwise, Inc",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 601,
+      "averageUserRating": 4.61064,
+      "userRatingCountForCurrentVersion": 601,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "Education"
+      ],
+      "bundleId": "io.readwise.read",
+      "trackViewUrl": "https://apps.apple.com/us/app/readwise-reader/id1567599761?uo=4",
+      "releaseDate": "2022-12-11T08:00:00Z",
+      "currentVersionReleaseDate": "2026-12-02T19:56:31Z",
+      "contentAdvisoryRating": "17+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 6738622779,
+      "trackName": "Readest - eBook Reader",
+      "sellerName": "Bilingify LLC",
+      "artistName": "Bilingify LLC",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 221,
+      "averageUserRating": 4.50678,
+      "userRatingCountForCurrentVersion": 221,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Productivity"
+      ],
+      "bundleId": "com.bilingify.readest",
+      "trackViewUrl": "https://apps.apple.com/us/app/readest-ebook-reader/id6738622779?uo=4",
+      "releaseDate": "2024-11-26T08:00:00Z",
+      "currentVersionReleaseDate": "2026-11-27T19:02:42Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "AR",
+       "BN",
+       "NL",
+       "EN",
+       "FR",
+       "DE",
+       "EL",
+       "HE",
+       "HI",
+       "HU",
+       "ID",
+       "IT",
+       "JA",
+       "KO",
+       "MS",
+       "FA",
+       "PL",
+       "PT",
+       "RO",
+       "RU",
+       "ZH",
+       "SI",
+       "SL",
+       "ES",
+       "SV",
+       "TA",
+       "TH",
+       "BO",
+       "ZH",
+       "TR",
+       "UK",
+       "UZ",
+       "VI"
+      ]
+     },
+     {
+      "trackId": 1529445840,
+      "trackName": "Reeder Classic",
+      "sellerName": "Silvio Rizzi",
+      "artistName": "Silvio Rizzi",
+      "price": 4.99,
+      "formattedPrice": "$4.99",
+      "userRatingCount": 842,
+      "averageUserRating": 4.12589,
+      "userRatingCountForCurrentVersion": 842,
+      "primaryGenreName": "News",
+      "genres": [
+       "News"
+      ],
+      "bundleId": "com.reederapp.5.iOS",
+      "trackViewUrl": "https://apps.apple.com/us/app/reeder-classic/id1529445840?uo=4",
+      "releaseDate": "2020-10-16T07:00:00Z",
+      "currentVersionReleaseDate": "2026-09-25T06:32:39Z",
+      "contentAdvisoryRating": "17+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1545372338,
+      "trackName": "KedaReader",
+      "sellerName": "晖铠 陈",
+      "artistName": "晖铠 陈",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 203,
+      "averageUserRating": 4.55665,
+      "userRatingCountForCurrentVersion": 203,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Utilities"
+      ],
+      "bundleId": "com.xiaogd.kedamanga",
+      "trackViewUrl": "https://apps.apple.com/us/app/kedareader/id1545372338?uo=4",
+      "releaseDate": "2021-02-23T08:00:00Z",
+      "currentVersionReleaseDate": "2026-11-07T02:03:53Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "JA",
+       "ZH",
+       "ZH"
+      ]
+     },
+     {
+      "trackId": 673027171,
+      "trackName": "KyBook - EPub,FB2,PDF,DjVu Reader",
+      "sellerName": "Konstantin Bukreev",
+      "artistName": "Konstantin Bukreev",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 465,
+      "averageUserRating": 4.37418,
+      "userRatingCountForCurrentVersion": 465,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Education"
+      ],
+      "bundleId": "com.kolyvan.kybook",
+      "trackViewUrl": "https://apps.apple.com/us/app/kybook-epub-fb2-pdf-djvu-reader/id673027171?uo=4",
+      "releaseDate": "2013-08-09T00:41:18Z",
+      "currentVersionReleaseDate": "2016-06-03T05:28:21Z",
+      "contentAdvisoryRating": "17+",
+      "languageCodesISO2A": [
+       "CA",
+       "CS",
+       "DA",
+       "NL",
+       "EN",
+       "FI",
+       "FR",
+       "DE",
+       "EL",
+       "HE",
+       "HU",
+       "ID",
+       "IT",
+       "JA",
+       "KO",
+       "NB",
+       "PL",
+       "PT",
+       "RO",
+       "RU",
+       "ZH",
+       "SK",
+       "ES",
+       "SV",
+       "ZH",
+       "TR"
+      ]
+     },
+     {
+      "trackId": 1309007086,
+      "trackName": "Manga Viewer - CBZ(CBR) Reader",
+      "sellerName": "kim juyoung",
+      "artistName": "kim juyoung",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 351,
+      "averageUserRating": 4.76068,
+      "userRatingCountForCurrentVersion": 351,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Lifestyle"
+      ],
+      "bundleId": "com.junhulove.ComicViewer",
+      "trackViewUrl": "https://apps.apple.com/us/app/manga-viewer-cbz-cbr-reader/id1309007086?uo=4",
+      "releaseDate": "2017-11-09T00:09:00Z",
+      "currentVersionReleaseDate": "2026-12-02T07:35:26Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "JA",
+       "KO"
+      ]
+     },
+     {
+      "trackId": 6479396195,
+      "trackName": "Manga Bat - Daily Update",
+      "sellerName": "Thuy Nhung Ho Thi",
+      "artistName": "Thuy Nhung Ho Thi",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 1161,
+      "averageUserRating": 4.4143,
+      "userRatingCountForCurrentVersion": 1161,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Utilities"
+      ],
+      "bundleId": "com.vnapp.mangareader",
+      "trackViewUrl": "https://apps.apple.com/us/app/manga-bat-daily-update/id6479396195?uo=4",
+      "releaseDate": "2024-05-09T07:00:00Z",
+      "currentVersionReleaseDate": "2024-05-29T12:09:17Z",
+      "contentAdvisoryRating": "12+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 832489932,
+      "trackName": "TotalReader - ePub, DjVu, MOBI, FB2 Reader",
+      "sellerName": "LTD DevelSoftware",
+      "artistName": "LTD DevelSoftware",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 368,
+      "averageUserRating": 4.27446,
+      "userRatingCountForCurrentVersion": 368,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Productivity"
+      ],
+      "bundleId": "com.develsoftware.TotalReader-Lite",
+      "trackViewUrl": "https://apps.apple.com/us/app/totalreader-epub-djvu-mobi-fb2-reader/id832489932?uo=4",
+      "releaseDate": "2014-03-18T22:14:09Z",
+      "currentVersionReleaseDate": "2017-07-04T21:09:45Z",
+      "contentAdvisoryRating": "17+",
+      "languageCodesISO2A": [
+       "EN",
+       "RU"
+      ]
+     },
+     {
+      "trackId": 754061898,
+      "trackName": "Text to Speech - Speaky",
+      "sellerName": "Sandratra Razafindralambo",
+      "artistName": "Sandratra Razafindralambo",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 867,
+      "averageUserRating": 4.53057,
+      "userRatingCountForCurrentVersion": 867,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "News"
+      ],
+      "bundleId": "com.sandratrarazafindralambo.Speaky",
+      "trackViewUrl": "https://apps.apple.com/us/app/text-to-speech-speaky/id754061898?uo=4",
+      "releaseDate": "2013-11-21T23:37:27Z",
+      "currentVersionReleaseDate": "2026-11-17T07:57:27Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "FR",
+       "DE",
+       "IT",
+       "ES"
+      ]
+     },
+     {
+      "trackId": 6746776224,
+      "trackName": "Easy Text to Speech Reader",
+      "sellerName": "Jerome Pullen",
+      "artistName": "Jerome Pullen",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 3,
+      "averageUserRating": 5,
+      "userRatingCountForCurrentVersion": 3,
+      "primaryGenreName": "Utilities",
+      "genres": [
+       "Utilities",
+       "Productivity"
+      ],
+      "bundleId": "com.jeromepullen.tts",
+      "trackViewUrl": "https://apps.apple.com/us/app/easy-text-to-speech-reader/id6746776224?uo=4",
+      "releaseDate": "2025-06-04T07:00:00Z",
+      "currentVersionReleaseDate": "2026-08-27T10:22:59Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 6780096864,
+      "trackName": "Sutra - eBook & Comic Reader",
+      "sellerName": "Koustav Dasgupta",
+      "artistName": "Koustav Dasgupta",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 20,
+      "averageUserRating": 4.4,
+      "userRatingCountForCurrentVersion": 20,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Productivity"
+      ],
+      "bundleId": "com.koustavdg.sutra",
+      "trackViewUrl": "https://apps.apple.com/us/app/sutra-ebook-comic-reader/id6780096864?uo=4",
+      "releaseDate": "2026-07-07T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-03T18:21:52Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 6744887779,
+      "trackName": "Koodo Reader",
+      "sellerName": "亮 郭",
+      "artistName": "亮 郭",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 18,
+      "averageUserRating": 4.55556,
+      "userRatingCountForCurrentVersion": 18,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books"
+      ],
+      "bundleId": "com.koodoreader.expo",
+      "trackViewUrl": "https://apps.apple.com/us/app/koodo-reader/id6744887779?uo=4",
+      "releaseDate": "2025-07-04T07:00:00Z",
+      "currentVersionReleaseDate": "2026-12-03T17:04:28Z",
+      "contentAdvisoryRating": "17+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1528125472,
+      "trackName": "DjVu Reader: PDF & EPUB Books",
+      "sellerName": "吉帅 仇",
+      "artistName": "吉帅 仇",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 1,
+      "averageUserRating": 5,
+      "userRatingCountForCurrentVersion": 1,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Productivity"
+      ],
+      "bundleId": "com.js.translator",
+      "trackViewUrl": "https://apps.apple.com/us/app/djvu-reader-pdf-epub-books/id1528125472?uo=4",
+      "releaseDate": "2020-11-08T08:00:00Z",
+      "currentVersionReleaseDate": "2026-12-01T20:19:05Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "FR",
+       "DE",
+       "JA",
+       "KO",
+       "PT",
+       "RU",
+       "ZH",
+       "ES",
+       "ZH"
+      ]
+     },
+     {
+      "trackId": 6744676973,
+      "trackName": "Komic - Comic/Manga Reader",
+      "sellerName": "Pablo Ruiz",
+      "artistName": "Pablo Ruiz",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 57,
+      "averageUserRating": 4.80701,
+      "userRatingCountForCurrentVersion": 57,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books"
+      ],
+      "bundleId": "com.pruizlezcano.Komic",
+      "trackViewUrl": "https://apps.apple.com/us/app/komic-comic-manga-reader/id6744676973?uo=4",
+      "releaseDate": "2025-04-28T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-16T06:53:56Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "FR",
+       "DE",
+       "IT",
+       "JA",
+       "KO",
+       "PT",
+       "ZH",
+       "ES",
+       "ZH"
+      ]
+     },
+     {
+      "trackId": 6745025189,
+      "trackName": "Thorium Reader",
+      "sellerName": "European Digital Reading Lab",
+      "artistName": "Readium",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 13,
+      "averageUserRating": 3.53846,
+      "userRatingCountForCurrentVersion": 13,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Education"
+      ],
+      "bundleId": "org.edrlab.ThoriumMobile",
+      "trackViewUrl": "https://apps.apple.com/us/app/thorium-reader/id6745025189?uo=4",
+      "releaseDate": "2026-04-30T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-21T19:44:26Z",
+      "contentAdvisoryRating": "17+",
+      "languageCodesISO2A": [
+       "DA",
+       "NL",
+       "EN",
+       "ET",
+       "FI",
+       "FR",
+       "IT",
+       "LT",
+       "PL",
+       "SL",
+       "ES",
+       "SV"
+      ]
+     },
+     {
+      "trackId": 6818721076,
+      "trackName": "Neko: Manga Reader & Novels",
+      "sellerName": "VAN DUNG LE",
+      "artistName": "VAN DUNG LE",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 12,
+      "averageUserRating": 4.75,
+      "userRatingCountForCurrentVersion": 12,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Entertainment"
+      ],
+      "bundleId": "com.infisoft.MangaReaderApp",
+      "trackViewUrl": "https://apps.apple.com/us/app/neko-manga-reader-novels/id6818721076?uo=4",
+      "releaseDate": "2026-11-02T08:00:00Z",
+      "currentVersionReleaseDate": "2026-11-25T16:14:15Z",
+      "contentAdvisoryRating": "12+",
+      "languageCodesISO2A": [
+       "EN",
+       "FR",
+       "DE",
+       "HI",
+       "ID",
+       "IT",
+       "MS",
+       "PT",
+       "RU",
+       "ES",
+       "TR"
+      ]
+     },
+     {
+      "trackId": 1505698833,
+      "trackName": "Boitoi - Bangla eBook reader",
+      "sellerName": "Ridmik Inc",
+      "artistName": "Ridmik Labs",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 63,
+      "averageUserRating": 3.39683,
+      "userRatingCountForCurrentVersion": 63,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books"
+      ],
+      "bundleId": "ridmik.boitoi",
+      "trackViewUrl": "https://apps.apple.com/us/app/boitoi-bangla-ebook-reader/id1505698833?uo=4",
+      "releaseDate": "2020-05-06T07:00:00Z",
+      "currentVersionReleaseDate": "2026-09-21T20:24:19Z",
+      "contentAdvisoryRating": "12+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 6746808694,
+      "trackName": "DjVu Reader & Viewer",
+      "sellerName": "Yassir Hrout",
+      "artistName": "Yassir Hrout",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 79,
+      "averageUserRating": 4.20253,
+      "userRatingCountForCurrentVersion": 79,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Reference"
+      ],
+      "bundleId": "com.djvu.app",
+      "trackViewUrl": "https://apps.apple.com/us/app/djvu-reader-viewer/id6746808694?uo=4",
+      "releaseDate": "2025-07-15T07:00:00Z",
+      "currentVersionReleaseDate": "2025-11-14T19:51:58Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 6746293272,
+      "trackName": "Spoken Content  - AI Reader",
+      "sellerName": "MICHAEL KENTROCK",
+      "artistName": "MICHAEL KENTROCK",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 0,
+      "averageUserRating": 0,
+      "userRatingCountForCurrentVersion": 0,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "Education"
+      ],
+      "bundleId": "com.kentrock.spokencontent",
+      "trackViewUrl": "https://apps.apple.com/us/app/spoken-content-ai-reader/id6746293272?uo=4",
+      "releaseDate": "2026-08-21T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-28T23:44:59Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     }
+    ],
+    "collisions": {
+     "exact": [],
+     "near": []
+    }
+   },
+   "ca": {
+    "resultCount": 24,
+    "top": [
+     {
+      "trackId": 562211012,
+      "trackName": "Yomu EBook Reader",
+      "sellerName": "Beat Raess",
+      "artistName": "Beat Raess",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 352,
+      "averageUserRating": 4.66761,
+      "userRatingCountForCurrentVersion": 352,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Reference"
+      ],
+      "bundleId": "net.cecinestpasparis.yomu",
+      "trackViewUrl": "https://apps.apple.com/ca/app/yomu-ebook-reader/id562211012?uo=4",
+      "releaseDate": "2013-01-05T01:44:13Z",
+      "currentVersionReleaseDate": "2026-11-02T19:04:09Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "FR",
+       "DE",
+       "IT",
+       "ES"
+      ]
+     },
+     {
+      "trackId": 381260755,
+      "trackName": "Ebook Reader",
+      "sellerName": "EBOOKS.COM PTY LIMITED",
+      "artistName": "EBOOKS.COM PTY LIMITED",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 143,
+      "averageUserRating": 3.40559,
+      "userRatingCountForCurrentVersion": 143,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Education"
+      ],
+      "bundleId": "com.ebooks.ebookreader",
+      "trackViewUrl": "https://apps.apple.com/ca/app/ebook-reader/id381260755?uo=4",
+      "releaseDate": "2010-08-12T07:00:46Z",
+      "currentVersionReleaseDate": "2026-10-20T04:35:49Z",
+      "contentAdvisoryRating": "12+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 673027171,
+      "trackName": "KyBook - EPub,FB2,PDF,DjVu Reader",
+      "sellerName": "Konstantin Bukreev",
+      "artistName": "Konstantin Bukreev",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 106,
+      "averageUserRating": 4.42453,
+      "userRatingCountForCurrentVersion": 106,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Education"
+      ],
+      "bundleId": "com.kolyvan.kybook",
+      "trackViewUrl": "https://apps.apple.com/ca/app/kybook-epub-fb2-pdf-djvu-reader/id673027171?uo=4",
+      "releaseDate": "2013-08-09T00:41:18Z",
+      "currentVersionReleaseDate": "2016-06-03T05:28:21Z",
+      "contentAdvisoryRating": "17+",
+      "languageCodesISO2A": [
+       "CA",
+       "CS",
+       "DA",
+       "NL",
+       "EN",
+       "FI",
+       "FR",
+       "DE",
+       "EL",
+       "HE",
+       "HU",
+       "ID",
+       "IT",
+       "JA",
+       "KO",
+       "NB",
+       "PL",
+       "PT",
+       "RO",
+       "RU",
+       "ZH",
+       "SK",
+       "ES",
+       "SV",
+       "ZH",
+       "TR"
+      ]
+     },
+     {
+      "trackId": 1489172068,
+      "trackName": "eBoox - fb2 ePub book reader",
+      "sellerName": "REDIT, OOO",
+      "artistName": "REDIT, OOO",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 574,
+      "averageUserRating": 4.66551,
+      "userRatingCountForCurrentVersion": 574,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Productivity"
+      ],
+      "bundleId": "com.reader.books",
+      "trackViewUrl": "https://apps.apple.com/ca/app/eboox-fb2-epub-book-reader/id1489172068?uo=4",
+      "releaseDate": "2019-12-23T08:00:00Z",
+      "currentVersionReleaseDate": "2026-12-02T13:00:31Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "BE",
+       "EN",
+       "FR",
+       "DE",
+       "IT",
+       "PT",
+       "RU",
+       "ZH",
+       "ES",
+       "ZH",
+       "UK",
+       "VI"
+      ]
+     },
+     {
+      "trackId": 6738622779,
+      "trackName": "Readest - eBook Reader",
+      "sellerName": "Bilingify LLC",
+      "artistName": "Bilingify LLC",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 39,
+      "averageUserRating": 4.8205,
+      "userRatingCountForCurrentVersion": 39,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Productivity"
+      ],
+      "bundleId": "com.bilingify.readest",
+      "trackViewUrl": "https://apps.apple.com/ca/app/readest-ebook-reader/id6738622779?uo=4",
+      "releaseDate": "2024-11-26T08:00:00Z",
+      "currentVersionReleaseDate": "2026-11-27T19:02:42Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "AR",
+       "BN",
+       "NL",
+       "EN",
+       "FR",
+       "DE",
+       "EL",
+       "HE",
+       "HI",
+       "HU",
+       "ID",
+       "IT",
+       "JA",
+       "KO",
+       "MS",
+       "FA",
+       "PL",
+       "PT",
+       "RO",
+       "RU",
+       "ZH",
+       "SI",
+       "SL",
+       "ES",
+       "SV",
+       "TA",
+       "TH",
+       "BO",
+       "ZH",
+       "TR",
+       "UK",
+       "UZ",
+       "VI"
+      ]
+     },
+     {
+      "trackId": 1018584176,
+      "trackName": "KyBook 2 Ebook Reader",
+      "sellerName": "Konstantin Bukreev",
+      "artistName": "Konstantin Bukreev",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 347,
+      "averageUserRating": 4.61095,
+      "userRatingCountForCurrentVersion": 347,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Education"
+      ],
+      "bundleId": "com.kolyvan.rocket",
+      "trackViewUrl": "https://apps.apple.com/ca/app/kybook-2-ebook-reader/id1018584176?uo=4",
+      "releaseDate": "2016-09-15T01:15:15Z",
+      "currentVersionReleaseDate": "2018-12-18T02:19:06Z",
+      "contentAdvisoryRating": "17+",
+      "languageCodesISO2A": [
+       "EN",
+       "DE",
+       "EL",
+       "RU"
+      ]
+     },
+     {
+      "trackId": 832489932,
+      "trackName": "TotalReader - ePub, DjVu, MOBI, FB2 Reader",
+      "sellerName": "LTD DevelSoftware",
+      "artistName": "LTD DevelSoftware",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 58,
+      "averageUserRating": 4.03448,
+      "userRatingCountForCurrentVersion": 58,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Productivity"
+      ],
+      "bundleId": "com.develsoftware.TotalReader-Lite",
+      "trackViewUrl": "https://apps.apple.com/ca/app/totalreader-epub-djvu-mobi-fb2-reader/id832489932?uo=4",
+      "releaseDate": "2014-03-18T22:14:09Z",
+      "currentVersionReleaseDate": "2017-07-04T21:09:45Z",
+      "contentAdvisoryRating": "17+",
+      "languageCodesISO2A": [
+       "EN",
+       "RU"
+      ]
+     },
+     {
+      "trackId": 1067172178,
+      "trackName": "FBReader: ePub and fb2 reader",
+      "sellerName": "FBReader.ORG Limited",
+      "artistName": "FBReader.ORG Limited",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 22,
+      "averageUserRating": 3.81818,
+      "userRatingCountForCurrentVersion": 22,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Utilities"
+      ],
+      "bundleId": "com.fbreader",
+      "trackViewUrl": "https://apps.apple.com/ca/app/fbreader-epub-and-fb2-reader/id1067172178?uo=4",
+      "releaseDate": "2017-08-31T00:52:15Z",
+      "currentVersionReleaseDate": "2026-02-25T22:50:10Z",
+      "contentAdvisoryRating": "12+",
+      "languageCodesISO2A": [
+       "CS",
+       "EN",
+       "FR",
+       "DE",
+       "IT",
+       "PL",
+       "PT",
+       "RU",
+       "ZH",
+       "ES",
+       "ZH",
+       "UK"
+      ]
+     },
+     {
+      "trackId": 1309007086,
+      "trackName": "Manga Viewer - CBZ(CBR) Reader",
+      "sellerName": "kim juyoung",
+      "artistName": "kim juyoung",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 34,
+      "averageUserRating": 4.55882,
+      "userRatingCountForCurrentVersion": 34,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Lifestyle"
+      ],
+      "bundleId": "com.junhulove.ComicViewer",
+      "trackViewUrl": "https://apps.apple.com/ca/app/manga-viewer-cbz-cbr-reader/id1309007086?uo=4",
+      "releaseDate": "2017-11-09T00:09:00Z",
+      "currentVersionReleaseDate": "2026-12-02T07:35:26Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "JA",
+       "KO"
+      ]
+     },
+     {
+      "trackId": 1567599761,
+      "trackName": "Readwise Reader",
+      "sellerName": "Readwise, Inc",
+      "artistName": "Readwise, Inc",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 94,
+      "averageUserRating": 4.56383,
+      "userRatingCountForCurrentVersion": 94,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "Education"
+      ],
+      "bundleId": "io.readwise.read",
+      "trackViewUrl": "https://apps.apple.com/ca/app/readwise-reader/id1567599761?uo=4",
+      "releaseDate": "2022-12-11T08:00:00Z",
+      "currentVersionReleaseDate": "2026-12-02T19:56:31Z",
+      "contentAdvisoryRating": "17+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 6745025189,
+      "trackName": "Thorium Reader",
+      "sellerName": "European Digital Reading Lab",
+      "artistName": "Readium",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 3,
+      "averageUserRating": 3.66667,
+      "userRatingCountForCurrentVersion": 3,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Education"
+      ],
+      "bundleId": "org.edrlab.ThoriumMobile",
+      "trackViewUrl": "https://apps.apple.com/ca/app/thorium-reader/id6745025189?uo=4",
+      "releaseDate": "2026-04-30T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-21T19:44:26Z",
+      "contentAdvisoryRating": "17+",
+      "languageCodesISO2A": [
+       "DA",
+       "NL",
+       "EN",
+       "ET",
+       "FI",
+       "FR",
+       "IT",
+       "LT",
+       "PL",
+       "SL",
+       "ES",
+       "SV"
+      ]
+     },
+     {
+      "trackId": 1505698833,
+      "trackName": "Boitoi - Bangla eBook reader",
+      "sellerName": "Ridmik Inc",
+      "artistName": "Ridmik Labs",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 11,
+      "averageUserRating": 3.18182,
+      "userRatingCountForCurrentVersion": 11,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books"
+      ],
+      "bundleId": "ridmik.boitoi",
+      "trackViewUrl": "https://apps.apple.com/ca/app/boitoi-bangla-ebook-reader/id1505698833?uo=4",
+      "releaseDate": "2020-05-06T07:00:00Z",
+      "currentVersionReleaseDate": "2026-09-21T20:24:19Z",
+      "contentAdvisoryRating": "12+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1112989044,
+      "trackName": "LN-Reader",
+      "sellerName": "Stephan Deumier",
+      "artistName": "Stephan Deumier",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 3,
+      "averageUserRating": 4.66667,
+      "userRatingCountForCurrentVersion": 3,
+      "primaryGenreName": "Entertainment",
+      "genres": [
+       "Entertainment",
+       "Books"
+      ],
+      "bundleId": "tech.azsiaz.LNReader",
+      "trackViewUrl": "https://apps.apple.com/ca/app/ln-reader/id1112989044?uo=4",
+      "releaseDate": "2016-05-18T22:58:36Z",
+      "currentVersionReleaseDate": "2016-07-20T17:34:30Z",
+      "contentAdvisoryRating": "12+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 6746776224,
+      "trackName": "Easy Text to Speech Reader",
+      "sellerName": "Jerome Pullen",
+      "artistName": "Jerome Pullen",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 0,
+      "averageUserRating": 0,
+      "userRatingCountForCurrentVersion": 0,
+      "primaryGenreName": "Utilities",
+      "genres": [
+       "Utilities",
+       "Productivity"
+      ],
+      "bundleId": "com.jeromepullen.tts",
+      "trackViewUrl": "https://apps.apple.com/ca/app/easy-text-to-speech-reader/id6746776224?uo=4",
+      "releaseDate": "2025-06-04T07:00:00Z",
+      "currentVersionReleaseDate": "2026-08-27T10:22:59Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 6479396195,
+      "trackName": "Manga Bat - Daily Update",
+      "sellerName": "Thuy Nhung Ho Thi",
+      "artistName": "Thuy Nhung Ho Thi",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 80,
+      "averageUserRating": 4.41249,
+      "userRatingCountForCurrentVersion": 80,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Utilities"
+      ],
+      "bundleId": "com.vnapp.mangareader",
+      "trackViewUrl": "https://apps.apple.com/ca/app/manga-bat-daily-update/id6479396195?uo=4",
+      "releaseDate": "2024-05-09T07:00:00Z",
+      "currentVersionReleaseDate": "2024-05-29T12:09:17Z",
+      "contentAdvisoryRating": "12+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1550447873,
+      "trackName": "NovelFull - Read novel online",
+      "sellerName": "Mo Nguyen",
+      "artistName": "Mo Nguyen",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 18,
+      "averageUserRating": 4.55556,
+      "userRatingCountForCurrentVersion": 18,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Entertainment"
+      ],
+      "bundleId": "com.novelreader.lovestory",
+      "trackViewUrl": "https://apps.apple.com/ca/app/novelfull-read-novel-online/id1550447873?uo=4",
+      "releaseDate": "2021-02-25T08:00:00Z",
+      "currentVersionReleaseDate": "2023-11-16T14:41:04Z",
+      "contentAdvisoryRating": "12+",
+      "languageCodesISO2A": [
+       "EN",
+       "FR",
+       "ZH",
+       "ES",
+       "ZH",
+       "VI"
+      ]
+     },
+     {
+      "trackId": 738947482,
+      "trackName": "TotalReader Pro - ePub, DjVu, MOBI, FB2 Reader",
+      "sellerName": "LTD DevelSoftware",
+      "artistName": "LTD DevelSoftware",
+      "price": 9.99,
+      "formattedPrice": "$9.99",
+      "userRatingCount": 28,
+      "averageUserRating": 4.32143,
+      "userRatingCountForCurrentVersion": 28,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Productivity"
+      ],
+      "bundleId": "com.develsoftware.TotalReader",
+      "trackViewUrl": "https://apps.apple.com/ca/app/totalreader-pro-epub-djvu-mobi-fb2-reader/id738947482?uo=4",
+      "releaseDate": "2013-12-05T03:19:49Z",
+      "currentVersionReleaseDate": "2017-07-04T21:08:03Z",
+      "contentAdvisoryRating": "17+",
+      "languageCodesISO2A": [
+       "EN",
+       "RU"
+      ]
+     },
+     {
+      "trackId": 1529445840,
+      "trackName": "Reeder Classic",
+      "sellerName": "Silvio Rizzi",
+      "artistName": "Silvio Rizzi",
+      "price": 6.99,
+      "formattedPrice": "$6.99",
+      "userRatingCount": 88,
+      "averageUserRating": 4.23864,
+      "userRatingCountForCurrentVersion": 88,
+      "primaryGenreName": "News",
+      "genres": [
+       "News"
+      ],
+      "bundleId": "com.reederapp.5.iOS",
+      "trackViewUrl": "https://apps.apple.com/ca/app/reeder-classic/id1529445840?uo=4",
+      "releaseDate": "2020-10-16T07:00:00Z",
+      "currentVersionReleaseDate": "2026-09-25T06:32:39Z",
+      "contentAdvisoryRating": "17+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1109764395,
+      "trackName": "Kotobee Reader",
+      "sellerName": "Vijua",
+      "artistName": "Vijua",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 2,
+      "averageUserRating": 4.5,
+      "userRatingCountForCurrentVersion": 2,
+      "primaryGenreName": "Education",
+      "genres": [
+       "Education",
+       "Books"
+      ],
+      "bundleId": "com.kotobee.readerapp",
+      "trackViewUrl": "https://apps.apple.com/ca/app/kotobee-reader/id1109764395?uo=4",
+      "releaseDate": "2016-05-05T01:16:03Z",
+      "currentVersionReleaseDate": "2026-09-03T11:34:24Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 6780096864,
+      "trackName": "Sutra - eBook & Comic Reader",
+      "sellerName": "Koustav Dasgupta",
+      "artistName": "Koustav Dasgupta",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 4,
+      "averageUserRating": 5,
+      "userRatingCountForCurrentVersion": 4,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Productivity"
+      ],
+      "bundleId": "com.koustavdg.sutra",
+      "trackViewUrl": "https://apps.apple.com/ca/app/sutra-ebook-comic-reader/id6780096864?uo=4",
+      "releaseDate": "2026-07-07T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-03T18:21:52Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1161662515,
+      "trackName": "Dolphin EasyReader",
+      "sellerName": "Dolphin Computer Access Ltd",
+      "artistName": "Dolphin Computer Access Ltd",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 160,
+      "averageUserRating": 4.03125,
+      "userRatingCountForCurrentVersion": 160,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Education"
+      ],
+      "bundleId": "com.yourdolphin.EasyReader",
+      "trackViewUrl": "https://apps.apple.com/ca/app/dolphin-easyreader/id1161662515?uo=4",
+      "releaseDate": "2017-05-31T12:27:46Z",
+      "currentVersionReleaseDate": "2026-11-03T09:49:51Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "AR",
+       "DA",
+       "NL",
+       "EN",
+       "FI",
+       "FR",
+       "DE",
+       "HE",
+       "IT",
+       "NB",
+       "PL",
+       "RU",
+       "ES",
+       "SV",
+       "TR"
+      ]
+     },
+     {
+      "trackId": 6465694958,
+      "trackName": "Twine: Smart RSS & News Reader",
+      "sellerName": "Sasikanth Miriyampalli",
+      "artistName": "Sasikanth Miriyampalli",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 1,
+      "averageUserRating": 4,
+      "userRatingCountForCurrentVersion": 1,
+      "primaryGenreName": "News",
+      "genres": [
+       "News",
+       "Utilities"
+      ],
+      "bundleId": "dev.sasikanth.rss.reader",
+      "trackViewUrl": "https://apps.apple.com/ca/app/twine-smart-rss-news-reader/id6465694958?uo=4",
+      "releaseDate": "2023-09-11T07:00:00Z",
+      "currentVersionReleaseDate": "2026-12-02T00:45:05Z",
+      "contentAdvisoryRating": "17+",
+      "languageCodesISO2A": [
+       "EN",
+       "FR",
+       "DE",
+       "HI",
+       "RU",
+       "ZH",
+       "TR"
+      ]
+     },
+     {
+      "trackId": 6744676973,
+      "trackName": "Komic - Comic/Manga Reader",
+      "sellerName": "Pablo Ruiz",
+      "artistName": "Pablo Ruiz",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 9,
+      "averageUserRating": 4.88889,
+      "userRatingCountForCurrentVersion": 9,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books"
+      ],
+      "bundleId": "com.pruizlezcano.Komic",
+      "trackViewUrl": "https://apps.apple.com/ca/app/komic-comic-manga-reader/id6744676973?uo=4",
+      "releaseDate": "2025-04-28T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-16T06:53:56Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "FR",
+       "DE",
+       "IT",
+       "JA",
+       "KO",
+       "PT",
+       "ZH",
+       "ES",
+       "ZH"
+      ]
+     },
+     {
+      "trackId": 6443732880,
+      "trackName": "Hedgehog reader",
+      "sellerName": "Anna Diubina",
+      "artistName": "Anna Diubina",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 1,
+      "averageUserRating": 5,
+      "userRatingCountForCurrentVersion": 1,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Utilities"
+      ],
+      "bundleId": "eu.hedgehogreader.reader",
+      "trackViewUrl": "https://apps.apple.com/ca/app/hedgehog-reader/id6443732880?uo=4",
+      "releaseDate": "2022-10-24T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-16T23:49:00Z",
+      "contentAdvisoryRating": "9+",
+      "languageCodesISO2A": [
+       "EN",
+       "FR",
+       "DE",
+       "PL",
+       "RU",
+       "ES",
+       "UK"
+      ]
+     }
+    ],
+    "collisions": {
+     "exact": [],
+     "near": []
+    }
+   },
+   "gb": {
+    "resultCount": 24,
+    "top": [
+     {
+      "trackId": 381260755,
+      "trackName": "Ebook Reader",
+      "sellerName": "EBOOKS.COM PTY LIMITED",
+      "artistName": "EBOOKS.COM PTY LIMITED",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 126,
+      "averageUserRating": 2.64286,
+      "userRatingCountForCurrentVersion": 126,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Education"
+      ],
+      "bundleId": "com.ebooks.ebookreader",
+      "trackViewUrl": "https://apps.apple.com/gb/app/ebook-reader/id381260755?uo=4",
+      "releaseDate": "2010-08-12T07:00:46Z",
+      "currentVersionReleaseDate": "2026-10-20T04:35:49Z",
+      "contentAdvisoryRating": "12+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 562211012,
+      "trackName": "Yomu EBook Reader",
+      "sellerName": "Beat Raess",
+      "artistName": "Beat Raess",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 259,
+      "averageUserRating": 4.78378,
+      "userRatingCountForCurrentVersion": 259,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Reference"
+      ],
+      "bundleId": "net.cecinestpasparis.yomu",
+      "trackViewUrl": "https://apps.apple.com/gb/app/yomu-ebook-reader/id562211012?uo=4",
+      "releaseDate": "2013-01-05T01:44:13Z",
+      "currentVersionReleaseDate": "2026-11-02T19:04:09Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "FR",
+       "DE",
+       "IT",
+       "ES"
+      ]
+     },
+     {
+      "trackId": 6738622779,
+      "trackName": "Readest - eBook Reader",
+      "sellerName": "Bilingify LLC",
+      "artistName": "Bilingify LLC",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 21,
+      "averageUserRating": 4.42856,
+      "userRatingCountForCurrentVersion": 21,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Productivity"
+      ],
+      "bundleId": "com.bilingify.readest",
+      "trackViewUrl": "https://apps.apple.com/gb/app/readest-ebook-reader/id6738622779?uo=4",
+      "releaseDate": "2024-11-26T08:00:00Z",
+      "currentVersionReleaseDate": "2026-11-27T19:02:42Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "AR",
+       "BN",
+       "NL",
+       "EN",
+       "FR",
+       "DE",
+       "EL",
+       "HE",
+       "HI",
+       "HU",
+       "ID",
+       "IT",
+       "JA",
+       "KO",
+       "MS",
+       "FA",
+       "PL",
+       "PT",
+       "RO",
+       "RU",
+       "ZH",
+       "SI",
+       "SL",
+       "ES",
+       "SV",
+       "TA",
+       "TH",
+       "BO",
+       "ZH",
+       "TR",
+       "UK",
+       "UZ",
+       "VI"
+      ]
+     },
+     {
+      "trackId": 1067172178,
+      "trackName": "FBReader: ePub and fb2 reader",
+      "sellerName": "FBReader.ORG Limited",
+      "artistName": "FBReader.ORG Limited",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 24,
+      "averageUserRating": 3.66667,
+      "userRatingCountForCurrentVersion": 24,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Utilities"
+      ],
+      "bundleId": "com.fbreader",
+      "trackViewUrl": "https://apps.apple.com/gb/app/fbreader-epub-and-fb2-reader/id1067172178?uo=4",
+      "releaseDate": "2017-08-31T00:52:15Z",
+      "currentVersionReleaseDate": "2026-02-25T22:50:10Z",
+      "contentAdvisoryRating": "12+",
+      "languageCodesISO2A": [
+       "CS",
+       "EN",
+       "FR",
+       "DE",
+       "IT",
+       "PL",
+       "PT",
+       "RU",
+       "ZH",
+       "ES",
+       "ZH",
+       "UK"
+      ]
+     },
+     {
+      "trackId": 1489172068,
+      "trackName": "eBoox - fb2 ePub book reader",
+      "sellerName": "REDIT, OOO",
+      "artistName": "REDIT, OOO",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 439,
+      "averageUserRating": 4.77221,
+      "userRatingCountForCurrentVersion": 439,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Productivity"
+      ],
+      "bundleId": "com.reader.books",
+      "trackViewUrl": "https://apps.apple.com/gb/app/eboox-fb2-epub-book-reader/id1489172068?uo=4",
+      "releaseDate": "2019-12-23T08:00:00Z",
+      "currentVersionReleaseDate": "2026-12-02T13:00:31Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "BE",
+       "EN",
+       "FR",
+       "DE",
+       "IT",
+       "PT",
+       "RU",
+       "ZH",
+       "ES",
+       "ZH",
+       "UK",
+       "VI"
+      ]
+     },
+     {
+      "trackId": 1018584176,
+      "trackName": "KyBook 2 Ebook Reader",
+      "sellerName": "Konstantin Bukreev",
+      "artistName": "Konstantin Bukreev",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 350,
+      "averageUserRating": 4.74286,
+      "userRatingCountForCurrentVersion": 350,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Education"
+      ],
+      "bundleId": "com.kolyvan.rocket",
+      "trackViewUrl": "https://apps.apple.com/gb/app/kybook-2-ebook-reader/id1018584176?uo=4",
+      "releaseDate": "2016-09-15T01:15:15Z",
+      "currentVersionReleaseDate": "2018-12-18T02:19:06Z",
+      "contentAdvisoryRating": "17+",
+      "languageCodesISO2A": [
+       "EN",
+       "DE",
+       "EL",
+       "RU"
+      ]
+     },
+     {
+      "trackId": 1567599761,
+      "trackName": "Readwise Reader",
+      "sellerName": "Readwise, Inc",
+      "artistName": "Readwise, Inc",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 86,
+      "averageUserRating": 4.62791,
+      "userRatingCountForCurrentVersion": 86,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "Education"
+      ],
+      "bundleId": "io.readwise.read",
+      "trackViewUrl": "https://apps.apple.com/gb/app/readwise-reader/id1567599761?uo=4",
+      "releaseDate": "2022-12-11T08:00:00Z",
+      "currentVersionReleaseDate": "2026-12-02T19:56:31Z",
+      "contentAdvisoryRating": "17+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 832489932,
+      "trackName": "TotalReader - ePub, DjVu, MOBI, FB2 Reader",
+      "sellerName": "LTD DevelSoftware",
+      "artistName": "LTD DevelSoftware",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 39,
+      "averageUserRating": 3.89744,
+      "userRatingCountForCurrentVersion": 39,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Productivity"
+      ],
+      "bundleId": "com.develsoftware.TotalReader-Lite",
+      "trackViewUrl": "https://apps.apple.com/gb/app/totalreader-epub-djvu-mobi-fb2-reader/id832489932?uo=4",
+      "releaseDate": "2014-03-18T22:14:09Z",
+      "currentVersionReleaseDate": "2017-07-04T21:09:45Z",
+      "contentAdvisoryRating": "17+",
+      "languageCodesISO2A": [
+       "EN",
+       "RU"
+      ]
+     },
+     {
+      "trackId": 1309007086,
+      "trackName": "Manga Viewer - CBZ(CBR) Reader",
+      "sellerName": "kim juyoung",
+      "artistName": "kim juyoung",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 15,
+      "averageUserRating": 4.66667,
+      "userRatingCountForCurrentVersion": 15,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Lifestyle"
+      ],
+      "bundleId": "com.junhulove.ComicViewer",
+      "trackViewUrl": "https://apps.apple.com/gb/app/manga-viewer-cbz-cbr-reader/id1309007086?uo=4",
+      "releaseDate": "2017-11-09T00:09:00Z",
+      "currentVersionReleaseDate": "2026-12-02T07:35:26Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "JA",
+       "KO"
+      ]
+     },
+     {
+      "trackId": 6748060052,
+      "trackName": "Ro CEI Reader",
+      "sellerName": "Ministerul Afacerilor Interne",
+      "artistName": "Ministerul Afacerilor Interne",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 22,
+      "averageUserRating": 1.45455,
+      "userRatingCountForCurrentVersion": 22,
+      "primaryGenreName": "Utilities",
+      "genres": [
+       "Utilities",
+       "Productivity"
+      ],
+      "bundleId": "com.dgcti.ropki.ceireader",
+      "trackViewUrl": "https://apps.apple.com/gb/app/ro-cei-reader/id6748060052?uo=4",
+      "releaseDate": "2025-10-19T07:00:00Z",
+      "currentVersionReleaseDate": "2025-10-19T10:17:28Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1529445840,
+      "trackName": "Reeder Classic",
+      "sellerName": "Silvio Rizzi",
+      "artistName": "Silvio Rizzi",
+      "price": 4.99,
+      "formattedPrice": "£4.99",
+      "userRatingCount": 163,
+      "averageUserRating": 4.44172,
+      "userRatingCountForCurrentVersion": 163,
+      "primaryGenreName": "News",
+      "genres": [
+       "News"
+      ],
+      "bundleId": "com.reederapp.5.iOS",
+      "trackViewUrl": "https://apps.apple.com/gb/app/reeder-classic/id1529445840?uo=4",
+      "releaseDate": "2020-10-16T07:00:00Z",
+      "currentVersionReleaseDate": "2026-09-25T06:32:39Z",
+      "contentAdvisoryRating": "17+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1109764395,
+      "trackName": "Kotobee Reader",
+      "sellerName": "Vijua",
+      "artistName": "Vijua",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 18,
+      "averageUserRating": 3.05556,
+      "userRatingCountForCurrentVersion": 18,
+      "primaryGenreName": "Education",
+      "genres": [
+       "Education",
+       "Books"
+      ],
+      "bundleId": "com.kotobee.readerapp",
+      "trackViewUrl": "https://apps.apple.com/gb/app/kotobee-reader/id1109764395?uo=4",
+      "releaseDate": "2016-05-05T01:16:03Z",
+      "currentVersionReleaseDate": "2026-09-03T11:34:24Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 673027171,
+      "trackName": "KyBook - EPub,FB2,PDF,DjVu Reader",
+      "sellerName": "Konstantin Bukreev",
+      "artistName": "Konstantin Bukreev",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 77,
+      "averageUserRating": 4.40259,
+      "userRatingCountForCurrentVersion": 77,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Education"
+      ],
+      "bundleId": "com.kolyvan.kybook",
+      "trackViewUrl": "https://apps.apple.com/gb/app/kybook-epub-fb2-pdf-djvu-reader/id673027171?uo=4",
+      "releaseDate": "2013-08-09T00:41:18Z",
+      "currentVersionReleaseDate": "2016-06-03T05:28:21Z",
+      "contentAdvisoryRating": "17+",
+      "languageCodesISO2A": [
+       "CA",
+       "CS",
+       "DA",
+       "NL",
+       "EN",
+       "FI",
+       "FR",
+       "DE",
+       "EL",
+       "HE",
+       "HU",
+       "ID",
+       "IT",
+       "JA",
+       "KO",
+       "NB",
+       "PL",
+       "PT",
+       "RO",
+       "RU",
+       "ZH",
+       "SK",
+       "ES",
+       "SV",
+       "ZH",
+       "TR"
+      ]
+     },
+     {
+      "trackId": 1161662515,
+      "trackName": "Dolphin EasyReader",
+      "sellerName": "Dolphin Computer Access Ltd",
+      "artistName": "Dolphin Computer Access Ltd",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 564,
+      "averageUserRating": 4.31206,
+      "userRatingCountForCurrentVersion": 564,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Education"
+      ],
+      "bundleId": "com.yourdolphin.EasyReader",
+      "trackViewUrl": "https://apps.apple.com/gb/app/dolphin-easyreader/id1161662515?uo=4",
+      "releaseDate": "2017-05-31T12:27:46Z",
+      "currentVersionReleaseDate": "2026-11-03T09:49:51Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "AR",
+       "DA",
+       "NL",
+       "EN",
+       "FI",
+       "FR",
+       "DE",
+       "HE",
+       "IT",
+       "NB",
+       "PL",
+       "RU",
+       "ES",
+       "SV",
+       "TR"
+      ]
+     },
+     {
+      "trackId": 1505698833,
+      "trackName": "Boitoi - Bangla eBook reader",
+      "sellerName": "Ridmik Inc",
+      "artistName": "Ridmik Labs",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 10,
+      "averageUserRating": 4.09999,
+      "userRatingCountForCurrentVersion": 10,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books"
+      ],
+      "bundleId": "ridmik.boitoi",
+      "trackViewUrl": "https://apps.apple.com/gb/app/boitoi-bangla-ebook-reader/id1505698833?uo=4",
+      "releaseDate": "2020-05-06T07:00:00Z",
+      "currentVersionReleaseDate": "2026-09-21T20:24:19Z",
+      "contentAdvisoryRating": "12+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 6745025189,
+      "trackName": "Thorium Reader",
+      "sellerName": "European Digital Reading Lab",
+      "artistName": "Readium",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 2,
+      "averageUserRating": 5,
+      "userRatingCountForCurrentVersion": 2,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Education"
+      ],
+      "bundleId": "org.edrlab.ThoriumMobile",
+      "trackViewUrl": "https://apps.apple.com/gb/app/thorium-reader/id6745025189?uo=4",
+      "releaseDate": "2026-04-30T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-21T19:44:26Z",
+      "contentAdvisoryRating": "17+",
+      "languageCodesISO2A": [
+       "DA",
+       "NL",
+       "EN",
+       "ET",
+       "FI",
+       "FR",
+       "IT",
+       "LT",
+       "PL",
+       "SL",
+       "ES",
+       "SV"
+      ]
+     },
+     {
+      "trackId": 1112989044,
+      "trackName": "LN-Reader",
+      "sellerName": "Stephan Deumier",
+      "artistName": "Stephan Deumier",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 4,
+      "averageUserRating": 3.25,
+      "userRatingCountForCurrentVersion": 4,
+      "primaryGenreName": "Entertainment",
+      "genres": [
+       "Entertainment",
+       "Books"
+      ],
+      "bundleId": "tech.azsiaz.LNReader",
+      "trackViewUrl": "https://apps.apple.com/gb/app/ln-reader/id1112989044?uo=4",
+      "releaseDate": "2016-05-18T22:58:36Z",
+      "currentVersionReleaseDate": "2016-07-20T17:34:30Z",
+      "contentAdvisoryRating": "12+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 6780096864,
+      "trackName": "Sutra - eBook & Comic Reader",
+      "sellerName": "Koustav Dasgupta",
+      "artistName": "Koustav Dasgupta",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 1,
+      "averageUserRating": 5,
+      "userRatingCountForCurrentVersion": 1,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Productivity"
+      ],
+      "bundleId": "com.koustavdg.sutra",
+      "trackViewUrl": "https://apps.apple.com/gb/app/sutra-ebook-comic-reader/id6780096864?uo=4",
+      "releaseDate": "2026-07-07T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-03T18:21:52Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1550447873,
+      "trackName": "Novel Man - Novel Reader",
+      "sellerName": "Mo Nguyen",
+      "artistName": "Mo Nguyen",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 15,
+      "averageUserRating": 4.8,
+      "userRatingCountForCurrentVersion": 15,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Entertainment"
+      ],
+      "bundleId": "com.novelreader.lovestory",
+      "trackViewUrl": "https://apps.apple.com/gb/app/novel-man-novel-reader/id1550447873?uo=4",
+      "releaseDate": "2021-02-25T08:00:00Z",
+      "currentVersionReleaseDate": "2023-11-16T14:41:04Z",
+      "contentAdvisoryRating": "12+",
+      "languageCodesISO2A": [
+       "EN",
+       "FR",
+       "ZH",
+       "ES",
+       "ZH",
+       "VI"
+      ]
+     },
+     {
+      "trackId": 6746776224,
+      "trackName": "Easy Text to Speech Reader",
+      "sellerName": "Jerome Pullen",
+      "artistName": "Jerome Pullen",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 0,
+      "averageUserRating": 0,
+      "userRatingCountForCurrentVersion": 0,
+      "primaryGenreName": "Utilities",
+      "genres": [
+       "Utilities",
+       "Productivity"
+      ],
+      "bundleId": "com.jeromepullen.tts",
+      "trackViewUrl": "https://apps.apple.com/gb/app/easy-text-to-speech-reader/id6746776224?uo=4",
+      "releaseDate": "2025-06-04T07:00:00Z",
+      "currentVersionReleaseDate": "2026-08-27T10:22:59Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1545372338,
+      "trackName": "KedaReader",
+      "sellerName": "晖铠 陈",
+      "artistName": "晖铠 陈",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 9,
+      "averageUserRating": 4.33333,
+      "userRatingCountForCurrentVersion": 9,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Utilities"
+      ],
+      "bundleId": "com.xiaogd.kedamanga",
+      "trackViewUrl": "https://apps.apple.com/gb/app/kedareader/id1545372338?uo=4",
+      "releaseDate": "2021-02-23T08:00:00Z",
+      "currentVersionReleaseDate": "2026-11-07T02:03:53Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "JA",
+       "ZH",
+       "ZH"
+      ]
+     },
+     {
+      "trackId": 6789770915,
+      "trackName": "Lipex Light Novel Reader",
+      "sellerName": "ABDISHAKUR MOHAMED ALI",
+      "artistName": "ABDISHAKUR MOHAMED ALI",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 3,
+      "averageUserRating": 5,
+      "userRatingCountForCurrentVersion": 3,
+      "primaryGenreName": "Entertainment",
+      "genres": [
+       "Entertainment"
+      ],
+      "bundleId": "com.lipex.app",
+      "trackViewUrl": "https://apps.apple.com/gb/app/lipex-light-novel-reader/id6789770915?uo=4",
+      "releaseDate": "2026-07-17T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-15T20:49:19Z",
+      "contentAdvisoryRating": "17+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 6759908950,
+      "trackName": "Document Reader: PDF, DOC, PPT",
+      "sellerName": "Bhargav Kumbhani",
+      "artistName": "Bhargav Kumbhani",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 0,
+      "averageUserRating": 0,
+      "userRatingCountForCurrentVersion": 0,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity"
+      ],
+      "bundleId": "com.documents.readers",
+      "trackViewUrl": "https://apps.apple.com/gb/app/document-reader-pdf-doc-ppt/id6759908950?uo=4",
+      "releaseDate": "2026-03-05T08:00:00Z",
+      "currentVersionReleaseDate": "2026-03-06T07:54:59Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 6479396195,
+      "trackName": "Manga Bat - Daily Update",
+      "sellerName": "Thuy Nhung Ho Thi",
+      "artistName": "Thuy Nhung Ho Thi",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 65,
+      "averageUserRating": 4.33846,
+      "userRatingCountForCurrentVersion": 65,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Utilities"
+      ],
+      "bundleId": "com.vnapp.mangareader",
+      "trackViewUrl": "https://apps.apple.com/gb/app/manga-bat-daily-update/id6479396195?uo=4",
+      "releaseDate": "2024-05-09T07:00:00Z",
+      "currentVersionReleaseDate": "2024-05-29T12:09:17Z",
+      "contentAdvisoryRating": "12+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     }
+    ],
+    "collisions": {
+     "exact": [],
+     "near": []
+    }
+   },
+   "au": {
+    "resultCount": 24,
+    "top": [
+     {
+      "trackId": 381260755,
+      "trackName": "Ebook Reader",
+      "sellerName": "EBOOKS.COM PTY LIMITED",
+      "artistName": "EBOOKS.COM PTY LIMITED",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 161,
+      "averageUserRating": 2.61491,
+      "userRatingCountForCurrentVersion": 161,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Education"
+      ],
+      "bundleId": "com.ebooks.ebookreader",
+      "trackViewUrl": "https://apps.apple.com/au/app/ebook-reader/id381260755?uo=4",
+      "releaseDate": "2010-08-12T07:00:46Z",
+      "currentVersionReleaseDate": "2026-10-20T04:35:49Z",
+      "contentAdvisoryRating": "12+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 562211012,
+      "trackName": "Yomu EBook Reader",
+      "sellerName": "Beat Raess",
+      "artistName": "Beat Raess",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 226,
+      "averageUserRating": 4.70796,
+      "userRatingCountForCurrentVersion": 226,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Reference"
+      ],
+      "bundleId": "net.cecinestpasparis.yomu",
+      "trackViewUrl": "https://apps.apple.com/au/app/yomu-ebook-reader/id562211012?uo=4",
+      "releaseDate": "2013-01-05T01:44:13Z",
+      "currentVersionReleaseDate": "2026-11-02T19:04:09Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "FR",
+       "DE",
+       "IT",
+       "ES"
+      ]
+     },
+     {
+      "trackId": 1018584176,
+      "trackName": "KyBook 2 Ebook Reader",
+      "sellerName": "Konstantin Bukreev",
+      "artistName": "Konstantin Bukreev",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 247,
+      "averageUserRating": 4.61943,
+      "userRatingCountForCurrentVersion": 247,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Education"
+      ],
+      "bundleId": "com.kolyvan.rocket",
+      "trackViewUrl": "https://apps.apple.com/au/app/kybook-2-ebook-reader/id1018584176?uo=4",
+      "releaseDate": "2016-09-15T01:15:15Z",
+      "currentVersionReleaseDate": "2018-12-18T02:19:06Z",
+      "contentAdvisoryRating": "17+",
+      "languageCodesISO2A": [
+       "EN",
+       "DE",
+       "EL",
+       "RU"
+      ]
+     },
+     {
+      "trackId": 1489172068,
+      "trackName": "eBoox - fb2 ePub book reader",
+      "sellerName": "REDIT, OOO",
+      "artistName": "REDIT, OOO",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 280,
+      "averageUserRating": 4.75,
+      "userRatingCountForCurrentVersion": 280,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Productivity"
+      ],
+      "bundleId": "com.reader.books",
+      "trackViewUrl": "https://apps.apple.com/au/app/eboox-fb2-epub-book-reader/id1489172068?uo=4",
+      "releaseDate": "2019-12-23T08:00:00Z",
+      "currentVersionReleaseDate": "2026-12-02T13:00:31Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "BE",
+       "EN",
+       "FR",
+       "DE",
+       "IT",
+       "PT",
+       "RU",
+       "ZH",
+       "ES",
+       "ZH",
+       "UK",
+       "VI"
+      ]
+     },
+     {
+      "trackId": 6738622779,
+      "trackName": "Readest - eBook Reader",
+      "sellerName": "Bilingify LLC",
+      "artistName": "Bilingify LLC",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 22,
+      "averageUserRating": 4.90909,
+      "userRatingCountForCurrentVersion": 22,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Productivity"
+      ],
+      "bundleId": "com.bilingify.readest",
+      "trackViewUrl": "https://apps.apple.com/au/app/readest-ebook-reader/id6738622779?uo=4",
+      "releaseDate": "2024-11-26T08:00:00Z",
+      "currentVersionReleaseDate": "2026-11-27T19:02:42Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "AR",
+       "BN",
+       "NL",
+       "EN",
+       "FR",
+       "DE",
+       "EL",
+       "HE",
+       "HI",
+       "HU",
+       "ID",
+       "IT",
+       "JA",
+       "KO",
+       "MS",
+       "FA",
+       "PL",
+       "PT",
+       "RO",
+       "RU",
+       "ZH",
+       "SI",
+       "SL",
+       "ES",
+       "SV",
+       "TA",
+       "TH",
+       "BO",
+       "ZH",
+       "TR",
+       "UK",
+       "UZ",
+       "VI"
+      ]
+     },
+     {
+      "trackId": 832489932,
+      "trackName": "TotalReader - ePub, DjVu, MOBI, FB2 Reader",
+      "sellerName": "LTD DevelSoftware",
+      "artistName": "LTD DevelSoftware",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 35,
+      "averageUserRating": 3.97143,
+      "userRatingCountForCurrentVersion": 35,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Productivity"
+      ],
+      "bundleId": "com.develsoftware.TotalReader-Lite",
+      "trackViewUrl": "https://apps.apple.com/au/app/totalreader-epub-djvu-mobi-fb2-reader/id832489932?uo=4",
+      "releaseDate": "2014-03-18T22:14:09Z",
+      "currentVersionReleaseDate": "2017-07-04T21:09:45Z",
+      "contentAdvisoryRating": "17+",
+      "languageCodesISO2A": [
+       "EN",
+       "RU"
+      ]
+     },
+     {
+      "trackId": 1567599761,
+      "trackName": "Readwise Reader",
+      "sellerName": "Readwise, Inc",
+      "artistName": "Readwise, Inc",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 42,
+      "averageUserRating": 4.21429,
+      "userRatingCountForCurrentVersion": 42,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "Education"
+      ],
+      "bundleId": "io.readwise.read",
+      "trackViewUrl": "https://apps.apple.com/au/app/readwise-reader/id1567599761?uo=4",
+      "releaseDate": "2022-12-11T08:00:00Z",
+      "currentVersionReleaseDate": "2026-12-02T19:56:31Z",
+      "contentAdvisoryRating": "17+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 673027171,
+      "trackName": "KyBook - EPub,FB2,PDF,DjVu Reader",
+      "sellerName": "Konstantin Bukreev",
+      "artistName": "Konstantin Bukreev",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 43,
+      "averageUserRating": 4.46512,
+      "userRatingCountForCurrentVersion": 43,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Education"
+      ],
+      "bundleId": "com.kolyvan.kybook",
+      "trackViewUrl": "https://apps.apple.com/au/app/kybook-epub-fb2-pdf-djvu-reader/id673027171?uo=4",
+      "releaseDate": "2013-08-09T00:41:18Z",
+      "currentVersionReleaseDate": "2016-06-03T05:28:21Z",
+      "contentAdvisoryRating": "17+",
+      "languageCodesISO2A": [
+       "CA",
+       "CS",
+       "DA",
+       "NL",
+       "EN",
+       "FI",
+       "FR",
+       "DE",
+       "EL",
+       "HE",
+       "HU",
+       "ID",
+       "IT",
+       "JA",
+       "KO",
+       "NB",
+       "PL",
+       "PT",
+       "RO",
+       "RU",
+       "ZH",
+       "SK",
+       "ES",
+       "SV",
+       "ZH",
+       "TR"
+      ]
+     },
+     {
+      "trackId": 1309007086,
+      "trackName": "Manga Viewer - CBZ(CBR) Reader",
+      "sellerName": "kim juyoung",
+      "artistName": "kim juyoung",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 27,
+      "averageUserRating": 4.77778,
+      "userRatingCountForCurrentVersion": 27,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Lifestyle"
+      ],
+      "bundleId": "com.junhulove.ComicViewer",
+      "trackViewUrl": "https://apps.apple.com/au/app/manga-viewer-cbz-cbr-reader/id1309007086?uo=4",
+      "releaseDate": "2017-11-09T00:09:00Z",
+      "currentVersionReleaseDate": "2026-12-02T07:35:26Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "JA",
+       "KO"
+      ]
+     },
+     {
+      "trackId": 1067172178,
+      "trackName": "FBReader: ePub and fb2 reader",
+      "sellerName": "FBReader.ORG Limited",
+      "artistName": "FBReader.ORG Limited",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 10,
+      "averageUserRating": 3,
+      "userRatingCountForCurrentVersion": 10,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Utilities"
+      ],
+      "bundleId": "com.fbreader",
+      "trackViewUrl": "https://apps.apple.com/au/app/fbreader-epub-and-fb2-reader/id1067172178?uo=4",
+      "releaseDate": "2017-08-31T00:52:15Z",
+      "currentVersionReleaseDate": "2026-02-25T22:50:10Z",
+      "contentAdvisoryRating": "12+",
+      "languageCodesISO2A": [
+       "CS",
+       "EN",
+       "FR",
+       "DE",
+       "IT",
+       "PL",
+       "PT",
+       "RU",
+       "ZH",
+       "ES",
+       "ZH",
+       "UK"
+      ]
+     },
+     {
+      "trackId": 1505698833,
+      "trackName": "Boitoi - Bangla eBook reader",
+      "sellerName": "Ridmik Inc",
+      "artistName": "Ridmik Labs",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 2,
+      "averageUserRating": 5,
+      "userRatingCountForCurrentVersion": 2,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books"
+      ],
+      "bundleId": "ridmik.boitoi",
+      "trackViewUrl": "https://apps.apple.com/au/app/boitoi-bangla-ebook-reader/id1505698833?uo=4",
+      "releaseDate": "2020-05-06T07:00:00Z",
+      "currentVersionReleaseDate": "2026-09-21T20:24:19Z",
+      "contentAdvisoryRating": "12+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 6744887779,
+      "trackName": "Koodo Reader",
+      "sellerName": "亮 郭",
+      "artistName": "亮 郭",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 0,
+      "averageUserRating": 0,
+      "userRatingCountForCurrentVersion": 0,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books"
+      ],
+      "bundleId": "com.koodoreader.expo",
+      "trackViewUrl": "https://apps.apple.com/au/app/koodo-reader/id6744887779?uo=4",
+      "releaseDate": "2025-07-04T07:00:00Z",
+      "currentVersionReleaseDate": "2026-12-03T17:04:28Z",
+      "contentAdvisoryRating": "17+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 6479396195,
+      "trackName": "Manga Bat - Daily Update",
+      "sellerName": "Thuy Nhung Ho Thi",
+      "artistName": "Thuy Nhung Ho Thi",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 56,
+      "averageUserRating": 4.14286,
+      "userRatingCountForCurrentVersion": 56,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Utilities"
+      ],
+      "bundleId": "com.vnapp.mangareader",
+      "trackViewUrl": "https://apps.apple.com/au/app/manga-bat-daily-update/id6479396195?uo=4",
+      "releaseDate": "2024-05-09T07:00:00Z",
+      "currentVersionReleaseDate": "2024-05-29T12:09:17Z",
+      "contentAdvisoryRating": "12+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1529445840,
+      "trackName": "Reeder Classic",
+      "sellerName": "Silvio Rizzi",
+      "artistName": "Silvio Rizzi",
+      "price": 7.99,
+      "formattedPrice": "$7.99",
+      "userRatingCount": 73,
+      "averageUserRating": 4.52055,
+      "userRatingCountForCurrentVersion": 73,
+      "primaryGenreName": "News",
+      "genres": [
+       "News"
+      ],
+      "bundleId": "com.reederapp.5.iOS",
+      "trackViewUrl": "https://apps.apple.com/au/app/reeder-classic/id1529445840?uo=4",
+      "releaseDate": "2020-10-16T07:00:00Z",
+      "currentVersionReleaseDate": "2026-09-25T06:32:39Z",
+      "contentAdvisoryRating": "17+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1550447873,
+      "trackName": "Novel Man - Novel Reader",
+      "sellerName": "Mo Nguyen",
+      "artistName": "Mo Nguyen",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 7,
+      "averageUserRating": 4.14286,
+      "userRatingCountForCurrentVersion": 7,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Entertainment"
+      ],
+      "bundleId": "com.novelreader.lovestory",
+      "trackViewUrl": "https://apps.apple.com/au/app/novel-man-novel-reader/id1550447873?uo=4",
+      "releaseDate": "2021-02-25T08:00:00Z",
+      "currentVersionReleaseDate": "2023-11-16T14:41:04Z",
+      "contentAdvisoryRating": "12+",
+      "languageCodesISO2A": [
+       "EN",
+       "FR",
+       "ZH",
+       "ES",
+       "ZH",
+       "VI"
+      ]
+     },
+     {
+      "trackId": 1492583682,
+      "trackName": "EPUB Reader: EPUB, PDF, AZW3",
+      "sellerName": "Phuoc Nguyen",
+      "artistName": "Phuoc Nguyen",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 26,
+      "averageUserRating": 4.42307,
+      "userRatingCountForCurrentVersion": 26,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Entertainment"
+      ],
+      "bundleId": "org.audiotruyen.app",
+      "trackViewUrl": "https://apps.apple.com/au/app/epub-reader-epub-pdf-azw3/id1492583682?uo=4",
+      "releaseDate": "2020-01-12T08:00:00Z",
+      "currentVersionReleaseDate": "2026-12-02T23:00:23Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "FR",
+       "DE",
+       "HI",
+       "ID",
+       "JA",
+       "KO",
+       "PT",
+       "RU",
+       "ZH",
+       "ES",
+       "TH",
+       "ZH",
+       "VI"
+      ]
+     },
+     {
+      "trackId": 1545372338,
+      "trackName": "KedaReader",
+      "sellerName": "晖铠 陈",
+      "artistName": "晖铠 陈",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 8,
+      "averageUserRating": 4.5,
+      "userRatingCountForCurrentVersion": 8,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Utilities"
+      ],
+      "bundleId": "com.xiaogd.kedamanga",
+      "trackViewUrl": "https://apps.apple.com/au/app/kedareader/id1545372338?uo=4",
+      "releaseDate": "2021-02-23T08:00:00Z",
+      "currentVersionReleaseDate": "2026-11-07T02:03:53Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "JA",
+       "ZH",
+       "ZH"
+      ]
+     },
+     {
+      "trackId": 6745025189,
+      "trackName": "Thorium Reader",
+      "sellerName": "European Digital Reading Lab",
+      "artistName": "Readium",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 2,
+      "averageUserRating": 2.5,
+      "userRatingCountForCurrentVersion": 2,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Education"
+      ],
+      "bundleId": "org.edrlab.ThoriumMobile",
+      "trackViewUrl": "https://apps.apple.com/au/app/thorium-reader/id6745025189?uo=4",
+      "releaseDate": "2026-04-30T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-21T19:44:26Z",
+      "contentAdvisoryRating": "17+",
+      "languageCodesISO2A": [
+       "DA",
+       "NL",
+       "EN",
+       "ET",
+       "FI",
+       "FR",
+       "IT",
+       "LT",
+       "PL",
+       "SL",
+       "ES",
+       "SV"
+      ]
+     },
+     {
+      "trackId": 6744676973,
+      "trackName": "Komic - Comic/Manga Reader",
+      "sellerName": "Pablo Ruiz",
+      "artistName": "Pablo Ruiz",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 3,
+      "averageUserRating": 4.66667,
+      "userRatingCountForCurrentVersion": 3,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books"
+      ],
+      "bundleId": "com.pruizlezcano.Komic",
+      "trackViewUrl": "https://apps.apple.com/au/app/komic-comic-manga-reader/id6744676973?uo=4",
+      "releaseDate": "2025-04-28T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-16T06:53:56Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "FR",
+       "DE",
+       "IT",
+       "JA",
+       "KO",
+       "PT",
+       "ZH",
+       "ES",
+       "ZH"
+      ]
+     },
+     {
+      "trackId": 6780096864,
+      "trackName": "Sutra - eBook & Comic Reader",
+      "sellerName": "Koustav Dasgupta",
+      "artistName": "Koustav Dasgupta",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 1,
+      "averageUserRating": 5,
+      "userRatingCountForCurrentVersion": 1,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Productivity"
+      ],
+      "bundleId": "com.koustavdg.sutra",
+      "trackViewUrl": "https://apps.apple.com/au/app/sutra-ebook-comic-reader/id6780096864?uo=4",
+      "releaseDate": "2026-07-07T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-03T18:21:52Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 6746776224,
+      "trackName": "Easy Text to Speech Reader",
+      "sellerName": "Jerome Pullen",
+      "artistName": "Jerome Pullen",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 0,
+      "averageUserRating": 0,
+      "userRatingCountForCurrentVersion": 0,
+      "primaryGenreName": "Utilities",
+      "genres": [
+       "Utilities",
+       "Productivity"
+      ],
+      "bundleId": "com.jeromepullen.tts",
+      "trackViewUrl": "https://apps.apple.com/au/app/easy-text-to-speech-reader/id6746776224?uo=4",
+      "releaseDate": "2025-06-04T07:00:00Z",
+      "currentVersionReleaseDate": "2026-08-27T10:22:59Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1112989044,
+      "trackName": "LN-Reader",
+      "sellerName": "Stephan Deumier",
+      "artistName": "Stephan Deumier",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 4,
+      "averageUserRating": 2,
+      "userRatingCountForCurrentVersion": 4,
+      "primaryGenreName": "Entertainment",
+      "genres": [
+       "Entertainment",
+       "Books"
+      ],
+      "bundleId": "tech.azsiaz.LNReader",
+      "trackViewUrl": "https://apps.apple.com/au/app/ln-reader/id1112989044?uo=4",
+      "releaseDate": "2016-05-18T22:58:36Z",
+      "currentVersionReleaseDate": "2016-07-20T17:34:30Z",
+      "contentAdvisoryRating": "12+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 6769540690,
+      "trackName": "All Document Reader - PDF Read",
+      "sellerName": "Jignesh Dave",
+      "artistName": "Jignesh Dave",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 0,
+      "averageUserRating": 0,
+      "userRatingCountForCurrentVersion": 0,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "Utilities"
+      ],
+      "bundleId": "alldocumentreader.office.viewer.filereaders",
+      "trackViewUrl": "https://apps.apple.com/au/app/all-document-reader-pdf-read/id6769540690?uo=4",
+      "releaseDate": "2026-05-15T07:00:00Z",
+      "currentVersionReleaseDate": "2026-05-31T23:19:18Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 738947482,
+      "trackName": "TotalReader Pro - ePub, DjVu, MOBI, FB2 Reader",
+      "sellerName": "LTD DevelSoftware",
+      "artistName": "LTD DevelSoftware",
+      "price": 9.99,
+      "formattedPrice": "$9.99",
+      "userRatingCount": 21,
+      "averageUserRating": 4.2381,
+      "userRatingCountForCurrentVersion": 21,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Productivity"
+      ],
+      "bundleId": "com.develsoftware.TotalReader",
+      "trackViewUrl": "https://apps.apple.com/au/app/totalreader-pro-epub-djvu-mobi-fb2-reader/id738947482?uo=4",
+      "releaseDate": "2013-12-05T03:19:49Z",
+      "currentVersionReleaseDate": "2017-07-04T21:08:03Z",
+      "contentAdvisoryRating": "17+",
+      "languageCodesISO2A": [
+       "EN",
+       "RU"
+      ]
+     }
+    ],
+    "collisions": {
+     "exact": [],
+     "near": []
+    }
+   },
+   "de": {
+    "resultCount": 0,
+    "top": [],
+    "collisions": {
+     "exact": [],
+     "near": []
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,1 @@
+Eerste versie. Lagom is een rustige paginalezer met zachte pagina’s, een grijze leesbalk, voorlezen met het uitgesproken woord gemarkeerd, een comfortfilter en een slaaptimer. Je bibliotheek blijft op je apparaat.

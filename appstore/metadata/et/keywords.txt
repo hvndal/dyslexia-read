@@ -1,0 +1,1 @@
+tekst,kõne,ette,loe,pdf,epub,audioraamat,düslektik,väsimus,visual snow,ligipääsetav,kirjatüüp

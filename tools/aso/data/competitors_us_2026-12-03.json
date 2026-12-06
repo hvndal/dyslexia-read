@@ -1,0 +1,6666 @@
+{
+ "fetched": "2026-12-03",
+ "terms": {
+  "dyslexia": {
+   "us": {
+    "resultCount": 23,
+    "top": [
+     {
+      "trackId": 1559259054,
+      "trackName": "Dyslexia & ADHD: dys reading",
+      "sellerName": "michael dardol",
+      "artistName": "michael dardol",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 98,
+      "averageUserRating": 4.45918,
+      "userRatingCountForCurrentVersion": 98,
+      "primaryGenreName": "Education",
+      "genres": [
+       "Education",
+       "Productivity"
+      ],
+      "bundleId": "fr.mdapps.DyslexiaReadingTest",
+      "trackViewUrl": "https://apps.apple.com/us/app/dyslexia-adhd-dys-reading/id1559259054?uo=4",
+      "releaseDate": "2021-03-21T07:00:00Z",
+      "currentVersionReleaseDate": "2026-08-24T17:30:15Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "FR",
+       "DE"
+      ]
+     },
+     {
+      "trackId": 1209815023,
+      "trackName": "Speechify – Text to Speech PDF",
+      "sellerName": "Speechify Inc.",
+      "artistName": "Speechify Inc.",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 530271,
+      "averageUserRating": 4.65926,
+      "userRatingCountForCurrentVersion": 530271,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "Utilities"
+      ],
+      "bundleId": "com.cliffweitzman.speechifyMobile2",
+      "trackViewUrl": "https://apps.apple.com/us/app/speechify-text-to-speech-pdf/id1209815023?uo=4",
+      "releaseDate": "2017-03-02T21:01:03Z",
+      "currentVersionReleaseDate": "2026-11-30T08:29:34Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "AR",
+       "BN",
+       "BG",
+       "CA",
+       "HR",
+       "CS",
+       "DA",
+       "NL",
+       "EN",
+       "ET",
+       "FI",
+       "FR",
+       "KA",
+       "DE",
+       "EL",
+       "HE",
+       "HI",
+       "HU",
+       "ID",
+       "IT",
+       "JA",
+       "KO",
+       "LT",
+       "MS",
+       "NB",
+       "PL",
+       "PT",
+       "RO",
+       "RU",
+       "ZH",
+       "SK",
+       "SL",
+       "ES",
+       "SV",
+       "TH",
+       "ZH",
+       "TR",
+       "UK",
+       "UR",
+       "VI"
+      ]
+     },
+     {
+      "trackId": 6502403442,
+      "trackName": "Dyslexia Reader",
+      "sellerName": "Applorium Ltd",
+      "artistName": "Applorium Ltd",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 0,
+      "averageUserRating": 0,
+      "userRatingCountForCurrentVersion": 0,
+      "primaryGenreName": "Health & Fitness",
+      "genres": [
+       "Health & Fitness",
+       "Education"
+      ],
+      "bundleId": "com.applorium.dyslexia",
+      "trackViewUrl": "https://apps.apple.com/us/app/dyslexia-reader/id6502403442?uo=4",
+      "releaseDate": "2024-07-01T07:00:00Z",
+      "currentVersionReleaseDate": "2024-08-15T09:17:22Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1565832172,
+      "trackName": "DyslexiaBuddy",
+      "sellerName": "ONLABS INFOTECH OPC PRIVATE LIMITED",
+      "artistName": "Onlabs",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 11,
+      "averageUserRating": 4,
+      "userRatingCountForCurrentVersion": 11,
+      "primaryGenreName": "Education",
+      "genres": [
+       "Education",
+       "Utilities"
+      ],
+      "bundleId": "com.onlabs.augmenta11y",
+      "trackViewUrl": "https://apps.apple.com/us/app/dyslexiabuddy/id1565832172?uo=4",
+      "releaseDate": "2021-05-20T07:00:00Z",
+      "currentVersionReleaseDate": "2026-12-01T06:31:44Z",
+      "contentAdvisoryRating": "9+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1564885095,
+      "trackName": "Lexy: Dyslexia Reading Tutor",
+      "sellerName": "Round Tower Software Studios Ltd",
+      "artistName": "Round Tower Software Studios Limited",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 320,
+      "averageUserRating": 4.45625,
+      "userRatingCountForCurrentVersion": 320,
+      "primaryGenreName": "Education",
+      "genres": [
+       "Education",
+       "Games"
+      ],
+      "bundleId": "app.roundtower.ios.education.dyslexia",
+      "trackViewUrl": "https://apps.apple.com/us/app/lexy-dyslexia-reading-tutor/id1564885095?uo=4",
+      "releaseDate": "2021-07-21T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-21T21:53:34Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "FR",
+       "DE",
+       "ES"
+      ]
+     },
+     {
+      "trackId": 1640501383,
+      "trackName": "MYdys - aid for dyslexia",
+      "sellerName": "FACIL ITI",
+      "artistName": "FACIL'iti",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 2,
+      "averageUserRating": 5,
+      "userRatingCountForCurrentVersion": 2,
+      "primaryGenreName": "Utilities",
+      "genres": [
+       "Utilities",
+       "Education"
+      ],
+      "bundleId": "com.facil-iti.app-dys",
+      "trackViewUrl": "https://apps.apple.com/us/app/mydys-aid-for-dyslexia/id1640501383?uo=4",
+      "releaseDate": "2022-12-14T08:00:00Z",
+      "currentVersionReleaseDate": "2026-08-04T17:59:27Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "FR",
+       "JA"
+      ]
+     },
+     {
+      "trackId": 1598647453,
+      "trackName": "Read Aloud For Me - AI Tools",
+      "sellerName": "DjamgaTech Corp",
+      "artistName": "DjamgaTech Corp",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 1,
+      "averageUserRating": 5,
+      "userRatingCountForCurrentVersion": 1,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "Business"
+      ],
+      "bundleId": "com.djamgatech.readforme",
+      "trackViewUrl": "https://apps.apple.com/us/app/read-aloud-for-me-ai-tools/id1598647453?uo=4",
+      "releaseDate": "2021-12-09T08:00:00Z",
+      "currentVersionReleaseDate": "2026-11-11T21:57:48Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "FR",
+       "DE",
+       "IT"
+      ]
+     },
+     {
+      "trackId": 1511002428,
+      "trackName": "GoLexic: Dyslexia & Reading",
+      "sellerName": "GoLexic GmbH",
+      "artistName": "GoLexic GmbH",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 5,
+      "averageUserRating": 3.6,
+      "userRatingCountForCurrentVersion": 5,
+      "primaryGenreName": "Education",
+      "genres": [
+       "Education"
+      ],
+      "bundleId": "com.golexic.golexic",
+      "trackViewUrl": "https://apps.apple.com/us/app/golexic-dyslexia-reading/id1511002428?uo=4",
+      "releaseDate": "2024-09-03T07:00:00Z",
+      "currentVersionReleaseDate": "2026-09-25T07:27:30Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "DE"
+      ]
+     },
+     {
+      "trackId": 1520570331,
+      "trackName": "Dyslexia Quiz",
+      "sellerName": "BulletMap Studio Ltd",
+      "artistName": "BulletMap Studio",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 498,
+      "averageUserRating": 4.73695,
+      "userRatingCountForCurrentVersion": 498,
+      "primaryGenreName": "Education",
+      "genres": [
+       "Education",
+       "Productivity"
+      ],
+      "bundleId": "com.mindmap.quiz",
+      "trackViewUrl": "https://apps.apple.com/us/app/dyslexia-quiz/id1520570331?uo=4",
+      "releaseDate": "2020-09-18T07:00:00Z",
+      "currentVersionReleaseDate": "2020-11-17T22:00:31Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 6499507698,
+      "trackName": "ReadGenie: Dyslexia Reading",
+      "sellerName": "CLASSE AI, INC.",
+      "artistName": "CLASSE AI, INC.",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 29,
+      "averageUserRating": 4.65517,
+      "userRatingCountForCurrentVersion": 29,
+      "primaryGenreName": "Education",
+      "genres": [
+       "Education"
+      ],
+      "bundleId": "com.jameswang6677.app",
+      "trackViewUrl": "https://apps.apple.com/us/app/readgenie-dyslexia-reading/id6499507698?uo=4",
+      "releaseDate": "2025-03-28T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-24T16:17:01Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 6736656260,
+      "trackName": "Dystherapy: Dyslexia Education",
+      "sellerName": "EDUSYNTECH SOLUTIONS YAZILIM VE BILISIM TEKNOLOJILERI ANONIM SIRKETI",
+      "artistName": "Edusyntech Solutions",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 1,
+      "averageUserRating": 3,
+      "userRatingCountForCurrentVersion": 1,
+      "primaryGenreName": "Education",
+      "genres": [
+       "Education",
+       "Games"
+      ],
+      "bundleId": "com.arda.dystherapy",
+      "trackViewUrl": "https://apps.apple.com/us/app/dystherapy-dyslexia-education/id6736656260?uo=4",
+      "releaseDate": "2024-11-13T08:00:00Z",
+      "currentVersionReleaseDate": "2026-11-04T14:50:38Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "FR",
+       "DE",
+       "IT",
+       "ES",
+       "TR"
+      ]
+     },
+     {
+      "trackId": 1239522573,
+      "trackName": "Speech Blubs: Language Therapy",
+      "sellerName": "Blub Blub Inc.",
+      "artistName": "Blub Blub Inc.",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 60603,
+      "averageUserRating": 4.62352,
+      "userRatingCountForCurrentVersion": 60603,
+      "primaryGenreName": "Education",
+      "genres": [
+       "Education",
+       "Medical"
+      ],
+      "bundleId": "org.blubblub.app.speechblubs",
+      "trackViewUrl": "https://apps.apple.com/us/app/speech-blubs-language-therapy/id1239522573?uo=4",
+      "releaseDate": "2017-06-07T08:41:53Z",
+      "currentVersionReleaseDate": "2026-12-03T08:54:38Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "BG",
+       "CS",
+       "DA",
+       "NL",
+       "EN",
+       "FR",
+       "DE",
+       "HE",
+       "HU",
+       "IT",
+       "LT",
+       "PL",
+       "PT",
+       "RO",
+       "SK",
+       "ES",
+       "SV",
+       "TR"
+      ]
+     },
+     {
+      "trackId": 1399522509,
+      "trackName": "Dyslexia - Cognitive Research",
+      "sellerName": "CogniFit",
+      "artistName": "CogniFit",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 2,
+      "averageUserRating": 3.5,
+      "userRatingCountForCurrentVersion": 2,
+      "primaryGenreName": "Medical",
+      "genres": [
+       "Medical",
+       "Health & Fitness"
+      ],
+      "bundleId": "com.cognifit.ios.dyslexia",
+      "trackViewUrl": "https://apps.apple.com/us/app/dyslexia-cognitive-research/id1399522509?uo=4",
+      "releaseDate": "2018-09-24T17:41:33Z",
+      "currentVersionReleaseDate": "2026-10-19T07:30:27Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "AR",
+       "EU",
+       "CA",
+       "NL",
+       "EN",
+       "FR",
+       "GL",
+       "DE",
+       "EL",
+       "HE",
+       "IT",
+       "JA",
+       "KO",
+       "PL",
+       "PT",
+       "RU",
+       "SR",
+       "ZH",
+       "ES",
+       "ZH",
+       "TR"
+      ]
+     },
+     {
+      "trackId": 965779828,
+      "trackName": "Dyslexia Screening Test App",
+      "sellerName": "Neurolearning",
+      "artistName": "Neurolearning",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 139,
+      "averageUserRating": 3.70504,
+      "userRatingCountForCurrentVersion": 139,
+      "primaryGenreName": "Education",
+      "genres": [
+       "Education"
+      ],
+      "bundleId": "com.neurolearning.assessmentsipadv1",
+      "trackViewUrl": "https://apps.apple.com/us/app/dyslexia-screening-test-app/id965779828?uo=4",
+      "releaseDate": "2019-03-22T23:12:35Z",
+      "currentVersionReleaseDate": "2024-09-04T08:01:09Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": []
+     },
+     {
+      "trackId": 1529452250,
+      "trackName": "Dyslexia Test: School & Pro",
+      "sellerName": "Neurolearning",
+      "artistName": "Neurolearning",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 3,
+      "averageUserRating": 5,
+      "userRatingCountForCurrentVersion": 3,
+      "primaryGenreName": "Education",
+      "genres": [
+       "Education"
+      ],
+      "bundleId": "com.neurolearning.dyslexiaappforgroups",
+      "trackViewUrl": "https://apps.apple.com/us/app/dyslexia-test-school-pro/id1529452250?uo=4",
+      "releaseDate": "2022-01-17T08:00:00Z",
+      "currentVersionReleaseDate": "2024-09-04T08:00:26Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": []
+     },
+     {
+      "trackId": 875063456,
+      "trackName": "Elevate - Brain Training Games",
+      "sellerName": "Elevate Labs, LLC",
+      "artistName": "The Mind Company",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 548825,
+      "averageUserRating": 4.76593,
+      "userRatingCountForCurrentVersion": 548825,
+      "primaryGenreName": "Education",
+      "genres": [
+       "Education",
+       "Puzzle",
+       "Word",
+       "Games"
+      ],
+      "bundleId": "com.elevateapp.elevate",
+      "trackViewUrl": "https://apps.apple.com/us/app/elevate-brain-training-games/id875063456?uo=4",
+      "releaseDate": "2014-05-22T04:30:50Z",
+      "currentVersionReleaseDate": "2026-12-02T16:41:41Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 821910943,
+      "trackName": "Dyslexia Reading Test",
+      "sellerName": "Online Reading Tutor Services Inc.",
+      "artistName": "Online Reading Tutor Services Inc.",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 30,
+      "averageUserRating": 3.96667,
+      "userRatingCountForCurrentVersion": 30,
+      "primaryGenreName": "Education",
+      "genres": [
+       "Education",
+       "Health & Fitness"
+      ],
+      "bundleId": "com.onlinereadingtutor",
+      "trackViewUrl": "https://apps.apple.com/us/app/dyslexia-reading-test/id821910943?uo=4",
+      "releaseDate": "2014-02-22T01:53:58Z",
+      "currentVersionReleaseDate": "2026-10-31T17:03:04Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 6739466711,
+      "trackName": "Dyslexia Stars",
+      "sellerName": "Andrea Bisegna",
+      "artistName": "Andrea Bisegna",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 0,
+      "averageUserRating": 0,
+      "userRatingCountForCurrentVersion": 0,
+      "primaryGenreName": "Education",
+      "genres": [
+       "Education",
+       "Medical"
+      ],
+      "bundleId": "com.dyslexia.dyslexia",
+      "trackViewUrl": "https://apps.apple.com/us/app/dyslexia-stars/id6739466711?uo=4",
+      "releaseDate": "2025-07-28T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-30T00:07:55Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "FR",
+       "DE",
+       "IT",
+       "PT",
+       "ES"
+      ]
+     },
+     {
+      "trackId": 1477213383,
+      "trackName": "Readability - Learn to Read",
+      "sellerName": "Visionaire dba e4Site Inc",
+      "artistName": "e4site Inc.",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 26085,
+      "averageUserRating": 4.6345,
+      "userRatingCountForCurrentVersion": 26085,
+      "primaryGenreName": "Education",
+      "genres": [
+       "Education"
+      ],
+      "bundleId": "com.readability.app",
+      "trackViewUrl": "https://apps.apple.com/us/app/readability-learn-to-read/id1477213383?uo=4",
+      "releaseDate": "2019-09-04T07:00:00Z",
+      "currentVersionReleaseDate": "2026-12-01T12:48:40Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 6736867163,
+      "trackName": "Fluency: Dyslexia Reading App",
+      "sellerName": "Purnima Raj",
+      "artistName": "Purnima Raj",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 0,
+      "averageUserRating": 0,
+      "userRatingCountForCurrentVersion": 0,
+      "primaryGenreName": "Education",
+      "genres": [
+       "Education",
+       "Utilities"
+      ],
+      "bundleId": "com.app.fluency",
+      "trackViewUrl": "https://apps.apple.com/us/app/fluency-dyslexia-reading-app/id6736867163?uo=4",
+      "releaseDate": "2024-10-14T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-18T18:26:11Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1480128485,
+      "trackName": "Leksa - Dyslexia Helper",
+      "sellerName": "Allsidium AS",
+      "artistName": "Allsidium AS",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 101,
+      "averageUserRating": 4.17821,
+      "userRatingCountForCurrentVersion": 101,
+      "primaryGenreName": "Education",
+      "genres": [
+       "Education",
+       "Utilities"
+      ],
+      "bundleId": "com.allsidium.leksa",
+      "trackViewUrl": "https://apps.apple.com/us/app/leksa-dyslexia-helper/id1480128485?uo=4",
+      "releaseDate": "2019-12-14T08:00:00Z",
+      "currentVersionReleaseDate": "2026-11-23T19:00:13Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "FR",
+       "DE",
+       "IT",
+       "NB",
+       "PT",
+       "ES"
+      ]
+     },
+     {
+      "trackId": 937284936,
+      "trackName": "aDyslexia",
+      "sellerName": "Univerza v Ljubljani, Fakulteta za racunalnistvo",
+      "artistName": "Gameteam",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 4,
+      "averageUserRating": 5,
+      "userRatingCountForCurrentVersion": 4,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Productivity"
+      ],
+      "bundleId": "si.uni-lj.fri.gameteam.aDyslexia",
+      "trackViewUrl": "https://apps.apple.com/us/app/adyslexia/id937284936?uo=4",
+      "releaseDate": "2014-11-13T07:47:32Z",
+      "currentVersionReleaseDate": "2014-11-13T07:47:32Z",
+      "contentAdvisoryRating": "17+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 6806041814,
+      "trackName": "Visual Math: ADHD & Dyslexia",
+      "sellerName": "Sedat YILDIZ",
+      "artistName": "Sedat YILDIZ",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 0,
+      "averageUserRating": 0,
+      "userRatingCountForCurrentVersion": 0,
+      "primaryGenreName": "Education",
+      "genres": [
+       "Education"
+      ],
+      "bundleId": "com.adhd.dyslexia",
+      "trackViewUrl": "https://apps.apple.com/us/app/visual-math-adhd-dyslexia/id6806041814?uo=4",
+      "releaseDate": "2026-09-15T07:00:00Z",
+      "currentVersionReleaseDate": "2026-09-15T19:10:12Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "DA",
+       "NL",
+       "EN",
+       "FR",
+       "DE",
+       "IT",
+       "JA",
+       "KO",
+       "NB",
+       "PL",
+       "PT",
+       "ES",
+       "SV",
+       "TR"
+      ]
+     }
+    ]
+   }
+  },
+  "reading aid": {
+   "us": {
+    "resultCount": 25,
+    "top": [
+     {
+      "trackId": 1375659541,
+      "trackName": "Lexico: A Dyslexia Reading Aid",
+      "sellerName": "Pierre Liebenberg",
+      "artistName": "Pierre Liebenberg",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 12,
+      "averageUserRating": 3.66667,
+      "userRatingCountForCurrentVersion": 12,
+      "primaryGenreName": "Education",
+      "genres": [
+       "Education",
+       "Books"
+      ],
+      "bundleId": "com.theseahorsecompany.Lexico",
+      "trackViewUrl": "https://apps.apple.com/us/app/lexico-a-dyslexia-reading-aid/id1375659541?uo=4",
+      "releaseDate": "2018-08-28T15:24:53Z",
+      "currentVersionReleaseDate": "2020-03-10T12:09:20Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 6834029693,
+      "trackName": "Bible Reading Aid",
+      "sellerName": "Ali Sadjady Naiery",
+      "artistName": "Ali Sadjady Naiery",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 0,
+      "averageUserRating": 0,
+      "userRatingCountForCurrentVersion": 0,
+      "primaryGenreName": "Reference",
+      "genres": [
+       "Reference"
+      ],
+      "bundleId": "com.biblereadingaid.app",
+      "trackViewUrl": "https://apps.apple.com/us/app/bible-reading-aid/id6834029693?uo=4",
+      "releaseDate": "2026-11-24T08:00:00Z",
+      "currentVersionReleaseDate": "2026-11-24T22:42:29Z",
+      "contentAdvisoryRating": "12+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 301259483,
+      "trackName": "Kobo Books & Audiobooks",
+      "sellerName": "Rakuten Kobo Inc.",
+      "artistName": "Rakuten Kobo Inc.",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 27876,
+      "averageUserRating": 4.50211,
+      "userRatingCountForCurrentVersion": 27876,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Entertainment"
+      ],
+      "bundleId": "com.shortcovers.shortcovers",
+      "trackViewUrl": "https://apps.apple.com/us/app/kobo-books-audiobooks/id301259483?uo=4",
+      "releaseDate": "2009-02-26T05:12:17Z",
+      "currentVersionReleaseDate": "2026-11-16T18:35:54Z",
+      "contentAdvisoryRating": "17+",
+      "languageCodesISO2A": [
+       "CS",
+       "DA",
+       "NL",
+       "EN",
+       "FI",
+       "FR",
+       "DE",
+       "IT",
+       "JA",
+       "NB",
+       "PL",
+       "PT",
+       "RO",
+       "ZH",
+       "ES",
+       "SV",
+       "ZH",
+       "TR"
+      ]
+     },
+     {
+      "trackId": 6763155776,
+      "trackName": "Daisee - Low Vision Aid",
+      "sellerName": "WIZNEY LIMITED",
+      "artistName": "WIZNEY LTD",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 114,
+      "averageUserRating": 4.81579,
+      "userRatingCountForCurrentVersion": 114,
+      "primaryGenreName": "Medical",
+      "genres": [
+       "Medical",
+       "Utilities"
+      ],
+      "bundleId": "com.daiseeapp.DaiSee",
+      "trackViewUrl": "https://apps.apple.com/us/app/daisee-low-vision-aid/id6763155776?uo=4",
+      "releaseDate": "2026-04-23T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-27T17:15:02Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 583672052,
+      "trackName": "BookScanner Book Leveler App",
+      "sellerName": "If Then Dev, LLC",
+      "artistName": "If Then Dev, LLC",
+      "price": 24.99,
+      "formattedPrice": "$24.99",
+      "userRatingCount": 12294,
+      "averageUserRating": 4.78347,
+      "userRatingCountForCurrentVersion": 12294,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Education"
+      ],
+      "bundleId": "com.IfThenDev.BookScanner",
+      "trackViewUrl": "https://apps.apple.com/us/app/bookscanner-book-leveler-app/id583672052?uo=4",
+      "releaseDate": "2012-12-10T21:00:37Z",
+      "currentVersionReleaseDate": "2026-12-02T22:56:30Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1567599761,
+      "trackName": "Readwise Reader",
+      "sellerName": "Readwise, Inc",
+      "artistName": "Readwise, Inc",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 601,
+      "averageUserRating": 4.61064,
+      "userRatingCountForCurrentVersion": 601,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "Education"
+      ],
+      "bundleId": "io.readwise.read",
+      "trackViewUrl": "https://apps.apple.com/us/app/readwise-reader/id1567599761?uo=4",
+      "releaseDate": "2022-12-11T08:00:00Z",
+      "currentVersionReleaseDate": "2026-12-02T19:56:31Z",
+      "contentAdvisoryRating": "17+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1542456934,
+      "trackName": "Basmo.Reading Tracker,Book Log",
+      "sellerName": "Book Vitals Inc.",
+      "artistName": "Book Vitals Inc.",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 1502,
+      "averageUserRating": 4.60519,
+      "userRatingCountForCurrentVersion": 1502,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Productivity"
+      ],
+      "bundleId": "com.underline.booktracker",
+      "trackViewUrl": "https://apps.apple.com/us/app/basmo-reading-tracker-book-log/id1542456934?uo=4",
+      "releaseDate": "2020-12-18T08:00:00Z",
+      "currentVersionReleaseDate": "2026-11-29T18:47:38Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "DA",
+       "EN",
+       "FI",
+       "FR",
+       "DE",
+       "IT",
+       "NB",
+       "RO",
+       "RU",
+       "ES",
+       "SV"
+      ]
+     },
+     {
+      "trackId": 333441801,
+      "trackName": "QuickReader - Speed Reading",
+      "sellerName": "Inkstone Software, Inc.",
+      "artistName": "Inkstone Software, Inc.",
+      "price": 4.99,
+      "formattedPrice": "$4.99",
+      "userRatingCount": 615,
+      "averageUserRating": 4.53659,
+      "userRatingCountForCurrentVersion": 615,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Productivity"
+      ],
+      "bundleId": "com.inkstonesoftware.quickreader",
+      "trackViewUrl": "https://apps.apple.com/us/app/quickreader-speed-reading/id333441801?uo=4",
+      "releaseDate": "2009-10-16T06:53:39Z",
+      "currentVersionReleaseDate": "2019-08-16T00:56:19Z",
+      "contentAdvisoryRating": "12+",
+      "languageCodesISO2A": [
+       "DA",
+       "NL",
+       "EN",
+       "FI",
+       "FR",
+       "DE",
+       "EL",
+       "IT",
+       "JA",
+       "KO",
+       "NB",
+       "PT",
+       "RU",
+       "ZH",
+       "ES",
+       "SV",
+       "ZH"
+      ]
+     },
+     {
+      "trackId": 345465770,
+      "trackName": "Magnifying Glass +++ Magnifier",
+      "sellerName": "Jeff Hanel",
+      "artistName": "I-Beam",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 6645,
+      "averageUserRating": 4.58932,
+      "userRatingCountForCurrentVersion": 6645,
+      "primaryGenreName": "Utilities",
+      "genres": [
+       "Utilities",
+       "Medical"
+      ],
+      "bundleId": "com.IBeam.MagnifyingGlassLite",
+      "trackViewUrl": "https://apps.apple.com/us/app/magnifying-glass-magnifier/id345465770?uo=4",
+      "releaseDate": "2010-01-19T08:00:00Z",
+      "currentVersionReleaseDate": "2026-04-11T04:23:03Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "AR",
+       "NL",
+       "EN",
+       "FR",
+       "DE",
+       "HI",
+       "IT",
+       "JA",
+       "KO",
+       "PL",
+       "PT",
+       "RU",
+       "ZH",
+       "ES",
+       "TH",
+       "TR",
+       "UK"
+      ]
+     },
+     {
+      "trackId": 1161662515,
+      "trackName": "Dolphin EasyReader",
+      "sellerName": "Dolphin Computer Access Ltd",
+      "artistName": "Dolphin Computer Access Ltd",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 128,
+      "averageUserRating": 3.96875,
+      "userRatingCountForCurrentVersion": 128,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Education"
+      ],
+      "bundleId": "com.yourdolphin.EasyReader",
+      "trackViewUrl": "https://apps.apple.com/us/app/dolphin-easyreader/id1161662515?uo=4",
+      "releaseDate": "2017-05-31T12:27:46Z",
+      "currentVersionReleaseDate": "2026-11-03T09:49:51Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "AR",
+       "DA",
+       "NL",
+       "EN",
+       "FI",
+       "FR",
+       "DE",
+       "HE",
+       "IT",
+       "NB",
+       "PL",
+       "RU",
+       "ES",
+       "SV",
+       "TR"
+      ]
+     },
+     {
+      "trackId": 1077180804,
+      "trackName": "Serial Reader: Daily Book Bits",
+      "sellerName": "Michael Schmitt",
+      "artistName": "Michael Schmitt",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 4133,
+      "averageUserRating": 4.85023,
+      "userRatingCountForCurrentVersion": 4133,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Education"
+      ],
+      "bundleId": "org.mschmitt.Breakfast-Serial",
+      "trackViewUrl": "https://apps.apple.com/us/app/serial-reader-daily-book-bits/id1077180804?uo=4",
+      "releaseDate": "2016-01-28T02:58:00Z",
+      "currentVersionReleaseDate": "2025-05-03T21:32:45Z",
+      "contentAdvisoryRating": "12+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1559259054,
+      "trackName": "Dyslexia & ADHD: dys reading",
+      "sellerName": "michael dardol",
+      "artistName": "michael dardol",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 98,
+      "averageUserRating": 4.45918,
+      "userRatingCountForCurrentVersion": 98,
+      "primaryGenreName": "Education",
+      "genres": [
+       "Education",
+       "Productivity"
+      ],
+      "bundleId": "fr.mdapps.DyslexiaReadingTest",
+      "trackViewUrl": "https://apps.apple.com/us/app/dyslexia-adhd-dys-reading/id1559259054?uo=4",
+      "releaseDate": "2021-03-21T07:00:00Z",
+      "currentVersionReleaseDate": "2026-08-24T17:30:15Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "FR",
+       "DE"
+      ]
+     },
+     {
+      "trackId": 6811807346,
+      "trackName": "BookOrbit: The Official App",
+      "sellerName": "Ila Chandel",
+      "artistName": "Ila Chandel",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 54,
+      "averageUserRating": 4.33333,
+      "userRatingCountForCurrentVersion": 54,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books"
+      ],
+      "bundleId": "app.bookorbit.reader",
+      "trackViewUrl": "https://apps.apple.com/us/app/bookorbit-the-official-app/id6811807346?uo=4",
+      "releaseDate": "2026-09-18T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-30T18:17:01Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "NL",
+       "EN",
+       "FR",
+       "DE",
+       "IT",
+       "ZH",
+       "ES"
+      ]
+     },
+     {
+      "trackId": 1057374139,
+      "trackName": "Novel Effect: Read Aloud Books",
+      "sellerName": "Novel Effect Inc",
+      "artistName": "Novel Effect Inc",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 9961,
+      "averageUserRating": 4.89077,
+      "userRatingCountForCurrentVersion": 9961,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Education"
+      ],
+      "bundleId": "com.novel-effect.NovelEffect",
+      "trackViewUrl": "https://apps.apple.com/us/app/novel-effect-read-aloud-books/id1057374139?uo=4",
+      "releaseDate": "2016-09-03T22:19:44Z",
+      "currentVersionReleaseDate": "2026-09-08T22:17:38Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 416814366,
+      "trackName": "Reading Trainer: Speed Reading",
+      "sellerName": "HeKu IT GmbH",
+      "artistName": "HeKu IT GmbH",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 224,
+      "averageUserRating": 4.5,
+      "userRatingCountForCurrentVersion": 224,
+      "primaryGenreName": "Education",
+      "genres": [
+       "Education",
+       "Productivity"
+      ],
+      "bundleId": "com.heku-it.slmb-iphone",
+      "trackViewUrl": "https://apps.apple.com/us/app/reading-trainer-speed-reading/id416814366?uo=4",
+      "releaseDate": "2011-07-06T23:32:42Z",
+      "currentVersionReleaseDate": "2026-08-05T09:11:01Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "CH",
+       "EN",
+       "FR",
+       "DE",
+       "IT",
+       "JA",
+       "KO",
+       "PL",
+       "PT",
+       "RU",
+       "ES",
+       "TR",
+       "UK"
+      ]
+     },
+     {
+      "trackId": 694536310,
+      "trackName": "ZoomApp",
+      "sellerName": "Tigerfish Productions LLC",
+      "artistName": "Tigerfish Productions LLC",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 3,
+      "averageUserRating": 5,
+      "userRatingCountForCurrentVersion": 3,
+      "primaryGenreName": "Utilities",
+      "genres": [
+       "Utilities",
+       "Photo & Video"
+      ],
+      "bundleId": "com.RanEngel.ZoomApp",
+      "trackViewUrl": "https://apps.apple.com/us/app/zoomapp/id694536310?uo=4",
+      "releaseDate": "2013-09-07T04:31:37Z",
+      "currentVersionReleaseDate": "2024-04-05T00:20:55Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1455086092,
+      "trackName": "GLASSES - Reading Magnifier",
+      "sellerName": "Philip Broder",
+      "artistName": "Philip Broder",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 264,
+      "averageUserRating": 4.82197,
+      "userRatingCountForCurrentVersion": 264,
+      "primaryGenreName": "Medical",
+      "genres": [
+       "Medical",
+       "Utilities"
+      ],
+      "bundleId": "com.philipbroder.glasses",
+      "trackViewUrl": "https://apps.apple.com/us/app/glasses-reading-magnifier/id1455086092?uo=4",
+      "releaseDate": "2019-03-10T14:07:15Z",
+      "currentVersionReleaseDate": "2019-10-31T23:51:19Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1556368352,
+      "trackName": "Spreeder - Speed Reading",
+      "sellerName": "eReflect Pty Ltd",
+      "artistName": "eReflect",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 424,
+      "averageUserRating": 4.67689,
+      "userRatingCountForCurrentVersion": 424,
+      "primaryGenreName": "Education",
+      "genres": [
+       "Education",
+       "Productivity"
+      ],
+      "bundleId": "com.er.ur.NewSpreeder.ios",
+      "trackViewUrl": "https://apps.apple.com/us/app/spreeder-speed-reading/id1556368352?uo=4",
+      "releaseDate": "2021-03-19T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-19T03:15:19Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "CA",
+       "EN",
+       "FR",
+       "DE",
+       "IT",
+       "PL",
+       "PT",
+       "ZH",
+       "ES"
+      ]
+     },
+     {
+      "trackId": 1625366763,
+      "trackName": "Bio Reading - Fast Read",
+      "sellerName": "Irfan SENER",
+      "artistName": "Irfan SENER",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 494,
+      "averageUserRating": 4.43724,
+      "userRatingCountForCurrentVersion": 494,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Magazines & Newspapers"
+      ],
+      "bundleId": "com.FastRead.app",
+      "trackViewUrl": "https://apps.apple.com/us/app/bio-reading-fast-read/id1625366763?uo=4",
+      "releaseDate": "2022-05-23T07:00:00Z",
+      "currentVersionReleaseDate": "2025-12-13T12:00:12Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1644658030,
+      "trackName": "Bionic Reading®",
+      "sellerName": "Bionic Reading AG",
+      "artistName": "Bionic Reading AG",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 159,
+      "averageUserRating": 2.45912,
+      "userRatingCountForCurrentVersion": 159,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Magazines & Newspapers"
+      ],
+      "bundleId": "com.bionic-reading.ios",
+      "trackViewUrl": "https://apps.apple.com/us/app/bionic-reading/id1644658030?uo=4",
+      "releaseDate": "2022-09-15T07:00:00Z",
+      "currentVersionReleaseDate": "2026-08-18T20:28:17Z",
+      "contentAdvisoryRating": "17+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1579863833,
+      "trackName": "Synthy: Read Aloud Doc & Scan",
+      "sellerName": "Dating onlain, ooo",
+      "artistName": "Dating onlain, ooo",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 385,
+      "averageUserRating": 4.23895,
+      "userRatingCountForCurrentVersion": 385,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "Books"
+      ],
+      "bundleId": "com.datingonline.tts",
+      "trackViewUrl": "https://apps.apple.com/us/app/synthy-read-aloud-doc-scan/id1579863833?uo=4",
+      "releaseDate": "2021-10-12T07:00:00Z",
+      "currentVersionReleaseDate": "2026-06-19T22:01:39Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "FR",
+       "DE",
+       "IT",
+       "JA",
+       "PT",
+       "RU",
+       "ZH",
+       "ES"
+      ]
+     },
+     {
+      "trackId": 877697552,
+      "trackName": "ReadMe! (Spritz & BeeLine)",
+      "sellerName": "Spritz Holding LLC",
+      "artistName": "Spritz Holding LLC",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 3,
+      "averageUserRating": 3.66667,
+      "userRatingCountForCurrentVersion": 3,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Productivity"
+      ],
+      "bundleId": "com.diavisoo.ReadMe",
+      "trackViewUrl": "https://apps.apple.com/us/app/readme-spritz-beeline/id877697552?uo=4",
+      "releaseDate": "2014-06-12T13:24:14Z",
+      "currentVersionReleaseDate": "2026-10-20T13:47:14Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "AR",
+       "BN",
+       "CA",
+       "CS",
+       "DA",
+       "NL",
+       "EN",
+       "FI",
+       "FR",
+       "DE",
+       "EL",
+       "GU",
+       "HE",
+       "HI",
+       "HU",
+       "IS",
+       "ID",
+       "IT",
+       "JA",
+       "KN",
+       "KO",
+       "MS",
+       "ML",
+       "MR",
+       "NB",
+       "PL",
+       "PT",
+       "PA",
+       "RO",
+       "RU",
+       "ZH",
+       "ES",
+       "SV",
+       "TA",
+       "TE",
+       "TH",
+       "ZH",
+       "TR",
+       "UK",
+       "UR",
+       "VI"
+      ]
+     },
+     {
+      "trackId": 1487572960,
+      "trackName": "NaturalReader - Text To Speech",
+      "sellerName": "NaturalSoft",
+      "artistName": "NaturalSoft Limited",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 9324,
+      "averageUserRating": 4.55309,
+      "userRatingCountForCurrentVersion": 9324,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "Education"
+      ],
+      "bundleId": "com.naturalsoft.personalweb",
+      "trackViewUrl": "https://apps.apple.com/us/app/naturalreader-text-to-speech/id1487572960?uo=4",
+      "releaseDate": "2020-08-10T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-24T07:46:31Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 485015785,
+      "trackName": "Freading",
+      "sellerName": "Library Ideas, LLC",
+      "artistName": "Library Ideas, LLC",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 2859,
+      "averageUserRating": 4.55194,
+      "userRatingCountForCurrentVersion": 2859,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Education"
+      ],
+      "bundleId": "com.LibraryIdeas.Freading",
+      "trackViewUrl": "https://apps.apple.com/us/app/freading/id485015785?uo=4",
+      "releaseDate": "2011-12-17T02:33:06Z",
+      "currentVersionReleaseDate": "2026-06-25T14:24:42Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "FR",
+       "DE",
+       "IT",
+       "ES"
+      ]
+     },
+     {
+      "trackId": 6763402074,
+      "trackName": "My Reading Coach",
+      "sellerName": "NICOLAI COVTUN",
+      "artistName": "NICOLAI COVTUN",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 1,
+      "averageUserRating": 5,
+      "userRatingCountForCurrentVersion": 1,
+      "primaryGenreName": "Education",
+      "genres": [
+       "Education",
+       "Books"
+      ],
+      "bundleId": "com.covtun.nicolai.reading-coach",
+      "trackViewUrl": "https://apps.apple.com/us/app/my-reading-coach/id6763402074?uo=4",
+      "releaseDate": "2026-06-07T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-14T17:02:15Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     }
+    ]
+   }
+  },
+  "text to speech": {
+   "us": {
+    "resultCount": 23,
+    "top": [
+     {
+      "trackId": 712104788,
+      "trackName": "Text to Speech!",
+      "sellerName": "Gwyn Durbridge",
+      "artistName": "Gwyn Durbridge",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 33533,
+      "averageUserRating": 4.63551,
+      "userRatingCountForCurrentVersion": 33533,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "Utilities"
+      ],
+      "bundleId": "gwyndurbridge.texttospeech",
+      "trackViewUrl": "https://apps.apple.com/us/app/text-to-speech/id712104788?uo=4",
+      "releaseDate": "2013-09-27T02:49:49Z",
+      "currentVersionReleaseDate": "2026-11-29T23:15:06Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "FR",
+       "DE",
+       "IT",
+       "PT",
+       "ES"
+      ]
+     },
+     {
+      "trackId": 1209815023,
+      "trackName": "Speechify – Text to Speech PDF",
+      "sellerName": "Speechify Inc.",
+      "artistName": "Speechify Inc.",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 530193,
+      "averageUserRating": 4.65934,
+      "userRatingCountForCurrentVersion": 530193,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "Utilities"
+      ],
+      "bundleId": "com.cliffweitzman.speechifyMobile2",
+      "trackViewUrl": "https://apps.apple.com/us/app/speechify-text-to-speech-pdf/id1209815023?uo=4",
+      "releaseDate": "2017-03-02T21:01:03Z",
+      "currentVersionReleaseDate": "2026-11-30T08:29:34Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "AR",
+       "BN",
+       "BG",
+       "CA",
+       "HR",
+       "CS",
+       "DA",
+       "NL",
+       "EN",
+       "ET",
+       "FI",
+       "FR",
+       "KA",
+       "DE",
+       "EL",
+       "HE",
+       "HI",
+       "HU",
+       "ID",
+       "IT",
+       "JA",
+       "KO",
+       "LT",
+       "MS",
+       "NB",
+       "PL",
+       "PT",
+       "RO",
+       "RU",
+       "ZH",
+       "SK",
+       "SL",
+       "ES",
+       "SV",
+       "TH",
+       "ZH",
+       "TR",
+       "UK",
+       "UR",
+       "VI"
+      ]
+     },
+     {
+      "trackId": 1626767582,
+      "trackName": "Text to Speech: Voice Reader",
+      "sellerName": "Joseph Works Limited",
+      "artistName": "Joseph Works Limited",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 1394,
+      "averageUserRating": 4.52941,
+      "userRatingCountForCurrentVersion": 1394,
+      "primaryGenreName": "Utilities",
+      "genres": [
+       "Utilities"
+      ],
+      "bundleId": "social.steet.TextToSpeech",
+      "trackViewUrl": "https://apps.apple.com/us/app/text-to-speech-voice-reader/id1626767582?uo=4",
+      "releaseDate": "2022-06-01T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-26T16:48:54Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "ZH",
+       "ZH"
+      ]
+     },
+     {
+      "trackId": 1487572960,
+      "trackName": "NaturalReader - Text To Speech",
+      "sellerName": "NaturalSoft",
+      "artistName": "NaturalSoft Limited",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 9322,
+      "averageUserRating": 4.55299,
+      "userRatingCountForCurrentVersion": 9322,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "Education"
+      ],
+      "bundleId": "com.naturalsoft.personalweb",
+      "trackViewUrl": "https://apps.apple.com/us/app/naturalreader-text-to-speech/id1487572960?uo=4",
+      "releaseDate": "2020-08-10T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-24T07:46:31Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 894460403,
+      "trackName": "Speak4Me Text to Speech Reader",
+      "sellerName": "MOOVAL SRL",
+      "artistName": "MOOVAL SRL",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 13831,
+      "averageUserRating": 4.53756,
+      "userRatingCountForCurrentVersion": 13831,
+      "primaryGenreName": "Utilities",
+      "genres": [
+       "Utilities",
+       "Productivity"
+      ],
+      "bundleId": "com.yadux.Speak4Me",
+      "trackViewUrl": "https://apps.apple.com/us/app/speak4me-text-to-speech-reader/id894460403?uo=4",
+      "releaseDate": "2014-07-20T04:41:00Z",
+      "currentVersionReleaseDate": "2026-11-30T10:44:56Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "NL",
+       "EN",
+       "FR",
+       "DE",
+       "HI",
+       "IT",
+       "JA",
+       "PT",
+       "RU",
+       "ZH",
+       "ES",
+       "ZH"
+      ]
+     },
+     {
+      "trackId": 6751571213,
+      "trackName": "Text to Speech - SayTXT Reader",
+      "sellerName": "PDF GEAR TECH PTE. LTD.",
+      "artistName": "PDF GEAR TECH PTE. LTD.",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 748,
+      "averageUserRating": 4.6377,
+      "userRatingCountForCurrentVersion": 748,
+      "primaryGenreName": "Magazines & Newspapers",
+      "genres": [
+       "Magazines & Newspapers",
+       "Business"
+      ],
+      "bundleId": "com.text-to-speech.ios",
+      "trackViewUrl": "https://apps.apple.com/us/app/text-to-speech-saytxt-reader/id6751571213?uo=4",
+      "releaseDate": "2025-09-19T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-25T22:16:51Z",
+      "contentAdvisoryRating": "17+",
+      "languageCodesISO2A": [
+       "NL",
+       "EN",
+       "FR",
+       "DE",
+       "IT",
+       "JA",
+       "KO",
+       "PT",
+       "RU",
+       "ES"
+      ]
+     },
+     {
+      "trackId": 6502340091,
+      "trackName": "Text to Speech - Listen AI",
+      "sellerName": "CODEWAY TECHNOLOGIES - FZCO",
+      "artistName": "CODEWAY TECHNOLOGIES - FZCO",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 6350,
+      "averageUserRating": 4.5178,
+      "userRatingCountForCurrentVersion": 6350,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "Magazines & Newspapers"
+      ],
+      "bundleId": "com.codespaceapps.listeningapp",
+      "trackViewUrl": "https://apps.apple.com/us/app/text-to-speech-listen-ai/id6502340091?uo=4",
+      "releaseDate": "2024-09-22T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-24T14:49:16Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "AR",
+       "EN",
+       "FR",
+       "DE",
+       "ID",
+       "IT",
+       "JA",
+       "KO",
+       "PT",
+       "RU",
+       "ZH",
+       "ES",
+       "TR",
+       "VI"
+      ]
+     },
+     {
+      "trackId": 1563068826,
+      "trackName": "Text to Speech •",
+      "sellerName": "Spore AI, Inc.",
+      "artistName": "Spore AI, Inc.",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 976,
+      "averageUserRating": 4.67929,
+      "userRatingCountForCurrentVersion": 976,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "Medical"
+      ],
+      "bundleId": "com.ericsolberg.Text-To-Speech",
+      "trackViewUrl": "https://apps.apple.com/us/app/text-to-speech/id1563068826?uo=4",
+      "releaseDate": "2021-04-17T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-26T19:09:45Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "FR",
+       "DE",
+       "IT",
+       "JA",
+       "KO",
+       "PT",
+       "RU",
+       "ZH",
+       "ES",
+       "ZH"
+      ]
+     },
+     {
+      "trackId": 6479373050,
+      "trackName": "ElevenReader: Read Books Aloud",
+      "sellerName": "Eleven Labs Inc.",
+      "artistName": "ElevenLabs, Inc.",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 11973,
+      "averageUserRating": 4.7298,
+      "userRatingCountForCurrentVersion": 11973,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "Books"
+      ],
+      "bundleId": "io.elevenlabs.readerapp",
+      "trackViewUrl": "https://apps.apple.com/us/app/elevenreader-read-books-aloud/id6479373050?uo=4",
+      "releaseDate": "2024-05-10T07:00:00Z",
+      "currentVersionReleaseDate": "2026-12-01T19:22:21Z",
+      "contentAdvisoryRating": "12+",
+      "languageCodesISO2A": [
+       "HR",
+       "CS",
+       "NL",
+       "EN",
+       "FR",
+       "DE",
+       "EL",
+       "HU",
+       "IT",
+       "MK",
+       "PL",
+       "PT",
+       "SK",
+       "ES"
+      ]
+     },
+     {
+      "trackId": 1061319002,
+      "trackName": "Narrator's Voice",
+      "sellerName": "Escolha Tecnologia LTDA - ME",
+      "artistName": "Escolha Tecnologia LTDA - ME",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 10594,
+      "averageUserRating": 4.54568,
+      "userRatingCountForCurrentVersion": 10594,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "Utilities"
+      ],
+      "bundleId": "br.com.escolhatecnologia.vozdonarrador",
+      "trackViewUrl": "https://apps.apple.com/us/app/narrators-voice/id1061319002?uo=4",
+      "releaseDate": "2015-11-30T22:54:09Z",
+      "currentVersionReleaseDate": "2026-11-27T14:15:25Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "PT",
+       "ES"
+      ]
+     },
+     {
+      "trackId": 1497859770,
+      "trackName": "Text To Speech Audio Reader",
+      "sellerName": "洁 刘",
+      "artistName": "洁 刘",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 2372,
+      "averageUserRating": 4.31029,
+      "userRatingCountForCurrentVersion": 2372,
+      "primaryGenreName": "Utilities",
+      "genres": [
+       "Utilities",
+       "Productivity"
+      ],
+      "bundleId": "qichen.SpeechSynthesizer",
+      "trackViewUrl": "https://apps.apple.com/us/app/text-to-speech-audio-reader/id1497859770?uo=4",
+      "releaseDate": "2020-02-08T08:00:00Z",
+      "currentVersionReleaseDate": "2020-09-15T19:25:07Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1446876360,
+      "trackName": "Voice Aloud Reader",
+      "sellerName": "Marcin Olawski",
+      "artistName": "Marcin Olawski",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 18860,
+      "averageUserRating": 4.63265,
+      "userRatingCountForCurrentVersion": 18860,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "Books"
+      ],
+      "bundleId": "com.codeesteem.tts",
+      "trackViewUrl": "https://apps.apple.com/us/app/voice-aloud-reader/id1446876360?uo=4",
+      "releaseDate": "2019-02-10T20:16:23Z",
+      "currentVersionReleaseDate": "2026-11-17T14:56:22Z",
+      "contentAdvisoryRating": "17+",
+      "languageCodesISO2A": [
+       "DA",
+       "NL",
+       "EN",
+       "FR",
+       "DE",
+       "IT",
+       "JA",
+       "KO",
+       "PL",
+       "PT",
+       "ES",
+       "SV",
+       "TR"
+      ]
+     },
+     {
+      "trackId": 496177674,
+      "trackName": "Voice Dream - Natural Reader",
+      "sellerName": "Voice Dream LLC",
+      "artistName": "Voice Dream LLC",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 14558,
+      "averageUserRating": 4.48592,
+      "userRatingCountForCurrentVersion": 14558,
+      "primaryGenreName": "Education",
+      "genres": [
+       "Education",
+       "Productivity"
+      ],
+      "bundleId": "com.voicedream.Voice-Dream-Reader",
+      "trackViewUrl": "https://apps.apple.com/us/app/voice-dream-natural-reader/id496177674?uo=4",
+      "releaseDate": "2012-02-09T04:41:48Z",
+      "currentVersionReleaseDate": "2026-11-16T12:51:41Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "AR",
+       "BG",
+       "CA",
+       "HR",
+       "CS",
+       "DA",
+       "NL",
+       "EN",
+       "FI",
+       "FR",
+       "DE",
+       "EL",
+       "HE",
+       "HU",
+       "IT",
+       "JA",
+       "KO",
+       "NB",
+       "PL",
+       "PT",
+       "RO",
+       "RU",
+       "ZH",
+       "ES",
+       "SV",
+       "TR"
+      ]
+     },
+     {
+      "trackId": 806819422,
+      "trackName": "Speak • Speech Synthesizer",
+      "sellerName": "Loic Verrall",
+      "artistName": "Loic Verrall",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 3436,
+      "averageUserRating": 4.6298,
+      "userRatingCountForCurrentVersion": 3436,
+      "primaryGenreName": "Utilities",
+      "genres": [
+       "Utilities",
+       "Entertainment"
+      ],
+      "bundleId": "com.appmosphere.Speak1",
+      "trackViewUrl": "https://apps.apple.com/us/app/speak-speech-synthesizer/id806819422?uo=4",
+      "releaseDate": "2014-01-31T01:05:59Z",
+      "currentVersionReleaseDate": "2026-10-30T23:09:27Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 6757752264,
+      "trackName": "Text to Speech – TTS",
+      "sellerName": "Omar Ahmed",
+      "artistName": "Omar Ahmed",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 2,
+      "averageUserRating": 5,
+      "userRatingCountForCurrentVersion": 2,
+      "primaryGenreName": "Utilities",
+      "genres": [
+       "Utilities",
+       "Education"
+      ],
+      "bundleId": "com.egynext.TTS",
+      "trackViewUrl": "https://apps.apple.com/us/app/text-to-speech-tts/id6757752264?uo=4",
+      "releaseDate": "2026-01-15T08:00:00Z",
+      "currentVersionReleaseDate": "2026-01-19T13:25:36Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1429704005,
+      "trackName": "Peech: Text to Speech Reader",
+      "sellerName": "Dopefin Limited",
+      "artistName": "Dopefin Limited",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 9149,
+      "averageUserRating": 4.38835,
+      "userRatingCountForCurrentVersion": 9149,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "Utilities"
+      ],
+      "bundleId": "voiceBundeId.Voice",
+      "trackViewUrl": "https://apps.apple.com/us/app/peech-text-to-speech-reader/id1429704005?uo=4",
+      "releaseDate": "2018-12-18T06:51:31Z",
+      "currentVersionReleaseDate": "2026-11-03T21:39:06Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "FR",
+       "DE",
+       "IT",
+       "PL",
+       "PT",
+       "RU",
+       "ES",
+       "TR"
+      ]
+     },
+     {
+      "trackId": 6751211956,
+      "trackName": "Text to Speech - Voice Clone",
+      "sellerName": "Alexey Zhavrid",
+      "artistName": "Alexey Zhavrid",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 2,
+      "averageUserRating": 5,
+      "userRatingCountForCurrentVersion": 2,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "Photo & Video"
+      ],
+      "bundleId": "com.app.text.to.speech",
+      "trackViewUrl": "https://apps.apple.com/us/app/text-to-speech-voice-clone/id6751211956?uo=4",
+      "releaseDate": "2025-11-13T08:00:00Z",
+      "currentVersionReleaseDate": "2026-08-29T18:09:51Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 6787031095,
+      "trackName": "Text To Speech: AI Reader",
+      "sellerName": "Pavel Hedzko",
+      "artistName": "Pavel Hedzko",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 1,
+      "averageUserRating": 5,
+      "userRatingCountForCurrentVersion": 1,
+      "primaryGenreName": "Utilities",
+      "genres": [
+       "Utilities",
+       "Productivity"
+      ],
+      "bundleId": "com.pashagedko.tts",
+      "trackViewUrl": "https://apps.apple.com/us/app/text-to-speech-ai-reader/id6787031095?uo=4",
+      "releaseDate": "2026-07-12T07:00:00Z",
+      "currentVersionReleaseDate": "2026-07-20T06:17:46Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1555176477,
+      "trackName": "Text To Speech : Audio Books",
+      "sellerName": "FLOWMATIC PTE. LTD",
+      "artistName": "FLOWMATIC PTE. LTD",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 1451,
+      "averageUserRating": 4.05858,
+      "userRatingCountForCurrentVersion": 1451,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "Magazines & Newspapers"
+      ],
+      "bundleId": "co.vulcanlabs.texttospeech",
+      "trackViewUrl": "https://apps.apple.com/us/app/text-to-speech-audio-books/id1555176477?uo=4",
+      "releaseDate": "2021-03-10T08:00:00Z",
+      "currentVersionReleaseDate": "2025-09-04T14:51:02Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 6746048912,
+      "trackName": "Text to Speech - TTS Reader",
+      "sellerName": "A.A Urad LTD",
+      "artistName": "A.A Urad LTD",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 3,
+      "averageUserRating": 4.33333,
+      "userRatingCountForCurrentVersion": 3,
+      "primaryGenreName": "Utilities",
+      "genres": [
+       "Utilities",
+       "Productivity"
+      ],
+      "bundleId": "com.aauradltd.texttospeech",
+      "trackViewUrl": "https://apps.apple.com/us/app/text-to-speech-tts-reader/id6746048912?uo=4",
+      "releaseDate": "2025-06-11T07:00:00Z",
+      "currentVersionReleaseDate": "2025-06-11T11:19:51Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "AR",
+       "EN",
+       "FR",
+       "DE",
+       "IT",
+       "JA",
+       "PT",
+       "RU",
+       "ZH",
+       "ES"
+      ]
+     },
+     {
+      "trackId": 322329515,
+      "trackName": "Text to Speech -",
+      "sellerName": "Text to Speech",
+      "artistName": "Text to Speech",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 23,
+      "averageUserRating": 2.86957,
+      "userRatingCountForCurrentVersion": 23,
+      "primaryGenreName": "Utilities",
+      "genres": [
+       "Utilities",
+       "Productivity"
+      ],
+      "bundleId": "com.ispeech.first",
+      "trackViewUrl": "https://apps.apple.com/us/app/text-to-speech/id322329515?uo=4",
+      "releaseDate": "2009-07-15T01:05:18Z",
+      "currentVersionReleaseDate": "2022-05-21T20:43:38Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1598906203,
+      "trackName": "TTS: Text to Speech",
+      "sellerName": "Adam Cziko",
+      "artistName": "Adam Cziko",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 1034,
+      "averageUserRating": 4.68085,
+      "userRatingCountForCurrentVersion": 1034,
+      "primaryGenreName": "Utilities",
+      "genres": [
+       "Utilities",
+       "Productivity"
+      ],
+      "bundleId": "com.adamcziko.textToSpeechStudio",
+      "trackViewUrl": "https://apps.apple.com/us/app/tts-text-to-speech/id1598906203?uo=4",
+      "releaseDate": "2021-12-15T08:00:00Z",
+      "currentVersionReleaseDate": "2026-05-20T16:53:10Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "ZH"
+      ]
+     },
+     {
+      "trackId": 6775702836,
+      "trackName": "Text To Speech - SpeakIt",
+      "sellerName": "Nguyen Tien Duoc",
+      "artistName": "Nguyen Tien Duoc",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 4,
+      "averageUserRating": 4.5,
+      "userRatingCountForCurrentVersion": 4,
+      "primaryGenreName": "Utilities",
+      "genres": [
+       "Utilities",
+       "Productivity"
+      ],
+      "bundleId": "com.duoc.tts2026",
+      "trackViewUrl": "https://apps.apple.com/us/app/text-to-speech-speakit/id6775702836?uo=4",
+      "releaseDate": "2026-06-03T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-01T20:50:44Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "FR",
+       "DE",
+       "HI",
+       "IT",
+       "JA",
+       "KO",
+       "PT",
+       "RU",
+       "ZH",
+       "ES",
+       "ZH",
+       "VI"
+      ]
+     }
+    ]
+   }
+  },
+  "read aloud": {
+   "us": {
+    "resultCount": 24,
+    "top": [
+     {
+      "trackId": 1209815023,
+      "trackName": "Speechify – Text to Speech PDF",
+      "sellerName": "Speechify Inc.",
+      "artistName": "Speechify Inc.",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 530271,
+      "averageUserRating": 4.65926,
+      "userRatingCountForCurrentVersion": 530271,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "Utilities"
+      ],
+      "bundleId": "com.cliffweitzman.speechifyMobile2",
+      "trackViewUrl": "https://apps.apple.com/us/app/speechify-text-to-speech-pdf/id1209815023?uo=4",
+      "releaseDate": "2017-03-02T21:01:03Z",
+      "currentVersionReleaseDate": "2026-11-30T08:29:34Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "AR",
+       "BN",
+       "BG",
+       "CA",
+       "HR",
+       "CS",
+       "DA",
+       "NL",
+       "EN",
+       "ET",
+       "FI",
+       "FR",
+       "KA",
+       "DE",
+       "EL",
+       "HE",
+       "HI",
+       "HU",
+       "ID",
+       "IT",
+       "JA",
+       "KO",
+       "LT",
+       "MS",
+       "NB",
+       "PL",
+       "PT",
+       "RO",
+       "RU",
+       "ZH",
+       "SK",
+       "SL",
+       "ES",
+       "SV",
+       "TH",
+       "ZH",
+       "TR",
+       "UK",
+       "UR",
+       "VI"
+      ]
+     },
+     {
+      "trackId": 1446876360,
+      "trackName": "Voice Aloud Reader",
+      "sellerName": "Marcin Olawski",
+      "artistName": "Marcin Olawski",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 18862,
+      "averageUserRating": 4.63265,
+      "userRatingCountForCurrentVersion": 18862,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "Books"
+      ],
+      "bundleId": "com.codeesteem.tts",
+      "trackViewUrl": "https://apps.apple.com/us/app/voice-aloud-reader/id1446876360?uo=4",
+      "releaseDate": "2019-02-10T20:16:23Z",
+      "currentVersionReleaseDate": "2026-11-17T14:56:22Z",
+      "contentAdvisoryRating": "17+",
+      "languageCodesISO2A": [
+       "DA",
+       "NL",
+       "EN",
+       "FR",
+       "DE",
+       "IT",
+       "JA",
+       "KO",
+       "PL",
+       "PT",
+       "ES",
+       "SV",
+       "TR"
+      ]
+     },
+     {
+      "trackId": 1487572960,
+      "trackName": "NaturalReader - Text To Speech",
+      "sellerName": "NaturalSoft",
+      "artistName": "NaturalSoft Limited",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 9324,
+      "averageUserRating": 4.55309,
+      "userRatingCountForCurrentVersion": 9324,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "Education"
+      ],
+      "bundleId": "com.naturalsoft.personalweb",
+      "trackViewUrl": "https://apps.apple.com/us/app/naturalreader-text-to-speech/id1487572960?uo=4",
+      "releaseDate": "2020-08-10T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-24T07:46:31Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 6765783837,
+      "trackName": "Text to Speech PDF: ReadAloud",
+      "sellerName": "ZHENGQIAO JIANG",
+      "artistName": "ZHENGQIAO JIANG",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 20,
+      "averageUserRating": 4.34999,
+      "userRatingCountForCurrentVersion": 20,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "Utilities"
+      ],
+      "bundleId": "com.jzq.simpletts",
+      "trackViewUrl": "https://apps.apple.com/us/app/text-to-speech-pdf-readaloud/id6765783837?uo=4",
+      "releaseDate": "2026-05-06T07:00:00Z",
+      "currentVersionReleaseDate": "2026-12-01T17:37:03Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "AR",
+       "EN",
+       "FR",
+       "DE",
+       "HI",
+       "IT",
+       "JA",
+       "KO",
+       "PT",
+       "RU",
+       "ZH",
+       "ES",
+       "ZH"
+      ]
+     },
+     {
+      "trackId": 6479373050,
+      "trackName": "ElevenReader: Read Books Aloud",
+      "sellerName": "Eleven Labs Inc.",
+      "artistName": "ElevenLabs, Inc.",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 12007,
+      "averageUserRating": 4.72957,
+      "userRatingCountForCurrentVersion": 12007,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "Books"
+      ],
+      "bundleId": "io.elevenlabs.readerapp",
+      "trackViewUrl": "https://apps.apple.com/us/app/elevenreader-read-books-aloud/id6479373050?uo=4",
+      "releaseDate": "2024-05-10T07:00:00Z",
+      "currentVersionReleaseDate": "2026-12-01T19:22:21Z",
+      "contentAdvisoryRating": "12+",
+      "languageCodesISO2A": [
+       "HR",
+       "CS",
+       "NL",
+       "EN",
+       "FR",
+       "DE",
+       "EL",
+       "HU",
+       "IT",
+       "MK",
+       "PL",
+       "PT",
+       "SK",
+       "ES"
+      ]
+     },
+     {
+      "trackId": 6754524209,
+      "trackName": "AI Reader: Read Aloud Pdf Book",
+      "sellerName": "Nguyen Hong Phuc",
+      "artistName": "Nguyen Hong Phuc",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 240,
+      "averageUserRating": 4.6375,
+      "userRatingCountForCurrentVersion": 240,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "Books"
+      ],
+      "bundleId": "com.hunai.readerai",
+      "trackViewUrl": "https://apps.apple.com/us/app/ai-reader-read-aloud-pdf-book/id6754524209?uo=4",
+      "releaseDate": "2025-10-28T07:00:00Z",
+      "currentVersionReleaseDate": "2026-03-29T01:08:11Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 496177674,
+      "trackName": "Voice Dream - Natural Reader",
+      "sellerName": "Voice Dream LLC",
+      "artistName": "Voice Dream LLC",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 14561,
+      "averageUserRating": 4.48596,
+      "userRatingCountForCurrentVersion": 14561,
+      "primaryGenreName": "Education",
+      "genres": [
+       "Education",
+       "Productivity"
+      ],
+      "bundleId": "com.voicedream.Voice-Dream-Reader",
+      "trackViewUrl": "https://apps.apple.com/us/app/voice-dream-natural-reader/id496177674?uo=4",
+      "releaseDate": "2012-02-09T04:41:48Z",
+      "currentVersionReleaseDate": "2026-11-16T12:51:41Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "AR",
+       "BG",
+       "CA",
+       "HR",
+       "CS",
+       "DA",
+       "NL",
+       "EN",
+       "FI",
+       "FR",
+       "DE",
+       "EL",
+       "HE",
+       "HU",
+       "IT",
+       "JA",
+       "KO",
+       "NB",
+       "PL",
+       "PT",
+       "RO",
+       "RU",
+       "ZH",
+       "ES",
+       "SV",
+       "TR"
+      ]
+     },
+     {
+      "trackId": 6739937976,
+      "trackName": "Voice Read: TextToSpeech Aloud",
+      "sellerName": "Cheese Quake LLC",
+      "artistName": "Cheese Quake LLC",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 18,
+      "averageUserRating": 5,
+      "userRatingCountForCurrentVersion": 18,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "Photo & Video"
+      ],
+      "bundleId": "pdf.voice.reader.ai",
+      "trackViewUrl": "https://apps.apple.com/us/app/voice-read-texttospeech-aloud/id6739937976?uo=4",
+      "releaseDate": "2025-01-08T08:00:00Z",
+      "currentVersionReleaseDate": "2026-10-28T16:56:15Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "AR",
+       "CA",
+       "HR",
+       "CS",
+       "DA",
+       "NL",
+       "EN",
+       "FI",
+       "FR",
+       "DE",
+       "EL",
+       "HE",
+       "HI",
+       "HU",
+       "ID",
+       "IT",
+       "JA",
+       "KO",
+       "MS",
+       "NB",
+       "PL",
+       "PT",
+       "RO",
+       "RU",
+       "ZH",
+       "SK",
+       "ES",
+       "SV",
+       "TH",
+       "ZH",
+       "TR",
+       "UK",
+       "VI"
+      ]
+     },
+     {
+      "trackId": 894460403,
+      "trackName": "Speak4Me Text to Speech Reader",
+      "sellerName": "MOOVAL SRL",
+      "artistName": "MOOVAL SRL",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 13835,
+      "averageUserRating": 4.53704,
+      "userRatingCountForCurrentVersion": 13835,
+      "primaryGenreName": "Utilities",
+      "genres": [
+       "Utilities",
+       "Productivity"
+      ],
+      "bundleId": "com.yadux.Speak4Me",
+      "trackViewUrl": "https://apps.apple.com/us/app/speak4me-text-to-speech-reader/id894460403?uo=4",
+      "releaseDate": "2014-07-20T04:41:00Z",
+      "currentVersionReleaseDate": "2026-12-03T22:13:16Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "NL",
+       "EN",
+       "FR",
+       "DE",
+       "HI",
+       "IT",
+       "JA",
+       "PT",
+       "RU",
+       "ZH",
+       "ES",
+       "ZH"
+      ]
+     },
+     {
+      "trackId": 6478746703,
+      "trackName": "Read Aloud: Text to Speech TTS",
+      "sellerName": "Kamalkumar Trapasiya",
+      "artistName": "Kamalkumar Trapasiya",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 13,
+      "averageUserRating": 3.69231,
+      "userRatingCountForCurrentVersion": 13,
+      "primaryGenreName": "Utilities",
+      "genres": [
+       "Utilities",
+       "Productivity"
+      ],
+      "bundleId": "com.kamal.texttospeech",
+      "trackViewUrl": "https://apps.apple.com/us/app/read-aloud-text-to-speech-tts/id6478746703?uo=4",
+      "releaseDate": "2024-03-07T08:00:00Z",
+      "currentVersionReleaseDate": "2024-03-07T12:18:21Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1579863833,
+      "trackName": "Synthy: Read Aloud Doc & Scan",
+      "sellerName": "Dating onlain, ooo",
+      "artistName": "Dating onlain, ooo",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 385,
+      "averageUserRating": 4.23895,
+      "userRatingCountForCurrentVersion": 385,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "Books"
+      ],
+      "bundleId": "com.datingonline.tts",
+      "trackViewUrl": "https://apps.apple.com/us/app/synthy-read-aloud-doc-scan/id1579863833?uo=4",
+      "releaseDate": "2021-10-12T07:00:00Z",
+      "currentVersionReleaseDate": "2026-06-19T22:01:39Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "FR",
+       "DE",
+       "IT",
+       "JA",
+       "PT",
+       "RU",
+       "ZH",
+       "ES"
+      ]
+     },
+     {
+      "trackId": 1057374139,
+      "trackName": "Novel Effect: Read Aloud Books",
+      "sellerName": "Novel Effect Inc",
+      "artistName": "Novel Effect Inc",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 9961,
+      "averageUserRating": 4.89077,
+      "userRatingCountForCurrentVersion": 9961,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Education"
+      ],
+      "bundleId": "com.novel-effect.NovelEffect",
+      "trackViewUrl": "https://apps.apple.com/us/app/novel-effect-read-aloud-books/id1057374139?uo=4",
+      "releaseDate": "2016-09-03T22:19:44Z",
+      "currentVersionReleaseDate": "2026-09-08T22:17:38Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 712104788,
+      "trackName": "Text to Speech!",
+      "sellerName": "Gwyn Durbridge",
+      "artistName": "Gwyn Durbridge",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 33535,
+      "averageUserRating": 4.63551,
+      "userRatingCountForCurrentVersion": 33535,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "Utilities"
+      ],
+      "bundleId": "gwyndurbridge.texttospeech",
+      "trackViewUrl": "https://apps.apple.com/us/app/text-to-speech/id712104788?uo=4",
+      "releaseDate": "2013-09-27T02:49:49Z",
+      "currentVersionReleaseDate": "2026-11-29T23:15:06Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "FR",
+       "DE",
+       "IT",
+       "PT",
+       "ES"
+      ]
+     },
+     {
+      "trackId": 6813169238,
+      "trackName": "Read Books Aloud",
+      "sellerName": "Junki John Kim",
+      "artistName": "Junki John Kim",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 1,
+      "averageUserRating": 5,
+      "userRatingCountForCurrentVersion": 1,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Education"
+      ],
+      "bundleId": "com.flannery.readaloud",
+      "trackViewUrl": "https://apps.apple.com/us/app/read-books-aloud/id6813169238?uo=4",
+      "releaseDate": "2026-10-31T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-18T01:35:55Z",
+      "contentAdvisoryRating": "12+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 6450362809,
+      "trackName": "Read Aloud TTS: Text to Speech",
+      "sellerName": "Sami ul Haq",
+      "artistName": "Sami ul Haq",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 8,
+      "averageUserRating": 2.5,
+      "userRatingCountForCurrentVersion": 8,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "Utilities"
+      ],
+      "bundleId": "com.Sami.ReadAloud",
+      "trackViewUrl": "https://apps.apple.com/us/app/read-aloud-tts-text-to-speech/id6450362809?uo=4",
+      "releaseDate": "2023-09-02T07:00:00Z",
+      "currentVersionReleaseDate": "2024-11-08T21:07:45Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "FR",
+       "DE",
+       "JA",
+       "KO",
+       "PT",
+       "RU",
+       "ZH",
+       "ES",
+       "ZH",
+       "VI"
+      ]
+     },
+     {
+      "trackId": 6779674813,
+      "trackName": "Oratio: Offline Read Aloud",
+      "sellerName": "SERG I SHULGA",
+      "artistName": "SERG I SHULGA",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 0,
+      "averageUserRating": 0,
+      "userRatingCountForCurrentVersion": 0,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Education"
+      ],
+      "bundleId": "com.sergdort.OratioApp",
+      "trackViewUrl": "https://apps.apple.com/us/app/oratio-offline-read-aloud/id6779674813?uo=4",
+      "releaseDate": "2026-11-05T08:00:00Z",
+      "currentVersionReleaseDate": "2026-11-24T15:20:33Z",
+      "contentAdvisoryRating": "12+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 6742852983,
+      "trackName": "Read Aloud: Text to Speech",
+      "sellerName": "APPSURGE",
+      "artistName": "APPSURGE",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 1,
+      "averageUserRating": 5,
+      "userRatingCountForCurrentVersion": 1,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "Books"
+      ],
+      "bundleId": "com.akhandaf.Read-Aloud",
+      "trackViewUrl": "https://apps.apple.com/us/app/read-aloud-text-to-speech/id6742852983?uo=4",
+      "releaseDate": "2025-03-17T07:00:00Z",
+      "currentVersionReleaseDate": "2026-09-28T13:30:57Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "AR",
+       "HR",
+       "CS",
+       "DA",
+       "NL",
+       "EN",
+       "FI",
+       "FR",
+       "DE",
+       "EL",
+       "HE",
+       "HU",
+       "ID",
+       "IT",
+       "JA",
+       "KO",
+       "MS",
+       "NB",
+       "PL",
+       "PT",
+       "RO",
+       "RU",
+       "ZH",
+       "SK",
+       "ES",
+       "SV",
+       "TH",
+       "ZH",
+       "TR",
+       "UK",
+       "VI"
+      ]
+     },
+     {
+      "trackId": 6788514287,
+      "trackName": "ONarrator: Offline Read Aloud",
+      "sellerName": "Abdul Mueed Qadri",
+      "artistName": "Abdul Mueed Qadri",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 4,
+      "averageUserRating": 5,
+      "userRatingCountForCurrentVersion": 4,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "Books"
+      ],
+      "bundleId": "site.qadrimueed.MacReader.iOS",
+      "trackViewUrl": "https://apps.apple.com/us/app/onarrator-offline-read-aloud/id6788514287?uo=4",
+      "releaseDate": "2026-07-23T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-26T16:56:21Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "FR",
+       "DE",
+       "HI",
+       "IT",
+       "JA",
+       "KO",
+       "PT",
+       "ES"
+      ]
+     },
+     {
+      "trackId": 1577600945,
+      "trackName": "PDF Docs Voice Aloud Reader HD",
+      "sellerName": "Amad Marwat",
+      "artistName": "Amad Marwat",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 1240,
+      "averageUserRating": 4.63952,
+      "userRatingCountForCurrentVersion": 1240,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "Education"
+      ],
+      "bundleId": "com.byteflowapps.PdfToSpeechApp",
+      "trackViewUrl": "https://apps.apple.com/us/app/pdf-docs-voice-aloud-reader-hd/id1577600945?uo=4",
+      "releaseDate": "2021-07-24T07:00:00Z",
+      "currentVersionReleaseDate": "2023-06-19T10:03:25Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "AR",
+       "BS",
+       "CA",
+       "HR",
+       "DA",
+       "NL",
+       "EN",
+       "FR",
+       "DE",
+       "EL",
+       "HU",
+       "IT",
+       "JA",
+       "KO",
+       "NB",
+       "FA",
+       "PL",
+       "PT",
+       "RU",
+       "SR",
+       "ZH",
+       "ES",
+       "SV",
+       "TH",
+       "ZH",
+       "TR",
+       "UK",
+       "UR"
+      ]
+     },
+     {
+      "trackId": 6502340091,
+      "trackName": "Text to Speech - Listen AI",
+      "sellerName": "CODEWAY TECHNOLOGIES - FZCO",
+      "artistName": "CODEWAY TECHNOLOGIES - FZCO",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 6365,
+      "averageUserRating": 4.51925,
+      "userRatingCountForCurrentVersion": 6365,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "Magazines & Newspapers"
+      ],
+      "bundleId": "com.codespaceapps.listeningapp",
+      "trackViewUrl": "https://apps.apple.com/us/app/text-to-speech-listen-ai/id6502340091?uo=4",
+      "releaseDate": "2024-09-22T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-24T14:49:16Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "AR",
+       "EN",
+       "FR",
+       "DE",
+       "ID",
+       "IT",
+       "JA",
+       "KO",
+       "PT",
+       "RU",
+       "ZH",
+       "ES",
+       "TR",
+       "VI"
+      ]
+     },
+     {
+      "trackId": 6758224213,
+      "trackName": "Reprise: Read Later and Aloud",
+      "sellerName": "HYPERBOLE, LLC",
+      "artistName": "Hyperbole, LLC",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 2,
+      "averageUserRating": 5,
+      "userRatingCountForCurrentVersion": 2,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "News"
+      ],
+      "bundleId": "company.hyperbole.reprise",
+      "trackViewUrl": "https://apps.apple.com/us/app/reprise-read-later-and-aloud/id6758224213?uo=4",
+      "releaseDate": "2026-11-17T08:00:00Z",
+      "currentVersionReleaseDate": "2026-11-24T21:00:40Z",
+      "contentAdvisoryRating": "17+",
+      "languageCodesISO2A": [
+       "NL",
+       "EN",
+       "FR",
+       "DE",
+       "IT",
+       "PT",
+       "ES"
+      ]
+     },
+     {
+      "trackId": 6473523196,
+      "trackName": "Books Aloud AI Reader",
+      "sellerName": "TELEFONNY TREKER, OOO",
+      "artistName": "Phone Tracker & Family Link Apps",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 186,
+      "averageUserRating": 4.30108,
+      "userRatingCountForCurrentVersion": 186,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Productivity"
+      ],
+      "bundleId": "text.to.speech.pdf.reader",
+      "trackViewUrl": "https://apps.apple.com/us/app/books-aloud-ai-reader/id6473523196?uo=4",
+      "releaseDate": "2024-03-26T07:00:00Z",
+      "currentVersionReleaseDate": "2026-06-18T18:01:30Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 6817809106,
+      "trackName": "OpenReader: Read Aloud",
+      "sellerName": "Xujia Liu",
+      "artistName": "Xujia Liu",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 0,
+      "averageUserRating": 0,
+      "userRatingCountForCurrentVersion": 0,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books"
+      ],
+      "bundleId": "top.xujialiu.openreader",
+      "trackViewUrl": "https://apps.apple.com/us/app/openreader-read-aloud/id6817809106?uo=4",
+      "releaseDate": "2026-10-22T07:00:00Z",
+      "currentVersionReleaseDate": "2026-12-02T18:08:23Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 302584613,
+      "trackName": "Amazon Kindle: Reading App",
+      "sellerName": "AMZN Mobile LLC",
+      "artistName": "AMZN Mobile LLC",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 5903276,
+      "averageUserRating": 4.8555,
+      "userRatingCountForCurrentVersion": 5903276,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books"
+      ],
+      "bundleId": "com.amazon.Lassen",
+      "trackViewUrl": "https://apps.apple.com/us/app/amazon-kindle-reading-app/id302584613?uo=4",
+      "releaseDate": "2009-03-04T08:00:00Z",
+      "currentVersionReleaseDate": "2026-12-03T04:39:10Z",
+      "contentAdvisoryRating": "12+",
+      "languageCodesISO2A": [
+       "NL",
+       "EN",
+       "FR",
+       "DE",
+       "IT",
+       "JA",
+       "PT",
+       "ZH",
+       "ES",
+       "ZH"
+      ]
+     }
+    ]
+   }
+  },
+  "epub reader": {
+   "us": {
+    "resultCount": 24,
+    "top": [
+     {
+      "trackId": 1296870631,
+      "trackName": "Epub Reader -read epub,chm,txt",
+      "sellerName": "俐 马",
+      "artistName": "俐 马",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 11562,
+      "averageUserRating": 4.53078,
+      "userRatingCountForCurrentVersion": 11562,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Utilities"
+      ],
+      "bundleId": "com.verycoolapp.epubreader",
+      "trackViewUrl": "https://apps.apple.com/us/app/epub-reader-read-epub-chm-txt/id1296870631?uo=4",
+      "releaseDate": "2017-10-19T00:28:33Z",
+      "currentVersionReleaseDate": "2026-09-24T05:57:27Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "AR",
+       "CA",
+       "HR",
+       "CS",
+       "DA",
+       "NL",
+       "EN",
+       "FI",
+       "FR",
+       "DE",
+       "EL",
+       "HE",
+       "HI",
+       "HU",
+       "ID",
+       "IT",
+       "JA",
+       "KO",
+       "MS",
+       "NB",
+       "PL",
+       "PT",
+       "RO",
+       "RU",
+       "ZH",
+       "SK",
+       "ES",
+       "SV",
+       "TH",
+       "ZH",
+       "TR",
+       "UK",
+       "VI"
+      ]
+     },
+     {
+      "trackId": 805488884,
+      "trackName": "PocketBook Reader",
+      "sellerName": "Pocketbook International SA",
+      "artistName": "Pocketbook International SA",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 10417,
+      "averageUserRating": 4.4989,
+      "userRatingCountForCurrentVersion": 10417,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Education"
+      ],
+      "bundleId": "com.obreey.reader",
+      "trackViewUrl": "https://apps.apple.com/us/app/pocketbook-reader/id805488884?uo=4",
+      "releaseDate": "2014-02-16T18:57:01Z",
+      "currentVersionReleaseDate": "2026-11-17T09:31:05Z",
+      "contentAdvisoryRating": "9+",
+      "languageCodesISO2A": [
+       "CS",
+       "NL",
+       "EN",
+       "FR",
+       "DE",
+       "IT",
+       "PL",
+       "PT",
+       "RO",
+       "RU",
+       "ES",
+       "TR",
+       "UK"
+      ]
+     },
+     {
+      "trackId": 364709193,
+      "trackName": "Apple Books",
+      "sellerName": "Apple Inc.",
+      "artistName": "Apple",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 179566,
+      "averageUserRating": 4.60778,
+      "userRatingCountForCurrentVersion": 179566,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Entertainment"
+      ],
+      "bundleId": "com.apple.iBooks",
+      "trackViewUrl": "https://apps.apple.com/us/app/apple-books/id364709193?uo=4",
+      "releaseDate": "2010-04-02T04:36:45Z",
+      "currentVersionReleaseDate": "2026-10-26T23:34:30Z",
+      "contentAdvisoryRating": "12+",
+      "languageCodesISO2A": [
+       "AR",
+       "CA",
+       "HR",
+       "CS",
+       "DA",
+       "NL",
+       "EN",
+       "FI",
+       "FR",
+       "DE",
+       "EL",
+       "HE",
+       "HI",
+       "HU",
+       "ID",
+       "IT",
+       "JA",
+       "KO",
+       "MS",
+       "NB",
+       "PL",
+       "PT",
+       "RO",
+       "RU",
+       "ZH",
+       "SK",
+       "ES",
+       "SV",
+       "TH",
+       "ZH",
+       "TR",
+       "UK",
+       "VI"
+      ]
+     },
+     {
+      "trackId": 1489172068,
+      "trackName": "eBoox - fb2 ePub book reader",
+      "sellerName": "REDIT, OOO",
+      "artistName": "REDIT, OOO",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 3894,
+      "averageUserRating": 4.76348,
+      "userRatingCountForCurrentVersion": 3894,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Productivity"
+      ],
+      "bundleId": "com.reader.books",
+      "trackViewUrl": "https://apps.apple.com/us/app/eboox-fb2-epub-book-reader/id1489172068?uo=4",
+      "releaseDate": "2019-12-23T08:00:00Z",
+      "currentVersionReleaseDate": "2026-12-02T13:00:31Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "BE",
+       "EN",
+       "FR",
+       "DE",
+       "IT",
+       "PT",
+       "RU",
+       "ZH",
+       "ES",
+       "ZH",
+       "UK",
+       "VI"
+      ]
+     },
+     {
+      "trackId": 1669188337,
+      "trackName": "ReadEra – book reader pdf epub",
+      "sellerName": "READERA EOOD",
+      "artistName": "READERA EOOD",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 251,
+      "averageUserRating": 4.19522,
+      "userRatingCountForCurrentVersion": 251,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Education"
+      ],
+      "bundleId": "org.readera.book-reader",
+      "trackViewUrl": "https://apps.apple.com/us/app/readera-book-reader-pdf-epub/id1669188337?uo=4",
+      "releaseDate": "2024-01-05T08:00:00Z",
+      "currentVersionReleaseDate": "2026-06-07T16:08:51Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "AF",
+       "SQ",
+       "AR",
+       "HY",
+       "AZ",
+       "EU",
+       "BE",
+       "BN",
+       "BG",
+       "MY",
+       "KM",
+       "CA",
+       "HR",
+       "CS",
+       "DA",
+       "NL",
+       "EN",
+       "ET",
+       "FI",
+       "FR",
+       "GL",
+       "KA",
+       "DE",
+       "EL",
+       "GU",
+       "HE",
+       "HI",
+       "HU",
+       "ID",
+       "IT",
+       "JA",
+       "KN",
+       "KK",
+       "KV",
+       "KO",
+       "KU",
+       "LV",
+       "LT",
+       "MG",
+       "MR",
+       "NB",
+       "OR",
+       "OM",
+       "FA",
+       "PL",
+       "PT",
+       "RO",
+       "RU",
+       "SR",
+       "ZH",
+       "SI",
+       "SK",
+       "SL",
+       "ES",
+       "SV",
+       "TG",
+       "TA",
+       "TE",
+       "TH",
+       "BO",
+       "ZH",
+       "TR",
+       "TK",
+       "UK",
+       "UR",
+       "UZ",
+       "VI"
+      ]
+     },
+     {
+      "trackId": 562211012,
+      "trackName": "Yomu EBook Reader",
+      "sellerName": "Beat Raess",
+      "artistName": "Beat Raess",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 1655,
+      "averageUserRating": 4.76435,
+      "userRatingCountForCurrentVersion": 1655,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Reference"
+      ],
+      "bundleId": "net.cecinestpasparis.yomu",
+      "trackViewUrl": "https://apps.apple.com/us/app/yomu-ebook-reader/id562211012?uo=4",
+      "releaseDate": "2013-01-05T01:44:13Z",
+      "currentVersionReleaseDate": "2026-11-02T19:04:09Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "FR",
+       "DE",
+       "IT",
+       "ES"
+      ]
+     },
+     {
+      "trackId": 6757948605,
+      "trackName": "EPUB Reader - JustRead",
+      "sellerName": "PETR JAHODA",
+      "artistName": "PETR JAHODA",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 68,
+      "averageUserRating": 4.64706,
+      "userRatingCountForCurrentVersion": 68,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Utilities"
+      ],
+      "bundleId": "app.justRead.justRead",
+      "trackViewUrl": "https://apps.apple.com/us/app/epub-reader-justread/id6757948605?uo=4",
+      "releaseDate": "2026-03-07T08:00:00Z",
+      "currentVersionReleaseDate": "2026-12-02T07:20:23Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "CS",
+       "DA",
+       "NL",
+       "EN",
+       "FI",
+       "FR",
+       "DE",
+       "IT",
+       "JA",
+       "KO",
+       "NB",
+       "PL",
+       "PT",
+       "RU",
+       "ZH",
+       "SK",
+       "ES",
+       "SV",
+       "ZH",
+       "UK"
+      ]
+     },
+     {
+      "trackId": 6777391511,
+      "trackName": "CalibReader: EPUB Reader",
+      "sellerName": "Gram 1 LLC",
+      "artistName": "Gram 1",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 30,
+      "averageUserRating": 4.66667,
+      "userRatingCountForCurrentVersion": 30,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books"
+      ],
+      "bundleId": "com.calibreader.CalibReader",
+      "trackViewUrl": "https://apps.apple.com/us/app/calibreader-epub-reader/id6777391511?uo=4",
+      "releaseDate": "2026-10-27T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-30T11:08:30Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 302584613,
+      "trackName": "Amazon Kindle: Reading App",
+      "sellerName": "AMZN Mobile LLC",
+      "artistName": "AMZN Mobile LLC",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 5903276,
+      "averageUserRating": 4.8555,
+      "userRatingCountForCurrentVersion": 5903276,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books"
+      ],
+      "bundleId": "com.amazon.Lassen",
+      "trackViewUrl": "https://apps.apple.com/us/app/amazon-kindle-reading-app/id302584613?uo=4",
+      "releaseDate": "2009-03-04T08:00:00Z",
+      "currentVersionReleaseDate": "2026-12-03T04:39:10Z",
+      "contentAdvisoryRating": "12+",
+      "languageCodesISO2A": [
+       "NL",
+       "EN",
+       "FR",
+       "DE",
+       "IT",
+       "JA",
+       "PT",
+       "ZH",
+       "ES",
+       "ZH"
+      ]
+     },
+     {
+      "trackId": 6547834760,
+      "trackName": "Epub Reader - EBUK",
+      "sellerName": "Kofi Austin",
+      "artistName": "Kofi Austin",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 4,
+      "averageUserRating": 3.75,
+      "userRatingCountForCurrentVersion": 4,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Utilities"
+      ],
+      "bundleId": "com.kofiro.ePubReader-eBUK",
+      "trackViewUrl": "https://apps.apple.com/us/app/epub-reader-ebuk/id6547834760?uo=4",
+      "releaseDate": "2026-03-05T08:00:00Z",
+      "currentVersionReleaseDate": "2026-03-06T00:26:48Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "AR",
+       "HR",
+       "CS",
+       "DA",
+       "NL",
+       "EN",
+       "FI",
+       "FR",
+       "DE",
+       "EL",
+       "HE",
+       "HI",
+       "HU",
+       "ID",
+       "IT",
+       "JA",
+       "KO",
+       "MS",
+       "NB",
+       "PL",
+       "PT",
+       "RO",
+       "RU",
+       "ZH",
+       "SK",
+       "ES",
+       "SV",
+       "TH",
+       "ZH",
+       "TR",
+       "UK",
+       "VI"
+      ]
+     },
+     {
+      "trackId": 972654880,
+      "trackName": "EPUB Reader - Reader for epub format",
+      "sellerName": "LTD DevelSoftware",
+      "artistName": "LTD DevelSoftware",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 808,
+      "averageUserRating": 4.2005,
+      "userRatingCountForCurrentVersion": 808,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Productivity"
+      ],
+      "bundleId": "com.develsoftware.EPUBReader",
+      "trackViewUrl": "https://apps.apple.com/us/app/epub-reader-reader-for-epub-format/id972654880?uo=4",
+      "releaseDate": "2015-03-17T06:20:22Z",
+      "currentVersionReleaseDate": "2017-03-14T22:23:24Z",
+      "contentAdvisoryRating": "17+",
+      "languageCodesISO2A": [
+       "EN",
+       "RU"
+      ]
+     },
+     {
+      "trackId": 1076402606,
+      "trackName": "Libby, the library app",
+      "sellerName": "OverDrive, Inc.",
+      "artistName": "OverDrive, Inc.",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 4655350,
+      "averageUserRating": 4.85063,
+      "userRatingCountForCurrentVersion": 4655350,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Entertainment"
+      ],
+      "bundleId": "com.overdrive.dewey",
+      "trackViewUrl": "https://apps.apple.com/us/app/libby-the-library-app/id1076402606?uo=4",
+      "releaseDate": "2016-12-12T21:35:54Z",
+      "currentVersionReleaseDate": "2026-10-30T16:36:12Z",
+      "contentAdvisoryRating": "9+",
+      "languageCodesISO2A": [
+       "DA",
+       "NL",
+       "EN",
+       "FR",
+       "DE",
+       "IS",
+       "IT",
+       "JA",
+       "KO",
+       "MS",
+       "MI",
+       "PT",
+       "RU",
+       "ZH",
+       "ES",
+       "SV",
+       "TA",
+       "ZH",
+       "CY"
+      ]
+     },
+     {
+      "trackId": 416454511,
+      "trackName": "eBook Search - download books",
+      "sellerName": "Inkstone Software, Inc.",
+      "artistName": "Inkstone Software, Inc.",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 3450,
+      "averageUserRating": 4.5255,
+      "userRatingCountForCurrentVersion": 3450,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books"
+      ],
+      "bundleId": "com.inkstonesoftware.ebooksearch",
+      "trackViewUrl": "https://apps.apple.com/us/app/ebook-search-download-books/id416454511?uo=4",
+      "releaseDate": "2011-09-22T03:16:39Z",
+      "currentVersionReleaseDate": "2024-02-13T16:43:23Z",
+      "contentAdvisoryRating": "12+",
+      "languageCodesISO2A": [
+       "DA",
+       "NL",
+       "EN",
+       "FI",
+       "FR",
+       "DE",
+       "EL",
+       "IT",
+       "JA",
+       "KO",
+       "NB",
+       "PT",
+       "RU",
+       "ZH",
+       "ES",
+       "SV",
+       "ZH"
+      ]
+     },
+     {
+      "trackId": 6780233015,
+      "trackName": "EPUB Reader: eBook & FB2",
+      "sellerName": "ZeroPlay Ltd.",
+      "artistName": "ZeroPlay Ltd.",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 2,
+      "averageUserRating": 5,
+      "userRatingCountForCurrentVersion": 2,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Utilities"
+      ],
+      "bundleId": "io.zeroplay.epubreader",
+      "trackViewUrl": "https://apps.apple.com/us/app/epub-reader-ebook-fb2/id6780233015?uo=4",
+      "releaseDate": "2026-06-19T07:00:00Z",
+      "currentVersionReleaseDate": "2026-08-18T10:13:23Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "AR",
+       "CA",
+       "HR",
+       "CS",
+       "DA",
+       "NL",
+       "EN",
+       "FI",
+       "FR",
+       "DE",
+       "EL",
+       "HE",
+       "HI",
+       "HU",
+       "ID",
+       "IT",
+       "JA",
+       "KO",
+       "MS",
+       "NB",
+       "PL",
+       "PT",
+       "RO",
+       "RU",
+       "ZH",
+       "SK",
+       "ES",
+       "SV",
+       "TH",
+       "ZH",
+       "TR",
+       "UK",
+       "VI"
+      ]
+     },
+     {
+      "trackId": 6833039490,
+      "trackName": "KOReader Mobile",
+      "sellerName": "SMART4SMART LLC",
+      "artistName": "SMART4SMART LLC",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 1,
+      "averageUserRating": 5,
+      "userRatingCountForCurrentVersion": 1,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books"
+      ],
+      "bundleId": "com.smart4smart.koreader",
+      "trackViewUrl": "https://apps.apple.com/us/app/koreader-mobile/id6833039490?uo=4",
+      "releaseDate": "2026-11-13T08:00:00Z",
+      "currentVersionReleaseDate": "2026-11-30T14:35:52Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 6759942761,
+      "trackName": "EpubReader: Ebook Reader & TTS",
+      "sellerName": "PENGHUI ZHAO",
+      "artistName": "Penghui Zhao",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 5,
+      "averageUserRating": 4,
+      "userRatingCountForCurrentVersion": 5,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Utilities"
+      ],
+      "bundleId": "com.fingerjoy.EpubReader",
+      "trackViewUrl": "https://apps.apple.com/us/app/epubreader-ebook-reader-tts/id6759942761?uo=4",
+      "releaseDate": "2026-03-06T08:00:00Z",
+      "currentVersionReleaseDate": "2026-08-24T21:48:09Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "FR",
+       "DE",
+       "ID",
+       "IT",
+       "JA",
+       "KO",
+       "PT",
+       "RU",
+       "ZH",
+       "ES",
+       "ZH",
+       "TR",
+       "VI"
+      ]
+     },
+     {
+      "trackId": 6791213935,
+      "trackName": "Trace: Unofficial AO3 Reader",
+      "sellerName": "ZACHARY SAMUEL LAMBERT",
+      "artistName": "ZACHARY SAMUEL LAMBERT",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 5,
+      "averageUserRating": 5,
+      "userRatingCountForCurrentVersion": 5,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books"
+      ],
+      "bundleId": "com.tracefiction.reader",
+      "trackViewUrl": "https://apps.apple.com/us/app/trace-unofficial-ao3-reader/id6791213935?uo=4",
+      "releaseDate": "2026-08-06T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-30T22:26:53Z",
+      "contentAdvisoryRating": "12+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1348198785,
+      "trackName": "KyBook 3 Ebook Reader",
+      "sellerName": "Konstantin Bukreev",
+      "artistName": "Konstantin Bukreev",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 4787,
+      "averageUserRating": 4.66096,
+      "userRatingCountForCurrentVersion": 4787,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Education"
+      ],
+      "bundleId": "com.kolyvan.yar",
+      "trackViewUrl": "https://apps.apple.com/us/app/kybook-3-ebook-reader/id1348198785?uo=4",
+      "releaseDate": "2018-09-15T03:36:33Z",
+      "currentVersionReleaseDate": "2019-02-23T00:47:10Z",
+      "contentAdvisoryRating": "17+",
+      "languageCodesISO2A": [
+       "CS",
+       "EN",
+       "RU",
+       "ZH",
+       "ES"
+      ]
+     },
+     {
+      "trackId": 1447589941,
+      "trackName": "EPUB Reader - Neat",
+      "sellerName": "Neat Reader Solution, Inc.",
+      "artistName": "NeatReader",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 11,
+      "averageUserRating": 3,
+      "userRatingCountForCurrentVersion": 11,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Utilities"
+      ],
+      "bundleId": "com.neatreader.neatreader",
+      "trackViewUrl": "https://apps.apple.com/us/app/epub-reader-neat/id1447589941?uo=4",
+      "releaseDate": "2019-08-22T07:00:00Z",
+      "currentVersionReleaseDate": "2024-04-22T09:22:16Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "ZH"
+      ]
+     },
+     {
+      "trackId": 1492583682,
+      "trackName": "EPUB Reader: EPUB, PDF, AZW3",
+      "sellerName": "Phuoc Nguyen",
+      "artistName": "Phuoc Nguyen",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 143,
+      "averageUserRating": 4.58042,
+      "userRatingCountForCurrentVersion": 143,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Entertainment"
+      ],
+      "bundleId": "org.audiotruyen.app",
+      "trackViewUrl": "https://apps.apple.com/us/app/epub-reader-epub-pdf-azw3/id1492583682?uo=4",
+      "releaseDate": "2020-01-12T08:00:00Z",
+      "currentVersionReleaseDate": "2026-12-02T23:00:23Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "FR",
+       "DE",
+       "HI",
+       "ID",
+       "JA",
+       "KO",
+       "PT",
+       "RU",
+       "ZH",
+       "ES",
+       "TH",
+       "ZH",
+       "VI"
+      ]
+     },
+     {
+      "trackId": 381260755,
+      "trackName": "Ebook Reader",
+      "sellerName": "EBOOKS.COM PTY LIMITED",
+      "artistName": "EBOOKS.COM PTY LIMITED",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 585,
+      "averageUserRating": 3.39145,
+      "userRatingCountForCurrentVersion": 585,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Education"
+      ],
+      "bundleId": "com.ebooks.ebookreader",
+      "trackViewUrl": "https://apps.apple.com/us/app/ebook-reader/id381260755?uo=4",
+      "releaseDate": "2010-08-12T07:00:46Z",
+      "currentVersionReleaseDate": "2026-10-20T04:35:49Z",
+      "contentAdvisoryRating": "12+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 394275498,
+      "trackName": "Bluefire Reader",
+      "sellerName": "Bluefire Productions",
+      "artistName": "Bluefire Productions",
+      "price": 4.99,
+      "formattedPrice": "$4.99",
+      "userRatingCount": 4109,
+      "averageUserRating": 4.60379,
+      "userRatingCountForCurrentVersion": 4109,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Education"
+      ],
+      "bundleId": "tv.bluefire.bluefirereader",
+      "trackViewUrl": "https://apps.apple.com/us/app/bluefire-reader/id394275498?uo=4",
+      "releaseDate": "2010-10-09T17:49:42Z",
+      "currentVersionReleaseDate": "2026-07-27T14:34:53Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "DA",
+       "NL",
+       "EN",
+       "FI",
+       "FR",
+       "DE",
+       "IT",
+       "JA",
+       "NB",
+       "PT",
+       "ZH",
+       "ES",
+       "ZH"
+      ]
+     },
+     {
+      "trackId": 6796273361,
+      "trackName": "Folio: EPUB Reader",
+      "sellerName": "K Srinivas Rao",
+      "artistName": "K Srinivas Rao",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 0,
+      "averageUserRating": 0,
+      "userRatingCountForCurrentVersion": 0,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books"
+      ],
+      "bundleId": "com.srini.folio",
+      "trackViewUrl": "https://apps.apple.com/us/app/folio-epub-reader/id6796273361?uo=4",
+      "releaseDate": "2026-10-14T07:00:00Z",
+      "currentVersionReleaseDate": "2026-10-15T22:10:02Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1499478323,
+      "trackName": "TaqReader",
+      "sellerName": "Madan Ali Abu Hayzah",
+      "artistName": "Madan Ali Abu Hayzah",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 1072,
+      "averageUserRating": 4.37873,
+      "userRatingCountForCurrentVersion": 1072,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Utilities"
+      ],
+      "bundleId": "com.taqreader.ios",
+      "trackViewUrl": "https://apps.apple.com/us/app/taqreader/id1499478323?uo=4",
+      "releaseDate": "2020-02-25T08:00:00Z",
+      "currentVersionReleaseDate": "2026-11-11T14:21:39Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     }
+    ]
+   }
+  },
+  "reading ruler": {
+   "us": {
+    "resultCount": 24,
+    "top": [
+     {
+      "trackId": 6803118429,
+      "trackName": "Reading Ruler - Screen Guide",
+      "sellerName": "Anastasia Maier",
+      "artistName": "Anastasia Maier",
+      "price": 2.99,
+      "formattedPrice": "$2.99",
+      "userRatingCount": 0,
+      "averageUserRating": 0,
+      "userRatingCountForCurrentVersion": 0,
+      "primaryGenreName": "Utilities",
+      "genres": [
+       "Utilities",
+       "Productivity"
+      ],
+      "bundleId": "de.anastasia.Lesehilfe",
+      "trackViewUrl": "https://apps.apple.com/us/app/reading-ruler-screen-guide/id6803118429?uo=4",
+      "releaseDate": "2026-10-21T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-04T15:05:46Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1633121969,
+      "trackName": "Athena Eye Control - Reader",
+      "sellerName": "Athena Accessible Technology, Inc.",
+      "artistName": "Athena Accessible Technology, Inc.",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 12,
+      "averageUserRating": 4.58333,
+      "userRatingCountForCurrentVersion": 12,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "Utilities"
+      ],
+      "bundleId": "com.athena.reader",
+      "trackViewUrl": "https://apps.apple.com/us/app/athena-eye-control-reader/id1633121969?uo=4",
+      "releaseDate": "2023-02-10T08:00:00Z",
+      "currentVersionReleaseDate": "2024-12-14T18:37:48Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 381682088,
+      "trackName": "Ruler ++",
+      "sellerName": "FAPPS WORLD et Cie SCS",
+      "artistName": "Fapps World et Cie S.E.C.S.",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 959,
+      "averageUserRating": 3.55057,
+      "userRatingCountForCurrentVersion": 959,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "Utilities"
+      ],
+      "bundleId": "com.PlanetArt.RulerFree",
+      "trackViewUrl": "https://apps.apple.com/us/app/ruler/id381682088?uo=4",
+      "releaseDate": "2010-07-20T02:28:40Z",
+      "currentVersionReleaseDate": "2018-10-16T19:54:39Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "AR",
+       "HY",
+       "CA",
+       "CS",
+       "DA",
+       "NL",
+       "EN",
+       "FI",
+       "FR",
+       "DE",
+       "EL",
+       "HE",
+       "HU",
+       "ID",
+       "IT",
+       "JA",
+       "KO",
+       "MS",
+       "NB",
+       "FA",
+       "PL",
+       "PT",
+       "RO",
+       "RU",
+       "ZH",
+       "SK",
+       "ES",
+       "SV",
+       "TH",
+       "ZH",
+       "TR",
+       "UK",
+       "VI"
+      ]
+     },
+     {
+      "trackId": 623207505,
+      "trackName": "Ruler®",
+      "sellerName": "Tue Nguyen Minh",
+      "artistName": "Tue Nguyen Minh",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 35130,
+      "averageUserRating": 4.33345,
+      "userRatingCountForCurrentVersion": 35130,
+      "primaryGenreName": "Utilities",
+      "genres": [
+       "Utilities",
+       "Productivity"
+      ],
+      "bundleId": "com.phoenixsolutions.ruler",
+      "trackViewUrl": "https://apps.apple.com/us/app/ruler/id623207505?uo=4",
+      "releaseDate": "2013-03-28T07:00:00Z",
+      "currentVersionReleaseDate": "2026-12-01T15:10:31Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "FR",
+       "DE",
+       "ES",
+       "VI"
+      ]
+     },
+     {
+      "trackId": 1453537222,
+      "trackName": "Tape Measure & Ruler Арр",
+      "sellerName": "Free Style Dev LLC",
+      "artistName": "Free Style Dev LCC",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 4626,
+      "averageUserRating": 4.19951,
+      "userRatingCountForCurrentVersion": 4626,
+      "primaryGenreName": "Utilities",
+      "genres": [
+       "Utilities",
+       "Lifestyle"
+      ],
+      "bundleId": "com.ruler.tape.measure",
+      "trackViewUrl": "https://apps.apple.com/us/app/tape-measure-ruler-%D0%B0%D1%80%D1%80/id1453537222?uo=4",
+      "releaseDate": "2019-07-24T07:00:00Z",
+      "currentVersionReleaseDate": "2026-10-22T14:35:31Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "AR",
+       "EN",
+       "FR",
+       "DE",
+       "IT",
+       "JA",
+       "PT",
+       "ZH",
+       "ES",
+       "TH",
+       "TR"
+      ]
+     },
+     {
+      "trackId": 1022857549,
+      "trackName": "Ruler - CM, MM, Inches",
+      "sellerName": "Noadit, Inc.",
+      "artistName": "Noadit, Inc.",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 79,
+      "averageUserRating": 3.49367,
+      "userRatingCountForCurrentVersion": 79,
+      "primaryGenreName": "Utilities",
+      "genres": [
+       "Utilities",
+       "Reference"
+      ],
+      "bundleId": "com.softlibs.ios.ChiZi",
+      "trackViewUrl": "https://apps.apple.com/us/app/ruler-cm-mm-inches/id1022857549?uo=4",
+      "releaseDate": "2015-08-12T00:13:48Z",
+      "currentVersionReleaseDate": "2026-10-11T22:13:26Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "ZH",
+       "ZH"
+      ]
+     },
+     {
+      "trackId": 1090427746,
+      "trackName": "Ruler lite:tape measure length",
+      "sellerName": "Anna Koynova",
+      "artistName": "Anna Koynova",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 390,
+      "averageUserRating": 4.23332,
+      "userRatingCountForCurrentVersion": 390,
+      "primaryGenreName": "Utilities",
+      "genres": [
+       "Utilities",
+       "Productivity"
+      ],
+      "bundleId": "rb.inc.RulerFree",
+      "trackViewUrl": "https://apps.apple.com/us/app/ruler-lite-tape-measure-length/id1090427746?uo=4",
+      "releaseDate": "2016-03-11T21:25:28Z",
+      "currentVersionReleaseDate": "2020-04-06T16:31:59Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "FR",
+       "DE",
+       "IT",
+       "RU",
+       "ES"
+      ]
+     },
+     {
+      "trackId": 1345983397,
+      "trackName": "Ruler 2.0 - inch, mm, cm",
+      "sellerName": "Oleg Osipov",
+      "artistName": "Oleg Osipov",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 205,
+      "averageUserRating": 3.9122,
+      "userRatingCountForCurrentVersion": 205,
+      "primaryGenreName": "Utilities",
+      "genres": [
+       "Utilities",
+       "Education"
+      ],
+      "bundleId": "OsipovOleg333.Ruler2",
+      "trackViewUrl": "https://apps.apple.com/us/app/ruler-2-0-inch-mm-cm/id1345983397?uo=4",
+      "releaseDate": "2018-02-13T09:36:31Z",
+      "currentVersionReleaseDate": "2026-12-01T16:08:38Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "AR",
+       "NL",
+       "EN",
+       "FR",
+       "DE",
+       "EL",
+       "HI",
+       "ID",
+       "IT",
+       "JA",
+       "KO",
+       "PL",
+       "PT",
+       "RU",
+       "ZH",
+       "ES",
+       "SV",
+       "TH",
+       "ZH",
+       "TR",
+       "UK",
+       "VI"
+      ]
+     },
+     {
+      "trackId": 6739498078,
+      "trackName": "AR Ruler Measuring Tape：Metrix",
+      "sellerName": "MobileTech OU",
+      "artistName": "MobileTech OU",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 1328,
+      "averageUserRating": 4.28765,
+      "userRatingCountForCurrentVersion": 1328,
+      "primaryGenreName": "Utilities",
+      "genres": [
+       "Utilities",
+       "Productivity"
+      ],
+      "bundleId": "com.kanatom.3druler",
+      "trackViewUrl": "https://apps.apple.com/us/app/ar-ruler-measuring-tape-metrix/id6739498078?uo=4",
+      "releaseDate": "2025-01-27T08:00:00Z",
+      "currentVersionReleaseDate": "2026-12-03T07:39:38Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "AR",
+       "NL",
+       "EN",
+       "FR",
+       "DE",
+       "IT",
+       "PT",
+       "ES",
+       "TR"
+      ]
+     },
+     {
+      "trackId": 1271546805,
+      "trackName": "Tape Measure™",
+      "sellerName": "Level Labs, LLC",
+      "artistName": "Level Labs, LLC",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 90188,
+      "averageUserRating": 4.43018,
+      "userRatingCountForCurrentVersion": 90188,
+      "primaryGenreName": "Utilities",
+      "genres": [
+       "Utilities",
+       "Productivity"
+      ],
+      "bundleId": "com.teamlevellabs.measuretape",
+      "trackViewUrl": "https://apps.apple.com/us/app/tape-measure/id1271546805?uo=4",
+      "releaseDate": "2017-09-19T21:26:12Z",
+      "currentVersionReleaseDate": "2026-10-31T17:06:26Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "FR",
+       "DE",
+       "JA",
+       "PT",
+       "ZH",
+       "ES"
+      ]
+     },
+     {
+      "trackId": 1449113794,
+      "trackName": "Ruler - measuring scale",
+      "sellerName": "MD KHAIRUL ISLAM",
+      "artistName": "MD KHAIRUL ISLAM",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 135,
+      "averageUserRating": 4.31111,
+      "userRatingCountForCurrentVersion": 135,
+      "primaryGenreName": "Utilities",
+      "genres": [
+       "Utilities"
+      ],
+      "bundleId": "com.khairul.arrulerfree",
+      "trackViewUrl": "https://apps.apple.com/us/app/ruler-measuring-scale/id1449113794?uo=4",
+      "releaseDate": "2019-02-14T02:10:35Z",
+      "currentVersionReleaseDate": "2021-09-02T19:29:47Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 6814106989,
+      "trackName": "Edge Ruler",
+      "sellerName": "Theater der Zeit GmbH",
+      "artistName": "Theater der Zeit",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 0,
+      "averageUserRating": 0,
+      "userRatingCountForCurrentVersion": 0,
+      "primaryGenreName": "Utilities",
+      "genres": [
+       "Utilities",
+       "Education"
+      ],
+      "bundleId": "de.tdz-labs.lineal",
+      "trackViewUrl": "https://apps.apple.com/us/app/edge-ruler/id6814106989?uo=4",
+      "releaseDate": "2026-09-25T07:00:00Z",
+      "currentVersionReleaseDate": "2026-09-25T18:51:52Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "FR",
+       "DE",
+       "ZH",
+       "ES"
+      ]
+     },
+     {
+      "trackId": 1174757735,
+      "trackName": "Screen Ruler: Measure Length",
+      "sellerName": "向阳 杨",
+      "artistName": "向阳 杨",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 27,
+      "averageUserRating": 3.66667,
+      "userRatingCountForCurrentVersion": 27,
+      "primaryGenreName": "Utilities",
+      "genres": [
+       "Utilities",
+       "Productivity"
+      ],
+      "bundleId": "com.rudy.iRuler",
+      "trackViewUrl": "https://apps.apple.com/us/app/screen-ruler-measure-length/id1174757735?uo=4",
+      "releaseDate": "2016-11-11T21:48:54Z",
+      "currentVersionReleaseDate": "2026-11-03T23:54:11Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "AR",
+       "EN",
+       "FR",
+       "DE",
+       "JA",
+       "KO",
+       "PT",
+       "RU",
+       "ZH",
+       "ES"
+      ]
+     },
+     {
+      "trackId": 6749051381,
+      "trackName": "Caliper&Ruler",
+      "sellerName": "Jun Yamabe",
+      "artistName": "Jun Yamabe",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 1,
+      "averageUserRating": 5,
+      "userRatingCountForCurrentVersion": 1,
+      "primaryGenreName": "Utilities",
+      "genres": [
+       "Utilities",
+       "Productivity"
+      ],
+      "bundleId": "com.junyamabe.Caliper",
+      "trackViewUrl": "https://apps.apple.com/us/app/caliper-ruler/id6749051381?uo=4",
+      "releaseDate": "2025-07-28T07:00:00Z",
+      "currentVersionReleaseDate": "2026-08-11T09:34:10Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "AR",
+       "BN",
+       "EN",
+       "DE",
+       "EL",
+       "HE",
+       "HI",
+       "ID",
+       "JA",
+       "MS",
+       "PT",
+       "ZH",
+       "SK",
+       "ES",
+       "TA",
+       "TE",
+       "TH",
+       "ZH",
+       "TR"
+      ]
+     },
+     {
+      "trackId": 1288961677,
+      "trackName": "AR Ruler: Measuring tape ruler",
+      "sellerName": "Konstantinos Papadakis",
+      "artistName": "Konstantinos Papadakis",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 847,
+      "averageUserRating": 4.12633,
+      "userRatingCountForCurrentVersion": 847,
+      "primaryGenreName": "Utilities",
+      "genres": [
+       "Utilities",
+       "Productivity"
+      ],
+      "bundleId": "com.papadakis.augmentedruler",
+      "trackViewUrl": "https://apps.apple.com/us/app/ar-ruler-measuring-tape-ruler/id1288961677?uo=4",
+      "releaseDate": "2017-09-25T22:41:54Z",
+      "currentVersionReleaseDate": "2026-10-07T22:25:14Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1182697242,
+      "trackName": "Super Ruler",
+      "sellerName": "Hany Elmehy",
+      "artistName": "Hany Elmehy",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 0,
+      "averageUserRating": 0,
+      "userRatingCountForCurrentVersion": 0,
+      "primaryGenreName": "Utilities",
+      "genres": [
+       "Utilities",
+       "Education"
+      ],
+      "bundleId": "com.iarab.rulerplus",
+      "trackViewUrl": "https://apps.apple.com/us/app/super-ruler/id1182697242?uo=4",
+      "releaseDate": "2016-12-06T14:02:47Z",
+      "currentVersionReleaseDate": "2025-11-04T17:47:44Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 6746461013,
+      "trackName": "Ruler - Screen accurate ruler",
+      "sellerName": "Ethan Dietrich",
+      "artistName": "Ethan Dietrich",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 3,
+      "averageUserRating": 3.66667,
+      "userRatingCountForCurrentVersion": 3,
+      "primaryGenreName": "Utilities",
+      "genres": [
+       "Utilities"
+      ],
+      "bundleId": "Hypernovia.Ruler-by-Touch",
+      "trackViewUrl": "https://apps.apple.com/us/app/ruler-screen-accurate-ruler/id6746461013?uo=4",
+      "releaseDate": "2025-06-01T07:00:00Z",
+      "currentVersionReleaseDate": "2025-06-02T06:36:04Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 6756600779,
+      "trackName": "Reading Journal",
+      "sellerName": "Zawaar Abbas Dad",
+      "artistName": "Zawaar Abbas Dad",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 7,
+      "averageUserRating": 4.28571,
+      "userRatingCountForCurrentVersion": 7,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Productivity"
+      ],
+      "bundleId": "com.zawilab.readingjournal",
+      "trackViewUrl": "https://apps.apple.com/us/app/reading-journal/id6756600779?uo=4",
+      "releaseDate": "2026-02-12T08:00:00Z",
+      "currentVersionReleaseDate": "2026-05-07T05:11:17Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 6503698542,
+      "trackName": "Life-Size Ruler",
+      "sellerName": "Jumpei Adachi",
+      "artistName": "Jumpei Adachi",
+      "price": 0.99,
+      "formattedPrice": "$0.99",
+      "userRatingCount": 11,
+      "averageUserRating": 3.90909,
+      "userRatingCountForCurrentVersion": 11,
+      "primaryGenreName": "Utilities",
+      "genres": [
+       "Utilities",
+       "Lifestyle"
+      ],
+      "bundleId": "app.web.jumpei-adachi.Ruler",
+      "trackViewUrl": "https://apps.apple.com/us/app/life-size-ruler/id6503698542?uo=4",
+      "releaseDate": "2024-06-03T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-10T17:35:02Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "FR",
+       "DE",
+       "IT",
+       "JA",
+       "KO",
+       "PT",
+       "ZH",
+       "ES",
+       "ZH"
+      ]
+     },
+     {
+      "trackId": 919130707,
+      "trackName": "Ruler - Scale Ruler",
+      "sellerName": "mitsunori oishi",
+      "artistName": "mitsunori oishi",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 3,
+      "averageUserRating": 3.66667,
+      "userRatingCountForCurrentVersion": 3,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "Utilities"
+      ],
+      "bundleId": "com.mitsunorioishi.ScaleRulerM",
+      "trackViewUrl": "https://apps.apple.com/us/app/ruler-scale-ruler/id919130707?uo=4",
+      "releaseDate": "2014-10-08T12:05:27Z",
+      "currentVersionReleaseDate": "2026-03-19T00:37:20Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "JA"
+      ]
+     },
+     {
+      "trackId": 1474481911,
+      "trackName": "Image Ruler - Measures",
+      "sellerName": "Martin Schurmann",
+      "artistName": "Martin Schurmann",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 45,
+      "averageUserRating": 1.62222,
+      "userRatingCountForCurrentVersion": 45,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "Utilities"
+      ],
+      "bundleId": "com.maartenlabs.photoMeasure",
+      "trackViewUrl": "https://apps.apple.com/us/app/image-ruler-measures/id1474481911?uo=4",
+      "releaseDate": "2019-08-18T07:00:00Z",
+      "currentVersionReleaseDate": "2026-10-10T18:14:14Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "DA",
+       "NL",
+       "EN",
+       "FR",
+       "DE",
+       "ID",
+       "IT",
+       "JA",
+       "KO",
+       "PL",
+       "PT",
+       "RU",
+       "ZH",
+       "ES",
+       "SV",
+       "ZH",
+       "TR"
+      ]
+     },
+     {
+      "trackId": 6751327185,
+      "trackName": "Mėasuring Tape",
+      "sellerName": "FOOD WAY SH.P.K.",
+      "artistName": "FOOD WAY SH.P.K.",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 31,
+      "averageUserRating": 3.93548,
+      "userRatingCountForCurrentVersion": 31,
+      "primaryGenreName": "Utilities",
+      "genres": [
+       "Utilities",
+       "Productivity"
+      ],
+      "bundleId": "com.andrebullock.arruler",
+      "trackViewUrl": "https://apps.apple.com/us/app/m%C4%97asuring-tape/id6751327185?uo=4",
+      "releaseDate": "2025-09-23T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-02T23:05:08Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1377055831,
+      "trackName": "Smart Meter - AR",
+      "sellerName": "Ahmad Almutairi",
+      "artistName": "Ahmad Almutairi",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 10,
+      "averageUserRating": 3.9,
+      "userRatingCountForCurrentVersion": 10,
+      "primaryGenreName": "Utilities",
+      "genres": [
+       "Utilities",
+       "Productivity"
+      ],
+      "bundleId": "com.thekiwiapps.almutairi.ARMeter",
+      "trackViewUrl": "https://apps.apple.com/us/app/smart-meter-ar/id1377055831?uo=4",
+      "releaseDate": "2018-04-29T09:32:19Z",
+      "currentVersionReleaseDate": "2018-05-23T19:02:15Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "AR",
+       "EN"
+      ]
+     },
+     {
+      "trackId": 6797660254,
+      "trackName": "Measuring Tape - AR Ruler⁺",
+      "sellerName": "ROKAS S.A.",
+      "artistName": "ROKAS S.A.",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 0,
+      "averageUserRating": 0,
+      "userRatingCountForCurrentVersion": 0,
+      "primaryGenreName": "Utilities",
+      "genres": [
+       "Utilities"
+      ],
+      "bundleId": "com.rokas.length",
+      "trackViewUrl": "https://apps.apple.com/us/app/measuring-tape-ar-ruler/id6797660254?uo=4",
+      "releaseDate": "2026-09-30T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-23T14:46:46Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     }
+    ]
+   }
+  },
+  "eye strain": {
+   "us": {
+    "resultCount": 23,
+    "top": [
+     {
+      "trackId": 1500873662,
+      "trackName": "Eyeye: Eyesight Trainer",
+      "sellerName": "6X Studio LLC",
+      "artistName": "6X Studio LLC",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 201,
+      "averageUserRating": 4.73632,
+      "userRatingCountForCurrentVersion": 201,
+      "primaryGenreName": "Health & Fitness",
+      "genres": [
+       "Health & Fitness",
+       "Utilities"
+      ],
+      "bundleId": "com.dandyweng.eyeye",
+      "trackViewUrl": "https://apps.apple.com/us/app/eyeye-eyesight-trainer/id1500873662?uo=4",
+      "releaseDate": "2020-04-11T07:00:00Z",
+      "currentVersionReleaseDate": "2022-04-18T14:47:44Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "ZH",
+       "ZH"
+      ]
+     },
+     {
+      "trackId": 1539249826,
+      "trackName": "Relax Eyes-Pro",
+      "sellerName": "Hangzhou OrangeJuice Technology Co., Ltd.",
+      "artistName": "Hangzhou OrangeJuice Technology Co., Ltd.",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 190,
+      "averageUserRating": 4.59474,
+      "userRatingCountForCurrentVersion": 190,
+      "primaryGenreName": "Health & Fitness",
+      "genres": [
+       "Health & Fitness",
+       "Utilities"
+      ],
+      "bundleId": "com.hzjuzhi.RelaxEyes",
+      "trackViewUrl": "https://apps.apple.com/us/app/relax-eyes-pro/id1539249826?uo=4",
+      "releaseDate": "2020-11-07T08:00:00Z",
+      "currentVersionReleaseDate": "2026-11-05T17:33:14Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "FR",
+       "DE",
+       "IT",
+       "JA",
+       "KO",
+       "ZH",
+       "ES",
+       "ZH"
+      ]
+     },
+     {
+      "trackId": 967901219,
+      "trackName": "Eye Care 20 20 20",
+      "sellerName": "PROSTART ME TECHNOLOGY PRIVATE LIMITED",
+      "artistName": "PROSTART ME TECHNOLOGY PRIVATE LIMITED",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 386,
+      "averageUserRating": 4.20207,
+      "userRatingCountForCurrentVersion": 386,
+      "primaryGenreName": "Health & Fitness",
+      "genres": [
+       "Health & Fitness",
+       "Productivity"
+      ],
+      "bundleId": "com.prostartme.eyecare",
+      "trackViewUrl": "https://apps.apple.com/us/app/eye-care-20-20-20/id967901219?uo=4",
+      "releaseDate": "2016-05-18T22:05:28Z",
+      "currentVersionReleaseDate": "2026-08-21T18:59:23Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1451148741,
+      "trackName": "Eye Reliever",
+      "sellerName": "Jonathan Jacesko",
+      "artistName": "Jonathan Jacesko",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 40,
+      "averageUserRating": 4.09999,
+      "userRatingCountForCurrentVersion": 40,
+      "primaryGenreName": "Health & Fitness",
+      "genres": [
+       "Health & Fitness",
+       "Medical"
+      ],
+      "bundleId": "com.eyereliever.cvstimer",
+      "trackViewUrl": "https://apps.apple.com/us/app/eye-reliever/id1451148741?uo=4",
+      "releaseDate": "2019-02-02T02:56:45Z",
+      "currentVersionReleaseDate": "2020-02-07T11:50:09Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1576210958,
+      "trackName": "Eye Strain Exercise: Relaxeye",
+      "sellerName": "Aleksandr Gubanov",
+      "artistName": "Aleksandr Gubanov",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 19,
+      "averageUserRating": 4.94737,
+      "userRatingCountForCurrentVersion": 19,
+      "primaryGenreName": "Health & Fitness",
+      "genres": [
+       "Health & Fitness",
+       "Medical"
+      ],
+      "bundleId": "app.Relaxeye",
+      "trackViewUrl": "https://apps.apple.com/us/app/eye-strain-exercise-relaxeye/id1576210958?uo=4",
+      "releaseDate": "2021-09-21T07:00:00Z",
+      "currentVersionReleaseDate": "2025-10-27T11:40:39Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "FR",
+       "DE",
+       "JA",
+       "KO",
+       "RU",
+       "ZH",
+       "ES",
+       "ZH"
+      ]
+     },
+     {
+      "trackId": 1190598790,
+      "trackName": "Exereye: Eye Strain Coach",
+      "sellerName": "Adam Wilkie",
+      "artistName": "Adam Wilkie",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 5,
+      "averageUserRating": 5,
+      "userRatingCountForCurrentVersion": 5,
+      "primaryGenreName": "Health & Fitness",
+      "genres": [
+       "Health & Fitness",
+       "Productivity"
+      ],
+      "bundleId": "gs.blimbsu",
+      "trackViewUrl": "https://apps.apple.com/us/app/exereye-eye-strain-coach/id1190598790?uo=4",
+      "releaseDate": "2017-01-04T04:48:45Z",
+      "currentVersionReleaseDate": "2026-09-17T14:44:49Z",
+      "contentAdvisoryRating": "12+",
+      "languageCodesISO2A": [
+       "EN",
+       "RU",
+       "UK"
+      ]
+     },
+     {
+      "trackId": 6778928111,
+      "trackName": "EyeBreak: Eye Strain & Care",
+      "sellerName": "Ivan Dotsenko",
+      "artistName": "Ivan Dotsenko",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 0,
+      "averageUserRating": 0,
+      "userRatingCountForCurrentVersion": 0,
+      "primaryGenreName": "Health & Fitness",
+      "genres": [
+       "Health & Fitness",
+       "Lifestyle"
+      ],
+      "bundleId": "com.prodocik.eyebreak",
+      "trackViewUrl": "https://apps.apple.com/us/app/eyebreak-eye-strain-care/id6778928111?uo=4",
+      "releaseDate": "2026-06-15T07:00:00Z",
+      "currentVersionReleaseDate": "2026-08-07T21:30:34Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "AR",
+       "BN",
+       "DA",
+       "EN",
+       "FI",
+       "FR",
+       "DE",
+       "HI",
+       "ID",
+       "JA",
+       "NB",
+       "PT",
+       "RU",
+       "ZH",
+       "ES",
+       "SV",
+       "TA",
+       "TH",
+       "ZH",
+       "VI"
+      ]
+     },
+     {
+      "trackId": 6793473876,
+      "trackName": "Digital Eye Strain Relief Tool",
+      "sellerName": "永贤 邹",
+      "artistName": "永贤 邹",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 0,
+      "averageUserRating": 0,
+      "userRatingCountForCurrentVersion": 0,
+      "primaryGenreName": "Utilities",
+      "genres": [
+       "Utilities"
+      ],
+      "bundleId": "com.authoritative.EyeProtector.tool",
+      "trackViewUrl": "https://apps.apple.com/us/app/digital-eye-strain-relief-tool/id6793473876?uo=4",
+      "releaseDate": "2026-07-29T07:00:00Z",
+      "currentVersionReleaseDate": "2026-07-29T08:27:33Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1502833178,
+      "trackName": "Eye Recovery Training",
+      "sellerName": "Osawa Shunsuke",
+      "artistName": "Osawa Shunsuke",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 389,
+      "averageUserRating": 4.71978,
+      "userRatingCountForCurrentVersion": 389,
+      "primaryGenreName": "Health & Fitness",
+      "genres": [
+       "Health & Fitness",
+       "Medical"
+      ],
+      "bundleId": "jp.shunsuke-osawa.GaborPatchTraining",
+      "trackViewUrl": "https://apps.apple.com/us/app/eye-recovery-training/id1502833178?uo=4",
+      "releaseDate": "2020-03-17T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-29T07:03:58Z",
+      "contentAdvisoryRating": "12+",
+      "languageCodesISO2A": [
+       "EN",
+       "FR",
+       "DE",
+       "JA",
+       "KO",
+       "PT",
+       "ZH",
+       "ES",
+       "ZH"
+      ]
+     },
+     {
+      "trackId": 1563884276,
+      "trackName": "Vision Workout : Eye Training",
+      "sellerName": "Thomson Inc.",
+      "artistName": "THOMSON Inc.",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 1244,
+      "averageUserRating": 4.69775,
+      "userRatingCountForCurrentVersion": 1244,
+      "primaryGenreName": "Medical",
+      "genres": [
+       "Medical",
+       "Health & Fitness"
+      ],
+      "bundleId": "jp.thomsons.Vision1",
+      "trackViewUrl": "https://apps.apple.com/us/app/vision-workout-eye-training/id1563884276?uo=4",
+      "releaseDate": "2021-05-18T07:00:00Z",
+      "currentVersionReleaseDate": "2026-12-03T18:31:48Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "FR",
+       "DE",
+       "JA",
+       "KO",
+       "PT",
+       "ZH",
+       "ES",
+       "ZH"
+      ]
+     },
+     {
+      "trackId": 991324367,
+      "trackName": "Eye Workout: Recovery Exercise",
+      "sellerName": "Volodymyr Yahenskyi",
+      "artistName": "Volodymyr Yahenskyi",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 235,
+      "averageUserRating": 4.19149,
+      "userRatingCountForCurrentVersion": 235,
+      "primaryGenreName": "Medical",
+      "genres": [
+       "Medical",
+       "Health & Fitness"
+      ],
+      "bundleId": "com.yahenskyi.Your-Eyes",
+      "trackViewUrl": "https://apps.apple.com/us/app/eye-workout-recovery-exercise/id991324367?uo=4",
+      "releaseDate": "2015-05-17T00:18:30Z",
+      "currentVersionReleaseDate": "2026-09-28T19:10:51Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1669473104,
+      "trackName": "Eye Care: Relax tired eyes",
+      "sellerName": "Heshan Yodagama",
+      "artistName": "Heshan Yodagama",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 0,
+      "averageUserRating": 0,
+      "userRatingCountForCurrentVersion": 0,
+      "primaryGenreName": "Health & Fitness",
+      "genres": [
+       "Health & Fitness",
+       "Lifestyle"
+      ],
+      "bundleId": "com.codecraft.EyeRelax",
+      "trackViewUrl": "https://apps.apple.com/us/app/eye-care-relax-tired-eyes/id1669473104?uo=4",
+      "releaseDate": "2023-05-02T07:00:00Z",
+      "currentVersionReleaseDate": "2026-06-03T08:36:17Z",
+      "contentAdvisoryRating": "12+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1531198681,
+      "trackName": "EyeMed",
+      "sellerName": "EYEMED VISION CARE LLC",
+      "artistName": "EyeMed Vision Care",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 38418,
+      "averageUserRating": 4.82547,
+      "userRatingCountForCurrentVersion": 38418,
+      "primaryGenreName": "Health & Fitness",
+      "genres": [
+       "Health & Fitness"
+      ],
+      "bundleId": "com.eyemed.app.members",
+      "trackViewUrl": "https://apps.apple.com/us/app/eyemed/id1531198681?uo=4",
+      "releaseDate": "2020-10-18T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-24T01:48:06Z",
+      "contentAdvisoryRating": "17+",
+      "languageCodesISO2A": [
+       "EN",
+       "ES"
+      ]
+     },
+     {
+      "trackId": 6809018184,
+      "trackName": "Eye Focus: Eye Strain Relief",
+      "sellerName": "Alisha Naqvi",
+      "artistName": "Alisha Naqvi",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 0,
+      "averageUserRating": 0,
+      "userRatingCountForCurrentVersion": 0,
+      "primaryGenreName": "Health & Fitness",
+      "genres": [
+       "Health & Fitness"
+      ],
+      "bundleId": "com.multidimensional.eyefocus",
+      "trackViewUrl": "https://apps.apple.com/us/app/eye-focus-eye-strain-relief/id6809018184?uo=4",
+      "releaseDate": "2026-10-28T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-12T14:49:54Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 852152318,
+      "trackName": "The Impossible Letter Game",
+      "sellerName": "GammaLateral LLC",
+      "artistName": "GammaLateral LLC",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 17378,
+      "averageUserRating": 4.56048,
+      "userRatingCountForCurrentVersion": 17378,
+      "primaryGenreName": "Games",
+      "genres": [
+       "Games",
+       "Word",
+       "Entertainment",
+       "Puzzle"
+      ],
+      "bundleId": "com.dijayko.Letter",
+      "trackViewUrl": "https://apps.apple.com/us/app/the-impossible-letter-game/id852152318?uo=4",
+      "releaseDate": "2014-04-08T15:25:18Z",
+      "currentVersionReleaseDate": "2026-11-16T18:47:21Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 6816360406,
+      "trackName": "Shikai - Eye Strain Protector",
+      "sellerName": "Oren Mor",
+      "artistName": "Oren Mor",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 0,
+      "averageUserRating": 0,
+      "userRatingCountForCurrentVersion": 0,
+      "primaryGenreName": "Health & Fitness",
+      "genres": [
+       "Health & Fitness",
+       "Productivity"
+      ],
+      "bundleId": "orenmor.Shikai",
+      "trackViewUrl": "https://apps.apple.com/us/app/shikai-eye-strain-protector/id6816360406?uo=4",
+      "releaseDate": "2026-11-11T08:00:00Z",
+      "currentVersionReleaseDate": "2026-11-11T10:40:59Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 6782910087,
+      "trackName": "EyeCalm - Eye Strain Relief",
+      "sellerName": "EVREN YUCEBAS",
+      "artistName": "EVREN YUCEBAS",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 0,
+      "averageUserRating": 0,
+      "userRatingCountForCurrentVersion": 0,
+      "primaryGenreName": "Health & Fitness",
+      "genres": [
+       "Health & Fitness",
+       "Lifestyle"
+      ],
+      "bundleId": "com.talordigitals.eyecalm",
+      "trackViewUrl": "https://apps.apple.com/us/app/eyecalm-eye-strain-relief/id6782910087?uo=4",
+      "releaseDate": "2026-07-04T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-04T01:37:46Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 6746150220,
+      "trackName": "Eye Exercises - Improve Vision",
+      "sellerName": "Smriti Tomer",
+      "artistName": "Smriti Tomer",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 0,
+      "averageUserRating": 0,
+      "userRatingCountForCurrentVersion": 0,
+      "primaryGenreName": "Health & Fitness",
+      "genres": [
+       "Health & Fitness",
+       "Medical"
+      ],
+      "bundleId": "com.kingbrain.eye.exercises.icarepro.eyetest",
+      "trackViewUrl": "https://apps.apple.com/us/app/eye-exercises-improve-vision/id6746150220?uo=4",
+      "releaseDate": "2025-05-22T07:00:00Z",
+      "currentVersionReleaseDate": "2026-07-04T11:59:59Z",
+      "contentAdvisoryRating": "17+",
+      "languageCodesISO2A": [
+       "EN",
+       "FR",
+       "DE",
+       "IT",
+       "JA",
+       "KO",
+       "ZH",
+       "ES",
+       "ZH"
+      ]
+     },
+     {
+      "trackId": 1664480149,
+      "trackName": "Eye Exercises & Yoga: VisionUp",
+      "sellerName": "VisionUpMe, Inc.",
+      "artistName": "VisionUpMe, Inc.",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 0,
+      "averageUserRating": 0,
+      "userRatingCountForCurrentVersion": 0,
+      "primaryGenreName": "Health & Fitness",
+      "genres": [
+       "Health & Fitness",
+       "Productivity"
+      ],
+      "bundleId": "com.visionup",
+      "trackViewUrl": "https://apps.apple.com/us/app/eye-exercises-yoga-visionup/id1664480149?uo=4",
+      "releaseDate": "2023-06-25T07:00:00Z",
+      "currentVersionReleaseDate": "2026-12-03T09:43:16Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "FR",
+       "DE",
+       "ID",
+       "IT",
+       "JA",
+       "KO",
+       "PT",
+       "RU",
+       "ES",
+       "VI"
+      ]
+     },
+     {
+      "trackId": 1513814492,
+      "trackName": "Eye Fitness: Strain Relief",
+      "sellerName": "Vadym Suprun",
+      "artistName": "Vadym Suprun",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 1,
+      "averageUserRating": 5,
+      "userRatingCountForCurrentVersion": 1,
+      "primaryGenreName": "Health & Fitness",
+      "genres": [
+       "Health & Fitness"
+      ],
+      "bundleId": "ca.eyefitness.app",
+      "trackViewUrl": "https://apps.apple.com/us/app/eye-fitness-strain-relief/id1513814492?uo=4",
+      "releaseDate": "2020-05-18T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-25T22:24:58Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 6793152934,
+      "trackName": "20-20-20 Eye Rest: Break Timer",
+      "sellerName": "Arkar Min Thant",
+      "artistName": "Arkar Min Thant",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 1,
+      "averageUserRating": 5,
+      "userRatingCountForCurrentVersion": 1,
+      "primaryGenreName": "Health & Fitness",
+      "genres": [
+       "Health & Fitness",
+       "Productivity"
+      ],
+      "bundleId": "com.ak.eyeRest202020",
+      "trackViewUrl": "https://apps.apple.com/us/app/20-20-20-eye-rest-break-timer/id6793152934?uo=4",
+      "releaseDate": "2026-10-04T07:00:00Z",
+      "currentVersionReleaseDate": "2026-10-04T08:02:52Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 974427738,
+      "trackName": "iBright: Eye Yoga & Vision",
+      "sellerName": "Unihand (Beijing) Info Tech Co.,Ltd.",
+      "artistName": "掌上互联(北京)信息技术有限公司",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 30,
+      "averageUserRating": 4.73332,
+      "userRatingCountForCurrentVersion": 30,
+      "primaryGenreName": "Health & Fitness",
+      "genres": [
+       "Health & Fitness",
+       "Utilities"
+      ],
+      "bundleId": "bright.unihand.cn",
+      "trackViewUrl": "https://apps.apple.com/us/app/ibright-eye-yoga-vision/id974427738?uo=4",
+      "releaseDate": "2022-12-24T08:00:00Z",
+      "currentVersionReleaseDate": "2026-07-27T19:33:53Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "JA",
+       "KO",
+       "ZH",
+       "ES",
+       "ZH"
+      ]
+     },
+     {
+      "trackId": 6752784106,
+      "trackName": "Eye Strain Guard: Break Timer",
+      "sellerName": "Afriwan Ahda",
+      "artistName": "Afriwan Ahda",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 1,
+      "averageUserRating": 1,
+      "userRatingCountForCurrentVersion": 1,
+      "primaryGenreName": "Health & Fitness",
+      "genres": [
+       "Health & Fitness"
+      ],
+      "bundleId": "com.diponten.eyestrainguard",
+      "trackViewUrl": "https://apps.apple.com/us/app/eye-strain-guard-break-timer/id6752784106?uo=4",
+      "releaseDate": "2025-09-20T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-19T01:44:00Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     }
+    ]
+   }
+  },
+  "visual snow": {
+   "us": {
+    "resultCount": 24,
+    "top": [
+     {
+      "trackId": 6783093907,
+      "trackName": "Visual Snow Simulator OV",
+      "sellerName": "Entropy Vector Group S.R.L.",
+      "artistName": "Entropy Vector Group S.R.L.",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 2,
+      "averageUserRating": 2.5,
+      "userRatingCountForCurrentVersion": 2,
+      "primaryGenreName": "Education",
+      "genres": [
+       "Education",
+       "Medical"
+      ],
+      "bundleId": "com.visualsnow.simulator.ios",
+      "trackViewUrl": "https://apps.apple.com/us/app/visual-snow-simulator-ov/id6783093907?uo=4",
+      "releaseDate": "2026-07-02T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-07T19:50:17Z",
+      "contentAdvisoryRating": "9+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 6759821753,
+      "trackName": "Visual Snow Syndrome Solace",
+      "sellerName": "Brandon Ramirez",
+      "artistName": "Brandon Ramirez",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 0,
+      "averageUserRating": 0,
+      "userRatingCountForCurrentVersion": 0,
+      "primaryGenreName": "Lifestyle",
+      "genres": [
+       "Lifestyle"
+      ],
+      "bundleId": "com.UnifiedBoard.Visual-Snow-Syndrome-Solace",
+      "trackViewUrl": "https://apps.apple.com/us/app/visual-snow-syndrome-solace/id6759821753?uo=4",
+      "releaseDate": "2026-03-03T08:00:00Z",
+      "currentVersionReleaseDate": "2026-04-04T17:19:10Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 300412347,
+      "trackName": "OnTheSnow Ski & Snow Report",
+      "sellerName": "Mountain News LLC",
+      "artistName": "OnTheSnow / Skiinfo",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 16436,
+      "averageUserRating": 4.78967,
+      "userRatingCountForCurrentVersion": 16436,
+      "primaryGenreName": "Weather",
+      "genres": [
+       "Weather",
+       "Sports"
+      ],
+      "bundleId": "com.skireport.SkiApp",
+      "trackViewUrl": "https://apps.apple.com/us/app/onthesnow-ski-snow-report/id300412347?uo=4",
+      "releaseDate": "2009-01-08T02:13:04Z",
+      "currentVersionReleaseDate": "2026-10-12T21:44:06Z",
+      "contentAdvisoryRating": "9+",
+      "languageCodesISO2A": [
+       "CS",
+       "DA",
+       "NL",
+       "EN",
+       "FR",
+       "DE",
+       "IT",
+       "NB",
+       "PL",
+       "PT",
+       "RU",
+       "SK",
+       "ES",
+       "SV"
+      ]
+     },
+     {
+      "trackId": 1633192226,
+      "trackName": "Snow Race!!",
+      "sellerName": "GOODROID,Inc.",
+      "artistName": "GOODROID,Inc.",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 46974,
+      "averageUserRating": 4.3643,
+      "userRatingCountForCurrentVersion": 46974,
+      "primaryGenreName": "Games",
+      "genres": [
+       "Games",
+       "Action",
+       "Racing"
+      ],
+      "bundleId": "jp.co.goodroid.hyper.snow",
+      "trackViewUrl": "https://apps.apple.com/us/app/snow-race/id1633192226?uo=4",
+      "releaseDate": "2022-07-08T07:00:00Z",
+      "currentVersionReleaseDate": "2024-01-15T23:11:04Z",
+      "contentAdvisoryRating": "12+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1300009673,
+      "trackName": "Snow Report & Forecast",
+      "sellerName": "LW Brands, LLC",
+      "artistName": "LW Brands, LLC",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 4030,
+      "averageUserRating": 4.44417,
+      "userRatingCountForCurrentVersion": 4030,
+      "primaryGenreName": "Weather",
+      "genres": [
+       "Weather"
+      ],
+      "bundleId": "lwbrands.noaasnow",
+      "trackViewUrl": "https://apps.apple.com/us/app/snow-report-forecast/id1300009673?uo=4",
+      "releaseDate": "2017-11-08T16:02:14Z",
+      "currentVersionReleaseDate": "2026-11-10T13:59:03Z",
+      "contentAdvisoryRating": "12+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1451587425,
+      "trackName": "Snow Drift!",
+      "sellerName": "SayGames LTD",
+      "artistName": "SayGames LTD",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 9888,
+      "averageUserRating": 4.65928,
+      "userRatingCountForCurrentVersion": 9888,
+      "primaryGenreName": "Games",
+      "genres": [
+       "Games",
+       "Action",
+       "Casual"
+      ],
+      "bundleId": "com.snow.drift",
+      "trackViewUrl": "https://apps.apple.com/us/app/snow-drift/id1451587425?uo=4",
+      "releaseDate": "2019-02-09T06:53:59Z",
+      "currentVersionReleaseDate": "2026-10-26T21:53:47Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "AR",
+       "EN",
+       "FR",
+       "DE",
+       "HI",
+       "ID",
+       "IT",
+       "JA",
+       "KO",
+       "PL",
+       "PT",
+       "RU",
+       "ZH",
+       "ES",
+       "TH",
+       "ZH",
+       "TR",
+       "UK",
+       "VI"
+      ]
+     },
+     {
+      "trackId": 338725687,
+      "trackName": "Ski Utah Snow Report",
+      "sellerName": "Ski Utah",
+      "artistName": "Ski Utah",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 2530,
+      "averageUserRating": 4.76522,
+      "userRatingCountForCurrentVersion": 2530,
+      "primaryGenreName": "Weather",
+      "genres": [
+       "Weather",
+       "Lifestyle"
+      ],
+      "bundleId": "com.skiutah.skiutah",
+      "trackViewUrl": "https://apps.apple.com/us/app/ski-utah-snow-report/id338725687?uo=4",
+      "releaseDate": "2009-11-12T21:42:32Z",
+      "currentVersionReleaseDate": "2026-11-18T17:09:34Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 780890907,
+      "trackName": "OpenSnow",
+      "sellerName": "Cloudnine Weather, Inc.",
+      "artistName": "Cloudnine Weather, Inc.",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 9816,
+      "averageUserRating": 4.71353,
+      "userRatingCountForCurrentVersion": 9816,
+      "primaryGenreName": "Weather",
+      "genres": [
+       "Weather",
+       "Travel"
+      ],
+      "bundleId": "com.opensnow.ios",
+      "trackViewUrl": "https://apps.apple.com/us/app/opensnow/id780890907?uo=4",
+      "releaseDate": "2013-12-18T18:48:56Z",
+      "currentVersionReleaseDate": "2026-11-15T13:22:05Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1438749278,
+      "trackName": "Stickman Snow Ride",
+      "sellerName": "MADBOX",
+      "artistName": "MADBOX",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 42901,
+      "averageUserRating": 4.668,
+      "userRatingCountForCurrentVersion": 42901,
+      "primaryGenreName": "Games",
+      "genres": [
+       "Games",
+       "Sports",
+       "Casual"
+      ],
+      "bundleId": "com.amanda.ssx",
+      "trackViewUrl": "https://apps.apple.com/us/app/stickman-snow-ride/id1438749278?uo=4",
+      "releaseDate": "2018-11-02T11:50:05Z",
+      "currentVersionReleaseDate": "2019-06-14T13:22:54Z",
+      "contentAdvisoryRating": "12+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 6833060494,
+      "trackName": "Snow: Festive Snowfall",
+      "sellerName": "DAINIUS SERPLIS",
+      "artistName": "DAINIUS SERPLIS",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 0,
+      "averageUserRating": 0,
+      "userRatingCountForCurrentVersion": 0,
+      "primaryGenreName": "Lifestyle",
+      "genres": [
+       "Lifestyle",
+       "Entertainment"
+      ],
+      "bundleId": "com.daefoundry.snow",
+      "trackViewUrl": "https://apps.apple.com/us/app/snow-festive-snowfall/id6833060494?uo=4",
+      "releaseDate": "2026-11-19T08:00:00Z",
+      "currentVersionReleaseDate": "2026-11-19T17:32:01Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "FR",
+       "DE",
+       "JA",
+       "ZH",
+       "ES"
+      ]
+     },
+     {
+      "trackId": 953969225,
+      "trackName": "Snow Roll",
+      "sellerName": "Happymagenta UAB",
+      "artistName": "Happymagenta UAB",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 82,
+      "averageUserRating": 4.45122,
+      "userRatingCountForCurrentVersion": 82,
+      "primaryGenreName": "Games",
+      "genres": [
+       "Games",
+       "Casual"
+      ],
+      "bundleId": "com.happymagenta.snowball",
+      "trackViewUrl": "https://apps.apple.com/us/app/snow-roll/id953969225?uo=4",
+      "releaseDate": "2015-03-17T07:00:00Z",
+      "currentVersionReleaseDate": "2022-05-19T16:49:47Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "FR",
+       "DE",
+       "JA",
+       "KO",
+       "ZH",
+       "ES",
+       "ZH"
+      ]
+     },
+     {
+      "trackId": 307450515,
+      "trackName": "Crazy Snowboard Free",
+      "sellerName": "Ezone.com",
+      "artistName": "Ezone.com",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 101,
+      "averageUserRating": 4.10891,
+      "userRatingCountForCurrentVersion": 101,
+      "primaryGenreName": "Games",
+      "genres": [
+       "Games",
+       "Sports",
+       "Sports",
+       "Racing"
+      ],
+      "bundleId": "com.ezone.SnowLite",
+      "trackViewUrl": "https://apps.apple.com/us/app/crazy-snowboard-free/id307450515?uo=4",
+      "releaseDate": "2009-03-27T01:52:05Z",
+      "currentVersionReleaseDate": "2015-12-12T08:30:30Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 567772069,
+      "trackName": "Snow Cone Maker - by Bluebear",
+      "sellerName": "Bluebear Technologies Ltd.",
+      "artistName": "Bluebear Technologies Ltd.",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 2281,
+      "averageUserRating": 4.76238,
+      "userRatingCountForCurrentVersion": 2281,
+      "primaryGenreName": "Games",
+      "genres": [
+       "Games",
+       "Simulation",
+       "Entertainment",
+       "Family"
+      ],
+      "bundleId": "ie.bluebear.snowconesfree",
+      "trackViewUrl": "https://apps.apple.com/us/app/snow-cone-maker-by-bluebear/id567772069?uo=4",
+      "releaseDate": "2012-10-13T07:00:00Z",
+      "currentVersionReleaseDate": "2024-01-14T20:48:12Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 485367333,
+      "trackName": "Pocket Snow Storm! A Virtual Reality Blizzard! (White Christmas Edition!)",
+      "sellerName": "Useless Creations Pty Ltd",
+      "artistName": "Useless Creations Pty Ltd",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 15,
+      "averageUserRating": 2.8,
+      "userRatingCountForCurrentVersion": 15,
+      "primaryGenreName": "Entertainment",
+      "genres": [
+       "Entertainment",
+       "Lifestyle"
+      ],
+      "bundleId": "com.uselesscreations.snow",
+      "trackViewUrl": "https://apps.apple.com/us/app/pocket-snow-storm-a-virtual-reality-blizzard-white/id485367333?uo=4",
+      "releaseDate": "2011-12-07T02:44:29Z",
+      "currentVersionReleaseDate": "2014-12-16T23:44:38Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1331102742,
+      "trackName": "Just Snow",
+      "sellerName": "Anatoly Lapshin",
+      "artistName": "Anatoly Lapshin",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 352,
+      "averageUserRating": 4.49148,
+      "userRatingCountForCurrentVersion": 352,
+      "primaryGenreName": "Photo & Video",
+      "genres": [
+       "Photo & Video",
+       "Graphics & Design"
+      ],
+      "bundleId": "lapshinanatoly.com.Just-Snow",
+      "trackViewUrl": "https://apps.apple.com/us/app/just-snow/id1331102742?uo=4",
+      "releaseDate": "2018-01-08T14:10:32Z",
+      "currentVersionReleaseDate": "2026-11-17T22:18:13Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 412841793,
+      "trackName": "iSnowReport",
+      "sellerName": "K3 LLC",
+      "artistName": "K3 LLC",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 54,
+      "averageUserRating": 4.33333,
+      "userRatingCountForCurrentVersion": 54,
+      "primaryGenreName": "Weather",
+      "genres": [
+       "Weather",
+       "Sports"
+      ],
+      "bundleId": "com.coloradotees.iSnowReport",
+      "trackViewUrl": "https://apps.apple.com/us/app/isnowreport/id412841793?uo=4",
+      "releaseDate": "2011-01-06T00:45:16Z",
+      "currentVersionReleaseDate": "2026-11-25T15:55:10Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1492954691,
+      "trackName": "SNOW BROS. classic",
+      "sellerName": "MOBIRIX",
+      "artistName": "MOBIRIX",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 945,
+      "averageUserRating": 4.71323,
+      "userRatingCountForCurrentVersion": 945,
+      "primaryGenreName": "Games",
+      "genres": [
+       "Games",
+       "Casual",
+       "Adventure",
+       "Entertainment"
+      ],
+      "bundleId": "com.mobirix.jp.snowbrothers",
+      "trackViewUrl": "https://apps.apple.com/us/app/snow-bros-classic/id1492954691?uo=4",
+      "releaseDate": "2020-01-27T08:00:00Z",
+      "currentVersionReleaseDate": "2026-11-06T20:50:56Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "FR",
+       "DE",
+       "HI",
+       "ID",
+       "IT",
+       "JA",
+       "KO",
+       "PT",
+       "RU",
+       "ZH",
+       "ES",
+       "TH",
+       "ZH",
+       "TR",
+       "VI"
+      ]
+     },
+     {
+      "trackId": 1294854606,
+      "trackName": "Snowboard Party: Aspen",
+      "sellerName": "Do More Mobile, LLC.",
+      "artistName": "Do More Mobile, LLC.",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 2429,
+      "averageUserRating": 4.5179,
+      "userRatingCountForCurrentVersion": 2429,
+      "primaryGenreName": "Games",
+      "genres": [
+       "Games",
+       "Action",
+       "Sports",
+       "Sports"
+      ],
+      "bundleId": "com.maplemedia.snowboardpartyaspen",
+      "trackViewUrl": "https://apps.apple.com/us/app/snowboard-party-aspen/id1294854606?uo=4",
+      "releaseDate": "2017-12-21T20:16:27Z",
+      "currentVersionReleaseDate": "2025-05-06T16:06:47Z",
+      "contentAdvisoryRating": "12+",
+      "languageCodesISO2A": [
+       "EN",
+       "FR",
+       "DE",
+       "IT",
+       "JA",
+       "KO",
+       "PT",
+       "RU",
+       "ZH",
+       "ES",
+       "ZH"
+      ]
+     },
+     {
+      "trackId": 1165455234,
+      "trackName": "Shovler: Snow Removal OnDemand",
+      "sellerName": "Shovler Inc.",
+      "artistName": "Shovler Inc.",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 1693,
+      "averageUserRating": 4.3609,
+      "userRatingCountForCurrentVersion": 1693,
+      "primaryGenreName": "Utilities",
+      "genres": [
+       "Utilities",
+       "Business"
+      ],
+      "bundleId": "com.edreamz.Shovler1",
+      "trackViewUrl": "https://apps.apple.com/us/app/shovler-snow-removal-ondemand/id1165455234?uo=4",
+      "releaseDate": "2016-10-17T23:35:29Z",
+      "currentVersionReleaseDate": "2026-11-20T18:11:44Z",
+      "contentAdvisoryRating": "17+",
+      "languageCodesISO2A": [
+       "EN",
+       "FR",
+       "DE",
+       "JA",
+       "PL"
+      ]
+     },
+     {
+      "trackId": 1670248737,
+      "trackName": "Snow shovelers - simulation",
+      "sellerName": "FTY LLC.",
+      "artistName": "FTY LLC.",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 2270,
+      "averageUserRating": 4.62467,
+      "userRatingCountForCurrentVersion": 2270,
+      "primaryGenreName": "Games",
+      "genres": [
+       "Games",
+       "Simulation",
+       "Casual",
+       "Entertainment"
+      ],
+      "bundleId": "com.fty.snow",
+      "trackViewUrl": "https://apps.apple.com/us/app/snow-shovelers-simulation/id1670248737?uo=4",
+      "releaseDate": "2023-05-01T07:00:00Z",
+      "currentVersionReleaseDate": "2025-08-06T17:12:11Z",
+      "contentAdvisoryRating": "12+",
+      "languageCodesISO2A": [
+       "EN",
+       "FR",
+       "DE",
+       "JA",
+       "KO",
+       "ZH",
+       "ES",
+       "ZH"
+      ]
+     },
+     {
+      "trackId": 293303969,
+      "trackName": "Winter Snow Globe",
+      "sellerName": "Jacob White",
+      "artistName": "Yet to be Named Enterprise",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 12,
+      "averageUserRating": 4.75,
+      "userRatingCountForCurrentVersion": 12,
+      "primaryGenreName": "Games",
+      "genres": [
+       "Games",
+       "Entertainment",
+       "Simulation"
+      ],
+      "bundleId": "net.photar.SnowGlobe",
+      "trackViewUrl": "https://apps.apple.com/us/app/winter-snow-globe/id293303969?uo=4",
+      "releaseDate": "2008-10-14T06:28:47Z",
+      "currentVersionReleaseDate": "2026-11-09T17:03:17Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "AR",
+       "CA",
+       "CS",
+       "DA",
+       "NL",
+       "EN",
+       "FI",
+       "FR",
+       "DE",
+       "EL",
+       "HE",
+       "HU",
+       "ID",
+       "IT",
+       "JA",
+       "KO",
+       "MS",
+       "NB",
+       "PL",
+       "PT",
+       "RO",
+       "RU",
+       "ZH",
+       "SK",
+       "ES",
+       "SV",
+       "TH",
+       "ZH",
+       "TR",
+       "UK",
+       "VI"
+      ]
+     },
+     {
+      "trackId": 6827649633,
+      "trackName": "Powday: Snow Forecasts",
+      "sellerName": "Shredder Inc.",
+      "artistName": "Shredder Inc.",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 23,
+      "averageUserRating": 3.69565,
+      "userRatingCountForCurrentVersion": 23,
+      "primaryGenreName": "Weather",
+      "genres": [
+       "Weather"
+      ],
+      "bundleId": "app.rork.9jf5u7hr9v91zzbpsad4c",
+      "trackViewUrl": "https://apps.apple.com/us/app/powday-snow-forecasts/id6827649633?uo=4",
+      "releaseDate": "2026-11-09T08:00:00Z",
+      "currentVersionReleaseDate": "2026-12-03T23:40:53Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 6472928555,
+      "trackName": "Snow Rider 3d !",
+      "sellerName": "Ashima Prabhakar",
+      "artistName": "Ashima Prabhakar",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 25385,
+      "averageUserRating": 4.62825,
+      "userRatingCountForCurrentVersion": 25385,
+      "primaryGenreName": "Games",
+      "genres": [
+       "Games",
+       "Entertainment",
+       "Casual",
+       "Adventure"
+      ],
+      "bundleId": "com.snow.rider",
+      "trackViewUrl": "https://apps.apple.com/us/app/snow-rider-3d/id6472928555?uo=4",
+      "releaseDate": "2023-11-24T08:00:00Z",
+      "currentVersionReleaseDate": "2026-12-03T21:37:11Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 6450210808,
+      "trackName": "Snow Race 3D™: Fun Xmas Racing",
+      "sellerName": "COMMANDOO JOINT STOCK COMPANY",
+      "artistName": "COMMANDOO JOINT STOCK COMPANY",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 865,
+      "averageUserRating": 4.33757,
+      "userRatingCountForCurrentVersion": 865,
+      "primaryGenreName": "Games",
+      "genres": [
+       "Games",
+       "Casual",
+       "Racing",
+       "Entertainment"
+      ],
+      "bundleId": "com.ice.ball.snow.race",
+      "trackViewUrl": "https://apps.apple.com/us/app/snow-race-3d-fun-xmas-racing/id6450210808?uo=4",
+      "releaseDate": "2023-06-28T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-25T22:29:22Z",
+      "contentAdvisoryRating": "9+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     }
+    ]
+   }
+  },
+  "dyslexia reader": {
+   "us": {
+    "resultCount": 23,
+    "top": [
+     {
+      "trackId": 6502403442,
+      "trackName": "Dyslexia Reader",
+      "sellerName": "Applorium Ltd",
+      "artistName": "Applorium Ltd",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 0,
+      "averageUserRating": 0,
+      "userRatingCountForCurrentVersion": 0,
+      "primaryGenreName": "Health & Fitness",
+      "genres": [
+       "Health & Fitness",
+       "Education"
+      ],
+      "bundleId": "com.applorium.dyslexia",
+      "trackViewUrl": "https://apps.apple.com/us/app/dyslexia-reader/id6502403442?uo=4",
+      "releaseDate": "2024-07-01T07:00:00Z",
+      "currentVersionReleaseDate": "2024-08-15T09:17:22Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1512502620,
+      "trackName": "Text reader dyslexia, Scandys",
+      "sellerName": "michael dardol",
+      "artistName": "michael dardol",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 25,
+      "averageUserRating": 4,
+      "userRatingCountForCurrentVersion": 25,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "Utilities"
+      ],
+      "bundleId": "fr.caliapps.CameraReader",
+      "trackViewUrl": "https://apps.apple.com/us/app/text-reader-dyslexia-scandys/id1512502620?uo=4",
+      "releaseDate": "2020-05-11T07:00:00Z",
+      "currentVersionReleaseDate": "2026-07-24T14:29:15Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "FR",
+       "DE",
+       "IT",
+       "ES"
+      ]
+     },
+     {
+      "trackId": 6779539839,
+      "trackName": "ClearPage: Dyslexia Reader",
+      "sellerName": "Natalia Andrzejewski",
+      "artistName": "Natalia Andrzejewski",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 1,
+      "averageUserRating": 5,
+      "userRatingCountForCurrentVersion": 1,
+      "primaryGenreName": "Education",
+      "genres": [
+       "Education",
+       "Utilities"
+      ],
+      "bundleId": "com.clearpage.app",
+      "trackViewUrl": "https://apps.apple.com/us/app/clearpage-dyslexia-reader/id6779539839?uo=4",
+      "releaseDate": "2026-06-16T07:00:00Z",
+      "currentVersionReleaseDate": "2026-12-03T02:53:12Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "DE",
+       "ZH",
+       "ES",
+       "ZH"
+      ]
+     },
+     {
+      "trackId": 1209815023,
+      "trackName": "Speechify – Text to Speech PDF",
+      "sellerName": "Speechify Inc.",
+      "artistName": "Speechify Inc.",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 530271,
+      "averageUserRating": 4.65926,
+      "userRatingCountForCurrentVersion": 530271,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "Utilities"
+      ],
+      "bundleId": "com.cliffweitzman.speechifyMobile2",
+      "trackViewUrl": "https://apps.apple.com/us/app/speechify-text-to-speech-pdf/id1209815023?uo=4",
+      "releaseDate": "2017-03-02T21:01:03Z",
+      "currentVersionReleaseDate": "2026-11-30T08:29:34Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "AR",
+       "BN",
+       "BG",
+       "CA",
+       "HR",
+       "CS",
+       "DA",
+       "NL",
+       "EN",
+       "ET",
+       "FI",
+       "FR",
+       "KA",
+       "DE",
+       "EL",
+       "HE",
+       "HI",
+       "HU",
+       "ID",
+       "IT",
+       "JA",
+       "KO",
+       "LT",
+       "MS",
+       "NB",
+       "PL",
+       "PT",
+       "RO",
+       "RU",
+       "ZH",
+       "SK",
+       "SL",
+       "ES",
+       "SV",
+       "TH",
+       "ZH",
+       "TR",
+       "UK",
+       "UR",
+       "VI"
+      ]
+     },
+     {
+      "trackId": 6785500395,
+      "trackName": "Dyslexia Reader AI",
+      "sellerName": "Lidwien Veugen",
+      "artistName": "Lidwien Veugen",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 1,
+      "averageUserRating": 5,
+      "userRatingCountForCurrentVersion": 1,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "Education"
+      ],
+      "bundleId": "nl.wienelware.dyslexia",
+      "trackViewUrl": "https://apps.apple.com/us/app/dyslexia-reader-ai/id6785500395?uo=4",
+      "releaseDate": "2026-07-10T07:00:00Z",
+      "currentVersionReleaseDate": "2026-10-29T20:08:03Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 496177674,
+      "trackName": "Voice Dream - Natural Reader",
+      "sellerName": "Voice Dream LLC",
+      "artistName": "Voice Dream LLC",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 14561,
+      "averageUserRating": 4.48596,
+      "userRatingCountForCurrentVersion": 14561,
+      "primaryGenreName": "Education",
+      "genres": [
+       "Education",
+       "Productivity"
+      ],
+      "bundleId": "com.voicedream.Voice-Dream-Reader",
+      "trackViewUrl": "https://apps.apple.com/us/app/voice-dream-natural-reader/id496177674?uo=4",
+      "releaseDate": "2012-02-09T04:41:48Z",
+      "currentVersionReleaseDate": "2026-11-16T12:51:41Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "AR",
+       "BG",
+       "CA",
+       "HR",
+       "CS",
+       "DA",
+       "NL",
+       "EN",
+       "FI",
+       "FR",
+       "DE",
+       "EL",
+       "HE",
+       "HU",
+       "IT",
+       "JA",
+       "KO",
+       "NB",
+       "PL",
+       "PT",
+       "RO",
+       "RU",
+       "ZH",
+       "ES",
+       "SV",
+       "TR"
+      ]
+     },
+     {
+      "trackId": 6760895785,
+      "trackName": "ClearRead - Dyslexia Reader",
+      "sellerName": "EC DIGITAL LIMITED",
+      "artistName": "EC Digital",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 5,
+      "averageUserRating": 3.6,
+      "userRatingCountForCurrentVersion": 5,
+      "primaryGenreName": "Education",
+      "genres": [
+       "Education",
+       "Books"
+      ],
+      "bundleId": "com.ecdigital.clearread",
+      "trackViewUrl": "https://apps.apple.com/us/app/clearread-dyslexia-reader/id6760895785?uo=4",
+      "releaseDate": "2026-04-02T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-04T00:53:03Z",
+      "contentAdvisoryRating": "17+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 6449759013,
+      "trackName": "Dyslexia Scan Pal",
+      "sellerName": "Accretive Systems LLC",
+      "artistName": "Accretive Systems LLC",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 0,
+      "averageUserRating": 0,
+      "userRatingCountForCurrentVersion": 0,
+      "primaryGenreName": "Education",
+      "genres": [
+       "Education",
+       "Productivity"
+      ],
+      "bundleId": "com.accretive.pdfpal",
+      "trackViewUrl": "https://apps.apple.com/us/app/dyslexia-scan-pal/id6449759013?uo=4",
+      "releaseDate": "2023-07-06T07:00:00Z",
+      "currentVersionReleaseDate": "2023-07-06T23:17:32Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 6499507698,
+      "trackName": "ReadGenie: Dyslexia Reading",
+      "sellerName": "CLASSE AI, INC.",
+      "artistName": "CLASSE AI, INC.",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 29,
+      "averageUserRating": 4.65517,
+      "userRatingCountForCurrentVersion": 29,
+      "primaryGenreName": "Education",
+      "genres": [
+       "Education"
+      ],
+      "bundleId": "com.jameswang6677.app",
+      "trackViewUrl": "https://apps.apple.com/us/app/readgenie-dyslexia-reading/id6499507698?uo=4",
+      "releaseDate": "2025-03-28T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-24T16:17:01Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1564885095,
+      "trackName": "Lexy: Dyslexia Reading Tutor",
+      "sellerName": "Round Tower Software Studios Ltd",
+      "artistName": "Round Tower Software Studios Limited",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 320,
+      "averageUserRating": 4.45625,
+      "userRatingCountForCurrentVersion": 320,
+      "primaryGenreName": "Education",
+      "genres": [
+       "Education",
+       "Games"
+      ],
+      "bundleId": "app.roundtower.ios.education.dyslexia",
+      "trackViewUrl": "https://apps.apple.com/us/app/lexy-dyslexia-reading-tutor/id1564885095?uo=4",
+      "releaseDate": "2021-07-21T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-21T21:53:34Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "FR",
+       "DE",
+       "ES"
+      ]
+     },
+     {
+      "trackId": 1559259054,
+      "trackName": "Dyslexia & ADHD: dys reading",
+      "sellerName": "michael dardol",
+      "artistName": "michael dardol",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 98,
+      "averageUserRating": 4.45918,
+      "userRatingCountForCurrentVersion": 98,
+      "primaryGenreName": "Education",
+      "genres": [
+       "Education",
+       "Productivity"
+      ],
+      "bundleId": "fr.mdapps.DyslexiaReadingTest",
+      "trackViewUrl": "https://apps.apple.com/us/app/dyslexia-adhd-dys-reading/id1559259054?uo=4",
+      "releaseDate": "2021-03-21T07:00:00Z",
+      "currentVersionReleaseDate": "2026-08-24T17:30:15Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN",
+       "FR",
+       "DE"
+      ]
+     },
+     {
+      "trackId": 1565832172,
+      "trackName": "DyslexiaBuddy",
+      "sellerName": "ONLABS INFOTECH OPC PRIVATE LIMITED",
+      "artistName": "Onlabs",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 11,
+      "averageUserRating": 4,
+      "userRatingCountForCurrentVersion": 11,
+      "primaryGenreName": "Education",
+      "genres": [
+       "Education",
+       "Utilities"
+      ],
+      "bundleId": "com.onlabs.augmenta11y",
+      "trackViewUrl": "https://apps.apple.com/us/app/dyslexiabuddy/id1565832172?uo=4",
+      "releaseDate": "2021-05-20T07:00:00Z",
+      "currentVersionReleaseDate": "2026-12-01T06:31:44Z",
+      "contentAdvisoryRating": "9+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1446876360,
+      "trackName": "Voice Aloud Reader",
+      "sellerName": "Marcin Olawski",
+      "artistName": "Marcin Olawski",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 18862,
+      "averageUserRating": 4.63265,
+      "userRatingCountForCurrentVersion": 18862,
+      "primaryGenreName": "Productivity",
+      "genres": [
+       "Productivity",
+       "Books"
+      ],
+      "bundleId": "com.codeesteem.tts",
+      "trackViewUrl": "https://apps.apple.com/us/app/voice-aloud-reader/id1446876360?uo=4",
+      "releaseDate": "2019-02-10T20:16:23Z",
+      "currentVersionReleaseDate": "2026-11-17T14:56:22Z",
+      "contentAdvisoryRating": "17+",
+      "languageCodesISO2A": [
+       "DA",
+       "NL",
+       "EN",
+       "FR",
+       "DE",
+       "IT",
+       "JA",
+       "KO",
+       "PL",
+       "PT",
+       "ES",
+       "SV",
+       "TR"
+      ]
+     },
+     {
+      "trackId": 894460403,
+      "trackName": "Speak4Me Text to Speech Reader",
+      "sellerName": "MOOVAL SRL",
+      "artistName": "MOOVAL SRL",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 13835,
+      "averageUserRating": 4.53704,
+      "userRatingCountForCurrentVersion": 13835,
+      "primaryGenreName": "Utilities",
+      "genres": [
+       "Utilities",
+       "Productivity"
+      ],
+      "bundleId": "com.yadux.Speak4Me",
+      "trackViewUrl": "https://apps.apple.com/us/app/speak4me-text-to-speech-reader/id894460403?uo=4",
+      "releaseDate": "2014-07-20T04:41:00Z",
+      "currentVersionReleaseDate": "2026-12-03T22:13:16Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "NL",
+       "EN",
+       "FR",
+       "DE",
+       "HI",
+       "IT",
+       "JA",
+       "PT",
+       "RU",
+       "ZH",
+       "ES",
+       "ZH"
+      ]
+     },
+     {
+      "trackId": 1161662515,
+      "trackName": "Dolphin EasyReader",
+      "sellerName": "Dolphin Computer Access Ltd",
+      "artistName": "Dolphin Computer Access Ltd",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 128,
+      "averageUserRating": 3.96875,
+      "userRatingCountForCurrentVersion": 128,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Education"
+      ],
+      "bundleId": "com.yourdolphin.EasyReader",
+      "trackViewUrl": "https://apps.apple.com/us/app/dolphin-easyreader/id1161662515?uo=4",
+      "releaseDate": "2017-05-31T12:27:46Z",
+      "currentVersionReleaseDate": "2026-11-03T09:49:51Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "AR",
+       "DA",
+       "NL",
+       "EN",
+       "FI",
+       "FR",
+       "DE",
+       "HE",
+       "IT",
+       "NB",
+       "PL",
+       "RU",
+       "ES",
+       "SV",
+       "TR"
+      ]
+     },
+     {
+      "trackId": 1503449281,
+      "trackName": "Dyslexia Reader - Lifetime",
+      "sellerName": "Prathiba Swaminathan",
+      "artistName": "Prathiba Swaminathan",
+      "price": 39.99,
+      "formattedPrice": "$39.99",
+      "userRatingCount": 2,
+      "averageUserRating": 3,
+      "userRatingCountForCurrentVersion": 2,
+      "primaryGenreName": "Education",
+      "genres": [
+       "Education",
+       "Books"
+      ],
+      "bundleId": "com.avaz.readerapp.pro",
+      "trackViewUrl": "https://apps.apple.com/us/app/dyslexia-reader-lifetime/id1503449281?uo=4",
+      "releaseDate": "2020-03-26T07:00:00Z",
+      "currentVersionReleaseDate": "2026-12-03T23:34:12Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 6829319439,
+      "trackName": "DyslexiaReader: Read Aloud",
+      "sellerName": "Verein Singh Global",
+      "artistName": "Singh Global",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 0,
+      "averageUserRating": 0,
+      "userRatingCountForCurrentVersion": 0,
+      "primaryGenreName": "Education",
+      "genres": [
+       "Education",
+       "Productivity"
+      ],
+      "bundleId": "com.accessibility.dyslexiareader",
+      "trackViewUrl": "https://apps.apple.com/us/app/dyslexiareader-read-aloud/id6829319439?uo=4",
+      "releaseDate": "2026-11-18T08:00:00Z",
+      "currentVersionReleaseDate": "2026-11-18T18:18:29Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1443891619,
+      "trackName": "Dyslexia Reader by MDA",
+      "sellerName": "AVAZ, LLC",
+      "artistName": "Avaz, Inc.",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 4,
+      "averageUserRating": 3.5,
+      "userRatingCountForCurrentVersion": 4,
+      "primaryGenreName": "Education",
+      "genres": [
+       "Education",
+       "Medical"
+      ],
+      "bundleId": "com.avaz.readerapp",
+      "trackViewUrl": "https://apps.apple.com/us/app/dyslexia-reader-by-mda/id1443891619?uo=4",
+      "releaseDate": "2018-12-08T20:20:29Z",
+      "currentVersionReleaseDate": "2026-11-24T22:14:26Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1477213383,
+      "trackName": "Readability - Learn to Read",
+      "sellerName": "Visionaire dba e4Site Inc",
+      "artistName": "e4site Inc.",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 26085,
+      "averageUserRating": 4.6345,
+      "userRatingCountForCurrentVersion": 26085,
+      "primaryGenreName": "Education",
+      "genres": [
+       "Education"
+      ],
+      "bundleId": "com.readability.app",
+      "trackViewUrl": "https://apps.apple.com/us/app/readability-learn-to-read/id1477213383?uo=4",
+      "releaseDate": "2019-09-04T07:00:00Z",
+      "currentVersionReleaseDate": "2026-12-01T12:48:40Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 1018584176,
+      "trackName": "KyBook 2 Ebook Reader",
+      "sellerName": "Konstantin Bukreev",
+      "artistName": "Konstantin Bukreev",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 2359,
+      "averageUserRating": 4.68928,
+      "userRatingCountForCurrentVersion": 2359,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Education"
+      ],
+      "bundleId": "com.kolyvan.rocket",
+      "trackViewUrl": "https://apps.apple.com/us/app/kybook-2-ebook-reader/id1018584176?uo=4",
+      "releaseDate": "2016-09-30T03:32:38Z",
+      "currentVersionReleaseDate": "2018-12-18T02:19:06Z",
+      "contentAdvisoryRating": "17+",
+      "languageCodesISO2A": [
+       "EN",
+       "DE",
+       "EL",
+       "RU"
+      ]
+     },
+     {
+      "trackId": 1510565499,
+      "trackName": "Dyslexia Font: OpenDyslexic",
+      "sellerName": "michael dardol",
+      "artistName": "michael dardol",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 445,
+      "averageUserRating": 4.43595,
+      "userRatingCountForCurrentVersion": 445,
+      "primaryGenreName": "Education",
+      "genres": [
+       "Education",
+       "Productivity"
+      ],
+      "bundleId": "fr.caliapps.OpenDyslexicFont",
+      "trackViewUrl": "https://apps.apple.com/us/app/dyslexia-font-opendyslexic/id1510565499?uo=4",
+      "releaseDate": "2020-04-29T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-26T13:44:05Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "CA",
+       "HR",
+       "CS",
+       "DA",
+       "NL",
+       "EN",
+       "FI",
+       "FR",
+       "DE",
+       "HU",
+       "ID",
+       "IT",
+       "MS",
+       "NB",
+       "PL",
+       "PT",
+       "RO",
+       "SK",
+       "ES",
+       "SV",
+       "TR",
+       "VI"
+      ]
+     },
+     {
+      "trackId": 1535903742,
+      "trackName": "Read4Me - Talk Browser PDF DOC",
+      "sellerName": "Dexati LLC",
+      "artistName": "Dexati",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 5426,
+      "averageUserRating": 4.52949,
+      "userRatingCountForCurrentVersion": 5426,
+      "primaryGenreName": "Utilities",
+      "genres": [
+       "Utilities",
+       "Productivity"
+      ],
+      "bundleId": "com.dexati.webreader.cloud",
+      "trackViewUrl": "https://apps.apple.com/us/app/read4me-talk-browser-pdf-doc/id1535903742?uo=4",
+      "releaseDate": "2020-11-16T08:00:00Z",
+      "currentVersionReleaseDate": "2025-02-07T00:49:32Z",
+      "contentAdvisoryRating": "17+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     },
+     {
+      "trackId": 6480576897,
+      "trackName": "Magibook: Learn to Read Books",
+      "sellerName": "Magibook, Inc",
+      "artistName": "Magibook, Inc",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 3496,
+      "averageUserRating": 4.73597,
+      "userRatingCountForCurrentVersion": 3496,
+      "primaryGenreName": "Book",
+      "genres": [
+       "Books",
+       "Magazines & Newspapers"
+      ],
+      "bundleId": "app.magibook.Magibook",
+      "trackViewUrl": "https://apps.apple.com/us/app/magibook-learn-to-read-books/id6480576897?uo=4",
+      "releaseDate": "2024-06-14T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-23T17:56:12Z",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+       "EN"
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

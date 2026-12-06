@@ -1,0 +1,1 @@
+Phiên bản đầu tiên. Lagom là trình đọc theo trang nhẹ nhàng với trang dịu, thanh xám, đọc to với từ được làm nổi bật, bộ lọc thoải mái và hẹn giờ ngủ. Thư viện của bạn nằm trên thiết bị.

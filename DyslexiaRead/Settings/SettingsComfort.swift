@@ -12,8 +12,12 @@ import DRCore
 // state is a check mark plus a word ("On", "Selected"), colours come from a Theme or from DRCore's tint colour,
 // every target is at least 44 pt, nothing animates.
 //
-// The page you see changes instantly: the pinned preview at the top of Settings and this screen's own colours
-// are both drawn from `effectiveTheme`.
+// The page you see changes instantly: the live preview at the top of Settings, a short sample under the last
+// control here (so a change in line spacing shows without scrolling back up) and this screen's own colours are all
+// drawn from `effectiveTheme`. The controls are always shown, so the set can be prepared before it is switched on;
+// while the filter is off, one line says the choices take effect once it is on (and nothing on the page changes
+// until then, because the page is drawn from `effectiveTheme`). Two conditions are the only ones: the dim control is
+// for light pages only, and the strength control appears once a tint other than None is chosen.
 //
 // Symbols relied on (DRCore, core4): ComfortTint (none, rose, amber; `color`), ComfortFilter (tint, tintStrength,
 // dim, grain, grainOpacity, gentleFocus, extraLineHeight, `init()`), ReaderSettings.comfortOn, .comfort,
@@ -57,9 +61,12 @@ struct SettingsTintSwatch: View {
 @MainActor
 struct SettingsComfortSection: View {
     let model: AppModel
+    /// Width in points of the text column (what the Settings screen gives its samples).
+    let width: CGFloat
 
-    init(model: AppModel) {
+    init(model: AppModel, width: CGFloat) {
         self.model = model
+        self.width = width
     }
 
     private var settings: ReaderSettings { model.settings }
@@ -84,15 +91,14 @@ struct SettingsComfortSection: View {
                 }
                 evidenceRow
                     .padding(.top, 8)
-                if settings.comfortOn {
-                    controls
-                } else {
+                if !settings.comfortOn {
                     SettingsNote(
                         theme: theme,
-                        text: Text("Turn it on to choose the tint, dimming, grain and focus band.")
+                        text: Text("These choices take effect once the filter is on.")
                     )
                     .padding(.top, 8)
                 }
+                controls
             }
         }
     }
@@ -110,7 +116,7 @@ struct SettingsComfortSection: View {
         }
     }
 
-    // MARK: Controls (shown while the filter is on)
+    // MARK: Controls (always shown)
 
     private var controls: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -122,11 +128,31 @@ struct SettingsComfortSection: View {
             Hairline(theme: theme)
             focusRow
             Hairline(theme: theme)
-            lineSpacingStepper
+            VStack(alignment: .leading, spacing: 0) {
+                lineSpacingStepper
+                sampleBlock
+            }
             resetButton
                 .padding(.top, 16)
         }
         .padding(.top, 24)
+    }
+
+    /// A short sample under the last control, set the way the reader would set it with the filter as it is now.
+    private var sampleBlock: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            SettingsSubheading(theme: theme, title: Text("Live preview"))
+            SettingsSampleText(
+                text: SettingsPreviewSample.plain.text,
+                settings: settings,
+                fontId: settings.fontId,
+                language: SettingsPreviewSample.plain.language,
+                availableWidth: width,
+                maxLines: 3,
+                label: SettingsPreviewSample.plain.text
+            )
+        }
+        .padding(.top, 16)
     }
 
     /// The tint choice, and its strength once a tint is chosen.

@@ -1,0 +1,96 @@
+{
+  "locale": "ms",
+  "language": "Malay",
+  "dyslexia": {
+    "main": "disleksia",
+    "main_placement": "subtitle",
+    "keyword_alternates": [],
+    "why": "Perkataan lazim yang dicari; di sarikata sebagai istilah khalayak, tanpa janji rawatan. Tiada kata kunci tambahan kerana tiada varian yang pasti digunakan."
+  },
+  "visual_snow": {
+    "term": "visual snow",
+    "placement": "keywords",
+    "confidence": "low",
+    "why": "No confident Malay phrase; people searching for it mostly type the English name. Keywords only; native check advised."
+  },
+  "terms": [
+    {
+      "concept": "tired_eyes",
+      "words": [
+        "mata penat"
+      ],
+      "placement": "subtitle",
+      "confidence": "high",
+      "why": "Audience line: people who want something gentler to read on when their eyes are tired. Audience wording, not a claim."
+    },
+    {
+      "concept": "tts",
+      "words": [
+        "teks",
+        "pertuturan",
+        "suara",
+        "lantang",
+        "pembaca"
+      ],
+      "placement": "keywords",
+      "confidence": "medium",
+      "why": "Core feature and the largest search cluster: text to speech and read aloud, with the spoken word highlighted."
+    },
+    {
+      "concept": "pdf",
+      "words": [
+        "pdf"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "File format the app imports (PDFs with real text); searched by format name."
+    },
+    {
+      "concept": "epub",
+      "words": [
+        "epub"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "File format the app imports; people search for EPUB readers by format name."
+    },
+    {
+      "concept": "audiobook",
+      "words": [
+        "audio",
+        "buku"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "Audiobook searchers also look for apps that read their own texts aloud."
+    },
+    {
+      "concept": "eye_strain",
+      "words": [
+        "kepenatan"
+      ],
+      "placement": "keywords",
+      "confidence": "medium",
+      "why": "Need term: people search for ways to read on a screen with less eye strain. Keyword only, never stated as a benefit."
+    },
+    {
+      "concept": "accessible",
+      "words": [
+        "kebolehcapaian"
+      ],
+      "placement": "keywords",
+      "confidence": "medium",
+      "why": "Accessibility searches; the app is built for readers who need a calmer, more adjustable page."
+    },
+    {
+      "concept": "font",
+      "words": [
+        "fon"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "People look for a readable font or typeface; the app offers clear fonts and a quick font test."
+    }
+  ],
+  "review": "Check: 'Bantuan Membaca' (the app uses 'Apl keselesaan membaca'), 'Suara Peribadi' and 'Buka dalam' (Apple's iOS terms), and the 'anda' register (matches the app). No second dyslexia word was added because none is clearly in common use."
+}

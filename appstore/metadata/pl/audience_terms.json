@@ -1,0 +1,97 @@
+{
+  "locale": "pl",
+  "language": "Polish",
+  "dyslexia": {
+    "main": "dysleksja",
+    "main_placement": "subtitle",
+    "keyword_alternates": [
+      "dyslektyków"
+    ],
+    "why": "Podstawowe polskie słowo; w podtytule jako określenie odbiorców, bez obietnicy leczenia. Słowa kluczowe dodają 'dyslektyków' ('dla dyslektyków')."
+  },
+  "visual_snow": {
+    "term": "visual snow",
+    "placement": "keywords",
+    "confidence": "low",
+    "why": "No confident Polish phrase; people searching for it mostly type the English name. Keywords only; native check advised."
+  },
+  "terms": [
+    {
+      "concept": "tired_eyes",
+      "words": [
+        "zmęczone oczy"
+      ],
+      "placement": "subtitle",
+      "confidence": "high",
+      "why": "Audience line: people who want something gentler to read on when their eyes are tired. Audience wording, not a claim."
+    },
+    {
+      "concept": "tts",
+      "words": [
+        "lektor",
+        "głos",
+        "tekst",
+        "mowę"
+      ],
+      "placement": "keywords",
+      "confidence": "medium",
+      "why": "Core feature and the largest search cluster: text to speech and read aloud, with the spoken word highlighted."
+    },
+    {
+      "concept": "pdf",
+      "words": [
+        "pdf"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "File format the app imports (PDFs with real text); searched by format name."
+    },
+    {
+      "concept": "epub",
+      "words": [
+        "epub"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "File format the app imports; people search for EPUB readers by format name."
+    },
+    {
+      "concept": "audiobook",
+      "words": [
+        "audiobook"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "Audiobook searchers also look for apps that read their own texts aloud."
+    },
+    {
+      "concept": "eye_strain",
+      "words": [
+        "zmęczenie"
+      ],
+      "placement": "keywords",
+      "confidence": "medium",
+      "why": "Need term: people search for ways to read on a screen with less eye strain. Keyword only, never stated as a benefit. 'zmęczenie' (noun) is the usual phrase 'zmęczenie oczu'; the subtitle has the adjective 'zmęczone'.",
+      "overlap_ok": true
+    },
+    {
+      "concept": "font",
+      "words": [
+        "czcionka"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "People look for a readable font or typeface; the app offers clear fonts and a quick font test."
+    },
+    {
+      "concept": "ruler",
+      "words": [
+        "linijka"
+      ],
+      "placement": "keywords",
+      "confidence": "medium",
+      "why": "Reading ruler or line guide searches; the app has a gray reading bar that marks one line."
+    }
+  ],
+  "review": "Check: 'Pomoc w czytaniu', 'dyslektyków' and 'lektor' as search words, 'Głos osobisty' and 'Otwórz w' (Apple's iOS terms), and the choice of 'Twoje' (capitalised address, as in the app)."
+}

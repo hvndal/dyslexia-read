@@ -45,7 +45,7 @@ are covered by all three families. Not an error, but worth a screenshot check in
 
   | Explicit key | English |
   |---|---|
-  | `theme.cream.name` / `.blurb`, `theme.oat.*`, `theme.softDark.*`, `theme.warmDark.*` | from `Theme.name` / `Theme.blurb` |
+  | `theme.creamWhite.name` / `.blurb`, `theme.cream.*`, `theme.oat.*`, `theme.softDark.*`, `theme.warmDark.*` | from `Theme.name` / `Theme.blurb` |
   | `preset.balanced.name` / `.blurb`, `preset.light.*`, `preset.narrow.*` | from `Preset.name` / `Preset.blurb` |
   | `ruler.off.label` / `.blurb`, `ruler.grey.*`, `ruler.shade.*`, `ruler.underline.*`, `ruler.lightbox.*` | from `RulerMode.label` / `.blurb` |
   | `calibration.caveat` | `Calibration.caveat` |
@@ -94,13 +94,17 @@ Each must be an image set in `Assets.xcassets` with `"template-rendering-intent"
 rendering in code and tints the drawing with the theme's muted colour, so the artwork itself should be one
 solid colour on a transparent ground. Roughly 1.5 pt lines, drawn at a height of about 160 pt.
 
-Colour assets: `LaunchBackground` light = `0xF8F4EA`, `AccentColor` light = `0x6B4423` (CONTRACT-R2 section 3).
+Colour assets: `LaunchBackground` light = `0xFBF8F0` (Cream white, the default page, CONTRACT-R3 section 1; `0xF8F4EA` was the
+earlier default), `AccentColor` light = `0x6B4423`. The Share extension takes its colours from `Theme.creamWhite` and
+`Theme.softDark` in DRCore, so it cannot drift from the app.
 
 ## Privacy manifest
 
 `ReaderSettings` and `LibraryModel` read and write `UserDefaults`, and `DocumentStore` reads file timestamps.
 `PrivacyInfo.xcprivacy` already declares `NSPrivacyAccessedAPICategoryUserDefaults` (`CA92.1`) and
-`NSPrivacyAccessedAPICategoryFileTimestamp` (`C617.1`). Nothing new was added by the shell.
+`NSPrivacyAccessedAPICategoryFileTimestamp` (`C617.1`). Round 3 changed nothing here: `URLSession` and App Group
+folders are not required-reason APIs, nothing is collected, and there are no tracking domains. The pending-links
+file is read with `Data(contentsOf:)` and `fileExists`, which do not read timestamps. See `docs/PRIVACY.md`.
 
 ## System presentations
 
@@ -108,3 +112,50 @@ The only system UI the app presents is the Files picker (`fileImporter`, in `Lib
 agent, the share sheet if used. No sheets, popovers, alerts or navigation stacks. The system keyboard on the
 Paste screen slides in on its own and cannot be turned off from app code. `UIView.setAnimationsEnabled(false)`
 and a root `.transaction` that clears animations cover everything the app draws.
+
+## Round 3 (agent "library3"): comfort tint, listen now, fetch from a link
+
+Status: the SwiftUI files are **written and unverified until macOS CI**. The Foundation-only parts are type-checked
+and tested on Linux in `/mnt/storage/dev/tools/shots/applogic` (see the test files named below).
+
+### Theme plumbing
+`RootView` draws everything from `model.settings.effective()` and `model.settings.effectiveTheme`, so the Comfort
+filter's tint, dimming and grain reach every screen, and the window itself is repainted when the drawn theme changes.
+Screens take `model.settings.effectiveTheme` (Library, Paste, Onboarding). Nothing in `App/` or `Library/` assumes four
+themes or the old default (`ThemeEnvironment` defaults to `Theme.creamWhite`).
+
+### Listen now
+`AppModel.listenOnOpen: Bool` and `AppModel.open(_:listening:)`. The Paste screen's "Listen now" saves the text and calls
+`model.open(doc.id, listening: true)`. The reader reads `listenOnOpen` when it appears and sets it to `false`; leaving
+for any other route clears it too, so it only ever applies once.
+
+### Fetch from a link (the only network use in the app)
+- Files: `Library/LinkFetchCore.swift` (which links are allowed, the capped cookie-free download, decoding, plain
+  messages), `Library/LinkFetcher.swift` (joins that to DRCore's `LinkKind`, `ArticleExtractor`, `OEmbedParser`),
+  `Library/PendingLinks.swift` (the waiting list, a small JSON file in Application Support, never Documents).
+- It starts in two places only, both from a tap: `LibraryModel.fetchPendingLink(_:)` and `LibraryModel.fetchLink(_:)`.
+  `importSharedInbox`, launch, `reload` and returning to the app never fetch (a test proves it with a counting fetcher).
+- https only, 15 s, 5 MB, ephemeral session, no cookies, one generic user agent, redirects only to public https hosts
+  (at most 5). Facebook and Instagram are never contacted: refused before any request, and refused mid-redirect.
+- Results become a normal `Document` (`isMarkdown: false`: `TextModel` reads `## ` headings in plain text too).
+- Errors are inline, with a plain reason (`LinkFetchFailure.message`). No alert, no spinner.
+
+### Share extension
+A link-only share is saved as `InboxItem(link:)` and the screen says "Saved the link. Open the app and tap Fetch text."
+Facebook and Instagram links are not saved: the screen gives the reason at once (`ShareLinkRules`). A text share, and
+a picture of text, behave as before. A shared file URL is never kept as a link (`public.file-url` conforms to `public.url`).
+
+### New strings this round (English keys, for the l10n phase)
+App target (`Localizable.xcstrings`): Listen now; Saves this text and reads it aloud; Web link; Paste the address of a
+web page or a public post; Fetch from link (online); Uses the internet to get the text of this link and adds it to your
+library; Uses the internet only when you tap this.; Fetching the text.; Links waiting; Uses the internet only when you
+tap Fetch text (online).; Fetch text (online); Fetch text (online) from %@; Uses the internet to get the text of this
+link; Remove; Remove link to %@; Takes this link off the list; Link added from Share: %@; Post by %@.
+The `LinkFetchFailure` messages in `LinkFetchCore.swift` (14 sentences, including the Facebook and Instagram lines).
+Also needed: `theme.creamWhite.name` and `.blurb`. `theme.cream.blurb` still says "Default." and is out of date
+(Cream white is the default now). Until the catalog has the new theme keys, `Localized.swift` falls back to DRCore's
+English instead of showing a raw key.
+
+Share extension (`ShareExtension/Localizable.xcstrings`): Saved the link. Open the app and tap Fetch text.; the same
+Facebook and Instagram lines as above. No longer used: "Links need the text. Copy the post text and share that."
+

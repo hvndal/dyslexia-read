@@ -2,7 +2,8 @@
 // Shows exactly ONE page of text. A non-scrolling, non-editable, non-selectable TextKit 1 text view built on
 // that page's own NSTextContainer (from the typesetter's chain), so it draws exactly the lines that were
 // measured for the ruler. It is transparent, so the ruler bar and the spoken-word marker can sit behind it,
-// and it takes no touches: tap zones and controls live in SwiftUI above it.
+// and it takes no touches: the touch surface (PageTouch.swift: taps and press and hold) and the controls sit
+// above it. A press is mapped to a word through this text view's own layout manager and container.
 //
 // A page change builds a new text view (ReaderView gives each page its own `.id`). Nothing is edited once
 // laid out: the text storage is shared by all pages of the window, so editing it would re-flow every page.

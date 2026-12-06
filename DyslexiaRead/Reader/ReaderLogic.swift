@@ -252,6 +252,111 @@ enum ReaderVoice {
         return best
     }
 
+    // MARK: Choosing a voice (Foundation only, so it is tested on Linux; VoiceCatalog.swift feeds it)
+
+    /// One installed voice reduced to what the choice needs.
+    struct Candidate: Equatable {
+        var id: String
+        /// BCP 47 tag of the voice ("en-US").
+        var language: String
+        /// 1 default, 2 enhanced, 3 premium (`AVSpeechSynthesisVoiceQuality.rawValue`).
+        var quality: Int
+        /// A voice the person recorded on this phone (Personal Voice). Never picked by itself.
+        var isPersonal: Bool
+        /// A joke voice (Bubbles, Zarvox ...). Never picked by itself and left out of lists.
+        var isNovelty: Bool
+
+        init(id: String, language: String, quality: Int, isPersonal: Bool = false, isNovelty: Bool = false) {
+            self.id = id
+            self.language = language
+            self.quality = quality
+            self.isPersonal = isPersonal
+            self.isNovelty = isNovelty
+        }
+    }
+
+    /// The old robotic "Eloquence" voices (Eddy, Flo, Grandma ...) share the plain quality level of the ordinary
+    /// voices, so they would otherwise win a tie on their identifier alone. They are the last choice at a level.
+    static func isEloquence(_ id: String) -> Bool {
+        id.hasPrefix("com.apple.eloquence.")
+    }
+
+    /// How good a voice is for choosing by itself. Premium before enhanced before default; at one level an
+    /// ordinary voice before an Eloquence one, then a voice from the device's region, then the voice the system
+    /// itself would use for that language.
+    static func score(_ c: Candidate, region: String?, systemDefaultIds: Set<String>) -> Int {
+        var score = min(max(c.quality, 0), 3) * 1000
+        if !isEloquence(c.id) { score += 100 }
+        if let region, !region.isEmpty, normalise(c.language).hasSuffix("-" + region.lowercased()) { score += 10 }
+        if systemDefaultIds.contains(c.id) { score += 1 }
+        return score
+    }
+
+    /// The voices that speak `target`, best first: the person's own voices at the top (they only show up once
+    /// Personal Voice is allowed), then by `score`, then by identifier so the order is stable. Joke voices are
+    /// left out. Empty when no voice speaks `target`.
+    private static func ranked(_ candidates: [Candidate], target: String, region: String?,
+                               systemDefaultIds: Set<String>) -> [Candidate] {
+        candidates
+            .filter { !$0.isNovelty && speaks(voiceLanguage: $0.language, target: target) }
+            .sorted { a, b in
+                if a.isPersonal != b.isPersonal { return a.isPersonal }
+                let sa = score(a, region: region, systemDefaultIds: systemDefaultIds)
+                let sb = score(b, region: region, systemDefaultIds: systemDefaultIds)
+                if sa != sb { return sa > sb }
+                return a.id < b.id
+            }
+    }
+
+    /// Languages to try, in order: the document's (when known), the device's, then English.
+    private static func targets(document: String?, deviceLanguage: String) -> [String] {
+        var out: [String] = []
+        if let document, !primaryLanguage(document).isEmpty { out.append(document) }
+        if !out.contains(deviceLanguage) { out.append(deviceLanguage) }
+        if !out.contains("en") { out.append("en") }
+        return out
+    }
+
+    /// The voices to offer for `language` (nil = the device language), best first: the person's own voices at the
+    /// top, then premium before enhanced before default (see `score`). When no voice speaks `language`, the voices
+    /// of the device language are listed instead, then English. Joke voices are left out.
+    static func listing(_ candidates: [Candidate], language: String?, deviceLanguage: String, deviceRegion: String?,
+                        systemDefaultIds: Set<String> = []) -> [Candidate] {
+        for target in targets(document: language, deviceLanguage: deviceLanguage) {
+            let found = ranked(candidates, target: target, region: deviceRegion, systemDefaultIds: systemDefaultIds)
+            if !found.isEmpty { return found }
+        }
+        return []
+    }
+
+    /// The identifier of the voice to speak with.
+    ///
+    /// 1. `preferred` (the voice chosen in Settings, when it is installed) if it speaks the document's language,
+    ///    or when the language of the document is not known.
+    /// 2. Otherwise the best ordinary voice for the document's language,
+    /// 3. else for the device language,
+    /// 4. else for English.
+    /// A personal voice or a joke voice is only ever used when the person chose it (step 1).
+    /// nil when no voice speaks any of those (the system default is then used).
+    static func pick(preferred: Candidate?, candidates: [Candidate], documentLanguage: String?,
+                     deviceLanguage: String, deviceRegion: String?, systemDefaultIds: Set<String> = []) -> String? {
+        let document = documentLanguage.flatMap { primaryLanguage($0).isEmpty ? nil : $0 }
+        if let chosen = preferred {
+            if let document {
+                if speaks(voiceLanguage: chosen.language, target: document) { return chosen.id }
+            } else {
+                return chosen.id
+            }
+        }
+        let ordinary = candidates.filter { !$0.isPersonal }
+        for target in targets(document: document, deviceLanguage: deviceLanguage) {
+            if let best = ranked(ordinary, target: target, region: deviceRegion, systemDefaultIds: systemDefaultIds).first {
+                return best.id
+            }
+        }
+        return nil
+    }
+
     private static func normalise(_ tag: String) -> String {
         tag.replacingOccurrences(of: "_", with: "-").lowercased()
     }

@@ -1,0 +1,31 @@
+Lagom: nyugodt olvasóalkalmazás diszlexiával élőknek, fáradt vagy érzékeny szemnek és mindenkinek, aki szereti a nyugodtabb oldalt.
+
+Az oldalak azonnal váltanak. Semmi nem csúszik, nem tűnik át és nem görög.
+
+Olvasás
+• Lapozós olvasó: nincs görgetés, nincs animáció.
+• Öt oldalszín: krémfehér, lágy krém, zab, lágy sötét és meleg sötét. Soha nem tiszta fehér vagy tiszta fekete.
+• Állítsa be a sorhosszt, a betű- és sortávolságot, a szövegméretet és a betűtípust. Egy rövid teszt segít megtalálni a leggyorsabb betűtípusát.
+• Egy szürke sáv jelöli a sort, és egyszerre egy sorral lép tovább, csak ha koppint vagy billentyűt nyom. Árnyék, aláhúzás és finom fókusz is van.
+
+Hallgatás
+• Felolvasás kiemelt kimondott szóval. Válasszon hangot és sebességet.
+• Lezárt képernyő mellett is szól, a zárolási képernyőn vezérlőkkel és elalvási időzítővel.
+• Fáradt szem emlékeztető: a választott idő után nyugodt javaslat, hogy inkább hallgassa. Soha nem szakít félbe.
+• Tartsa nyomva a szót, hogy meghallja és nagyban lássa, ahol lehet, szótagolva.
+• Támogatja a Személyes hangot: hallgasson saját hangján, ha az eszköze kínálja.
+
+Komfortszűrő
+• Egy koppintás egy nyugodtabb oldalért: lágy árnyalat, kevés tompítás, finom, mozdulatlan szemcse és egy finom fókuszsáv. Még egy koppintás, és a saját beállításai visszatérnek.
+
+Hozza a szövegeit
+• Importáljon EPUB-, PDF-, szöveg- és Markdown-fájlokat, vagy illesszen be szöveget. A PDF-nek valódi szöveget kell tartalmaznia; a szkenneléseket nem támogatjuk.
+• Használja a Megnyitás ezzel funkciót más appokból, vagy ossza meg a szöveget a megosztás lapról ide: Lagom.
+• Ossza meg a képernyőképet, és a rajta lévő szöveget az eszköze ismeri fel.
+• Opcionális: töltsön le egy nyilvános cikket a linkjéről. Csak koppintásra történik, soha nem a háttérben.
+
+Magánjellegű
+• Nincs fiók, nincs reklám, nincs követés. A könyvtára az eszközén marad, és offline is működik.
+• Kezelőfelület 27 nyelven.
+
+Az olvasás kényelmét segítő app. Nem orvosi eszköz.

@@ -1,0 +1,1 @@
+Prima versiune. Lagom este un cititor liniștit pe pagini, cu pagini blânde, bară de citire gri, citire cu voce tare cu cuvântul rostit evidențiat, filtru de confort și temporizator de adormire. Biblioteca dvs. rămâne pe dispozitiv.

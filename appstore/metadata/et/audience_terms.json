@@ -1,0 +1,96 @@
+{
+  "locale": "et",
+  "language": "Estonian",
+  "dyslexia": {
+    "main": "düsleksia",
+    "main_placement": "subtitle",
+    "keyword_alternates": [
+      "düslektik"
+    ],
+    "why": "Tavaline eestikeelne sõna; alapealkirjas sihtrühma sõnana, ravilubaduseta. Märksõnad lisavad 'düslektik'."
+  },
+  "visual_snow": {
+    "term": "visual snow",
+    "placement": "keywords",
+    "confidence": "low",
+    "why": "No confident Estonian phrase; people searching for it mostly type the English name. Keywords only; native check advised."
+  },
+  "terms": [
+    {
+      "concept": "tired_eyes",
+      "words": [
+        "väsinud silmad"
+      ],
+      "placement": "subtitle",
+      "confidence": "high",
+      "why": "Audience line: people who want something gentler to read on when their eyes are tired. Audience wording, not a claim."
+    },
+    {
+      "concept": "tts",
+      "words": [
+        "tekst",
+        "kõne",
+        "ette",
+        "loe"
+      ],
+      "placement": "keywords",
+      "confidence": "medium",
+      "why": "Core feature and the largest search cluster: text to speech and read aloud, with the spoken word highlighted."
+    },
+    {
+      "concept": "pdf",
+      "words": [
+        "pdf"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "File format the app imports (PDFs with real text); searched by format name."
+    },
+    {
+      "concept": "epub",
+      "words": [
+        "epub"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "File format the app imports; people search for EPUB readers by format name."
+    },
+    {
+      "concept": "audiobook",
+      "words": [
+        "audioraamat"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "Audiobook searchers also look for apps that read their own texts aloud."
+    },
+    {
+      "concept": "eye_strain",
+      "words": [
+        "väsimus"
+      ],
+      "placement": "keywords",
+      "confidence": "medium",
+      "why": "Need term: people search for ways to read on a screen with less eye strain. Keyword only, never stated as a benefit."
+    },
+    {
+      "concept": "accessible",
+      "words": [
+        "ligipääsetav"
+      ],
+      "placement": "keywords",
+      "confidence": "medium",
+      "why": "Accessibility searches; the app is built for readers who need a calmer, more adjustable page."
+    },
+    {
+      "concept": "font",
+      "words": [
+        "kirjatüüp"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "People look for a readable font or typeface; the app offers clear fonts and a quick font test."
+    }
+  ],
+  "review": "Lowest-confidence language (the App Store has no Estonian localisation, files kept for later). Check every field with a native speaker: 'Lugemisabi', 'düslektik', the Personal Voice wording, and the informal 'sina' register (matches the app)."
+}

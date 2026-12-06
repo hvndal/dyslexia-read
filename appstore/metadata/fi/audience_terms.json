@@ -1,0 +1,97 @@
+{
+  "locale": "fi",
+  "language": "Finnish",
+  "dyslexia": {
+    "main": "dysleksia",
+    "main_placement": "subtitle",
+    "keyword_alternates": [
+      "lukihäiriö"
+    ],
+    "why": "Both 'dysleksia' and 'lukihäiriö' are everyday Finnish words. 'Dysleksia' is in the subtitle as audience wording; the keywords add 'lukihäiriö'."
+  },
+  "visual_snow": {
+    "term": "visual snow",
+    "placement": "keywords",
+    "confidence": "low",
+    "why": "Finnish sources mostly use the English name; no confident Finnish phrase. Keywords only; native check advised."
+  },
+  "terms": [
+    {
+      "concept": "tired_eyes",
+      "words": [
+        "väsyneet silmät"
+      ],
+      "placement": "subtitle",
+      "confidence": "high",
+      "why": "Audience line: people who want something gentler to read on when their eyes are tired. Audience wording, not a claim."
+    },
+    {
+      "concept": "tts",
+      "words": [
+        "tekstistä",
+        "puheeksi",
+        "ääneen",
+        "lue"
+      ],
+      "placement": "keywords",
+      "confidence": "medium",
+      "why": "Core feature and the largest search cluster: text to speech and read aloud, with the spoken word highlighted."
+    },
+    {
+      "concept": "pdf",
+      "words": [
+        "pdf"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "File format the app imports (PDFs with real text); searched by format name."
+    },
+    {
+      "concept": "epub",
+      "words": [
+        "epub"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "File format the app imports; people search for EPUB readers by format name."
+    },
+    {
+      "concept": "audiobook",
+      "words": [
+        "äänikirja"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "Audiobook searchers also look for apps that read their own texts aloud."
+    },
+    {
+      "concept": "eye_strain",
+      "words": [
+        "silmäväsymys"
+      ],
+      "placement": "keywords",
+      "confidence": "medium",
+      "why": "Need term: people search for ways to read on a screen with less eye strain. Keyword only, never stated as a benefit. A compound that contains 'silm' from the subtitle; Finnish compounds are single words in App Store search.",
+      "overlap_ok": true
+    },
+    {
+      "concept": "accessible",
+      "words": [
+        "esteetön"
+      ],
+      "placement": "keywords",
+      "confidence": "medium",
+      "why": "Accessibility searches; the app is built for readers who need a calmer, more adjustable page."
+    },
+    {
+      "concept": "font",
+      "words": [
+        "fontti"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "People look for a readable font or typeface; the app offers clear fonts and a quick font test."
+    }
+  ],
+  "review": "Check: 'Lukuapu', whether 'lukihäiriö' or 'dysleksia' is the stronger word, 'Henkilökohtainen ääni' (Apple's iOS term), the wording of text recognition, and case endings in the subtitle. 'Tekstistä puheeksi' is inflected on purpose (the iOS phrase)."
+}

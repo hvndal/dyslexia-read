@@ -1,0 +1,86 @@
+{
+  "locale": "it",
+  "language": "Italian",
+  "dyslexia": {
+    "main": "dislessia",
+    "main_placement": "subtitle",
+    "keyword_alternates": [
+      "dislessici",
+      "DSA"
+    ],
+    "why": "The word people type when they look for reading help; in the subtitle as audience wording. The keywords add 'dislessici' ('app per dislessici') and 'DSA' (the Italian umbrella term for specific learning disorders, very common in school searches)."
+  },
+  "visual_snow": {
+    "term": "neve visiva",
+    "placement": "keywords",
+    "confidence": "medium",
+    "why": "Italian clinical wording (sindrome della neve visiva). Keywords only; native check advised."
+  },
+  "terms": [
+    {
+      "concept": "tired_eyes",
+      "words": [
+        "occhi stanchi"
+      ],
+      "placement": "subtitle",
+      "confidence": "high",
+      "why": "Audience line: people who want something gentler to read on when their eyes are tired. Audience wording, not a claim."
+    },
+    {
+      "concept": "tts",
+      "words": [
+        "sintesi vocale",
+        "alta voce"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "Core feature and the largest search cluster: text to speech and read aloud, with the spoken word highlighted."
+    },
+    {
+      "concept": "pdf",
+      "words": [
+        "pdf"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "File format the app imports (PDFs with real text); searched by format name."
+    },
+    {
+      "concept": "epub",
+      "words": [
+        "epub"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "File format the app imports; people search for EPUB readers by format name."
+    },
+    {
+      "concept": "audiobook",
+      "words": [
+        "audiolibro"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "Audiobook searchers also look for apps that read their own texts aloud."
+    },
+    {
+      "concept": "eye_strain",
+      "words": [
+        "affaticamento"
+      ],
+      "placement": "keywords",
+      "confidence": "medium",
+      "why": "Need term: people search for ways to read on a screen with less eye strain. Keyword only, never stated as a benefit."
+    },
+    {
+      "concept": "accessible",
+      "words": [
+        "accessibile"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "Accessibility searches; the app is built for readers who need a calmer, more adjustable page."
+    }
+  ],
+  "review": "Check: 'Aiuto alla lettura', 'dislessici' and 'DSA' as search words, 'Voce personale' and 'Apri in' (Apple's iOS terms), 'Filtro comfort', informal 'tu' (matches the app)."
+}

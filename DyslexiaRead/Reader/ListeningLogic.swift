@@ -91,14 +91,27 @@ enum ListenInterruption {
 // MARK: - The strip above the bottom bar
 
 enum ListenStrip {
-    enum Content: Equatable { case none, listening, sleepEnded, tiredNudge }
+    enum Content: Equatable {
+        case none, listening, sleepEnded, tiredNudge
+        /// The Word card for a word the person pressed (CONTRACT-R3 section 4).
+        case wordCard
+        /// The one-time "Press and hold a word to hear it" hint.
+        case wordHint
+    }
 
-    /// One thing at a time. The tired nudge is never shown while listening, and the sleep note only when
-    /// the voice is stopped.
-    static func content(listening: Bool, sleepEnded: Bool, tiredNudge: Bool) -> Content {
+    /// One thing at a time, in this order:
+    /// 1. the Word card (the person just asked for it; opening it stops listening, and starting to listen closes it),
+    /// 2. the listening bar,
+    /// 3. the sleep note (only when the voice is stopped),
+    /// 4. the tired nudge (never while listening),
+    /// 5. the one-time hint, which is the quietest and gives way to everything else.
+    static func content(listening: Bool, sleepEnded: Bool, tiredNudge: Bool,
+                        wordCard: Bool = false, wordHint: Bool = false) -> Content {
+        if wordCard { return .wordCard }
         if listening { return .listening }
         if sleepEnded { return .sleepEnded }
         if tiredNudge { return .tiredNudge }
+        if wordHint { return .wordHint }
         return .none
     }
 }

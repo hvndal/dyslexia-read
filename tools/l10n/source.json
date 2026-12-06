@@ -151,6 +151,16 @@
     ],
     "explicit": false
   },
+  "A calmer page: soft tint, a little dimmer, fine static grain, a gentle focus band. Some people find it easier on tired or light-sensitive eyes. Not a medical treatment.": {
+    "en": "A calmer page: soft tint, a little dimmer, fine static grain, a gentle focus band. Some people find it easier on tired or light-sensitive eyes. Not a medical treatment.",
+    "comment": "Text (SettingsComfort)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Settings/SettingsComfort.swift"
+    ],
+    "explicit": false
+  },
   "A faint line in the left margin. Studies suggest it helps your eye find the start of each line, but it does not make reading faster.": {
     "en": "A faint line in the left margin. Studies suggest it helps your eye find the start of each line, but it does not make reading faster.",
     "comment": "Text (SettingsView)",
@@ -161,12 +171,23 @@
     ],
     "explicit": false
   },
-  "A fixed, very fine texture over the page. It never moves.": {
-    "en": "A fixed, very fine texture over the page. It never moves.",
-    "comment": "Text (SettingsView)",
+  "A faint wash of color over the page. Choose None to keep the page plain.": {
+    "en": "A faint wash of color over the page. Choose None to keep the page plain.",
+    "comment": "Text (SettingsComfort)",
     "placeholders": [],
     "plural": false,
     "files": [
+      "DyslexiaRead/Settings/SettingsComfort.swift"
+    ],
+    "explicit": false
+  },
+  "A fixed, very fine texture over the page. It never moves.": {
+    "en": "A fixed, very fine texture over the page. It never moves.",
+    "comment": "Text (SettingsComfort, SettingsView)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Settings/SettingsComfort.swift",
       "DyslexiaRead/Settings/SettingsView.swift"
     ],
     "explicit": false
@@ -222,6 +243,16 @@
     ],
     "explicit": false
   },
+  "A soft tint, a little less brightness, fine grain, a gentle focus band and a little more space between lines, saved as one set you can turn on and off. No study has tested this set while reading. A few small reports describe tints making a bright page more comfortable for light-sensitive eyes, but studies find no reliable benefit for reading difficulty. Treat it as an experiment, not a fix.": {
+    "en": "A soft tint, a little less brightness, fine grain, a gentle focus band and a little more space between lines, saved as one set you can turn on and off. No study has tested this set while reading. A few small reports describe tints making a bright page more comfortable for light-sensitive eyes, but studies find no reliable benefit for reading difficulty. Treat it as an experiment, not a fix.",
+    "comment": "Text (SettingsResearch)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Settings/SettingsResearch.swift"
+    ],
+    "explicit": false
+  },
   "About %lld characters per line on this device": {
     "en": {
       "one": "About %lld character per line on this device",
@@ -232,6 +263,16 @@
       "%lld"
     ],
     "plural": true,
+    "files": [
+      "DyslexiaRead/Settings/SettingsView.swift"
+    ],
+    "explicit": false
+  },
+  "Accented letters get a little more room between lines, so the marks never touch the line above.": {
+    "en": "Accented letters get a little more room between lines, so the marks never touch the line above.",
+    "comment": "Text (SettingsView)",
+    "placeholders": [],
+    "plural": false,
     "files": [
       "DyslexiaRead/Settings/SettingsView.swift"
     ],
@@ -266,6 +307,16 @@
     "plural": false,
     "files": [
       "DyslexiaRead/Library/LibraryModel.swift"
+    ],
+    "explicit": false
+  },
+  "Added to your line height while the filter is on.": {
+    "en": "Added to your line height while the filter is on.",
+    "comment": "Text (SettingsComfort)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Settings/SettingsComfort.swift"
     ],
     "explicit": false
   },
@@ -311,6 +362,16 @@
     ],
     "explicit": false
   },
+  "Allowed, but no voice found yet. If you just recorded one, open the app again.": {
+    "en": "Allowed, but no voice found yet. If you just recorded one, open the app again.",
+    "comment": "Text (SettingsView)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Settings/SettingsView.swift"
+    ],
+    "explicit": false
+  },
   "Alternating shaded lines can add a stripe pattern to the page. We found no study showing a benefit.": {
     "en": "Alternating shaded lines can add a stripe pattern to the page. We found no study showing a benefit.",
     "comment": "Text (SettingsResearch)",
@@ -318,6 +379,16 @@
     "plural": false,
     "files": [
       "DyslexiaRead/Settings/SettingsResearch.swift"
+    ],
+    "explicit": false
+  },
+  "Amber": {
+    "en": "Amber",
+    "comment": "Text (SettingsComfort)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Settings/SettingsComfort.swift"
     ],
     "explicit": false
   },
@@ -464,6 +535,59 @@
   },
   "Close": {
     "en": "Close",
+    "comment": "Text (ReaderControls, WordCard)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Reader/ReaderControls.swift",
+      "DyslexiaRead/Reader/WordCard.swift"
+    ],
+    "explicit": false
+  },
+  "Close the word card": {
+    "en": "Close the word card",
+    "comment": "VoiceOver label (WordCard)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Reader/WordCard.swift"
+    ],
+    "explicit": false
+  },
+  "Close this note": {
+    "en": "Close this note",
+    "comment": "LocalizedStringKey (ReaderControls)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Reader/ReaderControls.swift"
+    ],
+    "explicit": false
+  },
+  "Colored overlays as a fix": {
+    "en": "Colored overlays as a fix",
+    "comment": "Text (SettingsResearch)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Settings/SettingsResearch.swift"
+    ],
+    "explicit": false
+  },
+  "Comfort filter": {
+    "en": "Comfort filter",
+    "comment": "Text; VoiceOver label (ReaderControls, SettingsComfort, SettingsResearch)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Reader/ReaderControls.swift",
+      "DyslexiaRead/Settings/SettingsComfort.swift",
+      "DyslexiaRead/Settings/SettingsResearch.swift"
+    ],
+    "explicit": false
+  },
+  "Comfort off": {
+    "en": "Comfort off",
     "comment": "Text (ReaderControls)",
     "placeholders": [],
     "plural": false,
@@ -472,9 +596,9 @@
     ],
     "explicit": false
   },
-  "Close this note": {
-    "en": "Close this note",
-    "comment": "LocalizedStringKey (ReaderControls)",
+  "Comfort on": {
+    "en": "Comfort on",
+    "comment": "Text (ReaderControls)",
     "placeholders": [],
     "plural": false,
     "files": [
@@ -509,6 +633,26 @@
     "plural": false,
     "files": [
       "DyslexiaRead/Library/LibraryModel.swift"
+    ],
+    "explicit": false
+  },
+  "Could not fetch that link. Try again later.": {
+    "en": "Could not fetch that link. Try again later.",
+    "comment": "Message built in code and shown in the UI (LinkFetchCore)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Library/LinkFetchCore.swift"
+    ],
+    "explicit": false
+  },
+  "Could not find readable text on that page. Copy the text instead.": {
+    "en": "Could not find readable text on that page. Copy the text instead.",
+    "comment": "Message built in code and shown in the UI (LinkFetchCore)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Library/LinkFetchCore.swift"
     ],
     "explicit": false
   },
@@ -549,6 +693,16 @@
     "plural": false,
     "files": [
       "DyslexiaRead/Library/LibraryModel.swift"
+    ],
+    "explicit": false
+  },
+  "Could not reach that site. Check the link and try again.": {
+    "en": "Could not reach that site. Check the link and try again.",
+    "comment": "Message built in code and shown in the UI (LinkFetchCore)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Library/LinkFetchCore.swift"
     ],
     "explicit": false
   },
@@ -640,6 +794,46 @@
     ],
     "explicit": false
   },
+  "Dim less": {
+    "en": "Dim less",
+    "comment": "Text (SettingsComfort)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Settings/SettingsComfort.swift"
+    ],
+    "explicit": false
+  },
+  "Dim more": {
+    "en": "Dim more",
+    "comment": "Text (SettingsComfort)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Settings/SettingsComfort.swift"
+    ],
+    "explicit": false
+  },
+  "Dim the page": {
+    "en": "Dim the page",
+    "comment": "Text (SettingsComfort)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Settings/SettingsComfort.swift"
+    ],
+    "explicit": false
+  },
+  "Dims the lines around the one you are on while you read. It moves one line at a time, only when you tap or press a key.": {
+    "en": "Dims the lines around the one you are on while you read. It moves one line at a time, only when you tap or press a key.",
+    "comment": "Text (SettingsComfort)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Settings/SettingsComfort.swift"
+    ],
+    "explicit": false
+  },
   "Dims the other lines, but never below a readable level. Some readers prefer it, though it was a little slower in one study.": {
     "en": "Dims the other lines, but never below a readable level. Some readers prefer it, though it was a little slower in one study.",
     "comment": "Text (SettingsResearch)",
@@ -703,12 +897,23 @@
   },
   "Experimental": {
     "en": "Experimental",
-    "comment": "Text (SettingsResearch, SettingsView)",
+    "comment": "Text (SettingsComfort, SettingsResearch, SettingsView)",
     "placeholders": [],
     "plural": false,
     "files": [
+      "DyslexiaRead/Settings/SettingsComfort.swift",
       "DyslexiaRead/Settings/SettingsResearch.swift",
       "DyslexiaRead/Settings/SettingsView.swift"
+    ],
+    "explicit": false
+  },
+  "Extra line spacing": {
+    "en": "Extra line spacing",
+    "comment": "Text (SettingsComfort)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Settings/SettingsComfort.swift"
     ],
     "explicit": false
   },
@@ -719,6 +924,16 @@
     "plural": false,
     "files": [
       "DyslexiaRead/Reader/ReaderControls.swift"
+    ],
+    "explicit": false
+  },
+  "Facebook does not let apps read posts. Copy the text or share a screenshot instead.": {
+    "en": "Facebook does not let apps read posts. Copy the text or share a screenshot instead.",
+    "comment": "Message built in code and shown in the UI (LinkFetchCore)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Library/LinkFetchCore.swift"
     ],
     "explicit": false
   },
@@ -752,6 +967,50 @@
     ],
     "explicit": false
   },
+  "Fetch from link (online)": {
+    "en": "Fetch from link (online)",
+    "comment": "Button title (PasteView)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Library/PasteView.swift"
+    ],
+    "explicit": false
+  },
+  "Fetch text (online)": {
+    "en": "Fetch text (online)",
+    "comment": "Button title (LibraryRows)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Library/LibraryRows.swift"
+    ],
+    "explicit": false
+  },
+  "Fetch text (online) from %@": {
+    "en": "Fetch text (online) from %@",
+    "comment": "VoiceOver label (LibraryRows). Placeholders in order: %@ = link.host",
+    "placeholders": [
+      "%@"
+    ],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Library/LibraryRows.swift"
+    ],
+    "explicit": false
+  },
+  "Fetching the text.": {
+    "en": "Fetching the text.",
+    "comment": "Message built in code and shown in the UI; Text (LibraryRows, LibraryView, PasteView)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Library/LibraryRows.swift",
+      "DyslexiaRead/Library/LibraryView.swift",
+      "DyslexiaRead/Library/PasteView.swift"
+    ],
+    "explicit": false
+  },
   "Find my fastest font": {
     "en": "Find my fastest font",
     "comment": "Text; VoiceOver label (CalibrationView, LibraryView, SettingsResearch, SettingsView)",
@@ -762,6 +1021,16 @@
       "DyslexiaRead/Settings/CalibrationView.swift",
       "DyslexiaRead/Settings/SettingsResearch.swift",
       "DyslexiaRead/Settings/SettingsView.swift"
+    ],
+    "explicit": false
+  },
+  "Fine grain": {
+    "en": "Fine grain",
+    "comment": "Text (SettingsComfort)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Settings/SettingsComfort.swift"
     ],
     "explicit": false
   },
@@ -817,10 +1086,11 @@
   },
   "Gentle focus": {
     "en": "Gentle focus",
-    "comment": "Text (SettingsResearch)",
+    "comment": "Text (SettingsComfort, SettingsResearch)",
     "placeholders": [],
     "plural": false,
     "files": [
+      "DyslexiaRead/Settings/SettingsComfort.swift",
       "DyslexiaRead/Settings/SettingsResearch.swift"
     ],
     "explicit": false
@@ -845,12 +1115,23 @@
     ],
     "explicit": false
   },
-  "Grain strength": {
-    "en": "Grain strength",
-    "comment": "Text (SettingsView)",
+  "Got it": {
+    "en": "Got it",
+    "comment": "LocalizedStringKey; Text (ReaderControls)",
     "placeholders": [],
     "plural": false,
     "files": [
+      "DyslexiaRead/Reader/ReaderControls.swift"
+    ],
+    "explicit": false
+  },
+  "Grain strength": {
+    "en": "Grain strength",
+    "comment": "Text (SettingsComfort, SettingsView)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Settings/SettingsComfort.swift",
       "DyslexiaRead/Settings/SettingsView.swift"
     ],
     "explicit": false
@@ -875,6 +1156,26 @@
     ],
     "explicit": false
   },
+  "Hear a word": {
+    "en": "Hear a word",
+    "comment": "Text (SettingsResearch)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Settings/SettingsResearch.swift"
+    ],
+    "explicit": false
+  },
+  "Hear word at line": {
+    "en": "Hear word at line",
+    "comment": "VoiceOver custom action name (ReaderView)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Reader/ReaderView.swift"
+    ],
+    "explicit": false
+  },
   "Hear your text read aloud while you follow along.": {
     "en": "Hear your text read aloud while you follow along.",
     "comment": "Text (SettingsView)",
@@ -892,6 +1193,16 @@
     "plural": false,
     "files": [
       "DyslexiaRead/Settings/SettingsView.swift"
+    ],
+    "explicit": false
+  },
+  "How much of the tint shows on the page.": {
+    "en": "How much of the tint shows on the page.",
+    "comment": "Text (SettingsComfort)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Settings/SettingsComfort.swift"
     ],
     "explicit": false
   },
@@ -922,6 +1233,16 @@
     "plural": false,
     "files": [
       "DyslexiaRead/Settings/SettingsResearch.swift"
+    ],
+    "explicit": false
+  },
+  "Instagram does not let apps read posts. Copy the text or share a screenshot instead.": {
+    "en": "Instagram does not let apps read posts. Copy the text or share a screenshot instead.",
+    "comment": "Message built in code and shown in the UI (LinkFetchCore)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Library/LinkFetchCore.swift"
     ],
     "explicit": false
   },
@@ -987,6 +1308,16 @@
     ],
     "explicit": false
   },
+  "Less line spacing": {
+    "en": "Less line spacing",
+    "comment": "Text (SettingsComfort)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Settings/SettingsComfort.swift"
+    ],
+    "explicit": false
+  },
   "Less space between lines": {
     "en": "Less space between lines",
     "comment": "Text (SettingsView)",
@@ -1004,6 +1335,16 @@
     "plural": false,
     "files": [
       "DyslexiaRead/Settings/SettingsView.swift"
+    ],
+    "explicit": false
+  },
+  "Letters with marks, such as é, ñ and ő, need room above them. For languages like French, Spanish, Polish and Turkish the page keeps the space between lines wide enough that a mark never touches the line above. This follows from how the marks are drawn, not from a reading trial.": {
+    "en": "Letters with marks, such as é, ñ and ő, need room above them. For languages like French, Spanish, Polish and Turkish the page keeps the space between lines wide enough that a mark never touches the line above. This follows from how the marks are drawn, not from a reading trial.",
+    "comment": "Text (SettingsResearch)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Settings/SettingsResearch.swift"
     ],
     "explicit": false
   },
@@ -1057,6 +1398,28 @@
     ],
     "explicit": false
   },
+  "Link added from Share: %@": {
+    "en": "Link added from Share: %@",
+    "comment": "Message built in code and shown in the UI (LibraryModel). Placeholders in order: %@ = newestLinkHost",
+    "placeholders": [
+      "%@"
+    ],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Library/LibraryModel.swift"
+    ],
+    "explicit": false
+  },
+  "Links waiting": {
+    "en": "Links waiting",
+    "comment": "Text (LibraryView)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Library/LibraryView.swift"
+    ],
+    "explicit": false
+  },
   "Liquid Glass bars": {
     "en": "Liquid Glass bars",
     "comment": "Text (SettingsView)",
@@ -1097,6 +1460,16 @@
     ],
     "explicit": false
   },
+  "Listen now": {
+    "en": "Listen now",
+    "comment": "Button title (PasteView)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Library/PasteView.swift"
+    ],
+    "explicit": false
+  },
   "Listening": {
     "en": "Listening",
     "comment": "Text (ReaderControls, SettingsView)",
@@ -1120,10 +1493,11 @@
   },
   "Live preview": {
     "en": "Live preview",
-    "comment": "Text (SettingsView)",
+    "comment": "Text (SettingsComfort, SettingsView)",
     "placeholders": [],
     "plural": false,
     "files": [
+      "DyslexiaRead/Settings/SettingsComfort.swift",
       "DyslexiaRead/Settings/SettingsView.swift"
     ],
     "explicit": false
@@ -1196,6 +1570,16 @@
     "plural": false,
     "files": [
       "DyslexiaRead/Settings/SettingsView.swift"
+    ],
+    "explicit": false
+  },
+  "More line spacing": {
+    "en": "More line spacing",
+    "comment": "Text (SettingsComfort)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Settings/SettingsComfort.swift"
     ],
     "explicit": false
   },
@@ -1283,6 +1667,26 @@
     ],
     "explicit": false
   },
+  "No study has tested this bundle while reading.": {
+    "en": "No study has tested this bundle while reading.",
+    "comment": "Text (SettingsComfort)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Settings/SettingsComfort.swift"
+    ],
+    "explicit": false
+  },
+  "None": {
+    "en": "None",
+    "comment": "Text (SettingsComfort)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Settings/SettingsComfort.swift"
+    ],
+    "explicit": false
+  },
   "None of your answers were right, so no font could be timed. You can run it again when you are ready.": {
     "en": "None of your answers were right, so no font could be timed. You can run it again when you are ready.",
     "comment": "Text (CalibrationView)",
@@ -1290,6 +1694,26 @@
     "plural": false,
     "files": [
       "DyslexiaRead/Settings/CalibrationView.swift"
+    ],
+    "explicit": false
+  },
+  "Not allowed yet. Tap to allow this app to use it.": {
+    "en": "Not allowed yet. Tap to allow this app to use it.",
+    "comment": "Text (SettingsView)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Settings/SettingsView.swift"
+    ],
+    "explicit": false
+  },
+  "Not allowed. Check Personal Voice in iOS Settings. Some devices do not support it.": {
+    "en": "Not allowed. Check Personal Voice in iOS Settings. Some devices do not support it.",
+    "comment": "Text (SettingsView)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Settings/SettingsView.swift"
     ],
     "explicit": false
   },
@@ -1325,10 +1749,11 @@
   },
   "Off": {
     "en": "Off",
-    "comment": "Text; VoiceOver value (SettingsControls, SettingsListeningOptions)",
+    "comment": "LocalizedStringKey; Text; VoiceOver value (ReaderControls, SettingsControls, SettingsListeningOptions)",
     "placeholders": [],
     "plural": false,
     "files": [
+      "DyslexiaRead/Reader/ReaderControls.swift",
       "DyslexiaRead/Settings/SettingsControls.swift",
       "DyslexiaRead/Settings/SettingsListeningOptions.swift"
     ],
@@ -1336,11 +1761,22 @@
   },
   "On": {
     "en": "On",
-    "comment": "Text; VoiceOver value (SettingsControls)",
+    "comment": "LocalizedStringKey; Text; VoiceOver value (ReaderControls, SettingsControls)",
     "placeholders": [],
     "plural": false,
     "files": [
+      "DyslexiaRead/Reader/ReaderControls.swift",
       "DyslexiaRead/Settings/SettingsControls.swift"
+    ],
+    "explicit": false
+  },
+  "On the page": {
+    "en": "On the page",
+    "comment": "Text (SettingsView)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Settings/SettingsView.swift"
     ],
     "explicit": false
   },
@@ -1351,6 +1787,16 @@
     "plural": false,
     "files": [
       "DyslexiaRead/Settings/SettingsView.swift"
+    ],
+    "explicit": false
+  },
+  "One tap turns the whole set on or off. Your own settings stay as they are.": {
+    "en": "One tap turns the whole set on or off. Your own settings stay as they are.",
+    "comment": "Text (SettingsComfort)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Settings/SettingsComfort.swift"
     ],
     "explicit": false
   },
@@ -1460,6 +1906,16 @@
     ],
     "explicit": false
   },
+  "Paste the address of a web page or a public post": {
+    "en": "Paste the address of a web page or a public post",
+    "comment": "VoiceOver hint (PasteView)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Library/PasteView.swift"
+    ],
+    "explicit": false
+  },
   "Pause": {
     "en": "Pause",
     "comment": "Text (ReaderControls)",
@@ -1480,6 +1936,16 @@
     ],
     "explicit": false
   },
+  "Personal Voice is not available on this device.": {
+    "en": "Personal Voice is not available on this device.",
+    "comment": "Text (SettingsView)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Settings/SettingsView.swift"
+    ],
+    "explicit": false
+  },
   "Pick a starting point and see it on this page. You can change everything later in Settings.": {
     "en": "Pick a starting point and see it on this page. You can change everything later in Settings.",
     "comment": "Text (OnboardingView)",
@@ -1490,15 +1956,35 @@
     ],
     "explicit": false
   },
-  "Preview: %@": {
-    "en": "Preview: %@",
-    "comment": "Message built in code and shown in the UI (SettingsView). Placeholders in order: %@ = SettingsText.previewSentence",
+  "Post by %@": {
+    "en": "Post by %@",
+    "comment": "Message built in code and shown in the UI (LinkFetcher). Placeholders in order: %@ = author",
     "placeholders": [
       "%@"
     ],
     "plural": false,
     "files": [
-      "DyslexiaRead/Settings/SettingsView.swift"
+      "DyslexiaRead/Library/LinkFetcher.swift"
+    ],
+    "explicit": false
+  },
+  "Press and hold a word to hear it": {
+    "en": "Press and hold a word to hear it",
+    "comment": "Text (ReaderControls)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Reader/ReaderControls.swift"
+    ],
+    "explicit": false
+  },
+  "Press and hold a word to hear it said aloud and see it split into parts. Studies suggest hearing a text while following it helps many people understand more. We know of no study of hearing a single word this way, so treat it as an experiment.": {
+    "en": "Press and hold a word to hear it said aloud and see it split into parts. Studies suggest hearing a text while following it helps many people understand more. We know of no study of hearing a single word this way, so treat it as an experiment.",
+    "comment": "Text (SettingsResearch)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Settings/SettingsResearch.swift"
     ],
     "explicit": false
   },
@@ -1615,6 +2101,68 @@
     ],
     "explicit": false
   },
+  "Record your voice in iOS Settings > Accessibility > Personal Voice. It stays on this phone.": {
+    "en": "Record your voice in iOS Settings > Accessibility > Personal Voice. It stays on this phone.",
+    "comment": "Text (SettingsView)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Settings/SettingsView.swift"
+    ],
+    "explicit": false
+  },
+  "Remove": {
+    "en": "Remove",
+    "comment": "Button title (LibraryRows)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Library/LibraryRows.swift"
+    ],
+    "explicit": false
+  },
+  "Remove link to %@": {
+    "en": "Remove link to %@",
+    "comment": "VoiceOver label (LibraryRows). Placeholders in order: %@ = link.host",
+    "placeholders": [
+      "%@"
+    ],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Library/LibraryRows.swift"
+    ],
+    "explicit": false
+  },
+  "Reset the comfort filter": {
+    "en": "Reset the comfort filter",
+    "comment": "Text (SettingsComfort)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Settings/SettingsComfort.swift"
+    ],
+    "explicit": false
+  },
+  "Room for accents": {
+    "en": "Room for accents",
+    "comment": "Text (SettingsResearch)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Settings/SettingsResearch.swift"
+    ],
+    "explicit": false
+  },
+  "Rose": {
+    "en": "Rose",
+    "comment": "Text (SettingsComfort)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Settings/SettingsComfort.swift"
+    ],
+    "explicit": false
+  },
   "Run again": {
     "en": "Run again",
     "comment": "Text (CalibrationView)",
@@ -1652,6 +2200,36 @@
     "plural": false,
     "files": [
       "DyslexiaRead/Library/PasteView.swift"
+    ],
+    "explicit": false
+  },
+  "Saves this text and reads it aloud": {
+    "en": "Saves this text and reads it aloud",
+    "comment": "VoiceOver hint (PasteView)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Library/PasteView.swift"
+    ],
+    "explicit": false
+  },
+  "Say it again": {
+    "en": "Say it again",
+    "comment": "Text (WordCard)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Reader/WordCard.swift"
+    ],
+    "explicit": false
+  },
+  "Say the word again": {
+    "en": "Say the word again",
+    "comment": "VoiceOver label (WordCard)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Reader/WordCard.swift"
     ],
     "explicit": false
   },
@@ -1880,8 +2458,8 @@
     ],
     "explicit": false
   },
-  "Specialty fonts and colored overlays": {
-    "en": "Specialty fonts and colored overlays",
+  "Specialty fonts": {
+    "en": "Specialty fonts",
     "comment": "Text (SettingsResearch)",
     "placeholders": [],
     "plural": false,
@@ -1975,16 +2553,37 @@
   },
   "Stronger grain": {
     "en": "Stronger grain",
-    "comment": "Text (SettingsView)",
+    "comment": "Text (SettingsComfort, SettingsView)",
     "placeholders": [],
     "plural": false,
     "files": [
+      "DyslexiaRead/Settings/SettingsComfort.swift",
       "DyslexiaRead/Settings/SettingsView.swift"
     ],
     "explicit": false
   },
-  "Studies find no reliable benefit once the spacing is right, so we offer a few clear fonts and no tints.": {
-    "en": "Studies find no reliable benefit once the spacing is right, so we offer a few clear fonts and no tints.",
+  "Stronger tint": {
+    "en": "Stronger tint",
+    "comment": "Text (SettingsComfort)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Settings/SettingsComfort.swift"
+    ],
+    "explicit": false
+  },
+  "Studies find no reliable benefit for reading difficulty. The comfort filter's tint is an optional experiment for comfort, not a fix.": {
+    "en": "Studies find no reliable benefit for reading difficulty. The comfort filter's tint is an optional experiment for comfort, not a fix.",
+    "comment": "Text (SettingsResearch)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Settings/SettingsResearch.swift"
+    ],
+    "explicit": false
+  },
+  "Studies find no reliable benefit once the spacing is right, so we offer a few clear fonts.": {
+    "en": "Studies find no reliable benefit once the spacing is right, so we offer a few clear fonts.",
     "comment": "Text (SettingsResearch)",
     "placeholders": [],
     "plural": false,
@@ -2003,16 +2602,6 @@
     ],
     "explicit": false
   },
-  "Studies suggest a little extra space between letters helps many people read more accurately and faster, as long as the gaps between words grow even more. Adults who already read well gain less, and too much slows them down.": {
-    "en": "Studies suggest a little extra space between letters helps many people read more accurately and faster, as long as the gaps between words grow even more. Adults who already read well gain less, and too much slows them down.",
-    "comment": "Text (SettingsResearch)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsResearch.swift"
-    ],
-    "explicit": false
-  },
   "Studies suggest blurring the edges slows reading, because you lose sight of the words just ahead.": {
     "en": "Studies suggest blurring the edges slows reading, because you lose sight of the words just ahead.",
     "comment": "Text (SettingsResearch)",
@@ -2025,6 +2614,16 @@
   },
   "Studies suggest dark text on a light page reads better than light text on dark. We use a soft cream and never pure white.": {
     "en": "Studies suggest dark text on a light page reads better than light text on dark. We use a soft cream and never pure white.",
+    "comment": "Text (SettingsResearch)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Settings/SettingsResearch.swift"
+    ],
+    "explicit": false
+  },
+  "Studies suggest extra space between letters helped children who find reading hard, and helps adults a little. Too much slows skilled readers, so the gaps between words always grow even more than the gaps between letters.": {
+    "en": "Studies suggest extra space between letters helped children who find reading hard, and helps adults a little. Too much slows skilled readers, so the gaps between words always grow even more than the gaps between letters.",
     "comment": "Text (SettingsResearch)",
     "placeholders": [],
     "plural": false,
@@ -2093,6 +2692,26 @@
     ],
     "explicit": false
   },
+  "Takes a little brightness off the page.": {
+    "en": "Takes a little brightness off the page.",
+    "comment": "Text (SettingsComfort)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Settings/SettingsComfort.swift"
+    ],
+    "explicit": false
+  },
+  "Takes this link off the list": {
+    "en": "Takes this link off the list",
+    "comment": "VoiceOver hint (LibraryRows)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Library/LibraryRows.swift"
+    ],
+    "explicit": false
+  },
   "Tap the button as soon as you are done reading.": {
     "en": "Tap the button as soon as you are done reading.",
     "comment": "Text (CalibrationView)",
@@ -2100,6 +2719,16 @@
     "plural": false,
     "files": [
       "DyslexiaRead/Settings/CalibrationView.swift"
+    ],
+    "explicit": false
+  },
+  "Text in your language needs a little more room between lines, so accents never touch the line above.": {
+    "en": "Text in your language needs a little more room between lines, so accents never touch the line above.",
+    "comment": "Text (SettingsView)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Settings/SettingsView.swift"
     ],
     "explicit": false
   },
@@ -2163,6 +2792,16 @@
     ],
     "explicit": false
   },
+  "That does not look like a web link. Paste the whole link, starting with https://.": {
+    "en": "That does not look like a web link. Paste the whole link, starting with https://.",
+    "comment": "Message built in code and shown in the UI (LinkFetchCore)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Library/LinkFetchCore.swift"
+    ],
+    "explicit": false
+  },
   "That file does not look like plain text. Choose a .txt, .md, .epub or .pdf file.": {
     "en": "That file does not look like plain text. Choose a .txt, .md, .epub or .pdf file.",
     "comment": "Message built in code and shown in the UI (LibraryImport)",
@@ -2213,6 +2852,76 @@
     ],
     "explicit": false
   },
+  "That kind of link cannot be read as text.": {
+    "en": "That kind of link cannot be read as text.",
+    "comment": "Message built in code and shown in the UI (LinkFetchCore)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Library/LinkFetchCore.swift"
+    ],
+    "explicit": false
+  },
+  "That link is not a web page with text.": {
+    "en": "That link is not a web page with text.",
+    "comment": "Message built in code and shown in the UI (LinkFetchCore)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Library/LinkFetchCore.swift"
+    ],
+    "explicit": false
+  },
+  "That link leads to a page that is not secure, so it was not opened.": {
+    "en": "That link leads to a page that is not secure, so it was not opened.",
+    "comment": "Message built in code and shown in the UI (LinkFetchCore)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Library/LinkFetchCore.swift"
+    ],
+    "explicit": false
+  },
+  "That page is too big to fetch.": {
+    "en": "That page is too big to fetch.",
+    "comment": "Message built in code and shown in the UI (LinkFetchCore)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Library/LinkFetchCore.swift"
+    ],
+    "explicit": false
+  },
+  "That page was not found. Check the link.": {
+    "en": "That page was not found. Check the link.",
+    "comment": "Message built in code and shown in the UI (LinkFetchCore)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Library/LinkFetchCore.swift"
+    ],
+    "explicit": false
+  },
+  "That site does not let apps read the page. Copy the text or share a screenshot instead.": {
+    "en": "That site does not let apps read the page. Copy the text or share a screenshot instead.",
+    "comment": "Message built in code and shown in the UI (LinkFetchCore)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Library/LinkFetchCore.swift"
+    ],
+    "explicit": false
+  },
+  "That took too long. Try again in a moment.": {
+    "en": "That took too long. Try again in a moment.",
+    "comment": "Message built in code and shown in the UI (LinkFetchCore)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Library/LinkFetchCore.swift"
+    ],
+    "explicit": false
+  },
   "That was too quick to be a real read, so it was not counted. Start again to read this passage.": {
     "en": "That was too quick to be a real read, so it was not counted. Start again to read this passage.",
     "comment": "Text (CalibrationView)",
@@ -2220,6 +2929,26 @@
     "plural": false,
     "files": [
       "DyslexiaRead/Settings/CalibrationView.swift"
+    ],
+    "explicit": false
+  },
+  "The comfort filter adds a little space between lines while it is on.": {
+    "en": "The comfort filter adds a little space between lines while it is on.",
+    "comment": "Text (SettingsView)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Settings/SettingsView.swift"
+    ],
+    "explicit": false
+  },
+  "The comfort filter is using its gentle focus band for now. Your choice here comes back when you turn the filter off.": {
+    "en": "The comfort filter is using its gentle focus band for now. Your choice here comes back when you turn the filter off.",
+    "comment": "Text (SettingsView)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Settings/SettingsView.swift"
     ],
     "explicit": false
   },
@@ -2270,6 +2999,16 @@
     "plural": false,
     "files": [
       "DyslexiaRead/Reader/ReaderView.swift"
+    ],
+    "explicit": false
+  },
+  "These choices take effect once the filter is on.": {
+    "en": "These choices take effect once the filter is on.",
+    "comment": "Text (SettingsComfort)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Settings/SettingsComfort.swift"
     ],
     "explicit": false
   },
@@ -2343,6 +3082,26 @@
     ],
     "explicit": false
   },
+  "Tint": {
+    "en": "Tint",
+    "comment": "Text (SettingsComfort)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Settings/SettingsComfort.swift"
+    ],
+    "explicit": false
+  },
+  "Tint strength": {
+    "en": "Tint strength",
+    "comment": "Text (SettingsComfort)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Settings/SettingsComfort.swift"
+    ],
+    "explicit": false
+  },
   "Tired-eyes reminder": {
     "en": "Tired-eyes reminder",
     "comment": "Text (SettingsResearch, SettingsView)",
@@ -2374,6 +3133,16 @@
     ],
     "explicit": false
   },
+  "Turns a calmer page on or off": {
+    "en": "Turns a calmer page on or off",
+    "comment": "VoiceOver hint (ReaderControls)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Reader/ReaderControls.swift"
+    ],
+    "explicit": false
+  },
   "Untitled": {
     "en": "Untitled",
     "comment": "Message built in code and shown in the UI (LibraryModel)",
@@ -2396,6 +3165,16 @@
     ],
     "explicit": false
   },
+  "Use my own voice (Personal Voice)": {
+    "en": "Use my own voice (Personal Voice)",
+    "comment": "Text (SettingsView)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Settings/SettingsView.swift"
+    ],
+    "explicit": false
+  },
   "Use the actions menu to turn the page or move the line.": {
     "en": "Use the actions menu to turn the page or move the line.",
     "comment": "VoiceOver hint (ReaderView)",
@@ -2403,6 +3182,46 @@
     "plural": false,
     "files": [
       "DyslexiaRead/Reader/ReaderView.swift"
+    ],
+    "explicit": false
+  },
+  "Uses the internet only when you tap Fetch text (online).": {
+    "en": "Uses the internet only when you tap Fetch text (online).",
+    "comment": "Text (LibraryView)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Library/LibraryView.swift"
+    ],
+    "explicit": false
+  },
+  "Uses the internet only when you tap this.": {
+    "en": "Uses the internet only when you tap this.",
+    "comment": "Text (PasteView)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Library/PasteView.swift"
+    ],
+    "explicit": false
+  },
+  "Uses the internet to get the text of this link": {
+    "en": "Uses the internet to get the text of this link",
+    "comment": "VoiceOver hint (LibraryRows)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Library/LibraryRows.swift"
+    ],
+    "explicit": false
+  },
+  "Uses the internet to get the text of this link and adds it to your library": {
+    "en": "Uses the internet to get the text of this link and adds it to your library",
+    "comment": "VoiceOver hint (PasteView)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Library/PasteView.swift"
     ],
     "explicit": false
   },
@@ -2416,13 +3235,46 @@
     ],
     "explicit": false
   },
-  "Weaker grain": {
-    "en": "Weaker grain",
-    "comment": "Text (SettingsView)",
-    "placeholders": [],
+  "Voices ready to use: %lld": {
+    "en": "Voices ready to use: %lld",
+    "comment": "Text (SettingsView). Placeholders in order: %lld = personalVoiceCount",
+    "placeholders": [
+      "%lld"
+    ],
     "plural": false,
     "files": [
       "DyslexiaRead/Settings/SettingsView.swift"
+    ],
+    "explicit": false
+  },
+  "Weaker grain": {
+    "en": "Weaker grain",
+    "comment": "Text (SettingsComfort, SettingsView)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Settings/SettingsComfort.swift",
+      "DyslexiaRead/Settings/SettingsView.swift"
+    ],
+    "explicit": false
+  },
+  "Weaker tint": {
+    "en": "Weaker tint",
+    "comment": "Text (SettingsComfort)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Settings/SettingsComfort.swift"
+    ],
+    "explicit": false
+  },
+  "Web link": {
+    "en": "Web link",
+    "comment": "Text; VoiceOver label (PasteView)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Library/PasteView.swift"
     ],
     "explicit": false
   },
@@ -2456,6 +3308,46 @@
     ],
     "explicit": false
   },
+  "While the comfort filter is on, it uses its own grain setting. This one comes back when you turn the filter off.": {
+    "en": "While the comfort filter is on, it uses its own grain setting. This one comes back when you turn the filter off.",
+    "comment": "Text (SettingsView)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Settings/SettingsView.swift"
+    ],
+    "explicit": false
+  },
+  "With accents": {
+    "en": "With accents",
+    "comment": "Text (SettingsView)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Settings/SettingsView.swift"
+    ],
+    "explicit": false
+  },
+  "Word card": {
+    "en": "Word card",
+    "comment": "VoiceOver label (WordCard)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Reader/WordCard.swift"
+    ],
+    "explicit": false
+  },
+  "You seem to be offline. Try again when you are connected.": {
+    "en": "You seem to be offline. Try again when you are connected.",
+    "comment": "Message built in code and shown in the UI (LinkFetchCore)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Library/LinkFetchCore.swift"
+    ],
+    "explicit": false
+  },
   "You will read %lld short passages. Each one is set in a different font. After each one, you answer a question.": {
     "en": {
       "one": "You will read %lld short passage. Each one is set in a different font. After each one, you answer a question.",
@@ -2478,6 +3370,16 @@
     "plural": false,
     "files": [
       "DyslexiaRead/Library/LibraryView.swift"
+    ],
+    "explicit": false
+  },
+  "Your own voice": {
+    "en": "Your own voice",
+    "comment": "Text (SettingsView)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Settings/SettingsView.swift"
     ],
     "explicit": false
   },
@@ -2719,7 +3621,7 @@
     "explicit": true
   },
   "theme.cream.blurb": {
-    "en": "Default. Warm white paper, no glare.",
+    "en": "A softer cream paper, a little less bright.",
     "comment": "One-line description of a page color theme (shown under its name)",
     "placeholders": [],
     "plural": false,
@@ -2731,6 +3633,28 @@
   },
   "theme.cream.name": {
     "en": "Soft cream",
+    "comment": "Name of a page color theme",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/App/Localized.swift",
+      "Packages/DRCore/Sources/DRCore/Theme.swift"
+    ],
+    "explicit": true
+  },
+  "theme.creamWhite.blurb": {
+    "en": "Default. Near-white warm paper, soft on the eyes.",
+    "comment": "One-line description of a page color theme (shown under its name)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/App/Localized.swift",
+      "Packages/DRCore/Sources/DRCore/Theme.swift"
+    ],
+    "explicit": true
+  },
+  "theme.creamWhite.name": {
+    "en": "Cream white",
     "comment": "Name of a page color theme",
     "placeholders": [],
     "plural": false,

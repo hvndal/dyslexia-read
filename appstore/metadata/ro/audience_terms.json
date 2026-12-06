@@ -1,0 +1,97 @@
+{
+  "locale": "ro",
+  "language": "Romanian",
+  "dyslexia": {
+    "main": "dislexie",
+    "main_placement": "subtitle",
+    "keyword_alternates": [
+      "dislexici"
+    ],
+    "why": "Cuvântul obișnuit; în subtitlu ca termen pentru public, fără promisiune de tratament. Cuvintele-cheie adaugă 'dislexici' ('pentru dislexici')."
+  },
+  "visual_snow": {
+    "term": "visual snow",
+    "placement": "keywords",
+    "confidence": "low",
+    "why": "No confident Romanian phrase; people searching for it mostly type the English name. Keywords only; native check advised."
+  },
+  "terms": [
+    {
+      "concept": "tired_eyes",
+      "words": [
+        "ochi obosiți"
+      ],
+      "placement": "subtitle",
+      "confidence": "high",
+      "why": "Audience line: people who want something gentler to read on when their eyes are tired. Audience wording, not a claim."
+    },
+    {
+      "concept": "tts",
+      "words": [
+        "voce",
+        "tare",
+        "text",
+        "vorbire",
+        "cititor"
+      ],
+      "placement": "keywords",
+      "confidence": "medium",
+      "why": "Core feature and the largest search cluster: text to speech and read aloud, with the spoken word highlighted."
+    },
+    {
+      "concept": "pdf",
+      "words": [
+        "pdf"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "File format the app imports (PDFs with real text); searched by format name."
+    },
+    {
+      "concept": "epub",
+      "words": [
+        "epub"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "File format the app imports; people search for EPUB readers by format name."
+    },
+    {
+      "concept": "audiobook",
+      "words": [
+        "audiobook"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "Audiobook searchers also look for apps that read their own texts aloud."
+    },
+    {
+      "concept": "eye_strain",
+      "words": [
+        "oboseală"
+      ],
+      "placement": "keywords",
+      "confidence": "medium",
+      "why": "Need term: people search for ways to read on a screen with less eye strain. Keyword only, never stated as a benefit."
+    },
+    {
+      "concept": "accessible",
+      "words": [
+        "accesibil"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "Accessibility searches; the app is built for readers who need a calmer, more adjustable page."
+    },
+    {
+      "concept": "ruler",
+      "words": [
+        "riglă"
+      ],
+      "placement": "keywords",
+      "confidence": "medium",
+      "why": "Reading ruler or line guide searches; the app has a gray reading bar that marks one line."
+    }
+  ],
+  "review": "Check: 'Ajutor la citire', 'dislexici', 'Vocea personală' and 'Deschide în' (Apple's iOS terms), the formal 'dvs.' register (matches the app), and comma-below ș/ț (not cedilla)."
+}

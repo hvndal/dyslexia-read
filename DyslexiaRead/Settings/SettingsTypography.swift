@@ -96,6 +96,8 @@ struct SettingsTextRepresentable: UIViewRepresentable {
     let attributed: NSAttributedString
     let maxLines: Int
     let label: String
+    /// Language of the text (a BCP 47 code), so VoiceOver reads it in that language.
+    let language: String
 
     func makeUIView(context: Context) -> UITextView {
         let view = UITextView(usingTextLayoutManager: false)
@@ -116,6 +118,7 @@ struct SettingsTextRepresentable: UIViewRepresentable {
         view.textContainer.lineBreakMode = maxLines > 0 ? .byTruncatingTail : .byWordWrapping
         view.attributedText = attributed
         view.accessibilityLabel = label
+        view.accessibilityLanguage = language
     }
 }
 
@@ -135,7 +138,7 @@ struct SettingsSampleText: View {
         let styled = SettingsText.attributed(text, settings: settings, fontId: fontId, language: language)
         let column = SettingsText.columnInfo(settings: settings, fontId: fontId, language: language, available: availableWidth)
         let size = SettingsText.layoutSize(styled, width: column.width, maxLines: maxLines)
-        SettingsTextRepresentable(attributed: styled, maxLines: maxLines, label: label)
+        SettingsTextRepresentable(attributed: styled, maxLines: maxLines, label: label, language: language)
             .frame(width: size.width, height: size.height, alignment: .topLeading)
             .allowsHitTesting(false)
     }

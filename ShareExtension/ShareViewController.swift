@@ -2,19 +2,29 @@ import UIKit
 import UniformTypeIdentifiers
 import DRCore
 
-/// "Send to reader". Takes text, an image of text, or a post that carries text, and puts it in the shared
-/// inbox for the app. Nothing here uses the network. Static screen, no animation, theme-matched colours.
+/// "Send to reader". Takes text, an image of text, or a web link, and puts it in the shared inbox for the app.
+/// A link is saved as a link waiting: the app fetches it only when the person taps "Fetch text (online)", never
+/// from here. Nothing in this extension uses the network. Static screen, no animation, theme-matched colours.
 /// Written without Xcode, so unverified until the CI build.
 final class ShareViewController: UIViewController {
     private let messageLabel = UILabel()
     private let doneButton = UIButton(type: .system)
     private var started = false
 
-    // Same values as DRCore's cream and softDark themes: never pure white or black.
-    private static let lightBackground = UIColor(red: 0xF8 / 255.0, green: 0xF4 / 255.0, blue: 0xEA / 255.0, alpha: 1)
-    private static let darkBackground = UIColor(red: 0x22 / 255.0, green: 0x22 / 255.0, blue: 0x22 / 255.0, alpha: 1)
-    private static let lightText = UIColor(red: 0x1F / 255.0, green: 0x1F / 255.0, blue: 0x1F / 255.0, alpha: 1)
-    private static let darkText = UIColor(red: 0xD4 / 255.0, green: 0xD4 / 255.0, blue: 0xD4 / 255.0, alpha: 1)
+    // The colours come from DRCore's default light page (Cream white) and its Soft dark page, so they cannot
+    // drift from the app: never pure white or black. This target cannot see the app's own `UIColor(hex:)`.
+    private static func color(_ hex: UInt32) -> UIColor {
+        UIColor(
+            red: CGFloat((hex >> 16) & 0xFF) / 255,
+            green: CGFloat((hex >> 8) & 0xFF) / 255,
+            blue: CGFloat(hex & 0xFF) / 255,
+            alpha: 1
+        )
+    }
+    private static let lightBackground = color(Theme.creamWhite.bg)
+    private static let darkBackground = color(Theme.softDark.bg)
+    private static let lightText = color(Theme.creamWhite.text)
+    private static let darkText = color(Theme.softDark.text)
 
     private static let background = UIColor { traits in
         traits.userInterfaceStyle == .dark ? ShareViewController.darkBackground : ShareViewController.lightBackground
@@ -78,8 +88,8 @@ final class ShareViewController: UIViewController {
         switch found {
         case .text(let title, let body):
             save(title: title, body: body)
-        case .linkOnly:
-            showProblem(String(localized: "Links need the text. Copy the post text and share that."))
+        case .link(let link):
+            saveLink(link)
         case .nothing:
             showProblem(String(localized: "No text found. Share text, or a picture of text."))
         }
@@ -99,7 +109,31 @@ final class ShareViewController: UIViewController {
             showProblem(String(localized: "Could not save. Open the app once and try again."))
             return
         }
-        let message = String(localized: "Saved. Open the app to read.")
+        finishSaved(String(localized: "Saved. Open the app to read."))
+    }
+
+    /// A link and nothing to read. It is saved as a link waiting. Nothing is fetched here: the person taps
+    /// "Fetch text (online)" in the app when they want the text.
+    private func saveLink(_ link: String) {
+        // Facebook and Instagram do not let apps read posts. Say so now, rather than keep a link that cannot work.
+        if let refusal = ShareLinkRules.refusal(for: link) {
+            showProblem(refusal.message)
+            return
+        }
+        guard let directory = SharedInbox.appGroupDirectory() else {
+            showProblem(String(localized: "Could not save. Open the app once and try again."))
+            return
+        }
+        do {
+            try SharedInbox(directory: directory).add(InboxItem(link: link))
+        } catch {
+            showProblem(String(localized: "Could not save. Open the app once and try again."))
+            return
+        }
+        finishSaved(String(localized: "Saved the link. Open the app and tap Fetch text."))
+    }
+
+    private func finishSaved(_ message: String) {
         show(message)
         // Calm confirmation, then close. No animation anywhere.
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) { [weak self] in

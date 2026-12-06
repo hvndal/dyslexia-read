@@ -118,9 +118,10 @@ COMP_TERMS = ["dyslexia reader", "text to speech reader", "ebook reader accessib
 
 def cmd_competitors(a):
     countries = [c.strip() for c in a.countries.split(",") if c.strip()]
+    terms = [t.strip() for t in a.terms.split(",") if t.strip()] if getattr(a, "terms", None) else COMP_TERMS
     out = {}
     first = True
-    for t in COMP_TERMS:
+    for t in terms:
         out[t] = {}
         for c in countries:
             if not first:
@@ -132,6 +133,29 @@ def cmd_competitors(a):
             print(f"{t:<26} {c} n={len(res)}", flush=True)
     with open(a.out, "w", encoding="utf-8") as f:
         json.dump({"fetched": time.strftime("%Y-%m-%d"), "terms": out}, f, ensure_ascii=False, indent=1)
+    print("wrote", a.out)
+
+
+def cmd_local(a):
+    """Probe local-language search terms in their own storefronts: --pairs "de:Legasthenie,fr:dyslexie"."""
+    pairs = []
+    for chunk in a.pairs.split(","):
+        chunk = chunk.strip()
+        if ":" in chunk:
+            c, t = chunk.split(":", 1)
+            pairs.append((c.strip(), t.strip()))
+    out = {}
+    first = True
+    for c, t in pairs:
+        if not first:
+            time.sleep(DELAY)
+        first = False
+        data = fetch(t, c)
+        res = [compact(x) for x in data.get("results", [])]
+        out[f"{c}:{t}"] = {"country": c, "term": t, "resultCount": data.get("resultCount"), "top": res}
+        print(f"{c} {t:<22} n={len(res)}", flush=True)
+    with open(a.out, "w", encoding="utf-8") as f:
+        json.dump({"fetched": time.strftime("%Y-%m-%d"), "pairs": out}, f, ensure_ascii=False, indent=1)
     print("wrote", a.out)
 
 
@@ -155,8 +179,13 @@ def main():
     n.set_defaults(fn=cmd_names)
     c = sub.add_parser("competitors")
     c.add_argument("--countries", default="us")
+    c.add_argument("--terms", default="", help="comma separated search terms (default: built-in COMP_TERMS)")
     c.add_argument("--out", required=True)
     c.set_defaults(fn=cmd_competitors)
+    lo = sub.add_parser("local")
+    lo.add_argument("--pairs", required=True, help="country:term pairs, comma separated, e.g. de:Legasthenie,fr:dyslexie")
+    lo.add_argument("--out", required=True)
+    lo.set_defaults(fn=cmd_local)
     s = sub.add_parser("summarize-names")
     s.add_argument("file")
     s.set_defaults(fn=cmd_summ)

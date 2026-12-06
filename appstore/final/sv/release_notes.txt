@@ -1,0 +1,1 @@
+Första versionen. Lagom är en lugn sidläsare med mjuka sidor, en grå läslist, uppläsning med det talade ordet markerat, ett komfortfilter och en sömntimer. Ditt bibliotek stannar på din enhet.

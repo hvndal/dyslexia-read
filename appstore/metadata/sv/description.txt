@@ -1,0 +1,31 @@
+{{BRAND}} är en lugn läsapp för personer med dyslexi, för trötta eller känsliga ögon och för alla som gillar en lugnare sida.
+
+Sidor byts direkt. Inget glider, tonar ut eller rullar.
+
+Läsa
+• En sidläsare: ingen rullning, ingen animation.
+• Fem sidfärger: gräddvit, mjuk gräddvit, havre, mjukt mörkt och varmt mörkt. Aldrig rent vitt eller rent svart.
+• Ställ in radlängd, avstånd mellan bokstäver och rader, textstorlek och typsnitt. Ett kort test hjälper dig att hitta ditt snabbaste typsnitt.
+• En grå list markerar din rad och flyttas en rad i taget, bara när du knackar eller trycker på en tangent. Skugga, understrykning och mjukt fokus finns också.
+
+Lyssna
+• Uppläsning med det talade ordet markerat. Välj röst och hastighet.
+• Fortsätter med låst skärm, med reglage på låsskärmen och sömntimer.
+• Påminnelse om trötta ögon: efter en tid du väljer, ett lugnt förslag att lyssna i stället. Den avbryter aldrig.
+• Håll ned ett ord för att höra det och se det stort, med stavelser där det går.
+• Stöd för Personlig röst: lyssna med din egen röst, om din enhet erbjuder det.
+
+Komfortfilter
+• Ett tryck för en lugnare sida: en mjuk ton, lite dämpning, fint stillastående korn och ett mjukt fokusband. Ett tryck till och dina egna inställningar är tillbaka.
+
+Ta med din text
+• Importera EPUB-, PDF-, text- och Markdown-filer eller klistra in text. PDF-filer behöver riktig text; skannade sidor stöds inte.
+• Använd Öppna i från andra appar eller dela text till {{BRAND}} från delningsarket.
+• Dela en skärmdump så känns texten i den igen på din enhet.
+• Valfritt: hämta en offentlig artikel från dess länk. Det sker bara när du trycker, aldrig i bakgrunden.
+
+Privat
+• Inga konton, inga annonser, ingen spårning. Ditt bibliotek stannar på din enhet och fungerar offline.
+• Gränssnitt på 27 språk.
+
+En app för bekväm läsning. Inte en medicinteknisk produkt.

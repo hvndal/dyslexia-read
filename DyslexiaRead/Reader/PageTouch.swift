@@ -1,0 +1,136 @@
+// PageTouch.swift
+// How a finger reaches the page, and how a point on the page becomes a word.
+//
+// `PageTouchSurface` is ONE transparent UIKit view that covers the whole page area (the margins too), above the
+// page text. It replaces the two SwiftUI tap zones, because a SwiftUI view above a text view takes every touch and
+// the long press could never reach the text. It reads two gestures:
+//   - a tap: the right 70% turns the page forward, the left 30% turns it back (`PageTapZone`);
+//   - a press and hold of 0.35 s (`UILongPressGestureRecognizer`): "hear this word". The press is reported once, at
+//     the moment it begins. Nothing follows the finger afterwards: no drag, no pan, no continuous tracking.
+// The tap waits for the long press to fail (`require(toFail:)`). A long press fails the moment the finger lifts
+// before 0.35 s, so a tap is turned into a page turn at touch-up and never feels delayed.
+//
+// `TypesetWindow.word(atColumnPoint:page:)` maps a point of the page to a character with the layout manager
+// (glyph under the point, then its character), to a word with `RenderedText.wordRanges`, and only accepts it when the
+// point is really on or next to that word (the layout manager answers with the nearest glyph even in blank space,
+// such as the gap between paragraphs or the area below the last line). The line is picked from the ruler bands, not
+// from TextKit's line fragments, because the extra line height sits above the glyphs and a finger that lands a little
+// low on a word would otherwise be matched to the line below.
+//
+// App-target code: written for the iOS 17 SDK, unverified until macOS CI.
+
+import SwiftUI
+import UIKit
+import DRCore
+
+// MARK: - The touch surface
+
+struct PageTouchSurface: UIViewRepresentable {
+    /// How long a press must last to count as press and hold (CONTRACT-R3 section 4).
+    static let pressDuration: TimeInterval = 0.35
+
+    /// A tap landed in this zone.
+    let onTurn: (PageTapZone) -> Void
+    /// A press and hold began at this point of the surface (in the surface's coordinates), which has this size.
+    let onPress: (CGPoint, CGSize) -> Void
+
+    func makeCoordinator() -> Coordinator { Coordinator() }
+
+    func makeUIView(context: Context) -> UIView {
+        let view = UIView(frame: CGRect.zero)
+        view.backgroundColor = UIColor.clear
+        view.isOpaque = false
+        view.isMultipleTouchEnabled = false
+        // The SwiftUI page view is the one accessibility element (page text, custom actions).
+        view.isAccessibilityElement = false
+
+        let press = UILongPressGestureRecognizer(target: context.coordinator, action: #selector(Coordinator.pressed(_:)))
+        press.minimumPressDuration = Self.pressDuration
+        press.allowableMovement = 10
+        let tap = UITapGestureRecognizer(target: context.coordinator, action: #selector(Coordinator.tapped(_:)))
+        tap.require(toFail: press)
+        view.addGestureRecognizer(press)
+        view.addGestureRecognizer(tap)
+
+        context.coordinator.onTurn = onTurn
+        context.coordinator.onPress = onPress
+        return view
+    }
+
+    func updateUIView(_ view: UIView, context: Context) {
+        context.coordinator.onTurn = onTurn
+        context.coordinator.onPress = onPress
+    }
+
+    @MainActor
+    final class Coordinator: NSObject {
+        var onTurn: (PageTapZone) -> Void = { _ in }
+        var onPress: (CGPoint, CGSize) -> Void = { _, _ in }
+
+        @objc func tapped(_ gesture: UITapGestureRecognizer) {
+            guard gesture.state == .ended, let view = gesture.view else { return }
+            let point = gesture.location(in: view)
+            onTurn(PageTapZone.zone(x: Double(point.x), width: Double(view.bounds.width)))
+        }
+
+        @objc func pressed(_ gesture: UILongPressGestureRecognizer) {
+            // Only the moment the press begins counts. Later states (the finger moving or lifting) are ignored.
+            guard gesture.state == .began, let view = gesture.view else { return }
+            onPress(gesture.location(in: view), view.bounds.size)
+        }
+    }
+}
+
+// MARK: - From a point to a word
+
+extension TypesetWindow {
+
+    /// The token of global word `word` as `TextModel` made it (punctuation and all), or nil when the word is not in
+    /// this window.
+    func token(forWord word: Int) -> String? {
+        let i = word - rendered.firstWord
+        guard rendered.wordRanges.indices.contains(i) else { return nil }
+        let range = rendered.wordRanges[i]
+        let text = rendered.string as NSString
+        guard range.lowerBound >= 0, range.upperBound <= text.length else { return nil }
+        return text.substring(with: NSRange(location: range.lowerBound, length: range.upperBound - range.lowerBound))
+    }
+
+    /// Global index of the word under `pressed` on page `index`, or nil when the press is not on a word.
+    /// `pressed` is in the text column's coordinates: the top left of the page's text is (0, 0), which is also the
+    /// coordinate space of the line boxes and `markerRects`.
+    func word(atColumnPoint pressed: CGPoint, page index: Int) -> Int? {
+        guard pages.indices.contains(index), let container = container(forPage: index) else { return nil }
+        let glyphs = manager.glyphRange(for: container)
+        guard glyphs.length > 0 else { return nil }
+
+        // First the line, from the ruler bands: they sit centred on each line's glyphs, so a finger that lands a little
+        // under a word is still on that word's line. (TextKit's own line fragments carry the extra line height above
+        // the glyphs, so the same finger would be inside the line below.) Between paragraphs, above the first line or
+        // below the last, there is no band and so no word. From here on the press is at the middle of its band.
+        let lines = pages[index].lines
+        guard let band = WordHit.lineIndex(atY: Double(pressed.y), lines: lines) else { return nil }
+        let point = CGPoint(x: pressed.x, y: CGFloat(WordHit.bandMiddle(lines[band])))
+
+        // The glyph under the point (the nearest one when the point is in blank space), then its character.
+        var fraction: CGFloat = 0
+        let glyph = manager.glyphIndex(for: point, in: container, fractionOfDistanceThroughGlyph: &fraction)
+        guard glyph >= glyphs.location, glyph < NSMaxRange(glyphs) else { return nil }
+        let offset = manager.characterIndexForGlyph(at: glyph)
+
+        // The character must be inside a word (or on the space between two words, then the nearer word).
+        let text = rendered.string as NSString
+        let local = WordHit.wordIndex(
+            atOffset: offset, fraction: Double(fraction), ranges: rendered.wordRanges,
+            isSpace: { $0 >= 0 && $0 < text.length && text.character(at: $0) == 0x20 })
+        guard let local else { return nil }
+        let word = rendered.firstWord + local
+        guard pages[index].words.contains(word) else { return nil }
+
+        // And the finger must be on or next to the word as it is drawn (sideways as pressed, at the line's height),
+        // not far away in empty space.
+        let boxes = markerRects(word: word, page: index)
+        guard boxes.contains(where: { WordHit.isNear(point, box: $0) }) else { return nil }
+        return word
+    }
+}

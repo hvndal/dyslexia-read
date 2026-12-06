@@ -18,14 +18,34 @@ final class LibraryModel {
     /// True while a file is being read.
     private(set) var isImporting = false
 
+    /// Links shared with the app and not fetched yet ("Links waiting"), newest first. Nothing here is fetched
+    /// until the person taps "Fetch text (online)": adding a link only writes it to a small list on this device.
+    private(set) var pendingLinks: [PendingLink] = []
+    /// Ids of the waiting links being fetched right now.
+    private(set) var fetchingLinkIDs: Set<UUID> = []
+    /// Why the last fetch of a waiting link failed, to show inline on its row. In memory only.
+    private(set) var linkFailures: [UUID: LinkFetchFailure] = [:]
+
     @ObservationIgnored private let store: DocumentStore?
+    @ObservationIgnored private let linkStore: PendingLinkStore?
+    @ObservationIgnored private let fetcher: any LinkFetching
     @ObservationIgnored private let defaults: UserDefaults
     @ObservationIgnored private var pendingPositionID: UUID?
     @ObservationIgnored private var pendingPositionTask: Task<Void, Never>?
 
     static let samplesSeededKey = "dyslexia-read.samplesSeeded.v1"
 
-    init(store: DocumentStore? = nil, defaults: UserDefaults = .standard) {
+    /// - Parameters:
+    ///   - store: the document folder. Only tests pass one.
+    ///   - linkStore: where waiting links are kept. By default a file next to the library folder
+    ///     (`Application Support/DyslexiaRead/pending-links.json`, never in Documents).
+    ///   - fetcher: what fetches a link. By default the real one, which makes no request until it is asked to.
+    init(
+        store: DocumentStore? = nil,
+        defaults: UserDefaults = .standard,
+        linkStore: PendingLinkStore? = nil,
+        fetcher: (any LinkFetching)? = nil
+    ) {
         self.defaults = defaults
         var opened = store
         var openFailed = false
@@ -33,11 +53,14 @@ final class LibraryModel {
             do { opened = try DocumentStore.defaultStore() } catch { openFailed = true }
         }
         self.store = opened
+        self.linkStore = linkStore ?? opened.map { PendingLinkStore.beside(libraryDirectory: $0.directory) }
+        self.fetcher = fetcher ?? LinkFetcher()
         if openFailed {
             errorMessage = String(localized: "Could not open your library storage. Texts will not be saved this time.")
         }
         reload()
         seedSamplesIfNeeded()
+        pendingLinks = self.linkStore?.load() ?? []
     }
 
     // MARK: Reading
@@ -164,32 +187,150 @@ final class LibraryModel {
 
     // MARK: Share inbox
 
-    /// Adds every text the Share extension has left in the shared inbox ("Send to reader") as a new
-    /// document, oldest first, and removes each item once handled. Sets a quiet inline `infoMessage`
-    /// naming the newest one; it never shows an alert. Does nothing when the App Group is unavailable or
+    /// Moves everything the Share extension has left in the shared inbox ("Send to reader") into the library,
+    /// oldest first, and removes each item once handled. A shared text becomes a new document. A shared link
+    /// (a link with nothing to read yet) becomes a waiting link (`pendingLinks`): it is only written to the small
+    /// list on this device, and nothing is fetched until the person taps "Fetch text (online)". This runs every
+    /// time the app becomes active, so it must never start a fetch. Sets a quiet inline `infoMessage` naming
+    /// the newest item; it never shows an alert. A link that can never be read (Facebook, Instagram) or is not
+    /// a web link is refused with the reason in `errorMessage`. Does nothing when the App Group is unavailable or
     /// the library could not be opened. Text over the 5 MB limit is refused by `addDocument` like any other.
-    /// `inbox` is only passed by tests. Returns how many documents were added.
+    /// `inbox` is only passed by tests. Returns how many documents were added (links are not counted).
     @discardableResult
     func importSharedInbox(from inbox: SharedInbox? = SharedInbox.appGroup()) -> Int {
         guard store != nil, let inbox, let items = try? inbox.pending(), !items.isEmpty else { return 0 }
         var added = 0
         var failed = 0
         var newestTitle: String?
+        var newestLinkHost: String?
+        var linkProblem: String?
         for item in items {
-            if let doc = addDocument(title: item.title, text: item.text, isMarkdown: item.isMarkdown) {
-                added += 1
-                newestTitle = doc.title
-            } else {
-                failed += 1
+            switch item.kind {
+            case .link:
+                switch addPendingLink(item.url ?? "", created: item.created) {
+                case .success(let link):
+                    newestLinkHost = link.host
+                case .failure(let failure):
+                    failed += 1
+                    linkProblem = failure.message
+                }
+            case .text:
+                if let doc = addDocument(title: item.title, text: item.text, isMarkdown: item.isMarkdown) {
+                    added += 1
+                    newestTitle = doc.title
+                } else {
+                    failed += 1
+                }
             }
             // Handled either way, so an unusable item is not retried on every launch.
             try? inbox.remove(item.id)
         }
         if let newestTitle {
             infoMessage = String(localized: "Added from Share: \(newestTitle)")
-            if failed == 0 { errorMessage = nil }
+        } else if let newestLinkHost {
+            infoMessage = String(localized: "Link added from Share: \(newestLinkHost)")
         }
+        if (newestTitle != nil || newestLinkHost != nil) && failed == 0 { errorMessage = nil }
+        if let linkProblem { errorMessage = linkProblem }
         return added
+    }
+
+    // MARK: Links waiting and fetching from a link
+    //
+    // The only network use in the app (docs/CONTRACT-R3.md section 6, docs/PRIVACY.md). It starts in exactly two
+    // places, both reached only from a button the person taps: `fetchPendingLink(_:)` ("Fetch text (online)") and
+    // `fetchLink(_:)` ("Fetch from link (online)"). Adding, loading, listing and removing links never fetch.
+
+    /// Keeps a link to fetch later. The link is tidied first (`LinkPolicy.prepare`: https only, no tracking
+    /// parameters). Facebook and Instagram links are refused with the reason, because they can never be read.
+    /// Makes no request. Sharing a link that is already waiting keeps one row, with a fresh chance to fetch.
+    @discardableResult
+    func addPendingLink(_ raw: String, created: Date = Date()) -> Result<PendingLink, LinkFetchFailure> {
+        let url: URL
+        switch LinkPolicy.prepare(raw) {
+        case .failure(let failure): return .failure(failure)
+        case .success(let prepared): url = prepared
+        }
+        if let blocked = LinkPolicy.metaFailure(for: url) { return .failure(blocked) }
+
+        let key = LinkPolicy.comparisonKey(url.absoluteString)
+        let existing = pendingLinks.first { LinkPolicy.comparisonKey($0.url) == key }
+        let link = PendingLink(
+            id: existing?.id ?? UUID(),
+            url: url.absoluteString,
+            host: LinkPolicy.displayHost(url),
+            // Whole milliseconds, which is what the saved list keeps, so a link is equal before and after a relaunch.
+            created: Date(timeIntervalSince1970: (created.timeIntervalSince1970 * 1000).rounded() / 1000)
+        )
+        linkFailures[link.id] = nil
+        pendingLinks = PendingLinkList.adding(link, to: pendingLinks)
+        savePendingLinks()
+        return .success(link)
+    }
+
+    /// "Remove" on a waiting link.
+    func removePendingLink(_ id: UUID) {
+        guard pendingLinks.contains(where: { $0.id == id }) else { return }
+        pendingLinks.removeAll { $0.id == id }
+        linkFailures[id] = nil
+        savePendingLinks()
+    }
+
+    /// The person tapped "Fetch text (online)" on a waiting link. Downloads the page or post, saves its text as a
+    /// new document and takes the link off the list. A failure is kept on the row with its reason and the link
+    /// stays, so the person can try again or remove it.
+    func fetchPendingLink(_ id: UUID) async {
+        guard let link = pendingLinks.first(where: { $0.id == id }), !fetchingLinkIDs.contains(id) else { return }
+        clearMessages()
+        linkFailures[id] = nil
+        fetchingLinkIDs.insert(id)
+        defer { fetchingLinkIDs.remove(id) }
+
+        let result = await fetcher.fetch(link.url)
+        // Removed while it was loading: the person has moved on, so nothing is added.
+        guard pendingLinks.contains(where: { $0.id == id }) else { return }
+        switch result {
+        case .success(let fetched):
+            if addFetched(fetched) != nil {
+                removePendingLink(id)
+            } else {
+                linkFailures[id] = .failed
+            }
+        case .failure(let failure):
+            linkFailures[id] = failure
+        }
+    }
+
+    /// The person tapped "Fetch from link (online)" on the Paste screen. On success the text is saved as a new
+    /// document (and `infoMessage` says so). On failure nothing is saved and the reason comes back to show inline.
+    /// If the task is cancelled (the person left the screen) nothing is saved either.
+    func fetchLink(_ raw: String) async -> Result<Document, LinkFetchFailure> {
+        clearMessages()
+        let result = await fetcher.fetch(raw)
+        guard !Task.isCancelled else { return .failure(.failed) }
+        switch result {
+        case .failure(let failure):
+            return .failure(failure)
+        case .success(let fetched):
+            guard let doc = addFetched(fetched) else { return .failure(.failed) }
+            return .success(doc)
+        }
+    }
+
+    /// Saves fetched text as a normal document, the same as pasted text, and says so.
+    private func addFetched(_ fetched: FetchedText) -> Document? {
+        guard let doc = addDocument(title: fetched.title, text: fetched.text, isMarkdown: false) else { return nil }
+        infoMessage = String(localized: "Added \u{201C}\(doc.title)\u{201D}.")
+        return doc
+    }
+
+    private func savePendingLinks() {
+        guard let linkStore else { return }
+        do {
+            try linkStore.save(pendingLinks)
+        } catch {
+            errorMessage = String(localized: "Could not save. Your device may be out of space.")
+        }
     }
 
     // MARK: Samples

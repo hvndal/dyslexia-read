@@ -1,0 +1,31 @@
+Lagom is a calm reading app for people with dyslexia, for tired or sensitive eyes, and for anyone who likes a quieter page.
+
+Pages change instantly. Nothing slides, fades or scrolls.
+
+Read
+• A paged reader: no scrolling, no animation.
+• Five page colors: cream white, soft cream, oat, soft dark and warm dark. Never pure white or pure black.
+• Set line length, letter and line spacing, text size and font. A short test helps you find your fastest font.
+• A gray bar marks your line and moves one line at a time, only when you tap or press a key. Shade, underline and gentle focus are there too.
+
+Listen
+• Read aloud with the spoken word highlighted. Choose a voice and a speed.
+• Keeps playing with the screen locked, with lock-screen controls and a sleep timer.
+• Tired-eyes reminder: after a time you choose, a calm suggestion to listen instead. It never interrupts.
+• Press and hold a word to hear it and see it large, with syllables where available.
+• Personal Voice support: listen in your own voice, where your device offers it.
+
+Comfort filter
+• One tap for a calmer page: a soft tint, a little dimming, fine still grain and a gentle focus band. One tap back and your own settings return.
+
+Bring in your text
+• Import EPUB, PDF, text and Markdown files, or paste text. PDFs need real text; scans are not supported.
+• Use Open in from other apps, or share text to Lagom from the share sheet.
+• Share a screenshot and the text in it is recognized on your device.
+• Optional: fetch a public article from its link. It only happens when you tap, never in the background.
+
+Private
+• No accounts, no ads, no tracking. Your library stays on your device and works offline.
+• Interface in 27 languages.
+
+A reading-comfort app. Not a medical device.

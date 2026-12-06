@@ -1,0 +1,88 @@
+{
+  "locale": "nb",
+  "language": "Norwegian Bokmål",
+  "dyslexia": {
+    "main": "dysleksi",
+    "main_placement": "subtitle",
+    "keyword_alternates": [
+      "ordblind",
+      "lesevansker"
+    ],
+    "why": "Det vanlige norske ordet; i undertittelen som målgruppeord, uten behandlingsløfte. Nøkkelordene legger til 'ordblind' og 'lesevansker'."
+  },
+  "visual_snow": {
+    "term": "visual snow",
+    "placement": "keywords",
+    "confidence": "medium",
+    "why": "Norwegian sources use the English name. Keywords only; native check advised."
+  },
+  "terms": [
+    {
+      "concept": "tired_eyes",
+      "words": [
+        "slitne øyne"
+      ],
+      "placement": "subtitle",
+      "confidence": "high",
+      "why": "Audience line: people who want something gentler to read on when their eyes are tired. Audience wording, not a claim."
+    },
+    {
+      "concept": "tts",
+      "words": [
+        "opplesing",
+        "tekst",
+        "tale",
+        "høyt"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "Core feature and the largest search cluster: text to speech and read aloud, with the spoken word highlighted."
+    },
+    {
+      "concept": "pdf",
+      "words": [
+        "pdf"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "File format the app imports (PDFs with real text); searched by format name."
+    },
+    {
+      "concept": "epub",
+      "words": [
+        "epub"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "File format the app imports; people search for EPUB readers by format name."
+    },
+    {
+      "concept": "audiobook",
+      "words": [
+        "lydbok"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "Audiobook searchers also look for apps that read their own texts aloud."
+    },
+    {
+      "concept": "accessible",
+      "words": [
+        "tilgjengelig"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "Accessibility searches; the app is built for readers who need a calmer, more adjustable page."
+    },
+    {
+      "concept": "ruler",
+      "words": [
+        "linjal"
+      ],
+      "placement": "keywords",
+      "confidence": "medium",
+      "why": "Reading ruler or line guide searches; the app has a gray reading bar that marks one line."
+    }
+  ],
+  "review": "Check: 'Lesehjelp', 'ordblind' and 'lesevansker' as search words, 'Personlig stemme' and 'Åpne i' (Apple's iOS terms), 'uten nett', and the informal 'du' (matches the app)."
+}

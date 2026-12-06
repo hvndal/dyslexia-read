@@ -1,0 +1,1059 @@
+locale,field,value,length,limit,status
+en-US,name,Lagom: Reading Aid,18,30,ready
+en-US,subtitle,For dyslexia & tired eyes,25,30,ready
+en-US,keywords,"text,speech,aloud,epub,pdf,audiobook,dyslexic,strain,accessible,large,visual snow,font,focus,ruler",98,100,ready
+en-US,promotional_text,"Lagom is a calm, paged reader: soft cream pages, a gray reading bar and read-aloud with the spoken word highlighted. Private, offline, in 27 languages.",151,170,ready
+en-US,description,"Lagom is a calm reading app for people with dyslexia, for tired or sensitive eyes, and for anyone who likes a quieter page.
+
+Pages change instantly. Nothing slides, fades or scrolls.
+
+Read
+• A paged reader: no scrolling, no animation.
+• Five page colors: cream white, soft cream, oat, soft dark and warm dark. Never pure white or pure black.
+• Set line length, letter and line spacing, text size and font. A short test helps you find your fastest font.
+• A gray bar marks your line and moves one line at a time, only when you tap or press a key. Shade, underline and gentle focus are there too.
+
+Listen
+• Read aloud with the spoken word highlighted. Choose a voice and a speed.
+• Keeps playing with the screen locked, with lock-screen controls and a sleep timer.
+• Tired-eyes reminder: after a time you choose, a calm suggestion to listen instead. It never interrupts.
+• Press and hold a word to hear it and see it large, with syllables where available.
+• Personal Voice support: listen in your own voice, where your device offers it.
+
+Comfort filter
+• One tap for a calmer page: a soft tint, a little dimming, fine still grain and a gentle focus band. One tap back and your own settings return.
+
+Bring in your text
+• Import EPUB, PDF, text and Markdown files, or paste text. PDFs need real text; scans are not supported.
+• Use Open in from other apps, or share text to Lagom from the share sheet.
+• Share a screenshot and the text in it is recognized on your device.
+• Optional: fetch a public article from its link. It only happens when you tap, never in the background.
+
+Private
+• No accounts, no ads, no tracking. Your library stays on your device and works offline.
+• Interface in 27 languages.
+
+A reading-comfort app. Not a medical device.",1745,4000,ready
+en-US,release_notes,"First release. Lagom is a calm, paged reader with soft pages, a gray reading bar, read-aloud with the spoken word highlighted, a comfort filter and a sleep timer. Your library stays on your device.",197,4000,ready
+en-US,support_url,,0,,needs owner (TODO: public URL)
+en-US,marketing_url,,0,,needs owner (TODO: public URL)
+es-ES,name,Lagom: Ayuda a la lectura,25,30,needs native review
+es-ES,subtitle,Para dislexia y ojos cansados,29,30,needs native review
+es-ES,keywords,"voz,texto,leer,alta,pdf,epub,fatiga visual,accesible,audiolibro,disléxico,nieve,letra,grande,regla",98,100,needs native review
+es-ES,promotional_text,"Lagom es un lector tranquilo por páginas: crema suave, barra de lectura gris y lectura en voz alta con la palabra resaltada. Privado, sin conexión, en 27 idiomas.",162,170,needs native review
+es-ES,description,"Lagom es una app de lectura tranquila para personas con dislexia, para ojos cansados o sensibles y para quien prefiere una página más serena.
+
+Las páginas cambian al instante. Nada se desliza, se desvanece ni se desplaza.
+
+Leer
+• Lector por páginas: sin desplazamiento y sin animaciones.
+• Cinco colores de página: blanco crema, crema suave, avena, oscuro suave y oscuro cálido. Nunca blanco puro ni negro puro.
+• Ajusta la longitud de línea, el espaciado entre letras y líneas, el tamaño del texto y la fuente. Una prueba breve te ayuda a encontrar tu fuente más rápida.
+• Una barra gris marca tu línea y avanza de una en una, solo cuando tocas o pulsas una tecla. También hay sombreado, subrayado y enfoque suave.
+
+Escuchar
+• Lectura en voz alta con la palabra que suena resaltada. Elige voz y velocidad.
+• Sigue sonando con la pantalla bloqueada, con controles en la pantalla de bloqueo y temporizador de sueño.
+• Recordatorio de ojos cansados: pasado el tiempo que elijas, una sugerencia tranquila para escuchar en lugar de leer. Nunca interrumpe.
+• Mantén pulsada una palabra para oírla y verla en grande, con sílabas cuando estén disponibles.
+• Compatible con Voz personal: escucha con tu propia voz, si tu dispositivo lo ofrece.
+
+Filtro de confort
+• Un toque para una página más calmada: un tinte suave, algo de atenuación, un grano fino y fijo y una banda de enfoque suave. Otro toque y vuelven tus ajustes.
+
+Trae tus textos
+• Importa archivos EPUB, PDF, texto y Markdown, o pega texto. Los PDF necesitan texto real; los escaneos no son compatibles.
+• Usa Abrir en desde otras apps, o comparte texto con Lagom desde la hoja de compartir.
+• Comparte una captura de pantalla y el texto que contiene se reconoce en tu dispositivo.
+• Opcional: obtén un artículo público desde su enlace. Solo ocurre cuando tocas, nunca en segundo plano.
+
+Privada
+• Sin cuentas, sin anuncios, sin seguimiento. Tu biblioteca se queda en tu dispositivo y funciona sin conexión.
+• Interfaz en 27 idiomas.
+
+Una app para leer con comodidad. No es un dispositivo médico.",2050,4000,needs native review
+es-ES,release_notes,"Primera versión. Lagom es un lector tranquilo por páginas, con páginas suaves, barra de lectura gris, lectura en voz alta con la palabra resaltada, filtro de confort y temporizador de sueño. Tu biblioteca se queda en tu dispositivo.",232,4000,needs native review
+es-ES,support_url,,0,,needs owner (TODO: public URL)
+es-ES,marketing_url,,0,,needs owner (TODO: public URL)
+es-MX,name,Lagom: Ayuda a la lectura,25,30,needs native review
+es-MX,subtitle,Para dislexia y ojos cansados,29,30,needs native review
+es-MX,keywords,"voz,texto,leer,alta,pdf,epub,fatiga visual,accesible,audiolibro,disléxico,nieve,letra,grande,regla",98,100,needs native review
+es-MX,promotional_text,"Lagom es un lector tranquilo por páginas: crema suave, barra de lectura gris y lectura en voz alta con la palabra resaltada. Privado, sin conexión, en 27 idiomas.",162,170,needs native review
+es-MX,description,"Lagom es una app de lectura tranquila para personas con dislexia, para ojos cansados o sensibles y para quien prefiere una página más serena.
+
+Las páginas cambian al instante. Nada se desliza, se desvanece ni se desplaza.
+
+Leer
+• Lector por páginas: sin desplazamiento y sin animaciones.
+• Cinco colores de página: blanco crema, crema suave, avena, oscuro suave y oscuro cálido. Nunca blanco puro ni negro puro.
+• Ajusta la longitud de línea, el espaciado entre letras y líneas, el tamaño del texto y la fuente. Una prueba breve te ayuda a encontrar tu fuente más rápida.
+• Una barra gris marca tu línea y avanza de una en una, solo cuando tocas o pulsas una tecla. También hay sombreado, subrayado y enfoque suave.
+
+Escuchar
+• Lectura en voz alta con la palabra que suena resaltada. Elige voz y velocidad.
+• Sigue sonando con la pantalla bloqueada, con controles en la pantalla de bloqueo y temporizador de sueño.
+• Recordatorio de ojos cansados: pasado el tiempo que elijas, una sugerencia tranquila para escuchar en lugar de leer. Nunca interrumpe.
+• Mantén pulsada una palabra para oírla y verla en grande, con sílabas cuando estén disponibles.
+• Compatible con Voz personal: escucha con tu propia voz, si tu dispositivo lo ofrece.
+
+Filtro de confort
+• Un toque para una página más calmada: un tinte suave, algo de atenuación, un grano fino y fijo y una banda de enfoque suave. Otro toque y vuelven tus ajustes.
+
+Trae tus textos
+• Importa archivos EPUB, PDF, texto y Markdown, o pega texto. Los PDF necesitan texto real; los escaneos no son compatibles.
+• Usa Abrir en desde otras apps, o comparte texto con Lagom desde la hoja de compartir.
+• Comparte una captura de pantalla y el texto que contiene se reconoce en tu dispositivo.
+• Opcional: obtén un artículo público desde su enlace. Solo ocurre cuando tocas, nunca en segundo plano.
+
+Privada
+• Sin cuentas, sin anuncios, sin seguimiento. Tu biblioteca se queda en tu dispositivo y funciona sin conexión.
+• Interfaz en 27 idiomas.
+
+Una app para leer con comodidad. No es un dispositivo médico.",2050,4000,needs native review
+es-MX,release_notes,"Primera versión. Lagom es un lector tranquilo por páginas, con páginas suaves, barra de lectura gris, lectura en voz alta con la palabra resaltada, filtro de confort y temporizador de sueño. Tu biblioteca se queda en tu dispositivo.",232,4000,needs native review
+es-MX,support_url,,0,,needs owner (TODO: public URL)
+es-MX,marketing_url,,0,,needs owner (TODO: public URL)
+fr-FR,name,Lagom : Aide à la lecture,25,30,needs native review
+fr-FR,subtitle,Dyslexie et yeux fatigués,25,30,needs native review
+fr-FR,keywords,"synthèse vocale,voix,haute,pdf,epub,fatigue visuelle,accessible,livre audio,dys,dyslexique,neige",96,100,needs native review
+fr-FR,promotional_text,"Lagom est un lecteur apaisant par pages : crème douce, barre de lecture grise et lecture à voix haute avec le mot en surbrillance. Privé, hors ligne, en 27 langues.",164,170,needs native review
+fr-FR,description,"Lagom est une application de lecture apaisante pour les personnes dyslexiques, pour les yeux fatigués ou sensibles et pour tous ceux qui aiment une page plus calme.
+
+Les pages changent instantanément. Rien ne glisse, ne s’estompe ni ne défile.
+
+Lire
+• Un lecteur par pages : pas de défilement, pas d’animation.
+• Cinq couleurs de page : blanc crème, crème douce, avoine, sombre doux et sombre chaud. Jamais de blanc pur ni de noir pur.
+• Réglez la longueur des lignes, l’espacement des lettres et des lignes, la taille du texte et la police. Un court test vous aide à trouver votre police la plus rapide.
+• Une barre grise repère votre ligne et avance d’une ligne à la fois, seulement quand vous touchez l’écran ou appuyez sur une touche. Il y a aussi l’ombre, le soulignement et la concentration douce.
+
+Écouter
+• Lecture à voix haute avec le mot prononcé en surbrillance. Choisissez une voix et une vitesse.
+• Continue avec l’écran verrouillé, avec commandes sur l’écran verrouillé et minuteur de sommeil.
+• Rappel yeux fatigués : après le temps de votre choix, une suggestion calme d’écouter à la place. Il n’interrompt jamais.
+• Appuyez longuement sur un mot pour l’entendre et le voir en grand, avec les syllabes quand c’est possible.
+• Compatible avec Voix personnelle : écoutez avec votre propre voix, si votre appareil le permet.
+
+Filtre de confort
+• Une touche pour une page plus calme : une teinte douce, un peu d’atténuation, un grain fin et fixe et une bande de concentration douce. Une touche de plus et vos réglages reviennent.
+
+Apportez vos textes
+• Importez des fichiers EPUB, PDF, texte et Markdown, ou collez du texte. Les PDF doivent contenir du vrai texte ; les scans ne sont pas pris en charge.
+• Utilisez « Ouvrir dans » depuis d’autres apps, ou partagez du texte vers Lagom depuis la feuille de partage.
+• Partagez une capture d’écran : le texte qu’elle contient est reconnu sur votre appareil.
+• En option : récupérez un article public à partir de son lien. Cela n’arrive que lorsque vous appuyez, jamais en arrière-plan.
+
+Privé
+• Pas de compte, pas de publicité, pas de suivi. Votre bibliothèque reste sur votre appareil et fonctionne hors ligne.
+• Interface en 27 langues.
+
+Une application de confort de lecture. Ce n’est pas un dispositif médical.",2274,4000,needs native review
+fr-FR,release_notes,"Première version. Lagom est un lecteur apaisant par pages, avec des pages douces, une barre de lecture grise, la lecture à voix haute avec le mot prononcé en surbrillance, un filtre de confort et un minuteur de sommeil. Votre bibliothèque reste sur votre appareil.",264,4000,needs native review
+fr-FR,support_url,,0,,needs owner (TODO: public URL)
+fr-FR,marketing_url,,0,,needs owner (TODO: public URL)
+fr-CA,name,Lagom : Aide à la lecture,25,30,needs native review
+fr-CA,subtitle,Dyslexie et yeux fatigués,25,30,needs native review
+fr-CA,keywords,"synthèse vocale,voix,haute,pdf,epub,fatigue visuelle,accessible,livre audio,dys,dyslexique,neige",96,100,needs native review
+fr-CA,promotional_text,"Lagom est un lecteur apaisant par pages : crème douce, barre de lecture grise et lecture à voix haute avec le mot en surbrillance. Privé, hors ligne, en 27 langues.",164,170,needs native review
+fr-CA,description,"Lagom est une application de lecture apaisante pour les personnes dyslexiques, pour les yeux fatigués ou sensibles et pour tous ceux qui aiment une page plus calme.
+
+Les pages changent instantanément. Rien ne glisse, ne s’estompe ni ne défile.
+
+Lire
+• Un lecteur par pages : pas de défilement, pas d’animation.
+• Cinq couleurs de page : blanc crème, crème douce, avoine, sombre doux et sombre chaud. Jamais de blanc pur ni de noir pur.
+• Réglez la longueur des lignes, l’espacement des lettres et des lignes, la taille du texte et la police. Un court test vous aide à trouver votre police la plus rapide.
+• Une barre grise repère votre ligne et avance d’une ligne à la fois, seulement quand vous touchez l’écran ou appuyez sur une touche. Il y a aussi l’ombre, le soulignement et la concentration douce.
+
+Écouter
+• Lecture à voix haute avec le mot prononcé en surbrillance. Choisissez une voix et une vitesse.
+• Continue avec l’écran verrouillé, avec commandes sur l’écran verrouillé et minuterie de sommeil.
+• Rappel yeux fatigués : après le temps de votre choix, une suggestion calme d’écouter à la place. Il n’interrompt jamais.
+• Appuyez longuement sur un mot pour l’entendre et le voir en grand, avec les syllabes quand c’est possible.
+• Compatible avec Voix personnelle : écoutez avec votre propre voix, si votre appareil le permet.
+
+Filtre de confort
+• Une touche pour une page plus calme : une teinte douce, un peu d’atténuation, un grain fin et fixe et une bande de concentration douce. Une touche de plus et vos réglages reviennent.
+
+Apportez vos textes
+• Importez des fichiers EPUB, PDF, texte et Markdown, ou collez du texte. Les PDF doivent contenir du vrai texte ; les scans ne sont pas pris en charge.
+• Utilisez « Ouvrir dans » depuis d’autres apps, ou partagez du texte vers Lagom depuis la feuille de partage.
+• Partagez une capture d’écran : le texte qu’elle contient est reconnu sur votre appareil.
+• En option : récupérez un article public à partir de son lien. Cela n’arrive que lorsque vous appuyez, jamais en arrière-plan.
+
+Privé
+• Pas de compte, pas de publicité, pas de suivi. Votre bibliothèque reste sur votre appareil et fonctionne hors ligne.
+• Interface en 27 langues.
+
+Une application de confort de lecture. Ce n’est pas un dispositif médical.",2275,4000,needs native review
+fr-CA,release_notes,"Première version. Lagom est un lecteur apaisant par pages, avec des pages douces, une barre de lecture grise, la lecture à voix haute avec le mot prononcé en surbrillance, un filtre de confort et un minuterie de sommeil. Votre bibliothèque reste sur votre appareil.",265,4000,needs native review
+fr-CA,support_url,,0,,needs owner (TODO: public URL)
+fr-CA,marketing_url,,0,,needs owner (TODO: public URL)
+de-DE,name,Lagom: Lesehilfe,16,30,needs native review
+de-DE,subtitle,Für Legasthenie & müde Augen,28,30,needs native review
+de-DE,keywords,"Vorlesen,Sprachausgabe,pdf,epub,Hörbuch,Dyslexie,LRS,augenschonend,Barrierefrei,Visual Snow,Lineal",98,100,needs native review
+de-DE,promotional_text,"Lagom ist ein ruhiger Seitenleser: weiche Creme-Seiten, ein grauer Lesebalken und Vorlesen mit hervorgehobenem Wort. Privat, offline, in 27 Sprachen.",149,170,needs native review
+de-DE,description,"Lagom ist eine ruhige Lese-App für Menschen mit Legasthenie, für müde oder empfindliche Augen und für alle, die eine ruhigere Seite mögen.
+
+Seiten wechseln sofort. Nichts gleitet, blendet über oder scrollt.
+
+Lesen
+• Ein Seitenleser: kein Scrollen, keine Animation.
+• Fünf Seitenfarben: Cremeweiß, Weiches Creme, Hafer, Weiches Dunkel und Warmes Dunkel. Nie reines Weiß oder reines Schwarz.
+• Stelle Zeilenlänge, Buchstaben- und Zeilenabstand, Textgröße und Schrift ein. Ein kurzer Test hilft dir, deine schnellste Schrift zu finden.
+• Ein grauer Balken markiert deine Zeile und springt immer eine Zeile weiter, nur wenn du tippst oder eine Taste drückst. Dazu gibt es Schatten, Unterstrich und sanften Fokus.
+
+Vorlesen
+• Vorlesen mit hervorgehobenem gesprochenem Wort. Wähle Stimme und Tempo.
+• Läuft bei gesperrtem Bildschirm weiter, mit Steuerung auf dem Sperrbildschirm und Einschlaftimer.
+• Erinnerung bei müden Augen: nach einer Zeit, die du wählst, ein ruhiger Vorschlag, stattdessen zuzuhören. Sie unterbricht nie.
+• Tippe ein Wort an und halte es gedrückt, um es zu hören und groß zu sehen, wo möglich in Silben.
+• Unterstützt Persönliche Stimme: höre in deiner eigenen Stimme, wo dein Gerät es anbietet.
+
+Komfortfilter
+• Ein Tipp für eine ruhigere Seite: eine sanfte Tönung, etwas Abdunkelung, feines stehendes Korn und ein sanftes Fokusband. Ein Tipp zurück, und deine eigenen Einstellungen sind wieder da.
+
+Texte einbringen
+• Importiere EPUB-, PDF-, Text- und Markdown-Dateien oder füge Text ein. PDFs brauchen echten Text; Scans werden nicht unterstützt.
+• Nutze „Öffnen in“ aus anderen Apps oder teile Text über das Teilen-Menü mit Lagom.
+• Teile einen Screenshot, und der Text darin wird auf deinem Gerät erkannt.
+• Optional: lade einen öffentlichen Artikel über seinen Link. Das passiert nur, wenn du tippst, nie im Hintergrund.
+
+Privat
+• Keine Konten, keine Werbung, kein Tracking. Deine Bibliothek bleibt auf deinem Gerät und funktioniert offline.
+• Oberfläche in 27 Sprachen.
+
+Eine App für angenehmes Lesen. Kein Medizinprodukt.",2046,4000,needs native review
+de-DE,release_notes,"Erste Version. Lagom ist ein ruhiger Seitenleser mit weichen Seiten, einem grauen Lesebalken, Vorlesen mit hervorgehobenem gesprochenem Wort, einem Komfortfilter und einem Einschlaftimer. Deine Bibliothek bleibt auf deinem Gerät.",229,4000,needs native review
+de-DE,support_url,,0,,needs owner (TODO: public URL)
+de-DE,marketing_url,,0,,needs owner (TODO: public URL)
+it,name,Lagom: Aiuto alla lettura,25,30,needs native review
+it,subtitle,Per dislessia e occhi stanchi,29,30,needs native review
+it,keywords,"sintesi vocale,alta voce,pdf,epub,dislessici,DSA,audiolibro,affaticamento,neve visiva,accessibile",97,100,needs native review
+it,promotional_text,"Lagom è un lettore tranquillo a pagine: crema morbido, barra di lettura grigia e lettura ad alta voce con la parola evidenziata. Privato, offline, in 27 lingue.",160,170,needs native review
+it,description,"Lagom è un’app di lettura tranquilla per persone con dislessia, per occhi stanchi o sensibili e per chi ama una pagina più serena.
+
+Le pagine cambiano all’istante. Niente scorre, sfuma o scivola.
+
+Leggi
+• Un lettore a pagine: niente scorrimento, niente animazioni.
+• Cinque colori di pagina: bianco crema, crema morbido, avena, scuro morbido e scuro caldo. Mai bianco puro né nero puro.
+• Regola la lunghezza della riga, la spaziatura tra lettere e righe, la dimensione del testo e il carattere. Un breve test ti aiuta a trovare il carattere più veloce per te.
+• Una barra grigia segna la tua riga e avanza di una riga alla volta, solo quando tocchi o premi un tasto. Ci sono anche ombra, sottolineatura e messa a fuoco morbida.
+
+Ascolta
+• Lettura ad alta voce con la parola pronunciata evidenziata. Scegli voce e velocità.
+• Continua con lo schermo bloccato, con controlli nella schermata di blocco e timer di spegnimento.
+• Promemoria occhi stanchi: dopo il tempo che scegli, un suggerimento calmo per ascoltare invece di leggere. Non interrompe mai.
+• Tieni premuta una parola per sentirla e vederla ingrandita, con le sillabe quando disponibili.
+• Supporto per Voce personale: ascolta con la tua voce, se il tuo dispositivo lo offre.
+
+Filtro comfort
+• Un tocco per una pagina più calma: una tinta morbida, un po’ di attenuazione, una grana sottile e ferma e una fascia di messa a fuoco morbida. Un altro tocco e tornano le tue impostazioni.
+
+Porta i tuoi testi
+• Importa file EPUB, PDF, testo e Markdown, oppure incolla del testo. I PDF devono contenere testo vero; le scansioni non sono supportate.
+• Usa “Apri in” da altre app, oppure condividi testo con Lagom dal foglio di condivisione.
+• Condividi uno screenshot e il testo al suo interno viene riconosciuto sul tuo dispositivo.
+• Facoltativo: recupera un articolo pubblico dal suo link. Succede solo quando tocchi, mai in background.
+
+Privata
+• Nessun account, nessuna pubblicità, nessun tracciamento. La tua libreria resta sul tuo dispositivo e funziona offline.
+• Interfaccia in 27 lingue.
+
+Un’app per leggere con più comodità. Non è un dispositivo medico.",2118,4000,needs native review
+it,release_notes,"Prima versione. Lagom è un lettore tranquillo a pagine, con pagine morbide, una barra di lettura grigia, lettura ad alta voce con la parola evidenziata, un filtro comfort e un timer di spegnimento. La tua libreria resta sul tuo dispositivo.",240,4000,needs native review
+it,support_url,,0,,needs owner (TODO: public URL)
+it,marketing_url,,0,,needs owner (TODO: public URL)
+pt-BR,name,Lagom: Ajuda na leitura,23,30,needs native review
+pt-BR,subtitle,Para dislexia e olhos cansados,30,30,needs native review
+pt-BR,keywords,"voz,texto,ler,alta,fala,pdf,epub,fadiga visual,acessível,audiolivro,disléxicos,neve,letra,grande",96,100,needs native review
+pt-BR,promotional_text,"Lagom é um leitor tranquilo por páginas: creme suave, barra de leitura cinza e leitura em voz alta com a palavra destacada. Privado, offline, em 27 idiomas.",156,170,needs native review
+pt-BR,description,"Lagom é um app de leitura tranquila para pessoas com dislexia, para olhos cansados ou sensíveis e para quem prefere uma página mais serena.
+
+As páginas mudam na hora. Nada desliza, esmaece ou rola.
+
+Ler
+• Um leitor por páginas: sem rolagem, sem animação.
+• Cinco cores de página: branco creme, creme suave, aveia, escuro suave e escuro quente. Nunca branco puro nem preto puro.
+• Ajuste o comprimento da linha, o espaçamento entre letras e linhas, o tamanho do texto e a fonte. Um teste rápido ajuda a achar a sua fonte mais rápida.
+• Uma barra cinza marca a sua linha e avança uma linha por vez, só quando você toca ou aperta uma tecla. Também há sombreado, sublinhado e foco suave.
+
+Ouvir
+• Leitura em voz alta com a palavra falada destacada. Escolha a voz e a velocidade.
+• Continua tocando com a tela bloqueada, com controles na tela de bloqueio e timer de sono.
+• Lembrete de olhos cansados: depois do tempo que você escolher, uma sugestão tranquila para ouvir em vez de ler. Nunca interrompe.
+• Toque e segure uma palavra para ouvi-la e vê-la grande, com sílabas quando disponíveis.
+• Compatível com Voz Pessoal: ouça com a sua própria voz, se o seu dispositivo oferecer.
+
+Filtro de conforto
+• Um toque para uma página mais calma: um tom suave, um pouco de escurecimento, grão fino e parado e uma faixa de foco suave. Outro toque e suas configurações voltam.
+
+Traga seus textos
+• Importe arquivos EPUB, PDF, texto e Markdown ou cole um texto. PDFs precisam ter texto de verdade; digitalizações não são compatíveis.
+• Use Abrir em de outros apps ou compartilhe texto com o Lagom pela folha de compartilhamento.
+• Compartilhe uma captura de tela e o texto dela é reconhecido no seu dispositivo.
+• Opcional: busque um artigo público pelo link. Só acontece quando você toca, nunca em segundo plano.
+
+Privado
+• Sem contas, sem anúncios, sem rastreamento. Sua biblioteca fica no seu dispositivo e funciona offline.
+• Interface em 27 idiomas.
+
+Um app para ler com conforto. Não é um dispositivo médico.",2001,4000,needs native review
+pt-BR,release_notes,"Primeira versão. Lagom é um leitor tranquilo por páginas, com páginas suaves, barra de leitura cinza, leitura em voz alta com a palavra falada destacada, filtro de conforto e timer de sono. Sua biblioteca fica no seu dispositivo.",229,4000,needs native review
+pt-BR,support_url,,0,,needs owner (TODO: public URL)
+pt-BR,marketing_url,,0,,needs owner (TODO: public URL)
+pt-PT,name,Lagom: Apoio à leitura,22,30,needs native review
+pt-PT,subtitle,Para dislexia e olhos cansados,30,30,needs native review
+pt-PT,keywords,"voz,texto,ler,alta,fala,pdf,epub,fadiga visual,acessível,audiolivro,disléxicos,neve,letra,grande",96,100,needs native review
+pt-PT,promotional_text,"Lagom é um leitor tranquilo por páginas: creme suave, barra de leitura cinza e leitura em voz alta com a palavra destacada. Privado, offline, em 27 idiomas.",156,170,needs native review
+pt-PT,description,"Lagom é uma aplicação de leitura tranquila para pessoas com dislexia, para olhos cansados ou sensíveis e para quem prefere uma página mais serena.
+
+As páginas mudam de imediato. Nada desliza, esmaece nem se desloca.
+
+Ler
+• Um leitor por páginas: sem deslocar o texto e sem animações.
+• Cinco cores de página: branco creme, creme suave, aveia, escuro suave e escuro quente. Nunca branco puro nem preto puro.
+• Ajuste o comprimento da linha, o espaçamento entre letras e linhas, o tamanho do texto e o tipo de letra. Um teste curto ajuda a encontrar o seu tipo de letra mais rápido.
+• Uma barra cinza marca a sua linha e avança uma linha de cada vez, só quando toca ou prime uma tecla. Também há sombreado, sublinhado e foco suave.
+
+Ouvir
+• Leitura em voz alta com a palavra falada destacada. Escolha a voz e a velocidade.
+• Continua a tocar com o ecrã bloqueado, com controlos no ecrã de bloqueio e temporizador de sono.
+• Lembrete de olhos cansados: passado o tempo que escolher, uma sugestão tranquila para ouvir em vez de ler. Nunca interrompe.
+• Toque sem soltar numa palavra para a ouvir e a ver em grande, com sílabas quando disponíveis.
+• Compatível com Voz Pessoal: ouça com a sua própria voz, se o seu dispositivo o permitir.
+
+Filtro de conforto
+• Um toque para uma página mais calma: um tom suave, um pouco de escurecimento, grão fino e parado e uma faixa de foco suave. Outro toque e as suas definições voltam.
+
+Traga os seus textos
+• Importe ficheiros EPUB, PDF, texto e Markdown ou cole texto. Os PDF precisam de texto real; as digitalizações não são suportadas.
+• Use Abrir em a partir de outras aplicações ou partilhe texto com Lagom a partir da folha de partilha.
+• Partilhe uma captura de ecrã e o texto nela é reconhecido no seu dispositivo.
+• Opcional: obtenha um artigo público a partir da ligação. Só acontece quando toca, nunca em segundo plano.
+
+Privada
+• Sem contas, sem anúncios, sem rastreio. A sua biblioteca fica no seu dispositivo e funciona offline.
+• Interface em 27 idiomas.
+
+Uma aplicação para ler com conforto. Não é um dispositivo médico.",2072,4000,needs native review
+pt-PT,release_notes,"Primeira versão. Lagom é um leitor tranquilo por páginas, com páginas suaves, barra de leitura cinza, leitura em voz alta com a palavra falada destacada, filtro de conforto e temporizador de sono. A sua biblioteca fica no seu dispositivo.",238,4000,needs native review
+pt-PT,support_url,,0,,needs owner (TODO: public URL)
+pt-PT,marketing_url,,0,,needs owner (TODO: public URL)
+nl-NL,name,Lagom: Leeshulp,15,30,needs native review
+nl-NL,subtitle,Voor dyslexie & vermoeide ogen,30,30,needs native review
+nl-NL,keywords,"voorlezen,tekst,spraak,pdf,epub,luisterboek,dyslectisch,oogvermoeidheid,visual snow,toegankelijk",96,100,needs native review
+nl-NL,promotional_text,"Lagom is een rustige paginalezer: zacht crème, een grijze leesbalk en voorlezen met het uitgesproken woord gemarkeerd. Privé, offline, in 27 talen.",147,170,needs native review
+nl-NL,description,"Lagom is een rustige leesapp voor mensen met dyslexie, voor vermoeide of gevoelige ogen en voor iedereen die van een rustigere pagina houdt.
+
+Pagina’s wisselen meteen. Er schuift, vervaagt of scrolt niets.
+
+Lezen
+• Een lezer met pagina’s: niet scrollen, geen animatie.
+• Vijf paginakleuren: crèmewit, zacht crème, haver, zacht donker en warm donker. Nooit zuiver wit of zuiver zwart.
+• Stel regellengte, letter- en regelafstand, tekstgrootte en lettertype in. Een korte test helpt je je snelste lettertype te vinden.
+• Een grijze balk markeert je regel en schuift één regel per keer, alleen als je tikt of een toets indrukt. Schaduw, onderstreping en zachte focus zijn er ook.
+
+Luisteren
+• Laat je tekst voorlezen met het uitgesproken woord gemarkeerd. Kies een stem en een snelheid.
+• Blijft spelen met vergrendeld scherm, met bediening op het vergrendelscherm en een slaaptimer.
+• Herinnering voor vermoeide ogen: na een tijd die je kiest, een rustige suggestie om te luisteren in plaats van te lezen. Onderbreekt nooit.
+• Houd een woord ingedrukt om het te horen en groot te zien, met lettergrepen waar mogelijk.
+• Ondersteunt Persoonlijke stem: luister met je eigen stem, als je apparaat dat biedt.
+
+Comfortfilter
+• Eén tik voor een rustigere pagina: een zachte tint, een beetje dimmen, fijne stilstaande korrel en een zachte focusband. Tik nog eens en je eigen instellingen zijn terug.
+
+Breng je teksten mee
+• Importeer EPUB-, PDF-, tekst- en Markdown-bestanden of plak tekst. PDF’s hebben echte tekst nodig; scans worden niet ondersteund.
+• Gebruik Open in vanuit andere apps of deel tekst met Lagom via het deelmenu.
+• Deel een screenshot en de tekst erin wordt op je apparaat herkend.
+• Optioneel: haal een openbaar artikel op via de link. Dat gebeurt alleen als je tikt, nooit op de achtergrond.
+
+Privé
+• Geen accounts, geen advertenties, geen tracking. Je bibliotheek blijft op je apparaat en werkt offline.
+• Interface in 27 talen.
+
+Een app voor prettig lezen. Geen medisch hulpmiddel.",1996,4000,needs native review
+nl-NL,release_notes,"Eerste versie. Lagom is een rustige paginalezer met zachte pagina’s, een grijze leesbalk, voorlezen met het uitgesproken woord gemarkeerd, een comfortfilter en een slaaptimer. Je bibliotheek blijft op je apparaat.",213,4000,needs native review
+nl-NL,support_url,,0,,needs owner (TODO: public URL)
+nl-NL,marketing_url,,0,,needs owner (TODO: public URL)
+sv,name,Lagom: Läshjälp,15,30,needs native review
+sv,subtitle,För dyslexi och trötta ögon,27,30,needs native review
+sv,keywords,"uppläsning,tal,text,högt,pdf,epub,ljudbok,dyslektiker,ögontrötthet,visual snow,tillgänglig,linjal",97,100,needs native review
+sv,promotional_text,"Lagom är en lugn sidläsare: mjuk gräddvit, en grå läslist och uppläsning med det talade ordet markerat. Privat, offline, på 27 språk.",133,170,needs native review
+sv,description,"Lagom är en lugn läsapp för personer med dyslexi, för trötta eller känsliga ögon och för alla som gillar en lugnare sida.
+
+Sidor byts direkt. Inget glider, tonar ut eller rullar.
+
+Läsa
+• En sidläsare: ingen rullning, ingen animation.
+• Fem sidfärger: gräddvit, mjuk gräddvit, havre, mjukt mörkt och varmt mörkt. Aldrig rent vitt eller rent svart.
+• Ställ in radlängd, avstånd mellan bokstäver och rader, textstorlek och typsnitt. Ett kort test hjälper dig att hitta ditt snabbaste typsnitt.
+• En grå list markerar din rad och flyttas en rad i taget, bara när du knackar eller trycker på en tangent. Skugga, understrykning och mjukt fokus finns också.
+
+Lyssna
+• Uppläsning med det talade ordet markerat. Välj röst och hastighet.
+• Fortsätter med låst skärm, med reglage på låsskärmen och sömntimer.
+• Påminnelse om trötta ögon: efter en tid du väljer, ett lugnt förslag att lyssna i stället. Den avbryter aldrig.
+• Håll ned ett ord för att höra det och se det stort, med stavelser där det går.
+• Stöd för Personlig röst: lyssna med din egen röst, om din enhet erbjuder det.
+
+Komfortfilter
+• Ett tryck för en lugnare sida: en mjuk ton, lite dämpning, fint stillastående korn och ett mjukt fokusband. Ett tryck till och dina egna inställningar är tillbaka.
+
+Ta med din text
+• Importera EPUB-, PDF-, text- och Markdown-filer eller klistra in text. PDF-filer behöver riktig text; skannade sidor stöds inte.
+• Använd Öppna i från andra appar eller dela text till Lagom från delningsarket.
+• Dela en skärmdump så känns texten i den igen på din enhet.
+• Valfritt: hämta en offentlig artikel från dess länk. Det sker bara när du trycker, aldrig i bakgrunden.
+
+Privat
+• Inga konton, inga annonser, ingen spårning. Ditt bibliotek stannar på din enhet och fungerar offline.
+• Gränssnitt på 27 språk.
+
+En app för bekväm läsning. Inte en medicinteknisk produkt.",1847,4000,needs native review
+sv,release_notes,"Första versionen. Lagom är en lugn sidläsare med mjuka sidor, en grå läslist, uppläsning med det talade ordet markerat, ett komfortfilter och en sömntimer. Ditt bibliotek stannar på din enhet.",192,4000,needs native review
+sv,support_url,,0,,needs owner (TODO: public URL)
+sv,marketing_url,,0,,needs owner (TODO: public URL)
+da,name,Lagom: Læsehjælp,16,30,needs native review
+da,subtitle,Til ordblinde og trætte øjne,28,30,needs native review
+da,keywords,"oplæsning,tekst,tale,højt,pdf,epub,lydbog,dysleksi,ordblindhed,visual snow,tilgængelig,lineal",93,100,needs native review
+da,promotional_text,"Lagom er en rolig sidelæser: blød creme, en grå læsebjælke og oplæsning med det talte ord markeret. Privat, offline, på 27 sprog.",129,170,needs native review
+da,description,"Lagom er en rolig læse-app til ordblinde, til trætte eller følsomme øjne og til alle, der kan lide en roligere side.
+
+Siderne skifter med det samme. Intet glider, toner eller ruller.
+
+Læs
+• En sidelæser: ingen rulning, ingen animation.
+• Fem sidefarver: cremehvid, blød creme, havre, blød mørk og varm mørk. Aldrig rent hvidt eller rent sort.
+• Indstil linjelængde, afstand mellem bogstaver og linjer, tekststørrelse og skrifttype. En kort test hjælper dig med at finde din hurtigste skrifttype.
+• En grå bjælke markerer din linje og flytter sig én linje ad gangen, kun når du trykker eller bruger en tast. Skygge, understreg og blidt fokus er der også.
+
+Lyt
+• Oplæsning med det talte ord markeret. Vælg stemme og hastighed.
+• Fortsætter med låst skærm, med betjening på låseskærmen og sovetimer.
+• Påmindelse om trætte øjne: efter en tid, du vælger, et roligt forslag om at lytte i stedet. Den afbryder aldrig.
+• Hold fingeren på et ord for at høre det og se det stort, med stavelser, hvor det er muligt.
+• Understøtter Personlig stemme: lyt med din egen stemme, hvis din enhed tilbyder det.
+
+Komfortfilter
+• Ét tryk for en roligere side: en blød tone, lidt dæmpning, fint stillestående korn og et blidt fokusbånd. Ét tryk mere, og dine egne indstillinger er tilbage.
+
+Tag din tekst med
+• Importér EPUB-, PDF-, tekst- og Markdown-filer, eller indsæt tekst. PDF-filer skal have rigtig tekst; scanninger understøttes ikke.
+• Brug Åbn i fra andre apps, eller del tekst med Lagom fra delearket.
+• Del et skærmbillede, og teksten i det genkendes på din enhed.
+• Valgfrit: hent en offentlig artikel fra dens link. Det sker kun, når du trykker, aldrig i baggrunden.
+
+Privat
+• Ingen konti, ingen reklamer, ingen sporing. Dit bibliotek bliver på din enhed og virker offline.
+• Brugerflade på 27 sprog.
+
+En app for læsekomfort. Ikke medicinsk udstyr.",1841,4000,needs native review
+da,release_notes,"Første version. Lagom er en rolig sidelæser med bløde sider, en grå læsebjælke, oplæsning med det talte ord markeret, et komfortfilter og en sovetimer. Dit bibliotek bliver på din enhed.",186,4000,needs native review
+da,support_url,,0,,needs owner (TODO: public URL)
+da,marketing_url,,0,,needs owner (TODO: public URL)
+no,name,Lagom: Lesehjelp,16,30,needs native review
+no,subtitle,For dysleksi og slitne øyne,27,30,needs native review
+no,keywords,"opplesing,tekst,tale,høyt,pdf,epub,lydbok,ordblind,lesevansker,visual snow,tilgjengelig,linjal",94,100,needs native review
+no,promotional_text,"Lagom er en rolig sideleser: myk krem, en grå lesestolpe og opplesing med det leste ordet uthevet. Privat, uten nett, på 27 språk.",130,170,needs native review
+no,description,"Lagom er en rolig lese-app for personer med dysleksi, for slitne eller følsomme øyne og for alle som liker en roligere side.
+
+Sidene byttes med en gang. Ingenting glir, toner eller ruller.
+
+Les
+• En sideleser: ingen rulling, ingen animasjon.
+• Fem sidefarger: kremhvit, myk krem, havre, myk mørk og varm mørk. Aldri rent hvitt eller rent svart.
+• Still inn linjelengde, avstand mellom bokstaver og linjer, tekststørrelse og skrifttype. En kort test hjelper deg å finne din raskeste skrifttype.
+• En grå stolpe markerer linjen din og flytter seg én linje om gangen, bare når du trykker eller bruker en tast. Skygge, understrek og mykt fokus finnes også.
+
+Lytt
+• Opplesing med det leste ordet uthevet. Velg stemme og hastighet.
+• Fortsetter med låst skjerm, med kontroller på låseskjermen og sovetimer.
+• Påminnelse om slitne øyne: etter en tid du velger, et rolig forslag om å lytte i stedet. Den avbryter aldri.
+• Trykk og hold på et ord for å høre det og se det stort, med stavelser der det er mulig.
+• Støtter Personlig stemme: lytt med din egen stemme, hvis enheten din tilbyr det.
+
+Komfortfilter
+• Ett trykk for en roligere side: en myk tone, litt demping, fint stillestående korn og et mykt fokusbånd. Ett trykk til, og dine egne innstillinger er tilbake.
+
+Ta med teksten din
+• Importer EPUB-, PDF-, tekst- og Markdown-filer, eller lim inn tekst. PDF-er må ha ekte tekst; skanninger støttes ikke.
+• Bruk Åpne i fra andre apper, eller del tekst med Lagom fra delingsarket.
+• Del et skjermbilde, så gjenkjennes teksten i det på enheten din.
+• Valgfritt: hent en offentlig artikkel fra lenken. Det skjer bare når du trykker, aldri i bakgrunnen.
+
+Privat
+• Ingen kontoer, ingen reklame, ingen sporing. Biblioteket ditt blir på enheten din og fungerer uten nett.
+• Grensesnitt på 27 språk.
+
+En app for lesekomfort. Ikke medisinsk utstyr.",1836,4000,needs native review
+no,release_notes,"Første versjon. Lagom er en rolig sideleser med myke sider, en grå lesestolpe, opplesing med det leste ordet uthevet, et komfortfilter og en sovetimer. Biblioteket ditt blir på enheten din.",189,4000,needs native review
+no,support_url,,0,,needs owner (TODO: public URL)
+no,marketing_url,,0,,needs owner (TODO: public URL)
+fi,name,Lagom: Lukuapu,14,30,needs native review
+fi,subtitle,Dysleksia ja väsyneet silmät,28,30,needs native review
+fi,keywords,"tekstistä,puheeksi,ääneen,lue,pdf,epub,äänikirja,lukihäiriö,silmäväsymys,esteetön,visual snow,fontti",100,100,needs native review
+fi,promotional_text,"Lagom on rauhallinen sivulukija: pehmeä kerma, harmaa lukupalkki ja ääneenluku korostetulla sanalla. Yksityinen, toimii ilman verkkoa, 27 kielellä.",147,170,needs native review
+fi,description,"Lagom on rauhallinen lukusovellus ihmisille, joilla on dysleksia, väsyneille tai herkille silmille ja kaikille, jotka pitävät rauhallisemmasta sivusta.
+
+Sivut vaihtuvat heti. Mikään ei liu’u, häivy tai vierity.
+
+Lukeminen
+• Sivuittain etenevä lukija: ei vierittämistä, ei animaatioita.
+• Viisi sivun väriä: kermanvalkoinen, pehmeä kerma, kaura, pehmeä tumma ja lämmin tumma. Ei koskaan puhdasta valkoista tai mustaa.
+• Säädä rivin pituus, kirjainten ja rivien väli, tekstin koko ja fontti. Lyhyt testi auttaa löytämään nopeimman fonttisi.
+• Harmaa palkki merkitsee rivisi ja siirtyy yhden rivin kerrallaan, vain kun napautat tai painat näppäintä. Mukana ovat myös varjo, alleviivaus ja lempeä tarkennus.
+
+Kuuntelu
+• Ääneenluku, jossa puhuttu sana on korostettu. Valitse ääni ja nopeus.
+• Jatkuu näytön ollessa lukittuna, lukitusnäytön hallinnalla ja uniajastimella.
+• Väsyneiden silmien muistutus: valitsemasi ajan jälkeen rauhallinen ehdotus kuunnella lukemisen sijaan. Se ei koskaan keskeytä.
+• Paina sanaa pitkään kuullaksesi sen ja nähdäksesi sen suurena, tavuina silloin kun se on mahdollista.
+• Tukee Henkilökohtaista ääntä: kuuntele omalla äänelläsi, jos laitteesi tukee sitä.
+
+Mukavuussuodatin
+• Yksi napautus rauhallisempaan sivuun: pehmeä sävy, hieman himmennystä, hieno paikallaan pysyvä rae ja lempeä tarkennuskaista. Napauta uudelleen, ja omat asetuksesi palaavat.
+
+Tuo tekstisi
+• Tuo EPUB-, PDF-, teksti- ja Markdown-tiedostoja tai liitä tekstiä. PDF:ssä on oltava oikeaa tekstiä; skannauksia ei tueta.
+• Avaa tiedosto muista sovelluksista tai jaa tekstiä sovellukseen Lagom jakovalikosta.
+• Jaa kuvakaappaus, niin sen teksti tunnistetaan laitteellasi.
+• Valinnainen: hae julkinen artikkeli sen linkistä. Se tapahtuu vain kun napautat, ei koskaan taustalla.
+
+Yksityinen
+• Ei tilejä, ei mainoksia, ei seurantaa. Kirjastosi pysyy laitteellasi ja toimii ilman verkkoyhteyttä.
+• Käyttöliittymä 27 kielellä.
+
+Lukemisen mukavuussovellus. Ei lääkinnällinen laite.",1970,4000,needs native review
+fi,release_notes,"Ensimmäinen versio. Lagom on rauhallinen sivulukija: pehmeät sivut, harmaa lukupalkki, ääneenluku korostetulla sanalla, mukavuussuodatin ja uniajastin. Kirjastosi pysyy laitteellasi.",182,4000,needs native review
+fi,support_url,,0,,needs owner (TODO: public URL)
+fi,marketing_url,,0,,needs owner (TODO: public URL)
+pl,name,Lagom: Pomoc w czytaniu,23,30,needs native review
+pl,subtitle,Dysleksja i zmęczone oczy,25,30,needs native review
+pl,keywords,"lektor,głos,tekst,mowę,pdf,epub,audiobook,dyslektyków,zmęczenie,visual snow,czcionka,linijka",92,100,needs native review
+pl,promotional_text,"Lagom to spokojny czytnik stronami: miękki krem, szary pasek czytania i czytanie na głos z podświetlonym słowem. Prywatny, offline, w 27 językach.",146,170,needs native review
+pl,description,"Lagom to spokojna aplikacja do czytania dla osób z dysleksją, dla zmęczonych lub wrażliwych oczu i dla wszystkich, którzy lubią spokojniejszą stronę.
+
+Strony zmieniają się natychmiast. Nic się nie przesuwa, nie zanika i nie przewija.
+
+Czytanie
+• Czytnik stronami: bez przewijania i bez animacji.
+• Pięć kolorów strony: kremowa biel, miękki krem, owies, miękka ciemność i ciepła ciemność. Nigdy czysta biel ani czysta czerń.
+• Ustaw długość linijki, odstępy między literami i wierszami, rozmiar tekstu i czcionkę. Krótki test pomoże znaleźć Twoją najszybszą czcionkę.
+• Szary pasek wskazuje Twój wiersz i przesuwa się o jeden wiersz naraz, tylko gdy stukniesz lub naciśniesz klawisz. Są też cień, podkreślenie i łagodne skupienie.
+
+Słuchanie
+• Czytanie na głos z podświetlonym wypowiadanym słowem. Wybierz głos i tempo.
+• Gra dalej przy zablokowanym ekranie, z elementami sterowania na ekranie blokady i wyłącznikiem czasowym.
+• Przypomnienie o zmęczonych oczach: po wybranym czasie spokojna sugestia, by słuchać zamiast czytać. Nigdy nie przerywa.
+• Przytrzymaj słowo, aby je usłyszeć i zobaczyć w dużym rozmiarze, w miarę możliwości z podziałem na sylaby.
+• Obsługa Głosu osobistego: słuchaj własnym głosem, jeśli Twoje urządzenie to oferuje.
+
+Filtr komfortu
+• Jedno stuknięcie dla spokojniejszej strony: miękki odcień, lekkie przyciemnienie, drobne nieruchome ziarno i łagodne pasmo skupienia. Stuknij ponownie, a wrócą Twoje ustawienia.
+
+Wprowadź swoje teksty
+• Importuj pliki EPUB, PDF, tekstowe i Markdown albo wklej tekst. PDF musi zawierać prawdziwy tekst; skany nie są obsługiwane.
+• Użyj opcji Otwórz w z innych aplikacji albo udostępnij tekst aplikacji Lagom z arkusza udostępniania.
+• Udostępnij zrzut ekranu, a tekst z niego zostanie rozpoznany na Twoim urządzeniu.
+• Opcjonalnie: pobierz publiczny artykuł z linku. Dzieje się to tylko po stuknięciu, nigdy w tle.
+
+Prywatność
+• Bez kont, bez reklam, bez śledzenia. Twoja biblioteka zostaje na urządzeniu i działa offline.
+• Interfejs w 27 językach.
+
+Aplikacja dla wygody czytania. To nie jest urządzenie medyczne.",2075,4000,needs native review
+pl,release_notes,"Pierwsza wersja. Lagom to spokojny czytnik stronami z miękkimi stronami, szarym paskiem czytania, czytaniem na głos z podświetlonym słowem, filtrem komfortu i wyłącznikiem czasowym. Twoja biblioteka zostaje na urządzeniu.",221,4000,needs native review
+pl,support_url,,0,,needs owner (TODO: public URL)
+pl,marketing_url,,0,,needs owner (TODO: public URL)
+cs,name,Lagom: Pomoc při čtení,22,30,needs native review
+cs,subtitle,Dyslexie a unavené oči,22,30,needs native review
+cs,keywords,"předčítání,čtečka,nahlas,text,řeč,pdf,epub,audiokniha,dyslektiky,únava,visual snow,písmo,pravítko",97,100,needs native review
+cs,promotional_text,"Lagom je klidná čtečka po stránkách: měkký krém, šedý čtecí pruh a předčítání se zvýrazněným slovem. Soukromá, offline, v 27 jazycích.",134,170,needs native review
+cs,description,"Lagom je klidná čtecí aplikace pro lidi s dyslexií, pro unavené nebo citlivé oči a pro všechny, kdo mají rádi klidnější stránku.
+
+Stránky se mění okamžitě. Nic neujíždí, neprolíná se ani neroluje.
+
+Čtení
+• Čtečka po stránkách: žádné posouvání, žádné animace.
+• Pět barev stránky: krémová bílá, měkký krém, oves, měkká tmavá a teplá tmavá. Nikdy čistě bílá ani čistě černá.
+• Nastav délku řádku, mezery mezi písmeny a řádky, velikost textu a písmo. Krátký test ti pomůže najít tvé nejrychlejší písmo.
+• Šedý pruh označuje tvůj řádek a posouvá se o jeden řádek, jen když klepneš nebo stiskneš klávesu. Je tu také stín, podtržení a jemné soustředění.
+
+Poslech
+• Předčítání se zvýrazněným vyslovovaným slovem. Vyber hlas a rychlost.
+• Hraje dál i při zamčené obrazovce, s ovládáním na zamčené obrazovce a časovačem vypnutí.
+• Připomínka unavených očí: po čase, který zvolíš, klidný návrh poslouchat místo čtení. Nikdy nepřerušuje.
+• Podrž slovo a uslyšíš ho i uvidíš velké, pokud je to možné i po slabikách.
+• Podpora Osobního hlasu: poslouchej svým vlastním hlasem, pokud to tvé zařízení nabízí.
+
+Komfortní filtr
+• Jedno klepnutí pro klidnější stránku: jemný odstín, trochu ztlumení, jemné stálé zrno a pruh jemného soustředění. Další klepnutí a tvá nastavení jsou zpět.
+
+Přines své texty
+• Importuj soubory EPUB, PDF, textové a Markdown nebo vlož text. PDF musí obsahovat skutečný text; skeny nejsou podporovány.
+• Použij Otevřít v z jiných aplikací nebo sdílej text do Lagom z nabídky sdílení.
+• Sdílej snímek obrazovky a text na něm se rozpozná na tvém zařízení.
+• Volitelně: stáhni veřejný článek z jeho odkazu. Stane se to jen po klepnutí, nikdy na pozadí.
+
+Soukromé
+• Žádné účty, žádné reklamy, žádné sledování. Tvá knihovna zůstává v zařízení a funguje offline.
+• Rozhraní v 27 jazycích.
+
+Aplikace pro pohodlné čtení. Není to zdravotnický prostředek.",1854,4000,needs native review
+cs,release_notes,"První verze. Lagom je klidná čtečka po stránkách s měkkými stránkami, šedým čtecím pruhem, předčítáním se zvýrazněným slovem, komfortním filtrem a časovačem vypnutí. Tvá knihovna zůstává v zařízení.",198,4000,needs native review
+cs,support_url,,0,,needs owner (TODO: public URL)
+cs,marketing_url,,0,,needs owner (TODO: public URL)
+sk,name,Lagom: Pomoc pri čítaní,23,30,needs native review
+sk,subtitle,Dyslexia a unavené oči,22,30,needs native review
+sk,keywords,"predčítanie,čítačka,nahlas,text,reč,pdf,epub,audiokniha,dyslektikov,únava,visual snow,písmo,pravítko",100,100,needs native review
+sk,promotional_text,"Lagom je pokojná čítačka po stranách: jemná krémová, sivý čítací pruh a predčítanie so zvýrazneným slovom. Súkromná, offline, v 27 jazykoch.",140,170,needs native review
+sk,description,"Lagom je pokojná čítacia aplikácia pre ľudí s dyslexiou, pre unavené alebo citlivé oči a pre všetkých, ktorým sa páči pokojnejšia strana.
+
+Strany sa menia okamžite. Nič sa neposúva, neprelína ani neskroluje.
+
+Čítanie
+• Čítačka po stranách: žiadne posúvanie, žiadne animácie.
+• Päť farieb strany: krémovo biela, jemná krémová, ovsená, jemná tmavá a teplá tmavá. Nikdy čisto biela ani čisto čierna.
+• Nastavte dĺžku riadka, medzery medzi písmenami a riadkami, veľkosť textu a písmo. Krátky test vám pomôže nájsť vaše najrýchlejšie písmo.
+• Sivý pruh označuje váš riadok a posúva sa o jeden riadok, len keď klepnete alebo stlačíte kláves. K dispozícii je aj tieň, podčiarknutie a jemné zameranie.
+
+Počúvanie
+• Predčítanie so zvýrazneným vyslovovaným slovom. Vyberte hlas a rýchlosť.
+• Hrá ďalej aj pri zamknutej obrazovke, s ovládaním na zamknutej obrazovke a časovačom spánku.
+• Pripomienka pri unavených očiach: po čase, ktorý zvolíte, pokojný návrh počúvať namiesto čítania. Nikdy neruší.
+• Podržte slovo, aby ste ho počuli a videli veľké, ak je to možné aj po slabikách.
+• Podpora Osobného hlasu: počúvajte vlastným hlasom, ak to vaše zariadenie ponúka.
+
+Komfortný filter
+• Jedno klepnutie pre pokojnejšiu stranu: jemný odtieň, trochu stlmenia, jemné stále zrno a pás jemného zamerania. Ďalšie klepnutie a vaše nastavenia sú späť.
+
+Prineste svoje texty
+• Importujte súbory EPUB, PDF, textové a Markdown alebo vložte text. PDF musí obsahovať skutočný text; skeny nie sú podporované.
+• Použite Otvoriť v z iných aplikácií alebo zdieľajte text do Lagom z ponuky zdieľania.
+• Zdieľajte snímku obrazovky a text na nej sa rozpozná vo vašom zariadení.
+• Voliteľne: stiahnite verejný článok z jeho odkazu. Stane sa to iba po klepnutí, nikdy na pozadí.
+
+Súkromné
+• Žiadne účty, žiadne reklamy, žiadne sledovanie. Vaša knižnica zostáva vo vašom zariadení a funguje offline.
+• Rozhranie v 27 jazykoch.
+
+Aplikácia pre pohodlné čítanie. Nie je zdravotnícka pomôcka.",1953,4000,needs native review
+sk,release_notes,"Prvá verzia. Lagom je pokojná čítačka po stranách s jemnými stranami, sivým čítacím pruhom, predčítaním so zvýrazneným slovom, komfortným filtrom a časovačom spánku. Vaša knižnica zostáva vo vašom zariadení.",207,4000,needs native review
+sk,support_url,,0,,needs owner (TODO: public URL)
+sk,marketing_url,,0,,needs owner (TODO: public URL)
+hu,name,Lagom: Olvasássegéd,19,30,needs native review
+hu,subtitle,Diszlexia és fáradt szem,24,30,needs native review
+hu,keywords,"felolvasás,szövegfelolvasó,pdf,epub,hangoskönyv,diszlexiás,olvasászavar,szemfáradtság,visual snow",97,100,needs native review
+hu,promotional_text,"Lagom: nyugodt, lapozós olvasó lágy krém oldalakkal, szürke olvasósávval és felolvasással kiemelt szóval. Privát, offline, 27 nyelven.",134,170,needs native review
+hu,description,"Lagom: nyugodt olvasóalkalmazás diszlexiával élőknek, fáradt vagy érzékeny szemnek és mindenkinek, aki szereti a nyugodtabb oldalt.
+
+Az oldalak azonnal váltanak. Semmi nem csúszik, nem tűnik át és nem görög.
+
+Olvasás
+• Lapozós olvasó: nincs görgetés, nincs animáció.
+• Öt oldalszín: krémfehér, lágy krém, zab, lágy sötét és meleg sötét. Soha nem tiszta fehér vagy tiszta fekete.
+• Állítsa be a sorhosszt, a betű- és sortávolságot, a szövegméretet és a betűtípust. Egy rövid teszt segít megtalálni a leggyorsabb betűtípusát.
+• Egy szürke sáv jelöli a sort, és egyszerre egy sorral lép tovább, csak ha koppint vagy billentyűt nyom. Árnyék, aláhúzás és finom fókusz is van.
+
+Hallgatás
+• Felolvasás kiemelt kimondott szóval. Válasszon hangot és sebességet.
+• Lezárt képernyő mellett is szól, a zárolási képernyőn vezérlőkkel és elalvási időzítővel.
+• Fáradt szem emlékeztető: a választott idő után nyugodt javaslat, hogy inkább hallgassa. Soha nem szakít félbe.
+• Tartsa nyomva a szót, hogy meghallja és nagyban lássa, ahol lehet, szótagolva.
+• Támogatja a Személyes hangot: hallgasson saját hangján, ha az eszköze kínálja.
+
+Komfortszűrő
+• Egy koppintás egy nyugodtabb oldalért: lágy árnyalat, kevés tompítás, finom, mozdulatlan szemcse és egy finom fókuszsáv. Még egy koppintás, és a saját beállításai visszatérnek.
+
+Hozza a szövegeit
+• Importáljon EPUB-, PDF-, szöveg- és Markdown-fájlokat, vagy illesszen be szöveget. A PDF-nek valódi szöveget kell tartalmaznia; a szkenneléseket nem támogatjuk.
+• Használja a Megnyitás ezzel funkciót más appokból, vagy ossza meg a szöveget a megosztás lapról ide: Lagom.
+• Ossza meg a képernyőképet, és a rajta lévő szöveget az eszköze ismeri fel.
+• Opcionális: töltsön le egy nyilvános cikket a linkjéről. Csak koppintásra történik, soha nem a háttérben.
+
+Magánjellegű
+• Nincs fiók, nincs reklám, nincs követés. A könyvtára az eszközén marad, és offline is működik.
+• Kezelőfelület 27 nyelven.
+
+Az olvasás kényelmét segítő app. Nem orvosi eszköz.",1981,4000,needs native review
+hu,release_notes,"Első verzió. Lagom: nyugodt, lapozós olvasó lágy oldalakkal, szürke olvasósávval, felolvasással kiemelt szóval, komfortszűrővel és elalvási időzítővel. A könyvtára az eszközén marad.",182,4000,needs native review
+hu,support_url,,0,,needs owner (TODO: public URL)
+hu,marketing_url,,0,,needs owner (TODO: public URL)
+ro,name,Lagom: Ajutor la citire,23,30,needs native review
+ro,subtitle,Pentru dislexie & ochi obosiți,30,30,needs native review
+ro,keywords,"voce,tare,text,vorbire,cititor,pdf,epub,audiobook,dislexici,oboseală,visual snow,accesibil,riglă",96,100,needs native review
+ro,promotional_text,"Lagom este un cititor liniștit pe pagini: crem blând, bară de citire gri și citire cu voce tare cu cuvântul evidențiat. Privat, offline, în 27 de limbi.",152,170,needs native review
+ro,description,"Lagom este o aplicație de citit liniștită pentru persoanele cu dislexie, pentru ochi obosiți sau sensibili și pentru oricine preferă o pagină mai calmă.
+
+Paginile se schimbă instantaneu. Nimic nu glisează, nu se estompează și nu derulează.
+
+Citire
+• Un cititor pe pagini: fără derulare, fără animații.
+• Cinci culori de pagină: alb crem, crem blând, ovăz, întunecat blând și întunecat cald. Niciodată alb pur sau negru pur.
+• Reglați lungimea rândului, spațierea dintre litere și rânduri, dimensiunea textului și fontul. Un test scurt vă ajută să găsiți fontul cel mai rapid pentru dvs.
+• O bară gri marchează rândul și avansează câte un rând, doar când atingeți sau apăsați o tastă. Există și umbră, subliniere și focalizare lină.
+
+Ascultare
+• Citire cu voce tare, cu cuvântul rostit evidențiat. Alegeți vocea și viteza.
+• Continuă și cu ecranul blocat, cu comenzi pe ecranul de blocare și temporizator de adormire.
+• Memento pentru ochi obosiți: după timpul ales, o sugestie calmă de a asculta în loc să citiți. Nu întrerupe niciodată.
+• Atingeți lung un cuvânt ca să-l auziți și să-l vedeți mare, cu silabe acolo unde este posibil.
+• Compatibil cu Vocea personală: ascultați cu propria voce, dacă dispozitivul o oferă.
+
+Filtru de confort
+• O atingere pentru o pagină mai calmă: o nuanță blândă, puțină estompare, un grăunte fin și nemișcat și o bandă de focalizare lină. Încă o atingere și setările dvs. revin.
+
+Aduceți-vă textele
+• Importați fișiere EPUB, PDF, text și Markdown sau lipiți text. PDF-urile au nevoie de text real; scanările nu sunt acceptate.
+• Folosiți Deschide în din alte aplicații sau distribuiți text către Lagom din foaia de distribuire.
+• Distribuiți o captură de ecran, iar textul din ea este recunoscut pe dispozitivul dvs.
+• Opțional: preluați un articol public din link. Se întâmplă doar când atingeți, niciodată în fundal.
+
+Privat
+• Fără conturi, fără reclame, fără urmărire. Biblioteca dvs. rămâne pe dispozitiv și funcționează offline.
+• Interfață în 27 de limbi.
+
+O aplicație pentru confortul citirii. Nu este un dispozitiv medical.",2066,4000,needs native review
+ro,release_notes,"Prima versiune. Lagom este un cititor liniștit pe pagini, cu pagini blânde, bară de citire gri, citire cu voce tare cu cuvântul rostit evidențiat, filtru de confort și temporizator de adormire. Biblioteca dvs. rămâne pe dispozitiv.",231,4000,needs native review
+ro,support_url,,0,,needs owner (TODO: public URL)
+ro,marketing_url,,0,,needs owner (TODO: public URL)
+hr,name,Lagom: Pomoć pri čitanju,24,30,needs native review
+hr,subtitle,Disleksija i umorne oči,23,30,needs native review
+hr,keywords,"čitač,naglas,tekst,govor,pdf,epub,audioknjiga,disleksičare,naprezanje,visual snow,pristupačan,font",98,100,needs native review
+hr,promotional_text,"Lagom je mirni čitač po stranicama: mekana krem, siva traka čitanja i čitanje naglas s istaknutom riječi. Privatno, offline, na 27 jezika.",138,170,needs native review
+hr,description,"Lagom je mirna aplikacija za čitanje za osobe s disleksijom, za umorne ili osjetljive oči i za sve koji vole mirniju stranicu.
+
+Stranice se mijenjaju odmah. Ništa ne klizi, ne blijedi i ne pomiče se.
+
+Čitanje
+• Čitač po stranicama: bez pomicanja, bez animacija.
+• Pet boja stranice: krem bijela, mekana krem, zob, mekana tamna i topla tamna. Nikad čisto bijela ni čisto crna.
+• Podesite duljinu retka, razmak između slova i redaka, veličinu teksta i font. Kratki test pomaže vam pronaći najbrži font.
+• Siva traka označava vaš redak i pomiče se po jedan redak, samo kad dodirnete ili pritisnete tipku. Tu su i sjena, podcrtavanje i blagi fokus.
+
+Slušanje
+• Čitanje naglas s istaknutom izgovorenom riječi. Odaberite glas i brzinu.
+• Nastavlja svirati i sa zaključanim zaslonom, uz kontrole na zaključanom zaslonu i timer za spavanje.
+• Podsjetnik za umorne oči: nakon vremena koje odaberete, mirni prijedlog da slušate umjesto da čitate. Nikad ne prekida.
+• Dodirnite i držite riječ da je čujete i vidite veliku, uz slogove gdje je moguće.
+• Podrška za Osobni glas: slušajte vlastitim glasom ako vaš uređaj to nudi.
+
+Filtar ugode
+• Jedan dodir za mirniju stranicu: blaga nijansa, malo prigušenja, fino nepomično zrno i traka blagog fokusa. Još jedan dodir i vaše postavke vraćaju se.
+
+Donesite svoje tekstove
+• Uvezite EPUB, PDF, tekstualne i Markdown datoteke ili zalijepite tekst. PDF mora sadržavati pravi tekst; skenovi nisu podržani.
+• Koristite Otvori u iz drugih aplikacija ili podijelite tekst s aplikacijom Lagom putem lista za dijeljenje.
+• Podijelite snimku zaslona, a tekst na njoj prepoznaje se na vašem uređaju.
+• Neobavezno: dohvatite javni članak s njegove poveznice. To se događa samo kad dodirnete, nikad u pozadini.
+
+Privatno
+• Bez računa, bez oglasa, bez praćenja. Vaša knjižnica ostaje na uređaju i radi offline.
+• Sučelje na 27 jezika.
+
+Aplikacija za ugodnije čitanje. Nije medicinski uređaj.",1913,4000,needs native review
+hr,release_notes,"Prva verzija. Lagom je mirni čitač po stranicama s mekanim stranicama, sivom trakom čitanja, čitanjem naglas s istaknutom izgovorenom riječi, filtrom ugode i timerom za spavanje. Vaša knjižnica ostaje na uređaju.",212,4000,needs native review
+hr,support_url,,0,,needs owner (TODO: public URL)
+hr,marketing_url,,0,,needs owner (TODO: public URL)
+ca,name,Lagom: Ajuda per llegir,23,30,needs native review
+ca,subtitle,Dislèxia i ulls cansats,23,30,needs native review
+ca,keywords,"veu,alta,text,lector,pdf,epub,audiollibre,dislèctics,fatiga visual,neu,accessible,lletra,gran,regle",99,100,needs native review
+ca,promotional_text,"Lagom és un lector tranquil per pàgines: crema suau, barra de lectura grisa i lectura en veu alta amb la paraula ressaltada. Privat, sense connexió, en 27 idiomes.",163,170,needs native review
+ca,description,"Lagom és una aplicació de lectura tranquil·la per a persones amb dislèxia, per a ulls cansats o sensibles i per a qui prefereix una pàgina més serena.
+
+Les pàgines canvien a l’instant. No hi ha res que llisqui, s’esvaeixi o es desplaci.
+
+Llegir
+• Un lector per pàgines: sense desplaçament, sense animacions.
+• Cinc colors de pàgina: blanc crema, crema suau, civada, fosc suau i fosc càlid. Mai blanc pur ni negre pur.
+• Ajusta la longitud de la línia, l’espaiat entre lletres i línies, la mida del text i el tipus de lletra. Una prova breu t’ajuda a trobar el tipus de lletra més ràpid.
+• Una barra grisa marca la teva línia i avança d’una en una, només quan toques o prems una tecla. També hi ha ombra, subratllat i enfocament suau.
+
+Escoltar
+• Lectura en veu alta amb la paraula parlada ressaltada. Tria la veu i la velocitat.
+• Continua sonant amb la pantalla bloquejada, amb controls a la pantalla de bloqueig i temporitzador de son.
+• Recordatori d’ulls cansats: passat el temps que triïs, un suggeriment tranquil per escoltar en lloc de llegir. Mai no interromp.
+• Mantén premuda una paraula per sentir-la i veure-la gran, amb síl·labes quan sigui possible.
+• Compatible amb Veu personal: escolta amb la teva pròpia veu, si el teu dispositiu ho ofereix.
+
+Filtre de confort
+• Un toc per a una pàgina més calmada: un to suau, una mica d’atenuació, un gra fi i fix i una banda d’enfocament suau. Un altre toc i tornen els teus ajustos.
+
+Porta els teus textos
+• Importa fitxers EPUB, PDF, de text i Markdown, o enganxa text. Els PDF necessiten text real; els escanejos no són compatibles.
+• Obre fitxers des d’altres apps o comparteix text amb Lagom des del full de compartir.
+• Comparteix una captura de pantalla i el text que conté es reconeix al teu dispositiu.
+• Opcional: obtén un article públic des del seu enllaç. Només passa quan toques, mai en segon pla.
+
+Privada
+• Sense comptes, sense anuncis, sense seguiment. La teva biblioteca es queda al teu dispositiu i funciona sense connexió.
+• Interfície en 27 idiomes.
+
+Una app per llegir amb comoditat. No és un dispositiu mèdic.",2086,4000,needs native review
+ca,release_notes,"Primera versió. Lagom és un lector tranquil per pàgines, amb pàgines suaus, barra de lectura grisa, lectura en veu alta amb la paraula parlada ressaltada, filtre de confort i temporitzador de son. La teva biblioteca es queda al teu dispositiu.",243,4000,needs native review
+ca,support_url,,0,,needs owner (TODO: public URL)
+ca,marketing_url,,0,,needs owner (TODO: public URL)
+tr,name,Lagom: Okuma Yardımcısı,23,30,needs native review
+tr,subtitle,Disleksi ve yorgun gözler için,30,30,needs native review
+tr,keywords,"sesli,metin,konuşma,seslendirme,okuyucu,pdf,epub,kitap,disleksik,visual snow,erişilebilir,font",94,100,needs native review
+tr,promotional_text,"Lagom, sayfa sayfa sakin bir okuyucu: yumuşak krem, gri okuma çubuğu ve vurgulu kelimeyle sesli okuma. Gizli, çevrimdışı, 27 dilde.",131,170,needs native review
+tr,description,"Lagom, disleksisi olan kişiler, yorgun ya da hassas gözler ve daha sakin bir sayfayı sevenler için sakin bir okuma uygulamasıdır.
+
+Sayfalar anında değişir. Hiçbir şey kaymaz, solmaz ya da kaydırılmaz.
+
+Okuma
+• Sayfa sayfa okuyucu: kaydırma yok, animasyon yok.
+• Beş sayfa rengi: krem beyaz, yumuşak krem, yulaf, yumuşak koyu ve sıcak koyu. Asla saf beyaz ya da saf siyah değil.
+• Satır uzunluğunu, harf ve satır aralığını, metin boyutunu ve yazı tipini ayarlayın. Kısa bir test en hızlı yazı tipinizi bulmanıza yardım eder.
+• Gri çubuk satırınızı işaretler ve yalnızca dokunduğunuzda ya da bir tuşa bastığınızda satır satır ilerler. Gölge, alt çizgi ve yumuşak odak da var.
+
+Dinleme
+• Okunan kelimenin vurgulandığı sesli okuma. Bir ses ve hız seçin.
+• Ekran kilitliyken de çalmaya devam eder; kilit ekranı kontrolleri ve uyku zamanlayıcısı vardır.
+• Yorgun göz hatırlatıcısı: seçtiğiniz süre sonunda okumak yerine dinlemeniz için sakin bir öneri. Asla bölmez.
+• Bir kelimeye basılı tutarak onu duyun ve büyük görün; mümkün olduğunda hecelere ayrılır.
+• Kişisel Ses desteği: cihazınız sunuyorsa kendi sesinizle dinleyin.
+
+Konfor filtresi
+• Tek dokunuşla daha sakin bir sayfa: yumuşak bir ton, hafif karartma, ince ve sabit bir tanecik ve yumuşak bir odak şeridi. Bir daha dokunun, kendi ayarlarınız geri gelir.
+
+Metinlerinizi getirin
+• EPUB, PDF, metin ve Markdown dosyalarını içe aktarın ya da metin yapıştırın. PDF’lerde gerçek metin olmalıdır; taramalar desteklenmez.
+• Diğer uygulamalardan dosya açın ya da metni paylaşım sayfasından Lagom uygulamasına gönderin.
+• Bir ekran görüntüsü paylaşın; içindeki metin cihazınızda tanınır.
+• İsteğe bağlı: herkese açık bir makaleyi bağlantısından alın. Yalnızca dokunduğunuzda olur, asla arka planda olmaz.
+
+Gizlilik
+• Hesap yok, reklam yok, izleme yok. Kitaplığınız cihazınızda kalır ve çevrimdışı çalışır.
+• 27 dilde arayüz.
+
+Rahat okuma için bir uygulama. Tıbbi cihaz değildir.",1924,4000,needs native review
+tr,release_notes,"İlk sürüm. Lagom, yumuşak sayfalar, gri okuma çubuğu, vurgulu kelimeyle sesli okuma, konfor filtresi ve uyku zamanlayıcısı olan sakin bir sayfa okuyucudur. Kitaplığınız cihazınızda kalır.",187,4000,needs native review
+tr,support_url,,0,,needs owner (TODO: public URL)
+tr,marketing_url,,0,,needs owner (TODO: public URL)
+id,name,Lagom: Alat Bantu Baca,22,30,needs native review
+id,subtitle,Untuk disleksia & mata lelah,28,30,needs native review
+id,keywords,"suara,teks,ucapan,pembaca,pdf,epub,audiobook,aksesibilitas,kelelahan,visual snow,huruf,besar,font",97,100,needs native review
+id,promotional_text,"Lagom adalah pembaca halaman yang tenang: krem lembut, bilah baca abu-abu, dan bacaan suara dengan kata yang disorot. Privat, offline, dalam 27 bahasa.",151,170,needs native review
+id,description,"Lagom adalah aplikasi membaca yang tenang untuk penyandang disleksia, untuk mata lelah atau sensitif, dan untuk siapa saja yang menyukai halaman yang lebih tenang.
+
+Halaman berganti seketika. Tidak ada yang bergeser, memudar, atau bergulir.
+
+Membaca
+• Pembaca per halaman: tanpa menggulir, tanpa animasi.
+• Lima warna halaman: krem putih, krem lembut, gandum, gelap lembut, dan gelap hangat. Tidak pernah putih murni atau hitam murni.
+• Atur panjang baris, jarak antarhuruf dan antarbaris, ukuran teks, dan font. Tes singkat membantu Anda menemukan font tercepat Anda.
+• Bilah abu-abu menandai baris Anda dan maju satu baris setiap kali, hanya saat Anda mengetuk atau menekan tombol. Ada juga bayangan, garis bawah, dan fokus lembut.
+
+Mendengarkan
+• Bacakan teks dengan kata yang diucapkan disorot. Pilih suara dan kecepatan.
+• Tetap berbunyi saat layar terkunci, dengan kontrol di layar kunci dan timer tidur.
+• Pengingat mata lelah: setelah waktu yang Anda pilih, saran tenang untuk mendengarkan sebagai gantinya. Tidak pernah mengganggu.
+• Tekan dan tahan sebuah kata untuk mendengarnya dan melihatnya besar, dengan suku kata jika tersedia.
+• Mendukung Suara Pribadi: dengarkan dengan suara Anda sendiri, jika perangkat Anda menawarkannya.
+
+Filter kenyamanan
+• Satu ketukan untuk halaman yang lebih tenang: warna lembut, sedikit peredupan, butiran halus yang diam, dan pita fokus lembut. Ketuk lagi dan pengaturan Anda kembali.
+
+Bawa teks Anda
+• Impor berkas EPUB, PDF, teks, dan Markdown, atau tempel teks. PDF harus berisi teks asli; hasil pindaian tidak didukung.
+• Gunakan Buka di dari aplikasi lain, atau bagikan teks ke Lagom dari lembar bagikan.
+• Bagikan tangkapan layar dan teks di dalamnya dikenali di perangkat Anda.
+• Opsional: ambil artikel publik dari tautannya. Hanya terjadi saat Anda mengetuk, tidak pernah di latar belakang.
+
+Privat
+• Tanpa akun, tanpa iklan, tanpa pelacakan. Perpustakaan Anda tetap di perangkat dan berfungsi secara offline.
+• Antarmuka dalam 27 bahasa.
+
+Aplikasi untuk kenyamanan membaca. Bukan perangkat medis.",2052,4000,needs native review
+id,release_notes,"Rilis pertama. Lagom adalah pembaca halaman yang tenang dengan halaman lembut, bilah baca abu-abu, bacaan suara dengan kata yang disorot, filter kenyamanan, dan timer tidur. Perpustakaan Anda tetap di perangkat.",211,4000,needs native review
+id,support_url,,0,,needs owner (TODO: public URL)
+id,marketing_url,,0,,needs owner (TODO: public URL)
+ms,name,Lagom: Bantuan Membaca,22,30,needs native review
+ms,subtitle,Untuk disleksia & mata penat,28,30,needs native review
+ms,keywords,"teks,pertuturan,suara,lantang,pembaca,pdf,epub,audio,buku,kepenatan,visual snow,kebolehcapaian,fon",98,100,needs native review
+ms,promotional_text,"Lagom ialah pembaca berhalaman yang tenang: krim lembut, bar bacaan kelabu dan bacaan lantang dengan perkataan diserlahkan. Peribadi, luar talian, dalam 27 bahasa.",163,170,needs native review
+ms,description,"Lagom ialah apl bacaan yang tenang untuk orang dengan disleksia, untuk mata yang penat atau sensitif, dan untuk sesiapa yang menyukai halaman yang lebih tenang.
+
+Halaman bertukar serta-merta. Tiada apa yang meluncur, memudar atau menatal.
+
+Membaca
+• Pembaca berhalaman: tiada penatalan, tiada animasi.
+• Lima warna halaman: krim putih, krim lembut, oat, gelap lembut dan gelap hangat. Tidak pernah putih tulen atau hitam tulen.
+• Laraskan panjang baris, jarak antara huruf dan baris, saiz teks dan fon. Ujian ringkas membantu anda mencari fon paling laju anda.
+• Bar kelabu menandakan baris anda dan bergerak satu baris pada satu masa, hanya apabila anda mengetik atau menekan kekunci. Terdapat juga lorek, garis bawah dan fokus lembut.
+
+Mendengar
+• Bacaan lantang dengan perkataan yang dituturkan diserlahkan. Pilih suara dan kelajuan.
+• Terus dimainkan semasa skrin dikunci, dengan kawalan skrin kunci dan pemasa tidur.
+• Peringatan mata penat: selepas masa yang anda pilih, cadangan tenang untuk mendengar sebagai ganti. Tidak pernah mengganggu.
+• Tekan dan tahan sesuatu perkataan untuk mendengarnya dan melihatnya besar, dengan suku kata jika ada.
+• Menyokong Suara Peribadi: dengar dengan suara anda sendiri, jika peranti anda menawarkannya.
+
+Penapis keselesaan
+• Satu ketikan untuk halaman yang lebih tenang: warna lembut, sedikit pemalapan, butiran halus yang kekal dan jalur fokus lembut. Ketik lagi dan tetapan anda kembali.
+
+Bawa teks anda
+• Import fail EPUB, PDF, teks dan Markdown, atau tampal teks. PDF mesti mempunyai teks sebenar; imbasan tidak disokong.
+• Gunakan Buka dalam daripada apl lain, atau kongsi teks ke Lagom daripada helaian kongsi.
+• Kongsi tangkapan skrin dan teks di dalamnya dikenali pada peranti anda.
+• Pilihan: dapatkan artikel awam daripada pautannya. Hanya berlaku apabila anda mengetik, tidak pernah di latar belakang.
+
+Peribadi
+• Tiada akaun, tiada iklan, tiada penjejakan. Pustaka anda kekal pada peranti dan berfungsi luar talian.
+• Antara muka dalam 27 bahasa.
+
+Apl keselesaan membaca. Bukan peranti perubatan.",2053,4000,needs native review
+ms,release_notes,"Keluaran pertama. Lagom ialah pembaca berhalaman yang tenang dengan halaman lembut, bar bacaan kelabu, bacaan lantang dengan perkataan diserlahkan, penapis keselesaan dan pemasa tidur. Pustaka anda kekal pada peranti.",217,4000,needs native review
+ms,support_url,,0,,needs owner (TODO: public URL)
+ms,marketing_url,,0,,needs owner (TODO: public URL)
+vi,name,Lagom: Hỗ trợ đọc,17,30,needs native review
+vi,subtitle,Cho chứng khó đọc & mắt mỏi,27,30,needs native review
+vi,keywords,"giọng nói,văn bản,sách,nghe,epub,pdf,ebook,dyslexia,dễ tiếp cận,phông chữ,visual snow,tập trung",95,100,needs native review
+vi,promotional_text,"Lagom là trình đọc theo trang nhẹ nhàng: kem dịu, thanh xám và đọc to với từ được làm nổi bật. Riêng tư, ngoại tuyến, 27 ngôn ngữ.",130,170,needs native review
+vi,description,"Lagom là ứng dụng đọc nhẹ nhàng cho người có chứng khó đọc, cho đôi mắt mỏi hoặc nhạy cảm, và cho bất cứ ai thích một trang yên tĩnh hơn.
+
+Trang đổi ngay lập tức. Không có gì trượt, mờ dần hay cuộn.
+
+Đọc
+• Trình đọc theo trang: không cuộn, không hiệu ứng chuyển động.
+• Năm màu trang: trắng kem, kem dịu, yến mạch, tối dịu và tối ấm. Không bao giờ là trắng tinh hay đen tuyền.
+• Chỉnh độ dài dòng, khoảng cách giữa chữ và giữa các dòng, cỡ chữ và phông chữ. Một bài kiểm tra ngắn giúp bạn tìm ra phông chữ nhanh nhất của mình.
+• Thanh xám đánh dấu dòng của bạn và nhích từng dòng một, chỉ khi bạn chạm hoặc nhấn phím. Cũng có đổ bóng, gạch chân và tập trung nhẹ.
+
+Nghe
+• Đọc to với từ đang được đọc được làm nổi bật. Chọn giọng đọc và tốc độ.
+• Vẫn phát khi màn hình bị khóa, có điều khiển trên màn hình khóa và hẹn giờ ngủ.
+• Nhắc khi mỏi mắt: sau khoảng thời gian bạn chọn, một gợi ý nhẹ nhàng là nghe thay vì đọc. Không bao giờ làm gián đoạn.
+• Nhấn giữ một từ để nghe và xem từ đó thật lớn, kèm âm tiết nếu có.
+• Hỗ trợ Giọng nói cá nhân: nghe bằng chính giọng của bạn, nếu thiết bị của bạn cung cấp.
+
+Bộ lọc thoải mái
+• Chạm một lần để có trang dịu hơn: sắc thái nhẹ, độ sáng dịu hơn một chút, hạt mịn đứng yên và dải tập trung nhẹ. Chạm lần nữa, cài đặt của bạn trở lại.
+
+Mang văn bản của bạn
+• Nhập tệp EPUB, PDF, văn bản và Markdown, hoặc dán văn bản. PDF cần có văn bản thật; bản quét không được hỗ trợ.
+• Dùng Mở trong từ các ứng dụng khác, hoặc chia sẻ văn bản tới Lagom từ bảng chia sẻ.
+• Chia sẻ ảnh chụp màn hình và văn bản trong ảnh được nhận dạng ngay trên thiết bị của bạn.
+• Tùy chọn: lấy một bài viết công khai từ liên kết. Chỉ xảy ra khi bạn chạm, không bao giờ chạy nền.
+
+Riêng tư
+• Không tài khoản, không quảng cáo, không theo dõi. Thư viện của bạn nằm trên thiết bị và hoạt động ngoại tuyến.
+• Giao diện 27 ngôn ngữ.
+
+Ứng dụng giúp đọc thoải mái hơn. Không phải thiết bị y tế.",1899,4000,needs native review
+vi,release_notes,"Phiên bản đầu tiên. Lagom là trình đọc theo trang nhẹ nhàng với trang dịu, thanh xám, đọc to với từ được làm nổi bật, bộ lọc thoải mái và hẹn giờ ngủ. Thư viện của bạn nằm trên thiết bị.",186,4000,needs native review
+vi,support_url,,0,,needs owner (TODO: public URL)
+vi,marketing_url,,0,,needs owner (TODO: public URL)
+et,name,Lagom: Lugemisabi,17,30,skipped: no store localisation (kept for later)
+et,subtitle,Düsleksia ja väsinud silmad,27,30,skipped: no store localisation (kept for later)
+et,keywords,"tekst,kõne,ette,loe,pdf,epub,audioraamat,düslektik,väsimus,visual snow,ligipääsetav,kirjatüüp",93,100,skipped: no store localisation (kept for later)
+et,promotional_text,"Lagom on rahulik lehthaaval lugeja: pehme kreem, hall lugemisriba ja ettelugemine esiletõstetud sõnaga. Privaatne, töötab võrguta, 27 keeles.",141,170,skipped: no store localisation (kept for later)
+et,description,"Lagom on rahulik lugemisrakendus düsleksiaga inimestele, väsinud või tundlikele silmadele ning kõigile, kellele meeldib rahulikum leht.
+
+Lehed vahetuvad kohe. Miski ei libise, haju ega keri.
+
+Lugemine
+• Lehthaaval lugeja: ei kerimist, ei animatsioone.
+• Viis lehevärvi: kreemvalge, pehme kreem, kaerahelbe, pehme tume ja soe tume. Mitte kunagi puhas valge ega puhas must.
+• Seadista rea pikkus, tähtede ja ridade vahe, teksti suurus ja kirjatüüp. Lühike test aitab leida sinu kiireima kirjatüübi.
+• Hall riba märgib sinu rida ja liigub ühe rea kaupa, ainult kui puudutad või vajutad klahvi. Olemas on ka varjutus, allkriipsutus ja õrn fookus.
+
+Kuulamine
+• Ettelugemine esiletõstetud öeldava sõnaga. Vali hääl ja kiirus.
+• Jätkub ka lukustatud ekraaniga, lukustuskuva juhtnuppude ja unetaimeriga.
+• Väsinud silmade meeldetuletus: sinu valitud aja järel rahulik soovitus kuulata lugemise asemel. See ei katkesta kunagi.
+• Puuduta sõna pikalt, et seda kuulda ja suurelt näha, võimaluse korral silpidena.
+• Toetab funktsiooni Personal Voice: kuula oma häälega, kui sinu seade seda pakub.
+
+Mugavusfilter
+• Üks puudutus rahulikuma lehe jaoks: pehme toon, veidi tumendamist, peen liikumatu tera ja õrn fookusriba. Puuduta uuesti ning sinu enda seaded on tagasi.
+
+Too oma tekstid
+• Impordi EPUB-, PDF-, tekst- ja Markdown-faile või kleebi tekst. PDF-is peab olema päris tekst; skaneeringuid ei toetata.
+• Ava fail teistest rakendustest või jaga teksti rakendusse Lagom jagamislehelt.
+• Jaga ekraanipilti ja selles olev tekst tuvastatakse sinu seadmes.
+• Valikuline: too avalik artikkel selle lingilt. See juhtub ainult siis, kui puudutad, mitte kunagi taustal.
+
+Privaatne
+• Ei mingeid kontosid, reklaame ega jälgimist. Sinu raamatukogu jääb sinu seadmesse ja töötab ka võrguühenduseta.
+• Liides 27 keeles.
+
+Lugemismugavuse rakendus. Pole meditsiiniseade.",1846,4000,skipped: no store localisation (kept for later)
+et,release_notes,"Esimene versioon. Lagom on rahulik lehthaaval lugeja pehmete lehtede, halli lugemisriba, ettelugemise esiletõstetud sõnaga, mugavusfiltri ja unetaimeriga. Sinu raamatukogu jääb sinu seadmesse.",192,4000,skipped: no store localisation (kept for later)
+lv,name,Lagom: Lasīšanas palīgs,23,30,skipped: no store localisation (kept for later)
+lv,subtitle,Disleksija un nogurušas acis,28,30,skipped: no store localisation (kept for later)
+lv,keywords,"teksts,runu,skaļi,lasītājs,pdf,epub,audiogrāmata,disleksiķiem,nogurums,visual snow,pieejamība,fonts",99,100,skipped: no store localisation (kept for later)
+lv,promotional_text,"Lagom ir mierīgs lapu lasītājs: maiga krēmkrāsa, pelēka lasīšanas josla un lasīšana skaļi ar izceltu vārdu. Privāts, bezsaistē, 27 valodās.",139,170,skipped: no store localisation (kept for later)
+lv,description,"Lagom ir mierīga lasīšanas lietotne cilvēkiem ar disleksiju, nogurušām vai jutīgām acīm un ikvienam, kam patīk mierīgāka lapa.
+
+Lapas mainās uzreiz. Nekas neslīd, neizgaist un neritinās.
+
+Lasīšana
+• Lapu lasītājs: bez ritināšanas, bez animācijām.
+• Piecas lapas krāsas: krēmbalta, maiga krēmkrāsa, auzu, maigi tumša un silti tumša. Nekad tīri balta vai tīri melna.
+• Iestatiet rindas garumu, atstarpes starp burtiem un rindām, teksta izmēru un fontu. Īss tests palīdz atrast jūsu ātrāko fontu.
+• Pelēka josla iezīmē jūsu rindu un pārvietojas pa vienai rindai, tikai tad, kad pieskaraties vai nospiežat taustiņu. Ir arī ēna, pasvītrojums un maigs fokuss.
+
+Klausīšanās
+• Lasīšana skaļi ar izceltu izrunāto vārdu. Izvēlieties balsi un ātrumu.
+• Turpina skanēt ar bloķētu ekrānu, ar vadību bloķēšanas ekrānā un miega taimeri.
+• Atgādinājums par nogurušām acīm: pēc jūsu izvēlētā laika mierīgs ieteikums klausīties lasīšanas vietā. Nekad nepārtrauc.
+• Turiet nospiestu vārdu, lai to dzirdētu un redzētu lielu, ar zilbēm, ja iespējams.
+• Atbalsta Personal Voice: klausieties ar savu balsi, ja jūsu ierīce to piedāvā.
+
+Komforta filtrs
+• Viens pieskāriens mierīgākai lapai: maiga nokrāsa, nedaudz aptumšojuma, smalks nekustīgs graudainums un maiga fokusa josla. Pieskarieties vēlreiz, un jūsu iestatījumi atgriežas.
+
+Ienesiet savus tekstus
+• Importējiet EPUB, PDF, teksta un Markdown failus vai ielīmējiet tekstu. PDF jābūt īstam tekstam; skenējumi netiek atbalstīti.
+• Atveriet failus no citām lietotnēm vai kopīgojiet tekstu ar Lagom no kopīgošanas lapas.
+• Kopīgojiet ekrānuzņēmumu, un tajā esošais teksts tiek atpazīts jūsu ierīcē.
+• Pēc izvēles: iegūstiet publisku rakstu no tā saites. Tas notiek tikai tad, kad pieskaraties, nekad fonā.
+
+Privāti
+• Bez kontiem, bez reklāmām, bez izsekošanas. Jūsu bibliotēka paliek jūsu ierīcē un darbojas bezsaistē.
+• Saskarne 27 valodās.
+
+Lasīšanas komforta lietotne. Nav medicīnas ierīce.",1922,4000,skipped: no store localisation (kept for later)
+lv,release_notes,"Pirmā versija. Lagom ir mierīgs lapu lasītājs ar maigām lapām, pelēku lasīšanas joslu, lasīšanu skaļi ar izceltu vārdu, komforta filtru un miega taimeri. Jūsu bibliotēka paliek jūsu ierīcē.",189,4000,skipped: no store localisation (kept for later)
+lt,name,Lagom: Skaitymo pagalba,23,30,skipped: no store localisation (kept for later)
+lt,subtitle,Disleksija ir pavargusios akys,30,30,skipped: no store localisation (kept for later)
+lt,keywords,"tekstas,kalbą,garsiai,pdf,epub,audioknyga,disleksikams,nuovargis,visual snow,šriftas,prieinamas",95,100,skipped: no store localisation (kept for later)
+lt,promotional_text,"Lagom yra ramus skaitytuvas puslapiais: švelni kreminė, pilka skaitymo juosta ir skaitymas garsiai su paryškintu žodžiu. Privatu, neprisijungus, 27 kalbomis.",157,170,skipped: no store localisation (kept for later)
+lt,description,"Lagom yra rami skaitymo programa žmonėms, turintiems disleksiją, pavargusioms ar jautrioms akims ir visiems, kuriems patinka ramesnis puslapis.
+
+Puslapiai keičiasi iš karto. Niekas neslenka, neblunka ir nevyniojasi.
+
+Skaitymas
+• Skaitytuvas puslapiais: be slinkimo, be animacijų.
+• Penkios puslapio spalvos: kreminė balta, švelni kreminė, avižų, švelniai tamsi ir šiltai tamsi. Niekada grynai balta ar grynai juoda.
+• Nustatykite eilutės ilgį, tarpus tarp raidžių ir eilučių, teksto dydį ir šriftą. Trumpas testas padeda rasti greičiausią jūsų šriftą.
+• Pilka juosta pažymi jūsų eilutę ir juda po vieną eilutę, tik kai paliečiate ar paspaudžiate klavišą. Taip pat yra šešėlis, pabraukimas ir švelnus fokusas.
+
+Klausymas
+• Skaitymas garsiai su paryškintu tariamu žodžiu. Pasirinkite balsą ir greitį.
+• Groja toliau ir užrakintu ekranu, su valdikliais užrakinimo ekrane ir miego laikmačiu.
+• Pavargusių akių priminimas: po jūsų pasirinkto laiko rami užuomina klausytis, o ne skaityti. Niekada nepertraukia.
+• Palaikykite paspaudę žodį, kad jį išgirstumėte ir pamatytumėte didelį, jei įmanoma, skiemenimis.
+• Palaiko Personal Voice: klausykitės savo balsu, jei jūsų įrenginys tai siūlo.
+
+Patogumo filtras
+• Vienas palietimas ramesniam puslapiui: švelnus atspalvis, šiek tiek pritemdymo, smulkus nejudantis grūdėtumas ir švelni fokuso juosta. Palieskite dar kartą, ir jūsų nustatymai sugrįžta.
+
+Atsineškite savo tekstus
+• Importuokite EPUB, PDF, teksto ir Markdown failus arba įklijuokite tekstą. PDF turi turėti tikrą tekstą; nuskaitymai nepalaikomi.
+• Atverkite failus iš kitų programų arba bendrinkite tekstą su Lagom per bendrinimo lapą.
+• Bendrinkite ekrano nuotrauką, ir joje esantis tekstas atpažįstamas jūsų įrenginyje.
+• Pasirinktinai: gaukite viešą straipsnį iš jo nuorodos. Tai įvyksta tik palietus, niekada fone.
+
+Privatumas
+• Jokių paskyrų, jokios reklamos, jokio stebėjimo. Jūsų biblioteka lieka jūsų įrenginyje ir veikia neprisijungus.
+• Sąsaja 27 kalbomis.
+
+Skaitymo patogumo programa. Ne medicinos priemonė.",2020,4000,skipped: no store localisation (kept for later)
+lt,release_notes,"Pirmoji versija. Lagom yra ramus skaitytuvas puslapiais su švelniais puslapiais, pilka skaitymo juosta, skaitymu garsiai su paryškintu žodžiu, patogumo filtru ir miego laikmačiu. Jūsų biblioteka lieka jūsų įrenginyje.",217,4000,skipped: no store localisation (kept for later)

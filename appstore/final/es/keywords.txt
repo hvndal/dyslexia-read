@@ -1,0 +1,1 @@
+voz,texto,leer,alta,pdf,epub,fatiga visual,accesible,audiolibro,disléxico,nieve,letra,grande,regla

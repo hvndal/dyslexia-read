@@ -1,0 +1,1 @@
+Prva verzija. {{BRAND}} je mirni čitač po stranicama s mekanim stranicama, sivom trakom čitanja, čitanjem naglas s istaknutom izgovorenom riječi, filtrom ugode i timerom za spavanje. Vaša knjižnica ostaje na uređaju.

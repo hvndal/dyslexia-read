@@ -35,17 +35,18 @@ private func settingsEvidenceWord(_ level: EvidenceLevel) -> Text {
 struct SettingsResearchList: View {
     let theme: Theme
 
+    // In order of how strong the evidence is: Strong, Moderate, Experimental.
     private static let built: [SettingsBuiltItem] = [
-        SettingsBuiltItem(
-            key: "spacing",
-            title: Text("Looser spacing"),
-            why: Text("Studies suggest a little extra space between letters helps many people read more accurately and faster, as long as the gaps between words grow even more. Adults who already read well gain less, and too much slows them down."),
-            level: .strong),
         SettingsBuiltItem(
             key: "lines",
             title: Text("Short lines"),
             why: Text("Studies suggest lines of about 45 characters are quicker to read and need less going back over words."),
             level: .strong),
+        SettingsBuiltItem(
+            key: "spacing",
+            title: Text("Looser spacing"),
+            why: Text("Studies suggest extra space between letters helped children who find reading hard, and helps adults a little. Too much slows skilled readers, so the gaps between words always grow even more than the gaps between letters."),
+            level: .moderate),
         SettingsBuiltItem(
             key: "bar",
             title: Text("Gray bar"),
@@ -72,9 +73,24 @@ struct SettingsResearchList: View {
             why: Text("Dims the other lines, but never below a readable level. Some readers prefer it, though it was a little slower in one study."),
             level: .moderate),
         SettingsBuiltItem(
+            key: "comfort",
+            title: Text("Comfort filter"),
+            why: Text("A soft tint, a little less brightness, fine grain, a gentle focus band and a little more space between lines, saved as one set you can turn on and off. No study has tested this set while reading. A few small reports describe tints making a bright page more comfortable for light-sensitive eyes, but studies find no reliable benefit for reading difficulty. Treat it as an experiment, not a fix."),
+            level: .experimental),
+        SettingsBuiltItem(
             key: "dark",
             title: Text("Soft dark pages"),
             why: Text("For sensitive eyes and dim rooms. We use a soft charcoal and never pure black. This rests on reasoning about glare, not on reading trials."),
+            level: .experimental),
+        SettingsBuiltItem(
+            key: "accents",
+            title: Text("Room for accents"),
+            why: Text("Letters with marks, such as é, ñ and ő, need room above them. For languages like French, Spanish, Polish and Turkish the page keeps the space between lines wide enough that a mark never touches the line above. This follows from how the marks are drawn, not from a reading trial."),
+            level: .experimental),
+        SettingsBuiltItem(
+            key: "word",
+            title: Text("Hear a word"),
+            why: Text("Press and hold a word to hear it said aloud and see it split into parts. Studies suggest hearing a text while following it helps many people understand more. We know of no study of hearing a single word this way, so treat it as an experiment."),
             level: .experimental),
         SettingsBuiltItem(
             key: "motion",
@@ -125,8 +141,12 @@ struct SettingsResearchList: View {
             why: Text("Flickering or shifting grain can bother sensitive eyes. Our grain option never moves.")),
         SettingsAvoidedItem(
             key: "fonts",
-            title: Text("Specialty fonts and colored overlays"),
-            why: Text("Studies find no reliable benefit once the spacing is right, so we offer a few clear fonts and no tints.")),
+            title: Text("Specialty fonts"),
+            why: Text("Studies find no reliable benefit once the spacing is right, so we offer a few clear fonts.")),
+        SettingsAvoidedItem(
+            key: "overlays",
+            title: Text("Colored overlays as a fix"),
+            why: Text("Studies find no reliable benefit for reading difficulty. The comfort filter's tint is an optional experiment for comfort, not a fix.")),
     ]
 
     var body: some View {

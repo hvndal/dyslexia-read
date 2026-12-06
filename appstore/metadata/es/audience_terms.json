@@ -1,0 +1,106 @@
+{
+  "locale": "es",
+  "language": "Spanish",
+  "dyslexia": {
+    "main": "dislexia",
+    "main_placement": "subtitle",
+    "keyword_alternates": [
+      "disléxico"
+    ],
+    "why": "La palabra que se escribe al buscar ayuda para leer; va en el subtítulo como término de público, sin promesa de tratamiento."
+  },
+  "visual_snow": {
+    "term": "nieve visual",
+    "placement": "keywords",
+    "confidence": "medium",
+    "why": "Spanish clinical term (síndrome de nieve visual). Kept in keywords only; native check advised."
+  },
+  "terms": [
+    {
+      "concept": "tired_eyes",
+      "words": [
+        "ojos cansados"
+      ],
+      "placement": "subtitle",
+      "confidence": "high",
+      "why": "Audience line: people who want something gentler to read on when their eyes are tired. Audience wording, not a claim."
+    },
+    {
+      "concept": "tts",
+      "words": [
+        "voz",
+        "texto",
+        "leer",
+        "alta"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "Core feature and the largest search cluster: text to speech and read aloud, with the spoken word highlighted."
+    },
+    {
+      "concept": "pdf",
+      "words": [
+        "pdf"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "File format the app imports (PDFs with real text); searched by format name."
+    },
+    {
+      "concept": "epub",
+      "words": [
+        "epub"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "File format the app imports; people search for EPUB readers by format name."
+    },
+    {
+      "concept": "eye_strain",
+      "words": [
+        "fatiga visual"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "Need term: people search for ways to read on a screen with less eye strain. Keyword only, never stated as a benefit."
+    },
+    {
+      "concept": "accessible",
+      "words": [
+        "accesible"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "Accessibility searches; the app is built for readers who need a calmer, more adjustable page."
+    },
+    {
+      "concept": "audiobook",
+      "words": [
+        "audiolibro"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "Audiobook searchers also look for apps that read their own texts aloud."
+    },
+    {
+      "concept": "large_text",
+      "words": [
+        "letra",
+        "grande"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "People look for large print or large text readers."
+    },
+    {
+      "concept": "ruler",
+      "words": [
+        "regla"
+      ],
+      "placement": "keywords",
+      "confidence": "medium",
+      "why": "Reading ruler or line guide searches; the app has a gray reading bar that marks one line."
+    }
+  ],
+  "review": "Check: 'Ayuda a la lectura' as the name descriptor, 'Voz personal' (Apple's iOS term), 'Abrir en', 'nieve visual', and that 'disléxico' is a real search word. One text serves es-ES and es-MX; a Mexican reviewer may prefer 'celular' wording elsewhere (none used here)."
+}

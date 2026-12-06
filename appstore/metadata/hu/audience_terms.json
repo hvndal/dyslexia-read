@@ -1,0 +1,78 @@
+{
+  "locale": "hu",
+  "language": "Hungarian",
+  "dyslexia": {
+    "main": "Diszlexia",
+    "main_placement": "subtitle",
+    "keyword_alternates": [
+      "diszlexiás",
+      "olvasászavar"
+    ],
+    "why": "Az elterjedt magyar szó; az alcímben célközönség-megjelölésként, gyógyítási ígéret nélkül. A kulcsszavak hozzáadják: 'diszlexiás' és 'olvasászavar'."
+  },
+  "visual_snow": {
+    "term": "visual snow",
+    "placement": "keywords",
+    "confidence": "low",
+    "why": "No confident Hungarian phrase; people searching for it mostly type the English name. Keywords only; native check advised."
+  },
+  "terms": [
+    {
+      "concept": "tired_eyes",
+      "words": [
+        "fáradt szem"
+      ],
+      "placement": "subtitle",
+      "confidence": "medium",
+      "why": "Audience line: people who want something gentler to read on when their eyes are tired. Audience wording, not a claim."
+    },
+    {
+      "concept": "tts",
+      "words": [
+        "felolvasás",
+        "szövegfelolvasó"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "Core feature and the largest search cluster: text to speech and read aloud, with the spoken word highlighted."
+    },
+    {
+      "concept": "pdf",
+      "words": [
+        "pdf"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "File format the app imports (PDFs with real text); searched by format name."
+    },
+    {
+      "concept": "epub",
+      "words": [
+        "epub"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "File format the app imports; people search for EPUB readers by format name."
+    },
+    {
+      "concept": "audiobook",
+      "words": [
+        "hangoskönyv"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "Audiobook searchers also look for apps that read their own texts aloud."
+    },
+    {
+      "concept": "eye_strain",
+      "words": [
+        "szemfáradtság"
+      ],
+      "placement": "keywords",
+      "confidence": "medium",
+      "why": "Need term: people search for ways to read on a screen with less eye strain. Keyword only, never stated as a benefit. A compound that contains 'szem' from the subtitle; Hungarian compounds are single words in App Store search.",
+      "overlap_ok": true
+    }
+  ],
+  "review": "Check: 'Olvasássegéd', 'diszlexiás' and 'olvasászavar', 'Személyes hang' and 'Megnyitás ezzel' (Apple's iOS terms), the formal 'Ön' register (matches the app), and the apposition 'ide: {{BRAND}}' used to avoid the a/az article."
+}

@@ -29,9 +29,9 @@ final class AppModel {
     var returnRoute: Route?
 
     /// True when the next reader screen should start reading aloud as soon as it opens (the Paste screen's
-    /// "Listen now"). Set by `open(_:listening:)` just before the route changes. The reader reads it when it
-    /// appears and sets it back to `false`, so it only ever applies once. Leaving the reader without
-    /// consuming it (any route other than `.reader`) clears it.
+    /// "Listen now"). Only `open(_:listening:)` can set it, and it does so right after the route changes. The reader
+    /// reads it when it appears and sets it back to `false`, so it only ever applies once. Any other navigation
+    /// through `go(_:)` clears it, so a flag the reader never used cannot start listening on a later document.
     var listenOnOpen = false
 
     @ObservationIgnored private let defaults: UserDefaults
@@ -46,16 +46,18 @@ final class AppModel {
     }
 
     /// Open a document in the reader. With `listening: true` the reader starts reading aloud at once.
-    /// The flag is set before the route changes, so the reader sees it the moment it appears.
+    /// Both changes happen in this one call, before SwiftUI draws again, so the reader sees the flag the moment it
+    /// appears.
     func open(_ id: UUID, listening: Bool = false) {
-        listenOnOpen = listening
         go(.reader(id))
+        listenOnOpen = listening
     }
 
     /// Switch screens instantly.
     func go(_ next: Route) {
-        // A stale "listen now" must never carry over to a later visit to the reader.
-        if case .reader = next {} else { listenOnOpen = false }
+        // Navigating any way other than `open(_:listening:)` never starts listening. This also clears a flag the
+        // reader did not use, so it cannot carry over to a later visit.
+        listenOnOpen = false
         guard next != route else { return }
         switch (route, next) {
         case (.reader, .settings), (.reader, .calibration):

@@ -10,6 +10,16 @@ import DRCore
 /// Controls are plain Buttons (see SettingsControls.swift). A chosen state is a check mark and the word
 /// "Selected" or "On", never colour alone. Liquid Glass appears only on the Done button, through `chromeGlass`.
 ///
+/// Round 3 (docs/CONTRACT-R3.md): the whole screen is drawn from `settings.effectiveTheme`, the page as the reader
+/// draws it, so the Comfort filter's tint and dimming show on every row the moment they change (RootView paints the
+/// matching grain). The plain chosen theme (`settings.theme`) is only used for limits, because `ReaderSettings`
+/// clamps against it. The Comfort filter section sits right under the live preview; the line height controls end
+/// with a sentence with accents, set the way the reader sets accented text.
+///
+/// Symbols relied on from other agents: DRCore (core4) ComfortFilter, ReaderSettings.comfortOn / .comfort /
+/// .effective() / .effectiveTheme, AccentSupport; Reader (reader3) ReaderTypesetter.metrics(settings:availableWidth:)
+/// and VoiceCatalog (through SettingsVoices and SettingsPersonalVoice in SettingsSpeech.swift).
+///
 /// Written without a compiler on this machine: unverified until macOS CI.
 @MainActor
 struct SettingsView: View {
@@ -18,14 +28,19 @@ struct SettingsView: View {
     @State private var sampler = SettingsSpeechSampler()
     @State private var voices: [SettingsVoice] = []
     @State private var voiceListOpen = false
+    @State private var personalAccess: PersonalVoiceAccess = .notDetermined
 
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.scenePhase) private var scenePhase
 
     init(model: AppModel) {
         self.model = model
     }
 
-    private var theme: Theme { model.settings.theme }
+    /// The page as the reader draws it: the chosen theme, tinted and dimmed while the Comfort filter is on.
+    private var theme: Theme { model.settings.effectiveTheme }
+    /// The chosen theme without the filter. Limits come from here (`ReaderSettings.sanitize()` clamps against it).
+    private var baseTheme: Theme { model.settings.theme }
     private var settings: ReaderSettings { model.settings }
 
     private var margin: CGFloat {
@@ -44,13 +59,14 @@ struct SettingsView: View {
                         // Two groups: a ViewBuilder block is safest at ten children or fewer.
                         Group {
                             previewSection(width: contentWidth)
+                            SettingsComfortSection(model: model, width: contentWidth)
                             startPointSection
                             pageColourSection
                             fontSection
                             textSizeSection
                             lineLengthSection(available: available)
                             spacingSection
-                            lineHeightSection
+                            lineHeightSection(width: contentWidth)
                         }
                         Group {
                             readingGuideSection
@@ -69,11 +85,23 @@ struct SettingsView: View {
         }
         .background(theme.bgColor.ignoresSafeArea())
         .onAppear {
-            voices = SettingsVoices.available()
+            refreshVoices()
+        }
+        .onChange(of: scenePhase) { _, phase in
+            // Back from iOS Settings (a voice may have been recorded or allowed there).
+            if phase == .active {
+                refreshVoices()
+            }
         }
         .onDisappear {
             sampler.shutDown()
         }
+    }
+
+    /// Reads the installed voices and the Personal Voice answer again.
+    private func refreshVoices() {
+        voices = SettingsVoices.available()
+        personalAccess = SettingsPersonalVoice.access()
     }
 
     // MARK: Bar and Done
@@ -120,15 +148,37 @@ struct SettingsView: View {
             title: Text("Live preview"),
             note: Text("This is how the reader will set your text.")
         ) {
-            SettingsSampleText(
-                text: SettingsText.previewSentence,
-                settings: settings,
-                fontId: settings.fontId,
-                availableWidth: width,
-                maxLines: 4,
-                label: String(localized: "Preview: \(SettingsText.previewSentence)")
-            )
+            previewSample(.plain, width: width)
         }
+    }
+
+    /// One sample set exactly as the reader would set it with the current settings, on the page the reader draws.
+    private func previewSample(_ sample: SettingsPreviewSample, width: CGFloat) -> some View {
+        SettingsSampleText(
+            text: sample.text,
+            settings: settings,
+            fontId: settings.fontId,
+            language: sample.language,
+            availableWidth: width,
+            maxLines: 4,
+            label: sample.text
+        )
+    }
+
+    /// A sentence with accents, set with the line height the reader would use for it, so the extra room accented
+    /// text gets between lines can be seen while the line height is adjusted.
+    private func accentPreview(width: CGFloat) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Hairline(theme: theme)
+                .padding(.bottom, 16)
+            SettingsSubheading(
+                theme: theme,
+                title: Text("With accents"),
+                note: Text("Accented letters get a little more room between lines, so the marks never touch the line above.")
+            )
+            previewSample(.accents, width: width)
+        }
+        .padding(.top, 16)
     }
 
     // MARK: Start point
@@ -310,8 +360,14 @@ struct SettingsView: View {
 
     // MARK: Line height
 
-    private var lineHeightSection: some View {
-        SettingsSection(theme: theme, title: Text("Line height")) {
+    private func lineHeightSection(width: CGFloat) -> some View {
+        // What the page really uses can be more than the number above: the comfort filter adds a little, and
+        // accented text has a floor so marks never touch the line above. Text in the device language is the case
+        // Settings can know about; the reader applies the same floor to each document's own language.
+        let language = AppLanguage.code
+        let onPage = SettingsAccent.lineHeight(settings: settings, language: language)
+        let reasons = SettingsAccent.reasons(settings: settings, language: language)
+        return SettingsSection(theme: theme, title: Text("Line height")) {
             SettingsStepperRow(
                 theme: theme,
                 title: Text("Space between lines"),
@@ -323,6 +379,26 @@ struct SettingsView: View {
                 onDecrease: { nudgeLineHeight(by: -1) },
                 onIncrease: { nudgeLineHeight(by: 1) }
             )
+            if reasons.any {
+                SettingsValueLine(
+                    theme: theme,
+                    title: Text("On the page"),
+                    value: Text(onPage, format: .number.precision(.fractionLength(2)))
+                )
+                .padding(.top, 8)
+                if reasons.comfort {
+                    SettingsNote(theme: theme, text: Text("The comfort filter adds a little space between lines while it is on."))
+                        .padding(.top, 4)
+                }
+                if reasons.accents {
+                    SettingsNote(
+                        theme: theme,
+                        text: Text("Text in your language needs a little more room between lines, so accents never touch the line above.")
+                    )
+                    .padding(.top, 4)
+                }
+            }
+            accentPreview(width: width)
         }
     }
 
@@ -351,7 +427,15 @@ struct SettingsView: View {
                     model.settings.ruler = mode
                 }
             }
-            if settings.ruler == .lightbox {
+            if settings.comfortOn && settings.comfort.gentleFocus {
+                SettingsNote(
+                    theme: theme,
+                    text: Text("The comfort filter is using its gentle focus band for now. Your choice here comes back when you turn the filter off.")
+                )
+                .padding(.top, 8)
+            }
+            // The focus band is drawn when it is chosen here, or when the comfort filter swaps it in.
+            if settings.effective().ruler == .lightbox {
                 dimStepper
                     .padding(.top, 8)
             }
@@ -359,7 +443,8 @@ struct SettingsView: View {
     }
 
     private var dimStepper: some View {
-        let range = SettingsRanges.dimRange(for: theme)
+        // Limits come from the chosen theme: that is what `ReaderSettings.sanitize()` clamps the stored dim against.
+        let range = SettingsRanges.dimRange(for: baseTheme)
         return SettingsStepperRow(
             theme: theme,
             title: Text("Gentle focus dim"),
@@ -429,6 +514,8 @@ struct SettingsView: View {
                 Hairline(theme: theme)
                 voiceList
             }
+            Hairline(theme: theme)
+            personalVoiceBlock
             Hairline(theme: theme)
             speedStepper
             sampleButton
@@ -532,7 +619,8 @@ struct SettingsView: View {
         return Text("Device default")
     }
 
-    /// "Device default" first, then the installed voices for this language and English.
+    /// "Device default" first, then the installed voices for this language and English, in the reader's own
+    /// order (`VoiceCatalog`): the person's own voices at the top, then premium, enhanced and default voices.
     private var voiceList: some View {
         let choices: [SettingsVoice?] = [nil] + voices.map { Optional($0) }
         return SettingsList(theme: theme, data: choices) { choice in
@@ -546,7 +634,7 @@ struct SettingsView: View {
             SettingsChoiceRow(
                 theme: theme,
                 title: Text(verbatim: voice.name),
-                detail: Text(verbatim: voice.languageDescription),
+                detail: voice.isPersonal ? Text("Your own voice") : Text(verbatim: voice.languageDescription),
                 selected: effectiveVoiceId == voice.id
             ) {
                 chooseVoice(voice.id)
@@ -565,6 +653,94 @@ struct SettingsView: View {
     private func chooseVoice(_ id: String?) {
         model.settings.voiceId = id
         speakSample()
+    }
+
+    // MARK: Personal Voice
+
+    /// How many of the person's own voices are installed.
+    private var personalVoiceCount: Int {
+        voices.filter { $0.isPersonal }.count
+    }
+
+    private var personalStatus: PersonalVoiceStatus {
+        PersonalVoiceStatus.from(access: personalAccess, voiceCount: personalVoiceCount)
+    }
+
+    private var personalTitle: Text {
+        Text("Use my own voice (Personal Voice)")
+    }
+
+    private var personalExplanation: Text {
+        Text("Record your voice in iOS Settings > Accessibility > Personal Voice. It stays on this phone.")
+    }
+
+    /// "Use my own voice (Personal Voice)": the explanation, and one line saying where things stand. The row is a
+    /// button only when there is something to do (allow it, or use the voice that is ready); otherwise it is plain
+    /// text, so nothing tappable does nothing.
+    private var personalVoiceBlock: some View {
+        let status = personalStatus
+        return VStack(alignment: .leading, spacing: 0) {
+            if status.canAsk || status.canChoose {
+                SettingsChoiceRow(
+                    theme: theme,
+                    title: personalTitle,
+                    detail: personalExplanation,
+                    selected: currentVoice?.isPersonal == true
+                ) {
+                    usePersonalVoice()
+                }
+            } else {
+                VStack(alignment: .leading, spacing: 4) {
+                    personalTitle
+                        .font(ChromeFont.label(.body, bold: true))
+                        .foregroundStyle(theme.textColor)
+                    personalExplanation
+                        .font(ChromeFont.label(.subheadline))
+                        .foregroundStyle(theme.mutedColor)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.vertical, 10)
+                .accessibilityElement(children: .combine)
+            }
+            personalStateText(status)
+                .font(ChromeFont.label(.subheadline, bold: true))
+                .foregroundStyle(theme.textColor)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.bottom, 10)
+        }
+    }
+
+    /// One plain line for each state. `.denied` also covers a device that cannot use Personal Voice (some report
+    /// that as a refusal), and `.noneRecorded` allows for a voice recorded a moment ago that the system lists only
+    /// after the app is opened again.
+    private func personalStateText(_ status: PersonalVoiceStatus) -> Text {
+        switch status {
+        case .unsupported:
+            return Text("Personal Voice is not available on this device.")
+        case .notAsked:
+            return Text("Not allowed yet. Tap to allow this app to use it.")
+        case .denied:
+            return Text("Not allowed. Check Personal Voice in iOS Settings. Some devices do not support it.")
+        case .noneRecorded:
+            return Text("Allowed, but no voice found yet. If you just recorded one, open the app again.")
+        case .ready:
+            return Text("Voices ready to use: \(personalVoiceCount)")
+        }
+    }
+
+    /// Asks once when the question has not been answered; otherwise uses the person's own voice.
+    private func usePersonalVoice() {
+        let status = personalStatus
+        if status.canAsk {
+            SettingsPersonalVoice.request { answer in
+                personalAccess = answer
+                voices = SettingsVoices.available()
+            }
+        } else if status.canChoose, let own = voices.first(where: { $0.isPersonal }) {
+            chooseVoice(own.id)
+        }
     }
 
     private var speedStepper: some View {
@@ -652,6 +828,13 @@ struct SettingsView: View {
             if settings.grain {
                 Hairline(theme: theme)
                 grainStepper
+            }
+            if settings.comfortOn {
+                SettingsNote(
+                    theme: theme,
+                    text: Text("While the comfort filter is on, it uses its own grain setting. This one comes back when you turn the filter off.")
+                )
+                .padding(.top, 8)
             }
         }
     }

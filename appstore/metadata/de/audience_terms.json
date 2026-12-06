@@ -1,0 +1,96 @@
+{
+  "locale": "de",
+  "language": "German",
+  "dyslexia": {
+    "main": "Legasthenie",
+    "main_placement": "subtitle",
+    "keyword_alternates": [
+      "Dyslexie",
+      "LRS"
+    ],
+    "why": "The everyday German word for dyslexia; in the subtitle as audience wording. The keywords add 'Dyslexie' (medical and school usage) and 'LRS' (Lese-Rechtschreib-Schwäche, the term parents and schools search for)."
+  },
+  "visual_snow": {
+    "term": "Visual Snow",
+    "placement": "keywords",
+    "confidence": "medium",
+    "why": "German speakers use the English name (Visual-Snow-Syndrom). Keywords only; native check advised."
+  },
+  "terms": [
+    {
+      "concept": "tired_eyes",
+      "words": [
+        "müde Augen"
+      ],
+      "placement": "subtitle",
+      "confidence": "high",
+      "why": "Audience line: people who want something gentler to read on when their eyes are tired. Audience wording, not a claim."
+    },
+    {
+      "concept": "tts",
+      "words": [
+        "Vorlesen",
+        "Sprachausgabe"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "Core feature and the largest search cluster: text to speech and read aloud, with the spoken word highlighted."
+    },
+    {
+      "concept": "pdf",
+      "words": [
+        "pdf"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "File format the app imports (PDFs with real text); searched by format name."
+    },
+    {
+      "concept": "epub",
+      "words": [
+        "epub"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "File format the app imports; people search for EPUB readers by format name."
+    },
+    {
+      "concept": "audiobook",
+      "words": [
+        "Hörbuch"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "Audiobook searchers also look for apps that read their own texts aloud."
+    },
+    {
+      "concept": "eye_strain",
+      "words": [
+        "augenschonend"
+      ],
+      "placement": "keywords",
+      "confidence": "medium",
+      "why": "Need term: people search for ways to read on a screen with less eye strain. Keyword only, never stated as a benefit. A compound that contains 'Augen' from the subtitle; German compounds are separate words in App Store search.",
+      "overlap_ok": true
+    },
+    {
+      "concept": "accessible",
+      "words": [
+        "Barrierefrei"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "Accessibility searches; the app is built for readers who need a calmer, more adjustable page."
+    },
+    {
+      "concept": "ruler",
+      "words": [
+        "Lineal"
+      ],
+      "placement": "keywords",
+      "confidence": "medium",
+      "why": "Reading ruler or line guide searches; the app has a gray reading bar that marks one line."
+    }
+  ],
+  "review": "Check: 'Lesehilfe', 'LRS' and 'Dyslexie' as search words, 'Persönliche Stimme' and 'Öffnen in' (Apple's iOS terms), 'Komfortfilter', and the informal 'du' (matches the app)."
+}

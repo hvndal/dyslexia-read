@@ -1,0 +1,31 @@
+Lagom ialah apl bacaan yang tenang untuk orang dengan disleksia, untuk mata yang penat atau sensitif, dan untuk sesiapa yang menyukai halaman yang lebih tenang.
+
+Halaman bertukar serta-merta. Tiada apa yang meluncur, memudar atau menatal.
+
+Membaca
+• Pembaca berhalaman: tiada penatalan, tiada animasi.
+• Lima warna halaman: krim putih, krim lembut, oat, gelap lembut dan gelap hangat. Tidak pernah putih tulen atau hitam tulen.
+• Laraskan panjang baris, jarak antara huruf dan baris, saiz teks dan fon. Ujian ringkas membantu anda mencari fon paling laju anda.
+• Bar kelabu menandakan baris anda dan bergerak satu baris pada satu masa, hanya apabila anda mengetik atau menekan kekunci. Terdapat juga lorek, garis bawah dan fokus lembut.
+
+Mendengar
+• Bacaan lantang dengan perkataan yang dituturkan diserlahkan. Pilih suara dan kelajuan.
+• Terus dimainkan semasa skrin dikunci, dengan kawalan skrin kunci dan pemasa tidur.
+• Peringatan mata penat: selepas masa yang anda pilih, cadangan tenang untuk mendengar sebagai ganti. Tidak pernah mengganggu.
+• Tekan dan tahan sesuatu perkataan untuk mendengarnya dan melihatnya besar, dengan suku kata jika ada.
+• Menyokong Suara Peribadi: dengar dengan suara anda sendiri, jika peranti anda menawarkannya.
+
+Penapis keselesaan
+• Satu ketikan untuk halaman yang lebih tenang: warna lembut, sedikit pemalapan, butiran halus yang kekal dan jalur fokus lembut. Ketik lagi dan tetapan anda kembali.
+
+Bawa teks anda
+• Import fail EPUB, PDF, teks dan Markdown, atau tampal teks. PDF mesti mempunyai teks sebenar; imbasan tidak disokong.
+• Gunakan Buka dalam daripada apl lain, atau kongsi teks ke Lagom daripada helaian kongsi.
+• Kongsi tangkapan skrin dan teks di dalamnya dikenali pada peranti anda.
+• Pilihan: dapatkan artikel awam daripada pautannya. Hanya berlaku apabila anda mengetik, tidak pernah di latar belakang.
+
+Peribadi
+• Tiada akaun, tiada iklan, tiada penjejakan. Pustaka anda kekal pada peranti dan berfungsi luar talian.
+• Antara muka dalam 27 bahasa.
+
+Apl keselesaan membaca. Bukan peranti perubatan.

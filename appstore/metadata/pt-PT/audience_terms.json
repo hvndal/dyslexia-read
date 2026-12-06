@@ -1,0 +1,98 @@
+{
+  "locale": "pt-PT",
+  "language": "Portuguese (Portugal)",
+  "dyslexia": {
+    "main": "dislexia",
+    "main_placement": "subtitle",
+    "keyword_alternates": [
+      "disléxicos"
+    ],
+    "why": "A palavra que se escreve ao procurar ajuda para ler; fica no subtítulo como termo de público, sem promessa de tratamento. As palavras-chave acrescentam 'disléxicos'."
+  },
+  "visual_snow": {
+    "term": "neve visual",
+    "placement": "keywords",
+    "confidence": "medium",
+    "why": "Portuguese clinical wording (síndrome da neve visual). Keywords only; native check advised."
+  },
+  "terms": [
+    {
+      "concept": "tired_eyes",
+      "words": [
+        "olhos cansados"
+      ],
+      "placement": "subtitle",
+      "confidence": "high",
+      "why": "Audience line: people who want something gentler to read on when their eyes are tired. Audience wording, not a claim."
+    },
+    {
+      "concept": "tts",
+      "words": [
+        "voz",
+        "texto",
+        "ler",
+        "alta",
+        "fala"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "Core feature and the largest search cluster: text to speech and read aloud, with the spoken word highlighted."
+    },
+    {
+      "concept": "pdf",
+      "words": [
+        "pdf"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "File format the app imports (PDFs with real text); searched by format name."
+    },
+    {
+      "concept": "epub",
+      "words": [
+        "epub"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "File format the app imports; people search for EPUB readers by format name."
+    },
+    {
+      "concept": "eye_strain",
+      "words": [
+        "fadiga visual"
+      ],
+      "placement": "keywords",
+      "confidence": "medium",
+      "why": "Need term: people search for ways to read on a screen with less eye strain. Keyword only, never stated as a benefit."
+    },
+    {
+      "concept": "accessible",
+      "words": [
+        "acessível"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "Accessibility searches; the app is built for readers who need a calmer, more adjustable page."
+    },
+    {
+      "concept": "audiobook",
+      "words": [
+        "audiolivro"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "Audiobook searchers also look for apps that read their own texts aloud."
+    },
+    {
+      "concept": "large_text",
+      "words": [
+        "letra",
+        "grande"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "People look for large print or large text readers."
+    }
+  ],
+  "review": "Check European Portuguese usage: 'Apoio à leitura', 'ecrã', 'ficheiros', 'partilhar', 'ligação', 'tipo de letra', 'Voz Pessoal'. 'Fadiga visual' may read more Brazilian than 'cansaço visual'."
+}

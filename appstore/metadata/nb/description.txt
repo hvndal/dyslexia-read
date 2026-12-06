@@ -1,0 +1,31 @@
+{{BRAND}} er en rolig lese-app for personer med dysleksi, for slitne eller følsomme øyne og for alle som liker en roligere side.
+
+Sidene byttes med en gang. Ingenting glir, toner eller ruller.
+
+Les
+• En sideleser: ingen rulling, ingen animasjon.
+• Fem sidefarger: kremhvit, myk krem, havre, myk mørk og varm mørk. Aldri rent hvitt eller rent svart.
+• Still inn linjelengde, avstand mellom bokstaver og linjer, tekststørrelse og skrifttype. En kort test hjelper deg å finne din raskeste skrifttype.
+• En grå stolpe markerer linjen din og flytter seg én linje om gangen, bare når du trykker eller bruker en tast. Skygge, understrek og mykt fokus finnes også.
+
+Lytt
+• Opplesing med det leste ordet uthevet. Velg stemme og hastighet.
+• Fortsetter med låst skjerm, med kontroller på låseskjermen og sovetimer.
+• Påminnelse om slitne øyne: etter en tid du velger, et rolig forslag om å lytte i stedet. Den avbryter aldri.
+• Trykk og hold på et ord for å høre det og se det stort, med stavelser der det er mulig.
+• Støtter Personlig stemme: lytt med din egen stemme, hvis enheten din tilbyr det.
+
+Komfortfilter
+• Ett trykk for en roligere side: en myk tone, litt demping, fint stillestående korn og et mykt fokusbånd. Ett trykk til, og dine egne innstillinger er tilbake.
+
+Ta med teksten din
+• Importer EPUB-, PDF-, tekst- og Markdown-filer, eller lim inn tekst. PDF-er må ha ekte tekst; skanninger støttes ikke.
+• Bruk Åpne i fra andre apper, eller del tekst med {{BRAND}} fra delingsarket.
+• Del et skjermbilde, så gjenkjennes teksten i det på enheten din.
+• Valgfritt: hent en offentlig artikkel fra lenken. Det skjer bare når du trykker, aldri i bakgrunnen.
+
+Privat
+• Ingen kontoer, ingen reklame, ingen sporing. Biblioteket ditt blir på enheten din og fungerer uten nett.
+• Grensesnitt på 27 språk.
+
+En app for lesekomfort. Ikke medisinsk utstyr.

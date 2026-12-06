@@ -12,7 +12,9 @@ import DRCore
 ///  - the result says plainly that one passage per font is noisy and to run it again
 ///
 /// The passages are set with your current page colour, text size, line length, spacing and line height. Only
-/// the font changes, so the comparison is about the font.
+/// the font changes, so the comparison is about the font. The page is the one the reader draws
+/// (`settings.effectiveTheme`, so the Comfort filter's tint and dimming show here too) and the line height is
+/// raised for the passages' language when its accents need more room (`SettingsAccent`).
 ///
 /// Passages come from `LocalizedContent` for the device language. When the language has none, the English ones
 /// are used and the screen says so. Passage text and questions are content, shown as they are; every other
@@ -39,7 +41,13 @@ struct CalibrationView: View {
         ))
     }
 
-    private var theme: Theme { model.settings.theme }
+    /// The page as the reader draws it: the chosen theme, tinted and dimmed while the Comfort filter is on.
+    private var theme: Theme { model.settings.effectiveTheme }
+
+    /// The language the passages are written in: the device language, or English when it has none of its own.
+    private var passageLanguage: String {
+        passagesInEnglish ? "en" : AppLanguage.code
+    }
 
     private var margin: CGFloat {
         sizeClass == .regular ? Metrics.marginPad : Metrics.marginPhone
@@ -207,6 +215,7 @@ struct CalibrationView: View {
                     text: passage.text,
                     settings: model.settings,
                     fontId: trial.fontId,
+                    language: passageLanguage,
                     availableWidth: width,
                     maxLines: 0,
                     label: passage.text

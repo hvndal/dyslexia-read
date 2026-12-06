@@ -1,0 +1,31 @@
+{{BRAND}} là ứng dụng đọc nhẹ nhàng cho người có chứng khó đọc, cho đôi mắt mỏi hoặc nhạy cảm, và cho bất cứ ai thích một trang yên tĩnh hơn.
+
+Trang đổi ngay lập tức. Không có gì trượt, mờ dần hay cuộn.
+
+Đọc
+• Trình đọc theo trang: không cuộn, không hiệu ứng chuyển động.
+• Năm màu trang: trắng kem, kem dịu, yến mạch, tối dịu và tối ấm. Không bao giờ là trắng tinh hay đen tuyền.
+• Chỉnh độ dài dòng, khoảng cách giữa chữ và giữa các dòng, cỡ chữ và phông chữ. Một bài kiểm tra ngắn giúp bạn tìm ra phông chữ nhanh nhất của mình.
+• Thanh xám đánh dấu dòng của bạn và nhích từng dòng một, chỉ khi bạn chạm hoặc nhấn phím. Cũng có đổ bóng, gạch chân và tập trung nhẹ.
+
+Nghe
+• Đọc to với từ đang được đọc được làm nổi bật. Chọn giọng đọc và tốc độ.
+• Vẫn phát khi màn hình bị khóa, có điều khiển trên màn hình khóa và hẹn giờ ngủ.
+• Nhắc khi mỏi mắt: sau khoảng thời gian bạn chọn, một gợi ý nhẹ nhàng là nghe thay vì đọc. Không bao giờ làm gián đoạn.
+• Nhấn giữ một từ để nghe và xem từ đó thật lớn, kèm âm tiết nếu có.
+• Hỗ trợ Giọng nói cá nhân: nghe bằng chính giọng của bạn, nếu thiết bị của bạn cung cấp.
+
+Bộ lọc thoải mái
+• Chạm một lần để có trang dịu hơn: sắc thái nhẹ, độ sáng dịu hơn một chút, hạt mịn đứng yên và dải tập trung nhẹ. Chạm lần nữa, cài đặt của bạn trở lại.
+
+Mang văn bản của bạn
+• Nhập tệp EPUB, PDF, văn bản và Markdown, hoặc dán văn bản. PDF cần có văn bản thật; bản quét không được hỗ trợ.
+• Dùng Mở trong từ các ứng dụng khác, hoặc chia sẻ văn bản tới {{BRAND}} từ bảng chia sẻ.
+• Chia sẻ ảnh chụp màn hình và văn bản trong ảnh được nhận dạng ngay trên thiết bị của bạn.
+• Tùy chọn: lấy một bài viết công khai từ liên kết. Chỉ xảy ra khi bạn chạm, không bao giờ chạy nền.
+
+Riêng tư
+• Không tài khoản, không quảng cáo, không theo dõi. Thư viện của bạn nằm trên thiết bị và hoạt động ngoại tuyến.
+• Giao diện 27 ngôn ngữ.
+
+Ứng dụng giúp đọc thoải mái hơn. Không phải thiết bị y tế.

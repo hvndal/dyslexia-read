@@ -1,0 +1,31 @@
+{{BRAND}} on rahulik lugemisrakendus düsleksiaga inimestele, väsinud või tundlikele silmadele ning kõigile, kellele meeldib rahulikum leht.
+
+Lehed vahetuvad kohe. Miski ei libise, haju ega keri.
+
+Lugemine
+• Lehthaaval lugeja: ei kerimist, ei animatsioone.
+• Viis lehevärvi: kreemvalge, pehme kreem, kaerahelbe, pehme tume ja soe tume. Mitte kunagi puhas valge ega puhas must.
+• Seadista rea pikkus, tähtede ja ridade vahe, teksti suurus ja kirjatüüp. Lühike test aitab leida sinu kiireima kirjatüübi.
+• Hall riba märgib sinu rida ja liigub ühe rea kaupa, ainult kui puudutad või vajutad klahvi. Olemas on ka varjutus, allkriipsutus ja õrn fookus.
+
+Kuulamine
+• Ettelugemine esiletõstetud öeldava sõnaga. Vali hääl ja kiirus.
+• Jätkub ka lukustatud ekraaniga, lukustuskuva juhtnuppude ja unetaimeriga.
+• Väsinud silmade meeldetuletus: sinu valitud aja järel rahulik soovitus kuulata lugemise asemel. See ei katkesta kunagi.
+• Puuduta sõna pikalt, et seda kuulda ja suurelt näha, võimaluse korral silpidena.
+• Toetab funktsiooni Personal Voice: kuula oma häälega, kui sinu seade seda pakub.
+
+Mugavusfilter
+• Üks puudutus rahulikuma lehe jaoks: pehme toon, veidi tumendamist, peen liikumatu tera ja õrn fookusriba. Puuduta uuesti ning sinu enda seaded on tagasi.
+
+Too oma tekstid
+• Impordi EPUB-, PDF-, tekst- ja Markdown-faile või kleebi tekst. PDF-is peab olema päris tekst; skaneeringuid ei toetata.
+• Ava fail teistest rakendustest või jaga teksti rakendusse {{BRAND}} jagamislehelt.
+• Jaga ekraanipilti ja selles olev tekst tuvastatakse sinu seadmes.
+• Valikuline: too avalik artikkel selle lingilt. See juhtub ainult siis, kui puudutad, mitte kunagi taustal.
+
+Privaatne
+• Ei mingeid kontosid, reklaame ega jälgimist. Sinu raamatukogu jääb sinu seadmesse ja töötab ka võrguühenduseta.
+• Liides 27 keeles.
+
+Lugemismugavuse rakendus. Pole meditsiiniseade.

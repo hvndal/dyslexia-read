@@ -1,0 +1,106 @@
+{
+  "locale": "ca",
+  "language": "Catalan",
+  "dyslexia": {
+    "main": "Dislèxia",
+    "main_placement": "subtitle",
+    "keyword_alternates": [
+      "dislèctics"
+    ],
+    "why": "La paraula habitual; al subtítol com a terme de públic, sense promesa de tractament. Les paraules clau afegeixen 'dislèctics'."
+  },
+  "visual_snow": {
+    "term": "neu visual",
+    "placement": "keywords",
+    "confidence": "medium",
+    "why": "Catalan clinical wording (neu visual). Keywords only; native check advised."
+  },
+  "terms": [
+    {
+      "concept": "tired_eyes",
+      "words": [
+        "ulls cansats"
+      ],
+      "placement": "subtitle",
+      "confidence": "high",
+      "why": "Audience line: people who want something gentler to read on when their eyes are tired. Audience wording, not a claim."
+    },
+    {
+      "concept": "tts",
+      "words": [
+        "veu",
+        "alta",
+        "text",
+        "lector"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "Core feature and the largest search cluster: text to speech and read aloud, with the spoken word highlighted."
+    },
+    {
+      "concept": "pdf",
+      "words": [
+        "pdf"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "File format the app imports (PDFs with real text); searched by format name."
+    },
+    {
+      "concept": "epub",
+      "words": [
+        "epub"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "File format the app imports; people search for EPUB readers by format name."
+    },
+    {
+      "concept": "audiobook",
+      "words": [
+        "audiollibre"
+      ],
+      "placement": "keywords",
+      "confidence": "medium",
+      "why": "Audiobook searchers also look for apps that read their own texts aloud."
+    },
+    {
+      "concept": "eye_strain",
+      "words": [
+        "fatiga visual"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "Need term: people search for ways to read on a screen with less eye strain. Keyword only, never stated as a benefit."
+    },
+    {
+      "concept": "accessible",
+      "words": [
+        "accessible"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "Accessibility searches; the app is built for readers who need a calmer, more adjustable page."
+    },
+    {
+      "concept": "large_text",
+      "words": [
+        "lletra",
+        "gran"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "People look for large print or large text readers."
+    },
+    {
+      "concept": "ruler",
+      "words": [
+        "regle"
+      ],
+      "placement": "keywords",
+      "confidence": "medium",
+      "why": "Reading ruler or line guide searches; the app has a gray reading bar that marks one line."
+    }
+  ],
+  "review": "Check: 'Ajuda per llegir', 'dislèctics', 'neu visual', 'Veu personal' (Apple's iOS term), the 'Open in' wording (left out on purpose, term unverified), and the informal 'tu' register (matches the app)."
+}

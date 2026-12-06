@@ -1,0 +1,31 @@
+Lagom, disleksisi olan kişiler, yorgun ya da hassas gözler ve daha sakin bir sayfayı sevenler için sakin bir okuma uygulamasıdır.
+
+Sayfalar anında değişir. Hiçbir şey kaymaz, solmaz ya da kaydırılmaz.
+
+Okuma
+• Sayfa sayfa okuyucu: kaydırma yok, animasyon yok.
+• Beş sayfa rengi: krem beyaz, yumuşak krem, yulaf, yumuşak koyu ve sıcak koyu. Asla saf beyaz ya da saf siyah değil.
+• Satır uzunluğunu, harf ve satır aralığını, metin boyutunu ve yazı tipini ayarlayın. Kısa bir test en hızlı yazı tipinizi bulmanıza yardım eder.
+• Gri çubuk satırınızı işaretler ve yalnızca dokunduğunuzda ya da bir tuşa bastığınızda satır satır ilerler. Gölge, alt çizgi ve yumuşak odak da var.
+
+Dinleme
+• Okunan kelimenin vurgulandığı sesli okuma. Bir ses ve hız seçin.
+• Ekran kilitliyken de çalmaya devam eder; kilit ekranı kontrolleri ve uyku zamanlayıcısı vardır.
+• Yorgun göz hatırlatıcısı: seçtiğiniz süre sonunda okumak yerine dinlemeniz için sakin bir öneri. Asla bölmez.
+• Bir kelimeye basılı tutarak onu duyun ve büyük görün; mümkün olduğunda hecelere ayrılır.
+• Kişisel Ses desteği: cihazınız sunuyorsa kendi sesinizle dinleyin.
+
+Konfor filtresi
+• Tek dokunuşla daha sakin bir sayfa: yumuşak bir ton, hafif karartma, ince ve sabit bir tanecik ve yumuşak bir odak şeridi. Bir daha dokunun, kendi ayarlarınız geri gelir.
+
+Metinlerinizi getirin
+• EPUB, PDF, metin ve Markdown dosyalarını içe aktarın ya da metin yapıştırın. PDF’lerde gerçek metin olmalıdır; taramalar desteklenmez.
+• Diğer uygulamalardan dosya açın ya da metni paylaşım sayfasından Lagom uygulamasına gönderin.
+• Bir ekran görüntüsü paylaşın; içindeki metin cihazınızda tanınır.
+• İsteğe bağlı: herkese açık bir makaleyi bağlantısından alın. Yalnızca dokunduğunuzda olur, asla arka planda olmaz.
+
+Gizlilik
+• Hesap yok, reklam yok, izleme yok. Kitaplığınız cihazınızda kalır ve çevrimdışı çalışır.
+• 27 dilde arayüz.
+
+Rahat okuma için bir uygulama. Tıbbi cihaz değildir.

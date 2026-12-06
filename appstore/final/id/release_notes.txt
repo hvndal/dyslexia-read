@@ -1,0 +1,1 @@
+Rilis pertama. Lagom adalah pembaca halaman yang tenang dengan halaman lembut, bilah baca abu-abu, bacaan suara dengan kata yang disorot, filter kenyamanan, dan timer tidur. Perpustakaan Anda tetap di perangkat.

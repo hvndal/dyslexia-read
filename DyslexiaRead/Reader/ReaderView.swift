@@ -6,11 +6,20 @@
 // Listening: the voice keeps going when the screen locks or the app goes to the background (lock screen controls
 // in NowPlaying.swift, sleep timer and tired nudge in the view model, strip above the bottom bar in ReaderControls.swift).
 //
-// Layers, bottom to top: theme background, [grey ruler bar, spoken-word marker, page text, shade/underline/dim], tap zones,
-// optional grain (static, only when switched on in Settings), then the bars (top line and bottom controls).
+// Layers, bottom to top: theme background, [grey ruler bar, spoken-word marker, page text, shade/underline/dim], the
+// touch surface (taps turn the page, press and hold hears a word), optional grain (static: the Comfort filter's, or
+// the lab setting), then the bars (top line with the Comfort switch, and bottom controls).
 // The text column is `cpl` times the measured average character width, centred, with 24 pt side margins on
 // iPhone and 56 pt on iPad. The reading position (the first word of the page) is saved on every page change,
 // when the app goes inactive or to the background, and when the reader is left.
+//
+// Comfort filter (CONTRACT-R3 section 2): everything is drawn from `model.settings.effective()` (ruler, grain, line
+// height) and `model.settings.effectiveTheme` (page, chrome, ruler and marker colours). The stored settings are never
+// touched, so switching the filter off brings back the exact setup. A switch re-typesets the page only when it
+// changes the line height.
+//
+// Hear a word (CONTRACT-R3 section 4): press and hold a word for 0.35 s, or use VoiceOver's "Hear word at line".
+// "Listen now" (`AppModel.listenOnOpen`): the reader starts listening from the page on show as soon as it is laid out.
 //
 // App-target code: written for the iOS 17 SDK, unverified until macOS CI.
 
@@ -33,10 +42,11 @@ struct ReaderView: View {
     /// Distance of the margin guide from the left edge of the column.
     private static let guideGap: CGFloat = 12
 
-    /// What a layout depends on. A change re-typesets the window.
+    /// What a layout depends on. A change asks the view model to lay out again; it re-typesets only when the line height
+    /// really drawn (comfort extra and language floor included), the font, the width or the ink colour changed.
     private struct LayoutKey: Equatable {
         var style: ReaderStyle
-        var themeId: String
+        var textColor: UInt32
         var cpl: Int
         var width: CGFloat
         var height: CGFloat
@@ -64,8 +74,10 @@ struct ReaderView: View {
     }
 
     var body: some View {
-        let settings = model.settings
-        let theme = settings.theme
+        // The settings as the reader should draw them. With the Comfort filter on, that is the filter's ruler, grain and
+        // line height and the tinted, dimmed page. The stored settings are never changed.
+        let settings = model.settings.effective()
+        let theme = model.settings.effectiveTheme
         let margin = sizeClass == .regular ? Metrics.marginPad : Metrics.marginPhone
         let actions = makeActions(settings)
 
@@ -77,17 +89,23 @@ struct ReaderView: View {
         }
         .safeAreaInset(edge: .top, spacing: 0) {
             ReaderTopBar(theme: theme, glass: settings.glassChrome, title: vm.title, percent: vm.percent,
-                         margin: margin, onBack: actions.back)
+                         margin: margin, comfortOn: model.settings.comfortOn,
+                         onBack: actions.back, onToggleComfort: actions.toggleComfort)
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
-            // The strip always keeps its height, so notes and the sleep button never move the text.
+            // The strip always keeps its height, so notes, the sleep button and the Word card never move the text.
             VStack(spacing: 0) {
                 ListenStripView(theme: theme, margin: margin, content: vm.stripContent,
                                 sleepMinutes: vm.sleepMinutes, minutesLeft: vm.sleepMinutesLeft,
+                                card: vm.wordCard,
+                                cardLook: WordCardLook(fontId: settings.fontId, sizePt: settings.sizePt, letterEm: settings.letterEm),
                                 onSleepTimer: { vm.cycleSleepTimer() },
                                 onListen: { vm.startListening(settings: settings) },
                                 onDismissNudge: { vm.dismissTiredNudge() },
-                                onDismissSleepNote: { vm.dismissSleepNote() })
+                                onDismissSleepNote: { vm.dismissSleepNote() },
+                                onSayAgain: { vm.sayWordAgain() },
+                                onCloseCard: { vm.closeWordCard() },
+                                onDismissHint: { vm.dismissWordHint() })
                 ReaderBottomBar(theme: theme, glass: settings.glassChrome, margin: margin,
                                 isListening: vm.isListening, rulerOn: settings.ruler != .off,
                                 hasPage: vm.display != nil, actions: actions)
@@ -96,6 +114,12 @@ struct ReaderView: View {
         .onAppear {
             vm.load()
             vm.applyListeningSettings(settings)
+            // "Listen now" from the Paste screen: take the request once and clear it at once, so it can never carry
+            // over to a later visit. The page may not be laid out yet, so the view model starts listening when it is.
+            if model.listenOnOpen {
+                model.listenOnOpen = false
+                vm.listenWhenPageIsReady()
+            }
         }
         .onDisappear { vm.teardown() }
         .onChange(of: ListenKey(settings)) { _, _ in vm.applyListeningSettings(model.settings) }
@@ -125,7 +149,8 @@ struct ReaderView: View {
             openSettings: {
                 vm.teardown()
                 model.go(.settings)
-            }
+            },
+            toggleComfort: { model.settings.comfortOn.toggle() }
         )
     }
 
@@ -136,7 +161,7 @@ struct ReaderView: View {
             // Whole points, so a sub-point change in the bars never re-typesets the window.
             let available = CGSize(width: max(1, (geo.size.width - 2 * margin).rounded(.down)),
                                    height: max(1, (geo.size.height - 2 * Self.verticalInset).rounded(.down)))
-            let key = LayoutKey(style: ReaderStyle(settings), themeId: settings.themeId, cpl: settings.cpl,
+            let key = LayoutKey(style: ReaderStyle(settings), textColor: theme.text, cpl: settings.cpl,
                                 width: available.width, height: available.height)
             ZStack(alignment: .top) {
                 // Always present, so the layout trigger below has a view to hang on even before a page exists.
@@ -145,14 +170,14 @@ struct ReaderView: View {
                     notice("This text could not be found.", theme: theme, margin: margin)
                 } else if let display = vm.display {
                     page(display, settings: settings, theme: theme)
-                    tapZones(width: geo.size.width)
+                    touchSurface(size: geo.size)
                 } else if vm.isEmpty {
                     notice("There is nothing to read here.", theme: theme, margin: margin)
                 }
             }
             .frame(width: geo.size.width, height: geo.size.height, alignment: .top)
             .onChange(of: key, initial: true) { _, _ in
-                vm.configure(settings: settings, available: available)
+                vm.configure(settings: settings, textColor: theme.text, available: available)
             }
         }
     }
@@ -184,6 +209,7 @@ struct ReaderView: View {
         .accessibilityAction(named: Text("Previous page")) { vm.previousPage() }
         .accessibilityAction(named: Text("Next line")) { vm.stepLine(1) }
         .accessibilityAction(named: Text("Previous line")) { vm.stepLine(-1) }
+        .accessibilityAction(named: Text("Hear word at line")) { vm.hearWordAtLine() }
         .padding(.top, Self.verticalInset)
     }
 
@@ -200,19 +226,22 @@ struct ReaderView: View {
         }
     }
 
-    /// Right 70% of the page area is "next", left 30% is "previous". Plain taps only, hidden from VoiceOver
-    /// (which has the custom actions and the buttons).
-    private func tapZones(width: CGFloat) -> some View {
-        HStack(spacing: 0) {
-            Color.clear
-                .contentShape(Rectangle())
-                .frame(width: width * 0.3)
-                .onTapGesture { vm.previousPage() }
-            Color.clear
-                .contentShape(Rectangle())
-                .onTapGesture { vm.nextPage() }
-        }
-        .accessibilityHidden(true)
+    /// One UIKit surface over the whole page area. A tap on the right 70% turns forward, on the left 30% turns back; a
+    /// press and hold of 0.35 s on a word opens the Word card. Hidden from VoiceOver, which has the custom actions
+    /// and the buttons.
+    private func touchSurface(size: CGSize) -> some View {
+        PageTouchSurface(
+            onTurn: { zone in
+                switch zone {
+                case .previous: vm.previousPage()
+                case .next: vm.nextPage()
+                }
+            },
+            onPress: { point, areaSize in
+                vm.pressWord(atAreaPoint: point, areaSize: areaSize, topInset: Self.verticalInset)
+            })
+            .frame(width: size.width, height: size.height)
+            .accessibilityHidden(true)
     }
 
     private func notice(_ text: LocalizedStringKey, theme: Theme, margin: CGFloat) -> some View {

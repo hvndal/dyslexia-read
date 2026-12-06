@@ -21,6 +21,10 @@ import DRCore
 
 /// Everything about the look of a page that changes glyph widths or line breaks. Colours are not part of it:
 /// they are applied when a page is shown, so a theme change never re-flows the text.
+///
+/// `lineHeight` is the multiple the page is set with. `ReaderStyle(settings)` takes it from the settings as they are
+/// (what Settings measures with). The reader itself builds the style with `ReaderLineHeight.drawn`, which adds the
+/// Comfort filter's extra (through `settings.effective()`) and the floor the document's language needs for its accents.
 struct ReaderStyle: Equatable {
     var fontId: String
     var sizePt: Int
@@ -159,7 +163,8 @@ enum ReaderTypesetter {
     /// Font, kerning, paragraph style and the wider space, applied to a whole string. The window and the
     /// measuring sample both go through here, so what is measured is what is read.
     ///
-    /// - kerning on every character = letterEm * size
+    /// - kerning on every character = letterEm * size (an accented character made of several scalars gets it once,
+    ///   after its last scalar: `ReaderText.kernlessRanges`)
     /// - the space character also carries the coupled word spacing (Typo.wordSpacingEm)
     /// - line height multiple = lineHeight, paragraph spacing about 0.8 of a line
     /// - left aligned, greedy word wrapping (an overlong word wraps by character as a last resort), no hyphens
@@ -182,6 +187,10 @@ enum ReaderTypesetter {
             .kern: letterKern,
             .paragraphStyle: paragraph,
         ])
+        // A letter and its accent (two scalars) must not be pulled apart by the letter spacing.
+        for range in ReaderText.kernlessRanges(in: string) {
+            out.addAttribute(.kern, value: CGFloat(0), range: NSRange(location: range.lowerBound, length: range.count))
+        }
         var index = 0
         for unit in string.utf16 {
             if unit == 0x20 {
@@ -212,10 +221,11 @@ enum ReaderTypesetter {
 
     // MARK: Measuring
 
-    /// Average width of one character of ordinary prose at these settings, in points.
+    /// Average width of one character of ordinary prose at these settings, in points. Characters are counted as the
+    /// reader sees them (a letter with its accent is one), not as UTF-16 units.
     static func averageCharWidth(style: ReaderStyle) -> CGFloat {
         let sample = baseAttributed(measureSample, style: style)
-        let count = max(1, measureSample.utf16.count)
+        let count = max(1, measureSample.count)
         return sample.size().width / CGFloat(count)
     }
 
@@ -251,15 +261,14 @@ enum ReaderTypesetter {
         container.lineBreakMode = .byWordWrapping
         manager.addTextContainer(container)
 
-        let ns = measureSample as NSString
         var counts: [Int] = []
         withExtendedLifetime(storage) {
             let glyphs = manager.glyphRange(for: container)
             manager.enumerateLineFragments(forGlyphRange: glyphs) { _, _, _, lineGlyphs, _ in
                 let chars = manager.characterRange(forGlyphRange: lineGlyphs, actualGlyphRange: nil)
-                var length = chars.length
-                while length > 0, ns.character(at: chars.location + length - 1) == 0x20 { length -= 1 }
-                counts.append(length)
+                // Characters on the line, without the spaces at its end. Counted as characters, not UTF-16 units,
+                // so a sample with accents (even decomposed ones) gives the same answer as one without.
+                counts.append(ReaderText.characterCount(of: measureSample, utf16: chars))
             }
         }
         guard !counts.isEmpty else { return fallback }

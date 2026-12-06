@@ -1,0 +1,31 @@
+{{BRAND}} yra rami skaitymo programa žmonėms, turintiems disleksiją, pavargusioms ar jautrioms akims ir visiems, kuriems patinka ramesnis puslapis.
+
+Puslapiai keičiasi iš karto. Niekas neslenka, neblunka ir nevyniojasi.
+
+Skaitymas
+• Skaitytuvas puslapiais: be slinkimo, be animacijų.
+• Penkios puslapio spalvos: kreminė balta, švelni kreminė, avižų, švelniai tamsi ir šiltai tamsi. Niekada grynai balta ar grynai juoda.
+• Nustatykite eilutės ilgį, tarpus tarp raidžių ir eilučių, teksto dydį ir šriftą. Trumpas testas padeda rasti greičiausią jūsų šriftą.
+• Pilka juosta pažymi jūsų eilutę ir juda po vieną eilutę, tik kai paliečiate ar paspaudžiate klavišą. Taip pat yra šešėlis, pabraukimas ir švelnus fokusas.
+
+Klausymas
+• Skaitymas garsiai su paryškintu tariamu žodžiu. Pasirinkite balsą ir greitį.
+• Groja toliau ir užrakintu ekranu, su valdikliais užrakinimo ekrane ir miego laikmačiu.
+• Pavargusių akių priminimas: po jūsų pasirinkto laiko rami užuomina klausytis, o ne skaityti. Niekada nepertraukia.
+• Palaikykite paspaudę žodį, kad jį išgirstumėte ir pamatytumėte didelį, jei įmanoma, skiemenimis.
+• Palaiko Personal Voice: klausykitės savo balsu, jei jūsų įrenginys tai siūlo.
+
+Patogumo filtras
+• Vienas palietimas ramesniam puslapiui: švelnus atspalvis, šiek tiek pritemdymo, smulkus nejudantis grūdėtumas ir švelni fokuso juosta. Palieskite dar kartą, ir jūsų nustatymai sugrįžta.
+
+Atsineškite savo tekstus
+• Importuokite EPUB, PDF, teksto ir Markdown failus arba įklijuokite tekstą. PDF turi turėti tikrą tekstą; nuskaitymai nepalaikomi.
+• Atverkite failus iš kitų programų arba bendrinkite tekstą su {{BRAND}} per bendrinimo lapą.
+• Bendrinkite ekrano nuotrauką, ir joje esantis tekstas atpažįstamas jūsų įrenginyje.
+• Pasirinktinai: gaukite viešą straipsnį iš jo nuorodos. Tai įvyksta tik palietus, niekada fone.
+
+Privatumas
+• Jokių paskyrų, jokios reklamos, jokio stebėjimo. Jūsų biblioteka lieka jūsų įrenginyje ir veikia neprisijungus.
+• Sąsaja 27 kalbomis.
+
+Skaitymo patogumo programa. Ne medicinos priemonė.

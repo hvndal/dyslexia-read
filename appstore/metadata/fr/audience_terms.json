@@ -1,0 +1,88 @@
+{
+  "locale": "fr",
+  "language": "French",
+  "dyslexia": {
+    "main": "dyslexie",
+    "main_placement": "subtitle",
+    "keyword_alternates": [
+      "dys",
+      "dyslexique"
+    ],
+    "why": "The word people type when they look for reading help; in the subtitle as audience wording. The keywords add 'dys' (the common abbreviation, 'troubles dys') and 'dyslexique'."
+  },
+  "visual_snow": {
+    "term": "neige visuelle",
+    "placement": "keywords",
+    "confidence": "medium",
+    "why": "French clinical wording (syndrome de neige visuelle). Keywords only; native check advised."
+  },
+  "terms": [
+    {
+      "concept": "tired_eyes",
+      "words": [
+        "yeux fatigués"
+      ],
+      "placement": "subtitle",
+      "confidence": "high",
+      "why": "Audience line: people who want something gentler to read on when their eyes are tired. Audience wording, not a claim."
+    },
+    {
+      "concept": "tts",
+      "words": [
+        "synthèse vocale",
+        "voix",
+        "haute"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "Core feature and the largest search cluster: text to speech and read aloud, with the spoken word highlighted."
+    },
+    {
+      "concept": "pdf",
+      "words": [
+        "pdf"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "File format the app imports (PDFs with real text); searched by format name."
+    },
+    {
+      "concept": "epub",
+      "words": [
+        "epub"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "File format the app imports; people search for EPUB readers by format name."
+    },
+    {
+      "concept": "eye_strain",
+      "words": [
+        "fatigue visuelle"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "Need term: people search for ways to read on a screen with less eye strain. Keyword only, never stated as a benefit. 'fatigue' (noun) is the standard phrase 'fatigue visuelle'; the subtitle has the adjective 'fatigués'.",
+      "overlap_ok": true
+    },
+    {
+      "concept": "accessible",
+      "words": [
+        "accessible"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "Accessibility searches; the app is built for readers who need a calmer, more adjustable page."
+    },
+    {
+      "concept": "audiobook",
+      "words": [
+        "livre audio"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "Audiobook searchers also look for apps that read their own texts aloud."
+    }
+  ],
+  "review": "Check: 'Aide à la lecture', 'dys' as a keyword, 'neige visuelle', 'Voix personnelle' (Apple's iOS term) and the plain space before ':' (French style; no non-breaking spaces are used in store text)."
+}

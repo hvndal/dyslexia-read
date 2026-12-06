@@ -1,0 +1,31 @@
+Lagom is een rustige leesapp voor mensen met dyslexie, voor vermoeide of gevoelige ogen en voor iedereen die van een rustigere pagina houdt.
+
+Pagina’s wisselen meteen. Er schuift, vervaagt of scrolt niets.
+
+Lezen
+• Een lezer met pagina’s: niet scrollen, geen animatie.
+• Vijf paginakleuren: crèmewit, zacht crème, haver, zacht donker en warm donker. Nooit zuiver wit of zuiver zwart.
+• Stel regellengte, letter- en regelafstand, tekstgrootte en lettertype in. Een korte test helpt je je snelste lettertype te vinden.
+• Een grijze balk markeert je regel en schuift één regel per keer, alleen als je tikt of een toets indrukt. Schaduw, onderstreping en zachte focus zijn er ook.
+
+Luisteren
+• Laat je tekst voorlezen met het uitgesproken woord gemarkeerd. Kies een stem en een snelheid.
+• Blijft spelen met vergrendeld scherm, met bediening op het vergrendelscherm en een slaaptimer.
+• Herinnering voor vermoeide ogen: na een tijd die je kiest, een rustige suggestie om te luisteren in plaats van te lezen. Onderbreekt nooit.
+• Houd een woord ingedrukt om het te horen en groot te zien, met lettergrepen waar mogelijk.
+• Ondersteunt Persoonlijke stem: luister met je eigen stem, als je apparaat dat biedt.
+
+Comfortfilter
+• Eén tik voor een rustigere pagina: een zachte tint, een beetje dimmen, fijne stilstaande korrel en een zachte focusband. Tik nog eens en je eigen instellingen zijn terug.
+
+Breng je teksten mee
+• Importeer EPUB-, PDF-, tekst- en Markdown-bestanden of plak tekst. PDF’s hebben echte tekst nodig; scans worden niet ondersteund.
+• Gebruik Open in vanuit andere apps of deel tekst met Lagom via het deelmenu.
+• Deel een screenshot en de tekst erin wordt op je apparaat herkend.
+• Optioneel: haal een openbaar artikel op via de link. Dat gebeurt alleen als je tikt, nooit op de achtergrond.
+
+Privé
+• Geen accounts, geen advertenties, geen tracking. Je bibliotheek blijft op je apparaat en werkt offline.
+• Interface in 27 talen.
+
+Een app voor prettig lezen. Geen medisch hulpmiddel.

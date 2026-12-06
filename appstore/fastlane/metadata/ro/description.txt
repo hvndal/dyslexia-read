@@ -1,0 +1,31 @@
+Lagom este o aplicație de citit liniștită pentru persoanele cu dislexie, pentru ochi obosiți sau sensibili și pentru oricine preferă o pagină mai calmă.
+
+Paginile se schimbă instantaneu. Nimic nu glisează, nu se estompează și nu derulează.
+
+Citire
+• Un cititor pe pagini: fără derulare, fără animații.
+• Cinci culori de pagină: alb crem, crem blând, ovăz, întunecat blând și întunecat cald. Niciodată alb pur sau negru pur.
+• Reglați lungimea rândului, spațierea dintre litere și rânduri, dimensiunea textului și fontul. Un test scurt vă ajută să găsiți fontul cel mai rapid pentru dvs.
+• O bară gri marchează rândul și avansează câte un rând, doar când atingeți sau apăsați o tastă. Există și umbră, subliniere și focalizare lină.
+
+Ascultare
+• Citire cu voce tare, cu cuvântul rostit evidențiat. Alegeți vocea și viteza.
+• Continuă și cu ecranul blocat, cu comenzi pe ecranul de blocare și temporizator de adormire.
+• Memento pentru ochi obosiți: după timpul ales, o sugestie calmă de a asculta în loc să citiți. Nu întrerupe niciodată.
+• Atingeți lung un cuvânt ca să-l auziți și să-l vedeți mare, cu silabe acolo unde este posibil.
+• Compatibil cu Vocea personală: ascultați cu propria voce, dacă dispozitivul o oferă.
+
+Filtru de confort
+• O atingere pentru o pagină mai calmă: o nuanță blândă, puțină estompare, un grăunte fin și nemișcat și o bandă de focalizare lină. Încă o atingere și setările dvs. revin.
+
+Aduceți-vă textele
+• Importați fișiere EPUB, PDF, text și Markdown sau lipiți text. PDF-urile au nevoie de text real; scanările nu sunt acceptate.
+• Folosiți Deschide în din alte aplicații sau distribuiți text către Lagom din foaia de distribuire.
+• Distribuiți o captură de ecran, iar textul din ea este recunoscut pe dispozitivul dvs.
+• Opțional: preluați un articol public din link. Se întâmplă doar când atingeți, niciodată în fundal.
+
+Privat
+• Fără conturi, fără reclame, fără urmărire. Biblioteca dvs. rămâne pe dispozitiv și funcționează offline.
+• Interfață în 27 de limbi.
+
+O aplicație pentru confortul citirii. Nu este un dispozitiv medical.

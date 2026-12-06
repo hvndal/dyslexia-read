@@ -1,0 +1,112 @@
+{
+  "locale": "vi",
+  "language": "Vietnamese",
+  "dyslexia": {
+    "main": "chứng khó đọc",
+    "main_placement": "subtitle",
+    "keyword_alternates": [
+      "dyslexia"
+    ],
+    "why": "Cụm từ thường dùng cho dyslexia; nằm ở phụ đề như từ chỉ đối tượng, không hứa chữa trị. Từ khóa thêm 'dyslexia' (tên tiếng Anh nhiều người gõ). Vì tiếng Việt tách từ theo âm tiết nên các từ khóa tránh 'đọc' và 'hỗ trợ' đã có ở tên."
+  },
+  "visual_snow": {
+    "term": "visual snow",
+    "placement": "keywords",
+    "confidence": "low",
+    "why": "No confident Vietnamese phrase; people searching for it mostly type the English name. Keywords only; native check advised."
+  },
+  "terms": [
+    {
+      "concept": "tired_eyes",
+      "words": [
+        "mắt mỏi"
+      ],
+      "placement": "subtitle",
+      "confidence": "high",
+      "why": "Audience line: people who want something gentler to read on when their eyes are tired. Audience wording, not a claim."
+    },
+    {
+      "concept": "tts",
+      "words": [
+        "giọng nói",
+        "văn bản"
+      ],
+      "placement": "keywords",
+      "confidence": "medium",
+      "why": "Core feature and the largest search cluster: text to speech and read aloud, with the spoken word highlighted."
+    },
+    {
+      "concept": "audiobook",
+      "words": [
+        "sách"
+      ],
+      "placement": "keywords",
+      "confidence": "medium",
+      "why": "Audiobook searchers also look for apps that read their own texts aloud."
+    },
+    {
+      "concept": "listen",
+      "words": [
+        "nghe"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "People who want to listen to a text instead of reading it, including with the screen locked."
+    },
+    {
+      "concept": "epub",
+      "words": [
+        "epub"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "File format the app imports; people search for EPUB readers by format name."
+    },
+    {
+      "concept": "pdf",
+      "words": [
+        "pdf"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "File format the app imports (PDFs with real text); searched by format name."
+    },
+    {
+      "concept": "ebook",
+      "words": [
+        "ebook"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "Generic e-book and e-reader searches; the app reads EPUB and text files."
+    },
+    {
+      "concept": "accessible",
+      "words": [
+        "dễ tiếp cận"
+      ],
+      "placement": "keywords",
+      "confidence": "medium",
+      "why": "Accessibility searches; the app is built for readers who need a calmer, more adjustable page."
+    },
+    {
+      "concept": "font",
+      "words": [
+        "phông chữ"
+      ],
+      "placement": "keywords",
+      "confidence": "high",
+      "why": "People look for a readable font or typeface; the app offers clear fonts and a quick font test."
+    },
+    {
+      "concept": "focus",
+      "words": [
+        "tập trung"
+      ],
+      "placement": "keywords",
+      "confidence": "medium",
+      "why": "Focus and concentration searches; the app has a gentle focus band and a calm, motion-free page."
+    }
+  ],
+  "review": "Check: 'Hỗ trợ đọc', 'chứng khó đọc' (also consider 'người khó đọc'), 'Giọng nói cá nhân' and 'Mở trong' (Apple's iOS terms), 'ngoại tuyến'. Vietnamese is split into syllables by the App Store, so repeated syllables across fields are avoided where possible. Tone marks are kept (no folding) in the repeat check."
+}

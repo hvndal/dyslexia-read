@@ -10,15 +10,16 @@ enum ShareLoader {
     enum Found {
         /// Shared text (already tidied by `ShareText.clean`).
         case text(title: String, body: String)
-        /// A link with no text of its own.
-        case linkOnly
+        /// A web link (http or https) with no text of its own. The app keeps it as a link waiting; nothing is
+        /// fetched here, and nothing is fetched until the person taps in the app.
+        case link(String)
         /// Nothing usable.
         case nothing
     }
 
     /// Tries plain text first, then an image (read with on-device text recognition), then a web link.
     static func load(from providers: [NSItemProvider]) async -> Found {
-        var sawLink = false
+        var sharedLink: String?
 
         // 1. Plain text. A text that is only a link counts as a link.
         for provider in providers {
@@ -26,7 +27,10 @@ enum ShareLoader {
                   let raw = await loadString(from: provider, typeIdentifier: typeID) else { continue }
             let cleaned = ShareText.clean(raw)
             if cleaned.text.isEmpty { continue }
-            if ShareText.isBareURL(cleaned.text) { sawLink = true; continue }
+            if let link = ShareText.linkOnly(cleaned.text) {
+                if sharedLink == nil { sharedLink = link }
+                continue
+            }
             return .text(title: cleaned.title, body: cleaned.text)
         }
 
@@ -41,10 +45,39 @@ enum ShareLoader {
         }
 
         // 3. Web link with no text.
-        if !sawLink {
-            sawLink = providers.contains { $0.hasItemConformingToTypeIdentifier(UTType.url.identifier) }
+        if sharedLink == nil { sharedLink = await firstWebLink(in: providers) }
+        if let sharedLink { return .link(sharedLink) }
+        return .nothing
+    }
+
+    // MARK: Links
+
+    /// The first http or https link among the providers. A file on this phone also conforms to `public.url`
+    /// (`public.file-url`), so the scheme is checked: only a web link is ever kept.
+    private static func firstWebLink(in providers: [NSItemProvider]) async -> String? {
+        for provider in providers where provider.hasItemConformingToTypeIdentifier(UTType.url.identifier) {
+            guard let value = await loadURLString(from: provider), let link = ShareText.firstLink(in: value) else { continue }
+            return link
         }
-        return sawLink ? .linkOnly : .nothing
+        return nil
+    }
+
+    private static func loadURLString(from provider: NSItemProvider) async -> String? {
+        await withCheckedContinuation { (continuation: CheckedContinuation<String?, Never>) in
+            provider.loadItem(forTypeIdentifier: UTType.url.identifier, options: nil) { item, _ in
+                let value: String?
+                if let url = item as? URL {
+                    value = url.absoluteString
+                } else if let string = item as? String {
+                    value = string
+                } else if let data = item as? Data {
+                    value = String(data: data, encoding: .utf8)
+                } else {
+                    value = nil
+                }
+                continuation.resume(returning: value)
+            }
+        }
     }
 
     // MARK: Type identifiers

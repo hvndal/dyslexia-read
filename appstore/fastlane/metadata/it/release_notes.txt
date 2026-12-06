@@ -1,0 +1,1 @@
+Prima versione. Lagom è un lettore tranquillo a pagine, con pagine morbide, una barra di lettura grigia, lettura ad alta voce con la parola evidenziata, un filtro comfort e un timer di spegnimento. La tua libreria resta sul tuo dispositivo.

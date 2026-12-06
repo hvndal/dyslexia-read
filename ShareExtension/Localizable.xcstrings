@@ -337,170 +337,338 @@
         }
       }
     },
-    "Links need the text. Copy the post text and share that." : {
-      "comment" : "Message when only a link was shared.",
+    "Facebook does not let apps read posts. Copy the text or share a screenshot instead." : {
+      "comment" : "Message in the share sheet when a Facebook link is shared (ShareLinkRules.refusal). Same English as the app key of the same text: reuse the app translation word for word.",
       "extractionState" : "manual",
       "localizations" : {
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Els enllaços necessiten el text. Copia el text de la publicació i comparteix-lo."
+            "value" : "Facebook no deixa que les apps llegeixin les publicacions. Copia el text o comparteix una captura de pantalla."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Odkazy potřebují text. Zkopíruj text příspěvku a sdílej ho."
+            "value" : "Facebook aplikacím nedovoluje číst příspěvky. Místo toho zkopíruj text nebo sdílej snímek obrazovky."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Links kræver teksten. Kopiér opslagets tekst, og del den."
+            "value" : "Facebook tillader ikke, at apps læser opslag. Kopiér teksten, eller del et skærmbillede i stedet."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Links brauchen den Text. Kopiere den Text des Beitrags und teile diesen."
+            "value" : "Facebook erlaubt es Apps nicht, Beiträge zu lesen. Kopiere den Text oder teile stattdessen einen Screenshot."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Links need the text. Copy the post text and share that."
+            "value" : "Facebook does not let apps read posts. Copy the text or share a screenshot instead."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Los enlaces necesitan el texto. Copia el texto de la publicación y compártelo."
+            "value" : "Facebook no permite que las apps lean publicaciones. Copia el texto o comparte una captura de pantalla."
           }
         },
         "et" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Linkide jaoks on vaja teksti. Kopeeri postituse tekst ja jaga seda."
+            "value" : "Facebook ei luba rakendustel postitusi lugeda. Kopeeri tekst või jaga hoopis ekraanipilti."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Linkit tarvitsevat tekstin. Kopioi julkaisun teksti ja jaa se."
+            "value" : "Facebook ei salli sovellusten lukea julkaisuja. Kopioi teksti tai jaa kuvakaappaus sen sijaan."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les liens ont besoin du texte. Copiez le texte de la publication et partagez-le."
+            "value" : "Facebook ne permet pas aux applications de lire les publications. Copiez le texte ou partagez plutôt une capture d’écran."
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les liens ont besoin du texte. Copiez le texte de la publication et partagez-le."
+            "value" : "Facebook ne permet pas aux applications de lire les publications. Copiez le texte ou partagez plutôt une capture d’écran."
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Poveznicama treba tekst. Kopirajte tekst objave i podijelite ga."
+            "value" : "Facebook ne dopušta aplikacijama čitanje objava. Umjesto toga kopirajte tekst ili podijelite snimku zaslona."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A hivatkozásokhoz szöveg kell. Másolja ki a bejegyzés szövegét, és ossza meg azt."
+            "value" : "A Facebook nem engedi, hogy az appok olvassák a bejegyzéseket. Másolja ki a szöveget, vagy ossza meg inkább a képernyőképet."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tautan memerlukan teksnya. Salin teks postingan lalu bagikan."
+            "value" : "Facebook tidak mengizinkan aplikasi membaca postingan. Salin teksnya atau bagikan tangkapan layar."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "I link hanno bisogno del testo. Copia il testo del post e condividi quello."
+            "value" : "Facebook non permette alle app di leggere i post. Copia invece il testo o condividi uno screenshot."
           }
         },
         "lt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nuorodoms reikia teksto. Nukopijuokite įrašo tekstą ir bendrinkite jį."
+            "value" : "Facebook neleidžia programoms skaityti įrašų. Vietoj to nukopijuokite tekstą arba bendrinkite ekrano nuotrauką."
           }
         },
         "lv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Saitēm vajadzīgs teksts. Nokopējiet ieraksta tekstu un kopīgojiet to."
+            "value" : "Facebook neļauj lietotnēm lasīt ierakstus. Tā vietā nokopējiet tekstu vai kopīgojiet ekrānuzņēmumu."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pautan memerlukan teks. Salin teks hantaran dan kongsikannya."
+            "value" : "Facebook tidak membenarkan apl membaca hantaran. Salin teks atau kongsikan tangkapan skrin."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lenker trenger teksten. Kopier teksten i innlegget og del den."
+            "value" : "Facebook lar ikke apper lese innlegg. Kopier teksten eller del et skjermbilde i stedet."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Voor links is de tekst nodig. Kopieer de tekst van het bericht en deel die."
+            "value" : "Facebook laat apps geen berichten lezen. Kopieer de tekst of deel in plaats daarvan een schermafbeelding."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Linki wymagają tekstu. Skopiuj tekst posta i udostępnij go."
+            "value" : "Facebook nie pozwala aplikacjom czytać postów. Zamiast tego skopiuj tekst lub udostępnij zrzut ekranu."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Links precisam do texto. Copie o texto da publicação e compartilhe-o."
+            "value" : "O Facebook não permite que apps leiam publicações. Copie o texto ou compartilhe uma captura de tela."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "As ligações precisam do texto. Copie o texto da publicação e partilhe-o."
+            "value" : "O Facebook não permite que as aplicações leiam publicações. Copie o texto ou partilhe uma captura de ecrã."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Linkurile au nevoie de text. Copiați textul postării și distribuiți-l."
+            "value" : "Facebook nu permite aplicațiilor să citească postările. Copiați textul sau distribuiți în schimb o captură de ecran."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Odkazy potrebujú text. Skopírujte text príspevku a zdieľajte ho."
+            "value" : "Facebook nedovoľuje aplikáciám čítať príspevky. Radšej skopírujte text alebo zdieľajte snímku obrazovky."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Länkar behöver texten. Kopiera inläggets text och dela den."
+            "value" : "Facebook låter inte appar läsa inlägg. Kopiera texten eller dela en skärmdump i stället."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bağlantılar için metin gerekir. Gönderinin metnini kopyalayıp paylaşın."
+            "value" : "Facebook uygulamaların gönderileri okumasına izin vermez. Bunun yerine metni kopyalayın ya da ekran görüntüsü paylaşın."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Liên kết cần có văn bản. Hãy sao chép văn bản của bài đăng rồi chia sẻ."
+            "value" : "Facebook không cho ứng dụng đọc bài đăng. Hãy sao chép văn bản hoặc chia sẻ ảnh chụp màn hình thay vào đó."
+          }
+        }
+      }
+    },
+    "Instagram does not let apps read posts. Copy the text or share a screenshot instead." : {
+      "comment" : "Message in the share sheet when an Instagram link is shared (ShareLinkRules.refusal). Same English as the app key of the same text: reuse the app translation word for word.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instagram no deixa que les apps llegeixin les publicacions. Copia el text o comparteix una captura de pantalla."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instagram aplikacím nedovoluje číst příspěvky. Místo toho zkopíruj text nebo sdílej snímek obrazovky."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instagram tillader ikke, at apps læser opslag. Kopiér teksten, eller del et skærmbillede i stedet."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instagram erlaubt es Apps nicht, Beiträge zu lesen. Kopiere den Text oder teile stattdessen einen Screenshot."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instagram does not let apps read posts. Copy the text or share a screenshot instead."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instagram no permite que las apps lean publicaciones. Copia el texto o comparte una captura de pantalla."
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instagram ei luba rakendustel postitusi lugeda. Kopeeri tekst või jaga hoopis ekraanipilti."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instagram ei salli sovellusten lukea julkaisuja. Kopioi teksti tai jaa kuvakaappaus sen sijaan."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instagram ne permet pas aux applications de lire les publications. Copiez le texte ou partagez plutôt une capture d’écran."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instagram ne permet pas aux applications de lire les publications. Copiez le texte ou partagez plutôt une capture d’écran."
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instagram ne dopušta aplikacijama čitanje objava. Umjesto toga kopirajte tekst ili podijelite snimku zaslona."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Az Instagram nem engedi, hogy az appok olvassák a bejegyzéseket. Másolja ki a szöveget, vagy ossza meg inkább a képernyőképet."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instagram tidak mengizinkan aplikasi membaca postingan. Salin teksnya atau bagikan tangkapan layar."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instagram non permette alle app di leggere i post. Copia invece il testo o condividi uno screenshot."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instagram neleidžia programoms skaityti įrašų. Vietoj to nukopijuokite tekstą arba bendrinkite ekrano nuotrauką."
+          }
+        },
+        "lv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instagram neļauj lietotnēm lasīt ierakstus. Tā vietā nokopējiet tekstu vai kopīgojiet ekrānuzņēmumu."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instagram tidak membenarkan apl membaca hantaran. Salin teks atau kongsikan tangkapan skrin."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instagram lar ikke apper lese innlegg. Kopier teksten eller del et skjermbilde i stedet."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instagram laat apps geen berichten lezen. Kopieer de tekst of deel in plaats daarvan een schermafbeelding."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instagram nie pozwala aplikacjom czytać postów. Zamiast tego skopiuj tekst lub udostępnij zrzut ekranu."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Instagram não permite que apps leiam publicações. Copie o texto ou compartilhe uma captura de tela."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Instagram não permite que as aplicações leiam publicações. Copie o texto ou partilhe uma captura de ecrã."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instagram nu permite aplicațiilor să citească postările. Copiați textul sau distribuiți în schimb o captură de ecran."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instagram nedovoľuje aplikáciám čítať príspevky. Radšej skopírujte text alebo zdieľajte snímku obrazovky."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instagram låter inte appar läsa inlägg. Kopiera texten eller dela en skärmdump i stället."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instagram uygulamaların gönderileri okumasına izin vermez. Bunun yerine metni kopyalayın ya da ekran görüntüsü paylaşın."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instagram không cho ứng dụng đọc bài đăng. Hãy sao chép văn bản hoặc chia sẻ ảnh chụp màn hình thay vào đó."
           }
         }
       }
@@ -837,6 +1005,174 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Đang đọc văn bản."
+          }
+        }
+      }
+    },
+    "Saved the link. Open the app and tap Fetch text." : {
+      "comment" : "Confirmation in the share sheet after a link is saved as a link waiting (ShareViewController). Button name must match the app's \"Fetch text (online)\" button wording.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enllaç desat. Obre l’app i toca Obtén el text."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odkaz je uložen. Otevři aplikaci a klepni na Načíst text."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linket er gemt. Åbn appen, og tryk på Hent tekst."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Link gesichert. Öffne die App und tippe auf Text abrufen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saved the link. Open the app and tap Fetch text."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enlace guardado. Abre la app y toca Obtener texto."
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Link salvestatud. Ava rakendus ja puuduta Too tekst."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linkki on tallennettu. Avaa sovellus ja napauta Hae teksti."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lien enregistré. Ouvrez l’application et touchez Récupérer le texte."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lien enregistré. Ouvrez l’application et touchez Récupérer le texte."
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poveznica je spremljena. Otvorite aplikaciju i dodirnite Dohvati tekst."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A hivatkozás mentve. Nyissa meg az appot, és koppintson a Szöveg lekérése gombra."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tautan disimpan. Buka aplikasi dan ketuk Ambil teks."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Link salvato. Apri l’app e tocca Scarica testo."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nuoroda išsaugota. Atidarykite programą ir palieskite Gauti tekstą."
+          }
+        },
+        "lv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saite saglabāta. Atveriet lietotni un pieskarieties Iegūt tekstu."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pautan disimpan. Buka apl dan ketik Dapatkan teks."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lenken er lagret. Åpne appen og trykk på Hent tekst."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Link bewaard. Open de app en tik op Tekst ophalen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zapisano link. Otwórz aplikację i dotknij Pobierz tekst."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Link salvo. Abra o app e toque em Buscar texto."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ligação guardada. Abra a aplicação e toque em Obter texto."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linkul a fost salvat. Deschideți aplicația și atingeți Preia text."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odkaz je uložený. Otvorte aplikáciu a klepnite na Načítať text."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Länken sparades. Öppna appen och tryck på Hämta text."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bağlantı kaydedildi. Uygulamayı açın ve Metni al düğmesine dokunun."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đã lưu liên kết. Mở ứng dụng và chạm Tải văn bản."
           }
         }
       }

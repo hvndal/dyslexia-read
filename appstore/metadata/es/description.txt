@@ -1,0 +1,31 @@
+{{BRAND}} es una app de lectura tranquila para personas con dislexia, para ojos cansados o sensibles y para quien prefiere una página más serena.
+
+Las páginas cambian al instante. Nada se desliza, se desvanece ni se desplaza.
+
+Leer
+• Lector por páginas: sin desplazamiento y sin animaciones.
+• Cinco colores de página: blanco crema, crema suave, avena, oscuro suave y oscuro cálido. Nunca blanco puro ni negro puro.
+• Ajusta la longitud de línea, el espaciado entre letras y líneas, el tamaño del texto y la fuente. Una prueba breve te ayuda a encontrar tu fuente más rápida.
+• Una barra gris marca tu línea y avanza de una en una, solo cuando tocas o pulsas una tecla. También hay sombreado, subrayado y enfoque suave.
+
+Escuchar
+• Lectura en voz alta con la palabra que suena resaltada. Elige voz y velocidad.
+• Sigue sonando con la pantalla bloqueada, con controles en la pantalla de bloqueo y temporizador de sueño.
+• Recordatorio de ojos cansados: pasado el tiempo que elijas, una sugerencia tranquila para escuchar en lugar de leer. Nunca interrumpe.
+• Mantén pulsada una palabra para oírla y verla en grande, con sílabas cuando estén disponibles.
+• Compatible con Voz personal: escucha con tu propia voz, si tu dispositivo lo ofrece.
+
+Filtro de confort
+• Un toque para una página más calmada: un tinte suave, algo de atenuación, un grano fino y fijo y una banda de enfoque suave. Otro toque y vuelven tus ajustes.
+
+Trae tus textos
+• Importa archivos EPUB, PDF, texto y Markdown, o pega texto. Los PDF necesitan texto real; los escaneos no son compatibles.
+• Usa Abrir en desde otras apps, o comparte texto con {{BRAND}} desde la hoja de compartir.
+• Comparte una captura de pantalla y el texto que contiene se reconoce en tu dispositivo.
+• Opcional: obtén un artículo público desde su enlace. Solo ocurre cuando tocas, nunca en segundo plano.
+
+Privada
+• Sin cuentas, sin anuncios, sin seguimiento. Tu biblioteca se queda en tu dispositivo y funciona sin conexión.
+• Interfaz en 27 idiomas.
+
+Una app para leer con comodidad. No es un dispositivo médico.

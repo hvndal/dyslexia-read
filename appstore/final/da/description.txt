@@ -1,0 +1,31 @@
+Lagom er en rolig læse-app til ordblinde, til trætte eller følsomme øjne og til alle, der kan lide en roligere side.
+
+Siderne skifter med det samme. Intet glider, toner eller ruller.
+
+Læs
+• En sidelæser: ingen rulning, ingen animation.
+• Fem sidefarver: cremehvid, blød creme, havre, blød mørk og varm mørk. Aldrig rent hvidt eller rent sort.
+• Indstil linjelængde, afstand mellem bogstaver og linjer, tekststørrelse og skrifttype. En kort test hjælper dig med at finde din hurtigste skrifttype.
+• En grå bjælke markerer din linje og flytter sig én linje ad gangen, kun når du trykker eller bruger en tast. Skygge, understreg og blidt fokus er der også.
+
+Lyt
+• Oplæsning med det talte ord markeret. Vælg stemme og hastighed.
+• Fortsætter med låst skærm, med betjening på låseskærmen og sovetimer.
+• Påmindelse om trætte øjne: efter en tid, du vælger, et roligt forslag om at lytte i stedet. Den afbryder aldrig.
+• Hold fingeren på et ord for at høre det og se det stort, med stavelser, hvor det er muligt.
+• Understøtter Personlig stemme: lyt med din egen stemme, hvis din enhed tilbyder det.
+
+Komfortfilter
+• Ét tryk for en roligere side: en blød tone, lidt dæmpning, fint stillestående korn og et blidt fokusbånd. Ét tryk mere, og dine egne indstillinger er tilbage.
+
+Tag din tekst med
+• Importér EPUB-, PDF-, tekst- og Markdown-filer, eller indsæt tekst. PDF-filer skal have rigtig tekst; scanninger understøttes ikke.
+• Brug Åbn i fra andre apps, eller del tekst med Lagom fra delearket.
+• Del et skærmbillede, og teksten i det genkendes på din enhed.
+• Valgfrit: hent en offentlig artikel fra dens link. Det sker kun, når du trykker, aldrig i baggrunden.
+
+Privat
+• Ingen konti, ingen reklamer, ingen sporing. Dit bibliotek bliver på din enhed og virker offline.
+• Brugerflade på 27 sprog.
+
+En app for læsekomfort. Ikke medicinsk udstyr.

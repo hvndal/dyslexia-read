@@ -1,0 +1,31 @@
+{{BRAND}} je pokojná čítacia aplikácia pre ľudí s dyslexiou, pre unavené alebo citlivé oči a pre všetkých, ktorým sa páči pokojnejšia strana.
+
+Strany sa menia okamžite. Nič sa neposúva, neprelína ani neskroluje.
+
+Čítanie
+• Čítačka po stranách: žiadne posúvanie, žiadne animácie.
+• Päť farieb strany: krémovo biela, jemná krémová, ovsená, jemná tmavá a teplá tmavá. Nikdy čisto biela ani čisto čierna.
+• Nastavte dĺžku riadka, medzery medzi písmenami a riadkami, veľkosť textu a písmo. Krátky test vám pomôže nájsť vaše najrýchlejšie písmo.
+• Sivý pruh označuje váš riadok a posúva sa o jeden riadok, len keď klepnete alebo stlačíte kláves. K dispozícii je aj tieň, podčiarknutie a jemné zameranie.
+
+Počúvanie
+• Predčítanie so zvýrazneným vyslovovaným slovom. Vyberte hlas a rýchlosť.
+• Hrá ďalej aj pri zamknutej obrazovke, s ovládaním na zamknutej obrazovke a časovačom spánku.
+• Pripomienka pri unavených očiach: po čase, ktorý zvolíte, pokojný návrh počúvať namiesto čítania. Nikdy neruší.
+• Podržte slovo, aby ste ho počuli a videli veľké, ak je to možné aj po slabikách.
+• Podpora Osobného hlasu: počúvajte vlastným hlasom, ak to vaše zariadenie ponúka.
+
+Komfortný filter
+• Jedno klepnutie pre pokojnejšiu stranu: jemný odtieň, trochu stlmenia, jemné stále zrno a pás jemného zamerania. Ďalšie klepnutie a vaše nastavenia sú späť.
+
+Prineste svoje texty
+• Importujte súbory EPUB, PDF, textové a Markdown alebo vložte text. PDF musí obsahovať skutočný text; skeny nie sú podporované.
+• Použite Otvoriť v z iných aplikácií alebo zdieľajte text do {{BRAND}} z ponuky zdieľania.
+• Zdieľajte snímku obrazovky a text na nej sa rozpozná vo vašom zariadení.
+• Voliteľne: stiahnite verejný článok z jeho odkazu. Stane sa to iba po klepnutí, nikdy na pozadí.
+
+Súkromné
+• Žiadne účty, žiadne reklamy, žiadne sledovanie. Vaša knižnica zostáva vo vašom zariadení a funguje offline.
+• Rozhranie v 27 jazykoch.
+
+Aplikácia pre pohodlné čítanie. Nie je zdravotnícka pomôcka.

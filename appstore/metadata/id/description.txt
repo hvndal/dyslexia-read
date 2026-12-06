@@ -1,0 +1,31 @@
+{{BRAND}} adalah aplikasi membaca yang tenang untuk penyandang disleksia, untuk mata lelah atau sensitif, dan untuk siapa saja yang menyukai halaman yang lebih tenang.
+
+Halaman berganti seketika. Tidak ada yang bergeser, memudar, atau bergulir.
+
+Membaca
+• Pembaca per halaman: tanpa menggulir, tanpa animasi.
+• Lima warna halaman: krem putih, krem lembut, gandum, gelap lembut, dan gelap hangat. Tidak pernah putih murni atau hitam murni.
+• Atur panjang baris, jarak antarhuruf dan antarbaris, ukuran teks, dan font. Tes singkat membantu Anda menemukan font tercepat Anda.
+• Bilah abu-abu menandai baris Anda dan maju satu baris setiap kali, hanya saat Anda mengetuk atau menekan tombol. Ada juga bayangan, garis bawah, dan fokus lembut.
+
+Mendengarkan
+• Bacakan teks dengan kata yang diucapkan disorot. Pilih suara dan kecepatan.
+• Tetap berbunyi saat layar terkunci, dengan kontrol di layar kunci dan timer tidur.
+• Pengingat mata lelah: setelah waktu yang Anda pilih, saran tenang untuk mendengarkan sebagai gantinya. Tidak pernah mengganggu.
+• Tekan dan tahan sebuah kata untuk mendengarnya dan melihatnya besar, dengan suku kata jika tersedia.
+• Mendukung Suara Pribadi: dengarkan dengan suara Anda sendiri, jika perangkat Anda menawarkannya.
+
+Filter kenyamanan
+• Satu ketukan untuk halaman yang lebih tenang: warna lembut, sedikit peredupan, butiran halus yang diam, dan pita fokus lembut. Ketuk lagi dan pengaturan Anda kembali.
+
+Bawa teks Anda
+• Impor berkas EPUB, PDF, teks, dan Markdown, atau tempel teks. PDF harus berisi teks asli; hasil pindaian tidak didukung.
+• Gunakan Buka di dari aplikasi lain, atau bagikan teks ke {{BRAND}} dari lembar bagikan.
+• Bagikan tangkapan layar dan teks di dalamnya dikenali di perangkat Anda.
+• Opsional: ambil artikel publik dari tautannya. Hanya terjadi saat Anda mengetuk, tidak pernah di latar belakang.
+
+Privat
+• Tanpa akun, tanpa iklan, tanpa pelacakan. Perpustakaan Anda tetap di perangkat dan berfungsi secara offline.
+• Antarmuka dalam 27 bahasa.
+
+Aplikasi untuk kenyamanan membaca. Bukan perangkat medis.

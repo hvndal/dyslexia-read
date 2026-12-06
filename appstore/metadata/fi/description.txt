@@ -1,0 +1,31 @@
+{{BRAND}} on rauhallinen lukusovellus ihmisille, joilla on dysleksia, väsyneille tai herkille silmille ja kaikille, jotka pitävät rauhallisemmasta sivusta.
+
+Sivut vaihtuvat heti. Mikään ei liu’u, häivy tai vierity.
+
+Lukeminen
+• Sivuittain etenevä lukija: ei vierittämistä, ei animaatioita.
+• Viisi sivun väriä: kermanvalkoinen, pehmeä kerma, kaura, pehmeä tumma ja lämmin tumma. Ei koskaan puhdasta valkoista tai mustaa.
+• Säädä rivin pituus, kirjainten ja rivien väli, tekstin koko ja fontti. Lyhyt testi auttaa löytämään nopeimman fonttisi.
+• Harmaa palkki merkitsee rivisi ja siirtyy yhden rivin kerrallaan, vain kun napautat tai painat näppäintä. Mukana ovat myös varjo, alleviivaus ja lempeä tarkennus.
+
+Kuuntelu
+• Ääneenluku, jossa puhuttu sana on korostettu. Valitse ääni ja nopeus.
+• Jatkuu näytön ollessa lukittuna, lukitusnäytön hallinnalla ja uniajastimella.
+• Väsyneiden silmien muistutus: valitsemasi ajan jälkeen rauhallinen ehdotus kuunnella lukemisen sijaan. Se ei koskaan keskeytä.
+• Paina sanaa pitkään kuullaksesi sen ja nähdäksesi sen suurena, tavuina silloin kun se on mahdollista.
+• Tukee Henkilökohtaista ääntä: kuuntele omalla äänelläsi, jos laitteesi tukee sitä.
+
+Mukavuussuodatin
+• Yksi napautus rauhallisempaan sivuun: pehmeä sävy, hieman himmennystä, hieno paikallaan pysyvä rae ja lempeä tarkennuskaista. Napauta uudelleen, ja omat asetuksesi palaavat.
+
+Tuo tekstisi
+• Tuo EPUB-, PDF-, teksti- ja Markdown-tiedostoja tai liitä tekstiä. PDF:ssä on oltava oikeaa tekstiä; skannauksia ei tueta.
+• Avaa tiedosto muista sovelluksista tai jaa tekstiä sovellukseen {{BRAND}} jakovalikosta.
+• Jaa kuvakaappaus, niin sen teksti tunnistetaan laitteellasi.
+• Valinnainen: hae julkinen artikkeli sen linkistä. Se tapahtuu vain kun napautat, ei koskaan taustalla.
+
+Yksityinen
+• Ei tilejä, ei mainoksia, ei seurantaa. Kirjastosi pysyy laitteellasi ja toimii ilman verkkoyhteyttä.
+• Käyttöliittymä 27 kielellä.
+
+Lukemisen mukavuussovellus. Ei lääkinnällinen laite.

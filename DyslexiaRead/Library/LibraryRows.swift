@@ -129,6 +129,97 @@ struct DocumentRow: View {
     }
 }
 
+/// One link that was shared with the app and not fetched yet, set quietly like a document row: the site's name
+/// in serif, the start of its address in muted type, then two plain actions. Nothing is fetched until
+/// "Fetch text (online)" is tapped. While it loads the row says so in words (no spinner) and its buttons rest.
+/// A failure shows under the name with its reason. A reason that cannot change (Facebook, a page that is gone)
+/// takes "Fetch text (online)" away and leaves only "Remove".
+@MainActor
+struct PendingLinkRow: View {
+    let link: PendingLink
+    let theme: Theme
+    let isFetching: Bool
+    let failure: LinkFetchFailure?
+    let fetch: () -> Void
+    let remove: () -> Void
+
+    private var canFetch: Bool { !(failure?.isPermanent ?? false) }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            VStack(alignment: .leading, spacing: 8) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(verbatim: link.host)
+                        .font(ChromeFont.serifTitle(.title3))
+                        .foregroundStyle(theme.textColor)
+                    if !link.displayPath.isEmpty {
+                        Text(verbatim: link.displayPath)
+                            .font(ChromeFont.label(.subheadline))
+                            .foregroundStyle(theme.mutedColor)
+                            .lineLimit(1)
+                            .truncationMode(.middle)
+                    }
+                }
+                .accessibilityElement(children: .combine)
+
+                if let failure {
+                    problem(failure)
+                }
+                if isFetching {
+                    Text("Fetching the text.")
+                        .font(ChromeFont.label(.subheadline))
+                        .foregroundStyle(theme.mutedColor)
+                }
+                actions
+                    .disabled(isFetching)
+            }
+            .padding(.vertical, AppMetrics.grid * 2)
+            HairlineRule(theme: theme)
+        }
+    }
+
+    private func problem(_ failure: LinkFetchFailure) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text("Problem")
+                .font(ChromeFont.label(.footnote, bold: true))
+                .foregroundStyle(theme.mutedColor)
+            Text(failure.message)
+                .font(ChromeFont.label(.subheadline))
+                .foregroundStyle(theme.textColor)
+                .lineSpacing(3)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .accessibilityElement(children: .combine)
+    }
+
+    private var fetchButton: some View {
+        Button("Fetch text (online)", action: fetch)
+            .buttonStyle(ThemedButtonStyle(theme: theme, kind: .secondary))
+            .accessibilityLabel("Fetch text (online) from \(link.host)")
+            .accessibilityHint("Uses the internet to get the text of this link")
+    }
+
+    private var removeButton: some View {
+        Button("Remove", action: remove)
+            .buttonStyle(LibraryRowActionStyle(theme: theme))
+            .accessibilityLabel("Remove link to \(link.host)")
+            .accessibilityHint("Takes this link off the list")
+    }
+
+    private var actions: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 16) {
+                if canFetch { fetchButton }
+                removeButton
+            }
+            VStack(alignment: .leading, spacing: 8) {
+                if canFetch { fetchButton }
+                removeButton
+            }
+        }
+    }
+}
+
 /// A thin reading-progress line: a faint track with the part read drawn in the accent colour.
 /// Static. It only changes when the position changes, and it never animates. The same fact is also in
 /// words next to it, so the line is decoration for VoiceOver.

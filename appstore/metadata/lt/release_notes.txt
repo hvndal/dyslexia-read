@@ -1,0 +1,1 @@
+Pirmoji versija. {{BRAND}} yra ramus skaitytuvas puslapiais su švelniais puslapiais, pilka skaitymo juosta, skaitymu garsiai su paryškintu žodžiu, patogumo filtru ir miego laikmačiu. Jūsų biblioteka lieka jūsų įrenginyje.

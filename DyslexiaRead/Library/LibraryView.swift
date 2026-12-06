@@ -30,6 +30,13 @@ struct LibraryView: View {
             VStack(alignment: .leading, spacing: 0) {
                 header
 
+                // Links shared with the app come first: they are waiting for a tap, and they show even when
+                // there are no documents yet.
+                if !library.pendingLinks.isEmpty {
+                    linksWaiting
+                        .padding(.top, AppMetrics.sectionGap)
+                }
+
                 if isEmpty {
                     emptyState
                         .padding(.top, AppMetrics.sectionGap)
@@ -73,6 +80,17 @@ struct LibraryView: View {
         }
         .onChange(of: library.infoMessage) { _, message in
             if let message { UIAccessibility.post(notification: .announcement, argument: message) }
+        }
+        // A fetch has started, or a fetch failed: say so, because the row changes without anything moving.
+        .onChange(of: library.fetchingLinkIDs) { old, new in
+            if !new.subtracting(old).isEmpty {
+                UIAccessibility.post(notification: .announcement, argument: String(localized: "Fetching the text."))
+            }
+        }
+        .onChange(of: library.linkFailures) { old, new in
+            for (id, failure) in new where old[id] != failure {
+                UIAccessibility.post(notification: .announcement, argument: failure.message)
+            }
         }
     }
 
@@ -157,6 +175,36 @@ struct LibraryView: View {
             }
             .buttonStyle(ThemedButtonStyle(theme: theme, kind: .row))
             .accessibilityHint("Adds short example texts you can read right away")
+        }
+    }
+
+    // MARK: Links waiting
+
+    /// Links shared with the app (Share > "Send to reader") that have not been fetched. Quiet: a small heading, one
+    /// plain note, hairline rows. Nothing is fetched until a row's "Fetch text (online)" is tapped.
+    private var linksWaiting: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text("Links waiting")
+                .font(ChromeFont.label(.subheadline, bold: true))
+                .foregroundStyle(theme.mutedColor)
+                .accessibilityAddTraits(.isHeader)
+            Text("Uses the internet only when you tap Fetch text (online).")
+                .font(ChromeFont.label(.footnote))
+                .foregroundStyle(theme.mutedColor)
+                .lineSpacing(3)
+                .padding(.top, 4)
+            HairlineRule(theme: theme)
+                .padding(.top, AppMetrics.grid * 2)
+            ForEach(library.pendingLinks) { link in
+                PendingLinkRow(
+                    link: link,
+                    theme: theme,
+                    isFetching: library.fetchingLinkIDs.contains(link.id),
+                    failure: library.linkFailures[link.id],
+                    fetch: { Task { await library.fetchPendingLink(link.id) } },
+                    remove: { library.removePendingLink(link.id) }
+                )
+            }
         }
     }
 

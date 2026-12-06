@@ -226,10 +226,16 @@ enum LinkPolicy {
     // MARK: Pieces
 
     /// The first http or https link inside some text, without the punctuation that followed it in a sentence.
+    ///
+    /// This is a plain scan on purpose, not DRCore's `ShareText.firstLink(in:)`. That one checks each candidate with
+    /// the strict URL parser, which on Apple systems refuses an address with raw accented letters in it
+    /// ("/wiki/Été"), skips it, and so could return a *later* link instead of the first. Here the first
+    /// candidate is always returned, and `prepare` then reads it with `components(_:)`, which has the forgiving parser
+    /// for those addresses. A test keeps the two finders in step for ordinary addresses.
     static func firstURL(in text: String) -> String? {
         for piece in text.split(whereSeparator: { $0.isWhitespace || $0.isNewline }) {
             var token = String(piece)
-            while let first = token.first, "([{<\"'\u{201C}\u{2018}".contains(first) { token.removeFirst() }
+            while let first = token.first, "([{<\"'\u{201C}\u{2018}\u{00AB}".contains(first) { token.removeFirst() }
             let lower = token.lowercased()
             guard lower.hasPrefix("https://") || lower.hasPrefix("http://") else { continue }
             token = trimTrailingPunctuation(token)
@@ -242,7 +248,7 @@ enum LinkPolicy {
     /// (Wikipedia style: .../Foo_(bar)).
     private static func trimTrailingPunctuation(_ link: String) -> String {
         var s = link
-        let junk = Set<Character>([".", ",", ";", ":", "!", "?", "\"", "'", "\u{201D}", "\u{2019}", "\u{2026}", ">"])
+        let junk = Set<Character>([".", ",", ";", ":", "!", "?", "\"", "'", "\u{201D}", "\u{2019}", "\u{2026}", ">", "\u{00BB}"])
         while let last = s.last {
             if junk.contains(last) {
                 s.removeLast()
@@ -389,7 +395,7 @@ struct LinkResponse: Sendable, Equatable {
 
 /// Why the download itself failed (before any HTTP status is looked at).
 enum LinkTransportError: Error, Equatable, Sendable {
-    case offline, timedOut, unreachable, tooLarge, insecureRedirect, notReadable, failed
+    case offline, timedOut, unreachable, tooLarge, insecureRedirect, notReadable, facebook, instagram, failed
 
     var failure: LinkFetchFailure {
         switch self {
@@ -399,7 +405,19 @@ enum LinkTransportError: Error, Equatable, Sendable {
         case .tooLarge: return .tooLarge
         case .insecureRedirect: return .insecure
         case .notReadable: return .notReadable
+        case .facebook: return .facebook
+        case .instagram: return .instagram
         case .failed: return .failed
+        }
+    }
+
+    /// Set when `url` is on Facebook or Instagram. The transport refuses to connect to them, whether the address
+    /// was typed or a short link led there, so those sites never receive a request from the app.
+    static func forMeta(_ url: URL) -> LinkTransportError? {
+        switch LinkPolicy.metaFailure(for: url) {
+        case .facebook: return .facebook
+        case .instagram: return .instagram
+        default: return nil
         }
     }
 }
@@ -424,6 +442,7 @@ struct URLSessionLinkTransport: LinkTransport {
     }
 
     func get(_ url: URL, expecting: LinkContent.Expected) async throws -> LinkResponse {
+        if let meta = LinkTransportError.forMeta(url) { throw meta }
         guard LinkPolicy.isAllowedRedirect(url, strict: strict) else { throw LinkTransportError.insecureRedirect }
 
         let download = LinkDownload(maxBytes: maxBytes, expecting: expecting, strict: strict, startURL: url)
@@ -517,6 +536,12 @@ final class LinkDownload: NSObject, URLSessionDataDelegate, @unchecked Sendable 
         redirects += 1
         let tooMany = redirects > LinkFetchSettings.maxRedirects
         lock.unlock()
+        // A short link that leads to Facebook or Instagram stops here, before anything is sent to them.
+        if let next = request.url, let meta = LinkTransportError.forMeta(next) {
+            fail(meta)
+            completionHandler(nil)
+            return
+        }
         guard !tooMany, let next = request.url, LinkPolicy.isAllowedRedirect(next, strict: strict) else {
             fail(.insecureRedirect)
             completionHandler(nil)

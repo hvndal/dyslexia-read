@@ -24,4 +24,22 @@ enum SettingsAccent {
     static func differsFromSetting(settings: ReaderSettings, language: String) -> Bool {
         lineHeight(settings: settings, language: language) > settings.lineHeight + 1e-9
     }
+
+    /// Why a page may use more than the stored line height. Drives the notes under "On the page".
+    struct Reasons: Equatable {
+        /// The comfort filter is on and adds its extra line spacing.
+        var comfort: Bool
+        /// The language's accent floor lifts the line height further (after the comfort filter's share).
+        var accents: Bool
+
+        var any: Bool { comfort || accents }
+    }
+
+    static func reasons(settings: ReaderSettings, language: String) -> Reasons {
+        let drawn = settings.effective().lineHeight
+        return Reasons(
+            comfort: drawn > settings.lineHeight + 1e-9,
+            accents: lineHeight(settings: settings, language: language) > drawn + 1e-9
+        )
+    }
 }

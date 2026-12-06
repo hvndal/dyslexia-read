@@ -2,9 +2,9 @@
 // A small wrapper around AVSpeechSynthesizer for the reader. One utterance per page.
 //
 // - Audio session: .playback with mode .spokenAudio.
-// - Voice: the one chosen in Settings when it speaks the document's language (or the language is unknown),
-//   otherwise the best installed voice for the document language (premium, then enhanced, then default),
-//   otherwise the best for the device language.
+// - Voice: chosen by VoiceCatalog (VoiceCatalog.swift): the one chosen in Settings when it speaks the document's
+//   language (or the language is unknown), otherwise the best installed voice for the document language
+//   (premium, then enhanced, then default), otherwise the best for the device language, otherwise English.
 // - Rate: SpeechPlan.avRate(for:) from the Settings speed.
 // - The word being spoken comes from willSpeakRangeOfSpeechString (an NSRange in UTF-16 units of the
 //   utterance text). If no word callback arrives within SpeechPlan.fallbackDelay of the speech starting, the
@@ -15,7 +15,6 @@
 // App-target code (AVFoundation): written for the iOS 17 SDK, unverified until macOS CI.
 
 import AVFoundation
-import NaturalLanguage
 import DRCore
 
 @MainActor
@@ -170,42 +169,15 @@ final class Speaker {
 
     // MARK: Voices and language
 
-    /// The voice to use. See the file header for the order of preference.
+    /// The voice to use. See `VoiceCatalog.voice(languageCode:preferredId:)` for the order of preference.
     static func voice(languageCode: String?, preferredId: String?) -> AVSpeechSynthesisVoice? {
-        let document = (languageCode?.isEmpty == false) ? languageCode : nil
-        if let id = preferredId, let chosen = AVSpeechSynthesisVoice(identifier: id) {
-            if let document {
-                if ReaderVoice.speaks(voiceLanguage: chosen.language, target: document) { return chosen }
-            } else {
-                return chosen
-            }
-        }
-        let device = Locale.current.language.languageCode?.identifier ?? "en"
-        let target = document ?? device
-        let region = Locale.current.region?.identifier.lowercased()
-        let candidates = AVSpeechSynthesisVoice.speechVoices().filter {
-            ReaderVoice.speaks(voiceLanguage: $0.language, target: target)
-        }
-        return ReaderVoice.best(
-            candidates,
-            quality: { $0.quality.rawValue },
-            regionMatches: { voice in
-                guard let region else { return false }
-                return voice.language.lowercased().hasSuffix("-" + region)
-            },
-            identifier: { $0.identifier })
+        VoiceCatalog.voice(languageCode: languageCode, preferredId: preferredId)
     }
 
     /// Primary language of a text ("en", "de"), or nil when the sample is too short or too uncertain.
+    /// See `DocumentLanguage`.
     static func detectLanguage(in text: String) -> String? {
-        let sample = String(text.prefix(1200))
-        guard sample.count >= 20 else { return nil }
-        let recognizer = NLLanguageRecognizer()
-        recognizer.processString(sample)
-        guard let top = recognizer.languageHypotheses(withMaximum: 1).first,
-              top.key != .undetermined, top.value >= 0.5 else { return nil }
-        let primary = ReaderVoice.primaryLanguage(top.key.rawValue)
-        return primary.isEmpty ? nil : primary
+        DocumentLanguage.detect(in: text)
     }
 }
 

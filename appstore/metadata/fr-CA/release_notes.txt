@@ -1,0 +1,1 @@
+Première version. {{BRAND}} est un lecteur apaisant par pages, avec des pages douces, une barre de lecture grise, la lecture à voix haute avec le mot prononcé en surbrillance, un filtre de confort et un minuterie de sommeil. Votre bibliothèque reste sur votre appareil.

@@ -1,0 +1,31 @@
+Lagom ist eine ruhige Lese-App für Menschen mit Legasthenie, für müde oder empfindliche Augen und für alle, die eine ruhigere Seite mögen.
+
+Seiten wechseln sofort. Nichts gleitet, blendet über oder scrollt.
+
+Lesen
+• Ein Seitenleser: kein Scrollen, keine Animation.
+• Fünf Seitenfarben: Cremeweiß, Weiches Creme, Hafer, Weiches Dunkel und Warmes Dunkel. Nie reines Weiß oder reines Schwarz.
+• Stelle Zeilenlänge, Buchstaben- und Zeilenabstand, Textgröße und Schrift ein. Ein kurzer Test hilft dir, deine schnellste Schrift zu finden.
+• Ein grauer Balken markiert deine Zeile und springt immer eine Zeile weiter, nur wenn du tippst oder eine Taste drückst. Dazu gibt es Schatten, Unterstrich und sanften Fokus.
+
+Vorlesen
+• Vorlesen mit hervorgehobenem gesprochenem Wort. Wähle Stimme und Tempo.
+• Läuft bei gesperrtem Bildschirm weiter, mit Steuerung auf dem Sperrbildschirm und Einschlaftimer.
+• Erinnerung bei müden Augen: nach einer Zeit, die du wählst, ein ruhiger Vorschlag, stattdessen zuzuhören. Sie unterbricht nie.
+• Tippe ein Wort an und halte es gedrückt, um es zu hören und groß zu sehen, wo möglich in Silben.
+• Unterstützt Persönliche Stimme: höre in deiner eigenen Stimme, wo dein Gerät es anbietet.
+
+Komfortfilter
+• Ein Tipp für eine ruhigere Seite: eine sanfte Tönung, etwas Abdunkelung, feines stehendes Korn und ein sanftes Fokusband. Ein Tipp zurück, und deine eigenen Einstellungen sind wieder da.
+
+Texte einbringen
+• Importiere EPUB-, PDF-, Text- und Markdown-Dateien oder füge Text ein. PDFs brauchen echten Text; Scans werden nicht unterstützt.
+• Nutze „Öffnen in“ aus anderen Apps oder teile Text über das Teilen-Menü mit Lagom.
+• Teile einen Screenshot, und der Text darin wird auf deinem Gerät erkannt.
+• Optional: lade einen öffentlichen Artikel über seinen Link. Das passiert nur, wenn du tippst, nie im Hintergrund.
+
+Privat
+• Keine Konten, keine Werbung, kein Tracking. Deine Bibliothek bleibt auf deinem Gerät und funktioniert offline.
+• Oberfläche in 27 Sprachen.
+
+Eine App für angenehmes Lesen. Kein Medizinprodukt.

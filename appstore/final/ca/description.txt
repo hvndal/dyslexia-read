@@ -1,0 +1,31 @@
+Lagom és una aplicació de lectura tranquil·la per a persones amb dislèxia, per a ulls cansats o sensibles i per a qui prefereix una pàgina més serena.
+
+Les pàgines canvien a l’instant. No hi ha res que llisqui, s’esvaeixi o es desplaci.
+
+Llegir
+• Un lector per pàgines: sense desplaçament, sense animacions.
+• Cinc colors de pàgina: blanc crema, crema suau, civada, fosc suau i fosc càlid. Mai blanc pur ni negre pur.
+• Ajusta la longitud de la línia, l’espaiat entre lletres i línies, la mida del text i el tipus de lletra. Una prova breu t’ajuda a trobar el tipus de lletra més ràpid.
+• Una barra grisa marca la teva línia i avança d’una en una, només quan toques o prems una tecla. També hi ha ombra, subratllat i enfocament suau.
+
+Escoltar
+• Lectura en veu alta amb la paraula parlada ressaltada. Tria la veu i la velocitat.
+• Continua sonant amb la pantalla bloquejada, amb controls a la pantalla de bloqueig i temporitzador de son.
+• Recordatori d’ulls cansats: passat el temps que triïs, un suggeriment tranquil per escoltar en lloc de llegir. Mai no interromp.
+• Mantén premuda una paraula per sentir-la i veure-la gran, amb síl·labes quan sigui possible.
+• Compatible amb Veu personal: escolta amb la teva pròpia veu, si el teu dispositiu ho ofereix.
+
+Filtre de confort
+• Un toc per a una pàgina més calmada: un to suau, una mica d’atenuació, un gra fi i fix i una banda d’enfocament suau. Un altre toc i tornen els teus ajustos.
+
+Porta els teus textos
+• Importa fitxers EPUB, PDF, de text i Markdown, o enganxa text. Els PDF necessiten text real; els escanejos no són compatibles.
+• Obre fitxers des d’altres apps o comparteix text amb Lagom des del full de compartir.
+• Comparteix una captura de pantalla i el text que conté es reconeix al teu dispositiu.
+• Opcional: obtén un article públic des del seu enllaç. Només passa quan toques, mai en segon pla.
+
+Privada
+• Sense comptes, sense anuncis, sense seguiment. La teva biblioteca es queda al teu dispositiu i funciona sense connexió.
+• Interfície en 27 idiomes.
+
+Una app per llegir amb comoditat. No és un dispositiu mèdic.

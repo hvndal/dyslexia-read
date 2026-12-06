@@ -1,0 +1,1 @@
+felolvasás,szövegfelolvasó,pdf,epub,hangoskönyv,diszlexiás,olvasászavar,szemfáradtság,visual snow

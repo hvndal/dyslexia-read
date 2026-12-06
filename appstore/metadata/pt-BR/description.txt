@@ -1,0 +1,31 @@
+{{BRAND}} é um app de leitura tranquila para pessoas com dislexia, para olhos cansados ou sensíveis e para quem prefere uma página mais serena.
+
+As páginas mudam na hora. Nada desliza, esmaece ou rola.
+
+Ler
+• Um leitor por páginas: sem rolagem, sem animação.
+• Cinco cores de página: branco creme, creme suave, aveia, escuro suave e escuro quente. Nunca branco puro nem preto puro.
+• Ajuste o comprimento da linha, o espaçamento entre letras e linhas, o tamanho do texto e a fonte. Um teste rápido ajuda a achar a sua fonte mais rápida.
+• Uma barra cinza marca a sua linha e avança uma linha por vez, só quando você toca ou aperta uma tecla. Também há sombreado, sublinhado e foco suave.
+
+Ouvir
+• Leitura em voz alta com a palavra falada destacada. Escolha a voz e a velocidade.
+• Continua tocando com a tela bloqueada, com controles na tela de bloqueio e timer de sono.
+• Lembrete de olhos cansados: depois do tempo que você escolher, uma sugestão tranquila para ouvir em vez de ler. Nunca interrompe.
+• Toque e segure uma palavra para ouvi-la e vê-la grande, com sílabas quando disponíveis.
+• Compatível com Voz Pessoal: ouça com a sua própria voz, se o seu dispositivo oferecer.
+
+Filtro de conforto
+• Um toque para uma página mais calma: um tom suave, um pouco de escurecimento, grão fino e parado e uma faixa de foco suave. Outro toque e suas configurações voltam.
+
+Traga seus textos
+• Importe arquivos EPUB, PDF, texto e Markdown ou cole um texto. PDFs precisam ter texto de verdade; digitalizações não são compatíveis.
+• Use Abrir em de outros apps ou compartilhe texto com o {{BRAND}} pela folha de compartilhamento.
+• Compartilhe uma captura de tela e o texto dela é reconhecido no seu dispositivo.
+• Opcional: busque um artigo público pelo link. Só acontece quando você toca, nunca em segundo plano.
+
+Privado
+• Sem contas, sem anúncios, sem rastreamento. Sua biblioteca fica no seu dispositivo e funciona offline.
+• Interface em 27 idiomas.
+
+Um app para ler com conforto. Não é um dispositivo médico.

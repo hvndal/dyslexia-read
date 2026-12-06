@@ -1,0 +1,31 @@
+Lagom je klidná čtecí aplikace pro lidi s dyslexií, pro unavené nebo citlivé oči a pro všechny, kdo mají rádi klidnější stránku.
+
+Stránky se mění okamžitě. Nic neujíždí, neprolíná se ani neroluje.
+
+Čtení
+• Čtečka po stránkách: žádné posouvání, žádné animace.
+• Pět barev stránky: krémová bílá, měkký krém, oves, měkká tmavá a teplá tmavá. Nikdy čistě bílá ani čistě černá.
+• Nastav délku řádku, mezery mezi písmeny a řádky, velikost textu a písmo. Krátký test ti pomůže najít tvé nejrychlejší písmo.
+• Šedý pruh označuje tvůj řádek a posouvá se o jeden řádek, jen když klepneš nebo stiskneš klávesu. Je tu také stín, podtržení a jemné soustředění.
+
+Poslech
+• Předčítání se zvýrazněným vyslovovaným slovem. Vyber hlas a rychlost.
+• Hraje dál i při zamčené obrazovce, s ovládáním na zamčené obrazovce a časovačem vypnutí.
+• Připomínka unavených očí: po čase, který zvolíš, klidný návrh poslouchat místo čtení. Nikdy nepřerušuje.
+• Podrž slovo a uslyšíš ho i uvidíš velké, pokud je to možné i po slabikách.
+• Podpora Osobního hlasu: poslouchej svým vlastním hlasem, pokud to tvé zařízení nabízí.
+
+Komfortní filtr
+• Jedno klepnutí pro klidnější stránku: jemný odstín, trochu ztlumení, jemné stálé zrno a pruh jemného soustředění. Další klepnutí a tvá nastavení jsou zpět.
+
+Přines své texty
+• Importuj soubory EPUB, PDF, textové a Markdown nebo vlož text. PDF musí obsahovat skutečný text; skeny nejsou podporovány.
+• Použij Otevřít v z jiných aplikací nebo sdílej text do Lagom z nabídky sdílení.
+• Sdílej snímek obrazovky a text na něm se rozpozná na tvém zařízení.
+• Volitelně: stáhni veřejný článek z jeho odkazu. Stane se to jen po klepnutí, nikdy na pozadí.
+
+Soukromé
+• Žádné účty, žádné reklamy, žádné sledování. Tvá knihovna zůstává v zařízení a funguje offline.
+• Rozhraní v 27 jazycích.
+
+Aplikace pro pohodlné čtení. Není to zdravotnický prostředek.

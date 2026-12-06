@@ -5,8 +5,16 @@
 // glass capsule (through `chromeGlass`, the app's one glass helper). With glass off, or Reduce Transparency
 // on, they are flat: a hairline above the bar and plain text.
 //
+// The top line also holds the "Comfort" switch (CONTRACT-R3 section 2): one labelled button that says "Comfort on" or
+// "Comfort off" with a check mark or an empty ring beside it (never colour alone) and flips the Comfort filter at once.
+//
 // Keys on a hardware keyboard: Right / Space / Page Down = next page, Left / Page Up = previous page,
-// Down / J = ruler down, Up / K = ruler up, T = listen or pause, Command-comma = settings.
+// Down / J = ruler down, Up / K = ruler up, T = listen or pause, C = Comfort filter on or off,
+// Command-comma = settings.
+//
+// The strip above the bottom bar keeps one fixed height (so no note ever moves the text). It holds one thing at a
+// time: the Word card, the listening bar, a note, or the one-time hint. Anything taller than the strip grows UPWARD
+// over the page from the strip's bottom edge, on an opaque surface, without changing any layout.
 //
 // Nothing here animates. The pressed look is an instant tint.
 //
@@ -24,6 +32,8 @@ struct ReaderActions {
     var lineDown: () -> Void
     var toggleListening: () -> Void
     var openSettings: () -> Void
+    /// Switches the Comfort filter on or off.
+    var toggleComfort: () -> Void
 }
 
 // MARK: - Button style
@@ -72,29 +82,54 @@ struct ReaderTopBar: View {
     let title: String
     let percent: Int
     let margin: CGFloat
+    /// The Comfort filter is on (`settings.comfortOn`).
+    let comfortOn: Bool
     let onBack: () -> Void
+    let onToggleComfort: () -> Void
 
     var body: some View {
         VStack(spacing: 0) {
-            HStack(spacing: 16) {
-                backButton
-                Text(verbatim: title)
-                    .font(ChromeFont.serifTitle(.footnote))
-                    .foregroundStyle(theme.mutedColor)
-                    .lineLimit(1)
-                    .truncationMode(.tail)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                Text(Double(percent) / 100, format: .percent)
-                    .font(ChromeFont.label(.footnote))
-                    .foregroundStyle(theme.mutedColor)
-                    .monospacedDigit()
-                    .accessibilityLabel("\(percent) percent read")
+            // One row when it fits. At very large text sizes the title and the percent drop to a second row.
+            // The Comfort button is exactly as wide in both states, so flipping it never changes which row layout
+            // is used (and so never changes the height of the bar, which would re-typeset the page).
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 12) {
+                    backButton
+                    titleBlock
+                        .frame(minWidth: 0, idealWidth: 48, maxWidth: .infinity, alignment: .leading)
+                    comfortButton
+                }
+                VStack(alignment: .leading, spacing: 0) {
+                    HStack(spacing: 12) {
+                        backButton
+                        Spacer(minLength: 0)
+                        comfortButton
+                    }
+                    titleBlock
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
             }
             .padding(.horizontal, margin)
             .padding(.vertical, 4)
             if !glass {
                 Hairline(theme: theme)
             }
+        }
+    }
+
+    /// The document title in small muted serif, and the percent read under it.
+    private var titleBlock: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text(verbatim: title)
+                .font(ChromeFont.serifTitle(.footnote))
+                .foregroundStyle(theme.mutedColor)
+                .lineLimit(1)
+                .truncationMode(.tail)
+            Text(Double(percent) / 100, format: .percent)
+                .font(ChromeFont.label(.caption))
+                .foregroundStyle(theme.mutedColor)
+                .monospacedDigit()
+                .accessibilityLabel("\(percent) percent read")
         }
     }
 
@@ -118,6 +153,45 @@ struct ReaderTopBar: View {
             button.chromeGlass(theme, enabled: true, in: Capsule())
         } else {
             button
+        }
+    }
+
+    /// "Comfort on" with a check mark, "Comfort off" with an empty ring: the state is in the words and the shape of
+    /// the glyph, not in a colour. Both labels are laid out (one of them hidden), so the button never changes size.
+    @ViewBuilder
+    private var comfortButton: some View {
+        let button = Button(action: onToggleComfort) {
+            ZStack {
+                comfortLabel(on: comfortOn)
+                comfortLabel(on: !comfortOn)
+                    .hidden()
+            }
+            .padding(.horizontal, glass ? 14 : 0)
+            .frame(minHeight: Metrics.minTarget)
+        }
+        .buttonStyle(ReaderControlStyle(theme: theme, tint: glass ? nil : theme.accentColor))
+        .keyboardShortcut("c", modifiers: [])
+        .accessibilityLabel("Comfort filter")
+        .accessibilityValue(comfortOn ? LocalizedStringKey("On") : LocalizedStringKey("Off"))
+        .accessibilityHint("Turns a calmer page on or off")
+        .accessibilityAddTraits(.isToggle)
+
+        if glass {
+            button.chromeGlass(theme, enabled: true, in: Capsule())
+        } else {
+            button
+        }
+    }
+
+    private func comfortLabel(on: Bool) -> some View {
+        HStack(spacing: 6) {
+            Image(systemName: on ? "checkmark.circle.fill" : "circle")
+                .imageScale(.small)
+                .accessibilityHidden(true)
+            (on ? Text("Comfort on") : Text("Comfort off"))
+                .font(ChromeFont.label(.body, bold: on))
+                .lineLimit(1)
+                .fixedSize(horizontal: true, vertical: false)
         }
     }
 }
@@ -338,8 +412,11 @@ struct ReaderKeyAliases: View {
 // MARK: - Listening strip
 
 /// The strip between the page and the bottom bar. It always takes the same height, so a note or the sleep
-/// button appearing never moves the text or changes the pages. It holds one thing at a time: the listening
-/// bar (with the sleep timer), the "sleep timer ended" note, or the "Eyes tired?" note. Nothing animates.
+/// button appearing never moves the text or changes the pages. It holds one thing at a time (the order is
+/// `ListenStrip.content`): the Word card, the listening bar (with the sleep timer), the "sleep timer ended" note,
+/// the "Eyes tired?" note, or the one-time "Press and hold a word to hear it" hint. Content taller than the strip
+/// (the card, a two-line note) grows upward over the page from the strip's bottom edge on an opaque surface; it is
+/// an overlay, so it never changes the layout. Nothing animates.
 struct ListenStripView: View {
     let theme: Theme
     let margin: CGFloat
@@ -348,10 +425,17 @@ struct ListenStripView: View {
     let sleepMinutes: Int
     /// Whole minutes left while listening, nil when no count is running.
     let minutesLeft: Int?
+    /// The word on the Word card (used while `content` is `.wordCard`).
+    let card: WordCardState?
+    /// How the card draws the word: the reader's font, spacing and size.
+    let cardLook: WordCardLook
     let onSleepTimer: () -> Void
     let onListen: () -> Void
     let onDismissNudge: () -> Void
     let onDismissSleepNote: () -> Void
+    let onSayAgain: () -> Void
+    let onCloseCard: () -> Void
+    let onDismissHint: () -> Void
 
     /// Room kept for the strip at all times.
     static let height: CGFloat = 52
@@ -383,6 +467,14 @@ struct ListenStripView: View {
             note(Text("Sleep timer ended. Listening stopped."), primary: Text("Listen again"),
                  primaryLabel: "Listen again", secondary: Text("Close"), secondaryLabel: "Close this note",
                  onPrimary: onListen, onSecondary: onDismissSleepNote)
+        case .wordCard:
+            if let card {
+                WordCardView(theme: theme, state: card, look: cardLook, onSayAgain: onSayAgain, onClose: onCloseCard)
+            }
+        case .wordHint:
+            note(Text("Press and hold a word to hear it"), primary: Text("Got it"), primaryLabel: "Got it",
+                 secondary: nil, secondaryLabel: nil,
+                 onPrimary: onDismissHint, onSecondary: {})
         }
     }
 
@@ -418,8 +510,9 @@ struct ListenStripView: View {
         return Text("Sleep timer is off.")
     }
 
+    /// A message with one or two buttons. `secondary` is nil for a note with a single button.
     private func note(_ message: Text, primary: Text, primaryLabel: LocalizedStringKey,
-                      secondary: Text, secondaryLabel: LocalizedStringKey,
+                      secondary: Text?, secondaryLabel: LocalizedStringKey?,
                       onPrimary: @escaping () -> Void, onSecondary: @escaping () -> Void) -> some View {
         let shape = RoundedRectangle(cornerRadius: 14, style: .continuous)
         return ViewThatFits(in: .horizontal) {
@@ -451,7 +544,7 @@ struct ListenStripView: View {
 
     @ViewBuilder
     private func noteButtons(_ primary: Text, _ primaryLabel: LocalizedStringKey,
-                             _ secondary: Text, _ secondaryLabel: LocalizedStringKey,
+                             _ secondary: Text?, _ secondaryLabel: LocalizedStringKey?,
                              _ onPrimary: @escaping () -> Void, _ onSecondary: @escaping () -> Void) -> some View {
         Button(action: onPrimary) {
             primary
@@ -462,13 +555,15 @@ struct ListenStripView: View {
         }
         .buttonStyle(ReaderControlStyle(theme: theme, tint: theme.accentTextColor))
         .accessibilityLabel(primaryLabel)
-        Button(action: onSecondary) {
-            secondary
-                .font(ChromeFont.label(.footnote))
-                .padding(.horizontal, 10)
-                .frame(minHeight: target)
+        if let secondary, let secondaryLabel {
+            Button(action: onSecondary) {
+                secondary
+                    .font(ChromeFont.label(.footnote))
+                    .padding(.horizontal, 10)
+                    .frame(minHeight: target)
+            }
+            .buttonStyle(ReaderControlStyle(theme: theme))
+            .accessibilityLabel(secondaryLabel)
         }
-        .buttonStyle(ReaderControlStyle(theme: theme))
-        .accessibilityLabel(secondaryLabel)
     }
 }

@@ -3,8 +3,15 @@
 // the page and ruler line on show, speech, and persistence of the reading position.
 //
 // The decisions (what a page or line step does, which words a page owns, which text to speak) are made by
-// the pure types in ReaderLogic.swift and PageMath.swift. This class applies them and talks to TextKit,
-// the library and the speaker. Page changes are instant: state is swapped, nothing is animated.
+// the pure types in ReaderLogic.swift, PageMath.swift and WordCardLogic.swift. This class applies them and talks to
+// TextKit, the library and the speakers. Page changes are instant: state is swapped, nothing is animated.
+//
+// Round 3 (CONTRACT-R3): the view hands in the settings as drawn (`settings.effective()`, so the Comfort filter's
+// line height is already in them). The line height the page is typeset with is worked out here, once, because this is
+// the only place that knows the document's language: `ReaderLineHeight.drawn` raises it to the floor the language's
+// accents need. The layout is keyed on that final number, so the window is only typeset again when it really changes.
+// Press and hold on a word opens the Word card (`openWordCard`), which pauses listening first and never changes the
+// page or the ruler.
 //
 // App-target code: written for the iOS 17 SDK, unverified until macOS CI.
 
@@ -57,10 +64,15 @@ final class ReaderViewModel {
     private(set) var sleepMinutes = 0
     /// Whole minutes left on the sleep timer while listening, nil when it is off. Changes at most once a minute.
     private(set) var sleepMinutesLeft: Int?
+    /// The Word card on show (a word the person pressed and held), nil when closed.
+    private(set) var wordCard: WordCardState?
+    /// The one-time "Press and hold a word to hear it" hint is on show.
+    private(set) var showWordHint = false
 
     /// What the strip above the bottom bar shows.
     var stripContent: ListenStrip.Content {
-        ListenStrip.content(listening: isListening, sleepEnded: sleepEnded, tiredNudge: showTiredNudge)
+        ListenStrip.content(listening: isListening, sleepEnded: sleepEnded, tiredNudge: showTiredNudge,
+                            wordCard: wordCard != nil, wordHint: showWordHint)
     }
 
     /// The ruler line on show, always inside the page.
@@ -73,6 +85,7 @@ final class ReaderViewModel {
 
     private let documentID: UUID
     private let library: LibraryModel
+    private let defaults: UserDefaults
     @ObservationIgnored private var blocks: [Block] = []
     @ObservationIgnored private var totalWords = 0
     @ObservationIgnored private var startPosition = 0
@@ -87,6 +100,14 @@ final class ReaderViewModel {
     @ObservationIgnored private var currentRun: SpokenRun?
     /// Global index of the word last spoken: where Listen resumes after a pause.
     @ObservationIgnored private var spokenWord: Int?
+    /// Says the word on the Word card. Made on first use.
+    @ObservationIgnored private var wordSpeaker: WordSpeaker?
+    /// The reader opened with "listen now": start listening as soon as the first page is on show.
+    @ObservationIgnored private var listenWhenReady = false
+    /// The hint was offered in this visit (it is offered at most once, and never again after that on this phone).
+    @ObservationIgnored private var wordHintOffered = false
+    /// Pages turned since the hint appeared. After a few the person has seen the strip, and it goes quiet.
+    @ObservationIgnored private var pageTurnsSinceHint = 0
 
     // Listening extras: timers, lock screen, interruptions.
     @ObservationIgnored private var timers = ListeningTimers(tiredNudgeMinutes: 0, sleepTimerMinutes: 0)
@@ -102,20 +123,25 @@ final class ReaderViewModel {
     /// A phone call or Siri stopped the voice while listening: carry on when the system says to.
     @ObservationIgnored private var resumeAfterInterruption = false
     private static let tickSeconds: UInt64 = 10
+    /// The one-time hint goes away by itself after this many page turns.
+    private static let hintPageTurns = 3
 
     /// What a layout depends on. A change re-typesets and keeps the first word of the page on show.
+    /// `style` holds the line height as it is really drawn (comfort extra and language floor included), and
+    /// `textColor` is the ink baked into the text (the Comfort filter never changes it).
     private struct LayoutInputs: Equatable {
         var style: ReaderStyle
-        var themeId: String
+        var textColor: UInt32
         var cpl: Int
         var available: CGSize
     }
 
     private enum Landing { case firstPage, lastPage }
 
-    init(documentID: UUID, library: LibraryModel) {
+    init(documentID: UUID, library: LibraryModel, defaults: UserDefaults = .standard) {
         self.documentID = documentID
         self.library = library
+        self.defaults = defaults
     }
 
     // MARK: Loading and layout
@@ -125,24 +151,28 @@ final class ReaderViewModel {
         guard !isLoaded, !isMissing else { return }
         guard let doc = library.document(documentID) else {
             isMissing = true
+            listenWhenReady = false
             return
         }
         title = doc.title
         blocks = doc.blocks
         totalWords = TextModel.wordCount(blocks)
         startPosition = totalWords > 0 ? min(max(0, doc.position), totalWords - 1) : 0
-        documentLanguage = Speaker.detectLanguage(in: doc.text)
+        documentLanguage = DocumentLanguage.detect(in: doc.text)
         isLoaded = true
     }
 
     /// Lays the text out for these settings and this much room (the size left after the side margins and the
-    /// bars). Does nothing when neither changed. Otherwise the window is typeset again, starting with the
-    /// first word of the page on show, and any speech stops (the text under the voice has moved).
-    func configure(settings: ReaderSettings, available: CGSize) {
+    /// bars). `settings` are the settings as drawn (`effective()`, so the Comfort filter is already in them) and
+    /// `textColor` is the ink of the drawn page. Does nothing when neither the layout nor the room changed:
+    /// switching the Comfort filter only re-typesets when it changes the line height. Otherwise the window is
+    /// typeset again, starting with the first word of the page on show, and listening carries on from the word that
+    /// was being spoken.
+    func configure(settings: ReaderSettings, textColor: UInt32, available: CGSize) {
         load()
         guard isLoaded, !isMissing else { return }
         guard available.width > 8, available.height > 8 else { return }
-        let next = LayoutInputs(style: ReaderStyle(settings), themeId: settings.themeId, cpl: settings.cpl, available: available)
+        let next = LayoutInputs(style: drawnStyle(settings), textColor: textColor, cpl: settings.cpl, available: available)
         if next == layout, window != nil { return }
 
         // A new layout while listening (a rotation, or the app going to the background) must not end the
@@ -166,6 +196,13 @@ final class ReaderViewModel {
         }
     }
 
+    /// The style the page is typeset in: the settings' font, size and letter spacing, and the line height raised to
+    /// the floor this document's language needs for its accents (`ReaderLineHeight.drawn`).
+    private func drawnStyle(_ settings: ReaderSettings) -> ReaderStyle {
+        ReaderStyle(fontId: settings.fontId, sizePt: settings.sizePt, letterEm: settings.letterEm,
+                    lineHeight: ReaderLineHeight.drawn(settings.lineHeight, language: documentLanguage))
+    }
+
     /// First word of the page on show (what is saved as the reading position).
     var firstWordOnPage: Int? {
         guard let window, window.pages.indices.contains(cursor.pageIndex) else { return nil }
@@ -183,9 +220,9 @@ final class ReaderViewModel {
 
     private func typeset(_ range: Range<Int>, exactEnd: Bool) -> TypesetWindow {
         let style = layout?.style ?? ReaderStyle(fontId: "atkinson", sizePt: 20, letterEm: 0.05, lineHeight: 1.6)
-        let theme = Theme.byId(layout?.themeId ?? "cream")
+        let ink = UIColor(hex: layout?.textColor ?? Theme.creamWhite.text)
         return ReaderTypesetter.typeset(blocks: blocks, words: range, total: totalWords, exactEnd: exactEnd,
-                                        style: style, textColor: theme.uiText,
+                                        style: style, textColor: ink,
                                         columnWidth: columnWidth, pageHeight: pageHeight)
     }
 
@@ -197,6 +234,8 @@ final class ReaderViewModel {
             lines = []
             cursor = .empty
             percent = 0
+            // Nothing to read, so a "listen now" has nothing to start.
+            listenWhenReady = false
             return
         }
         let counts = new.pages.map { $0.lines.count }
@@ -205,6 +244,30 @@ final class ReaderViewModel {
         cursor = ReaderCursor(total: totalWords, windowFirstWord: new.firstWord, windowEndWord: new.endWord,
                               lineCounts: counts, pageIndex: index, activeLine: active)
         showPage()
+        if listenWhenReady {
+            startPendingListening()
+        } else {
+            offerWordHintOnce()
+        }
+    }
+
+    // MARK: Listen on open
+
+    /// The reader was opened with "Listen now" (`AppModel.listenOnOpen`): start listening as soon as the first page
+    /// is on show. The view clears the model's flag at once, so this is a one-time request. It is dropped when the
+    /// document turns out to be missing or empty.
+    func listenWhenPageIsReady() {
+        guard !isMissing else { return }
+        listenWhenReady = true
+        // A page may already be on show (the view came back to an existing view model).
+        startPendingListening()
+    }
+
+    private func startPendingListening() {
+        guard listenWhenReady, display != nil else { return }
+        listenWhenReady = false
+        // From the top of the page on show, not from the ruler: a newly opened text has no place to resume.
+        beginListening(fromRuler: false)
     }
 
     private func showPage() {
@@ -269,6 +332,12 @@ final class ReaderViewModel {
     /// After any page change: a reader who is listening hears the new page from its first word, otherwise the
     /// old spoken word is forgotten.
     private func pageDidChange() {
+        // The Word card belongs to the page it was opened on.
+        closeWordCard()
+        if showWordHint {
+            pageTurnsSinceHint += 1
+            if pageTurnsSinceHint >= Self.hintPageTurns { showWordHint = false }
+        }
         if isListening {
             spokenWord = nil
             speakPage(resumingAt: nil)
@@ -315,6 +384,9 @@ final class ReaderViewModel {
 
     private func beginListening(fromRuler: Bool) {
         guard display != nil else { return }
+        // One voice at a time: a word being said stops, the card closes, the hint has done its job.
+        closeWordCard(releaseAudio: false)
+        showWordHint = false
         showTiredNudge = false
         sleepEnded = false
         resumeAfterInterruption = false
@@ -588,6 +660,95 @@ final class ReaderViewModel {
         markerRects = window.markerRects(word: word, page: cursor.pageIndex)
     }
 
+    // MARK: Word card (press and hold a word, CONTRACT-R3 section 4)
+
+    /// A press and hold began at `point` of the page area, which is `areaSize` big. `topInset` is the space above the
+    /// page's first line inside the area. A press that is not on a word does nothing.
+    func pressWord(atAreaPoint point: CGPoint, areaSize: CGSize, topInset: CGFloat) {
+        guard let window, window.pages.indices.contains(cursor.pageIndex) else { return }
+        let inColumn = WordHit.columnPoint(areaPoint: point, areaWidth: Double(areaSize.width),
+                                           columnWidth: Double(columnWidth), topInset: Double(topInset))
+        guard let word = window.word(atColumnPoint: inColumn, page: cursor.pageIndex) else { return }
+        openWordCard(word: word)
+    }
+
+    /// VoiceOver's "Hear word at line": the first word of the ruler line, and each time again the next word of that
+    /// line, wrapping round at its end. (VoiceOver has no pointer to press with, so this walks the line.)
+    func hearWordAtLine() {
+        guard let window, window.pages.indices.contains(cursor.pageIndex) else { return }
+        let page = window.pages[cursor.pageIndex]
+        let range = ReaderSpeech.lineWords(lines: lines, index: activeLine, pageWords: page.words)
+        guard !range.isEmpty else { return }
+        var word = range.lowerBound
+        if let open = wordCard?.word, range.contains(open), open + 1 < range.upperBound { word = open + 1 }
+        openWordCard(word: word)
+    }
+
+    /// Opens the card for global word `word` of the page on show, stops page listening first (its place is kept, so
+    /// Listen carries on from the same word), and says the word once. The page and the ruler stay as they are.
+    func openWordCard(word: Int) {
+        guard let window, window.pages.indices.contains(cursor.pageIndex),
+              window.pages[cursor.pageIndex].words.contains(word),
+              let token = window.token(forWord: word) else { return }
+        let language = documentLanguage
+        guard let content = WordCardLogic.content(token: token, breaks: { WordSyllables.breaks(in: $0, language: language) })
+        else { return }
+        if isListening { pauseListening() }
+        showWordHint = false
+        wordCard = WordCardState(word: word, content: content)
+        sayWord()
+    }
+
+    /// "Say it again".
+    func sayWordAgain() {
+        sayWord()
+    }
+
+    /// Closes the card and silences the word. Does nothing when it is not open. `releaseAudio` is false when the
+    /// page voice is about to take the audio session over itself.
+    func closeWordCard(releaseAudio: Bool = true) {
+        guard wordCard != nil else { return }
+        wordSpeaker?.stop()
+        wordCard = nil
+        if releaseAudio { releaseAudioAfterWord() }
+    }
+
+    /// The person is done with the one-time hint ("Got it").
+    func dismissWordHint() {
+        showWordHint = false
+    }
+
+    private func sayWord() {
+        guard let card = wordCard else { return }
+        let voice = wordSpeaker ?? makeWordSpeaker()
+        voice.speak(card.content.spoken, rate: speechRate, voiceId: speechVoiceId, languageCode: documentLanguage)
+    }
+
+    private func makeWordSpeaker() -> WordSpeaker {
+        let made = WordSpeaker()
+        made.onFinish = { [weak self] in self?.releaseAudioAfterWord() }
+        wordSpeaker = made
+        return made
+    }
+
+    /// The word was said or the card was closed. When nothing else is using the audio session (no listening, no lock
+    /// screen controls), give it back, so music or a podcast the person had playing can carry on.
+    private func releaseAudioAfterWord() {
+        guard !isListening, nowPlaying == nil else { return }
+        try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+    }
+
+    /// The first page of a visit offers the hint, once ever on this phone: it is marked as shown the moment it is
+    /// offered, so it never comes back.
+    private func offerWordHintOnce() {
+        // Not while a voice is reading: the listening bar would hide it, and it would be used up unseen.
+        guard !wordHintOffered, display != nil, !isListening else { return }
+        wordHintOffered = true
+        guard WordHint.shouldShow(defaults) else { return }
+        WordHint.markShown(defaults)
+        showWordHint = true
+    }
+
     // MARK: Persistence and leaving
 
     /// Saves the first word of the page on show. Cheap: the library ignores an unchanged position.
@@ -614,7 +775,12 @@ final class ReaderViewModel {
         spokenWord = nil
         currentRun = nil
         markerRects = []
+        listenWhenReady = false
+        wordCard = nil
+        showWordHint = false
         speaker?.shutdown()
         speaker = nil
+        wordSpeaker?.shutdown()
+        wordSpeaker = nil
     }
 }
