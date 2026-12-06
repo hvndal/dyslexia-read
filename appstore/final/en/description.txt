@@ -4,7 +4,7 @@ Pages change instantly. Nothing slides, fades or scrolls.
 
 Read
 • A paged reader: no scrolling, no animation.
-• Five page colors: cream white, soft cream, oat, soft dark and warm dark. Never pure white or pure black.
+• Six page colors: cream white, soft cream, oat, peach, soft dark and warm dark. Never pure white or pure black.
 • Set line length, letter and line spacing, text size and font. A short test helps you find your fastest font.
 • A gray bar marks your line and moves one line at a time, only when you tap or press a key. Shade, underline and gentle focus are there too.
 

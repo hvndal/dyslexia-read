@@ -1,1 +1,1 @@
-text,speech,aloud,epub,pdf,audiobook,dyslexic,strain,accessible,large,visual snow,font,focus,ruler
+reader,text,speech,aloud,epub,pdf,book,audiobook,dyslexic,adhd,strain,font,focus,ruler,visual,snow

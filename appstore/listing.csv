@@ -1,7 +1,7 @@
 locale,field,value,length,limit,status
 en-US,name,Lagom: Reading Aid,18,30,ready
 en-US,subtitle,For dyslexia & tired eyes,25,30,ready
-en-US,keywords,"text,speech,aloud,epub,pdf,audiobook,dyslexic,strain,accessible,large,visual snow,font,focus,ruler",98,100,ready
+en-US,keywords,"reader,text,speech,aloud,epub,pdf,book,audiobook,dyslexic,adhd,strain,font,focus,ruler,visual,snow",98,100,ready
 en-US,promotional_text,"Lagom is a calm, paged reader: soft cream pages, a gray reading bar and read-aloud with the spoken word highlighted. Private, offline, in 27 languages.",151,170,ready
 en-US,description,"Lagom is a calm reading app for people with dyslexia, for tired or sensitive eyes, and for anyone who likes a quieter page.
 
@@ -9,7 +9,7 @@ Pages change instantly. Nothing slides, fades or scrolls.
 
 Read
 • A paged reader: no scrolling, no animation.
-• Five page colors: cream white, soft cream, oat, soft dark and warm dark. Never pure white or pure black.
+• Six page colors: cream white, soft cream, oat, peach, soft dark and warm dark. Never pure white or pure black.
 • Set line length, letter and line spacing, text size and font. A short test helps you find your fastest font.
 • A gray bar marks your line and moves one line at a time, only when you tap or press a key. Shade, underline and gentle focus are there too.
 
