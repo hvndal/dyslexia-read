@@ -7,6 +7,7 @@ final class PlusFlowTests: XCTestCase {
     private let app = XCUIApplication()
 
     func testTapFeatureBuyAndItTurnsOn() throws {
+        continueAfterFailure = false
         let session = try SKTestSession(configurationFileNamed: "Lagom")
         session.disableDialogs = true
         session.clearTransactions()
@@ -24,7 +25,7 @@ final class PlusFlowTests: XCTestCase {
         try snapshot("prompt")
         notNow.tap()
         XCTAssertFalse(notNow.exists, "offer did not close")
-        XCTAssertTrue(button(startingWith: "Listen").exists, "Not now should leave you in the reader")
+        XCTAssertTrue(button(startingWith: "Read aloud").exists, "Not now should leave you in the reader")
 
         comfort.tap()
         let unlock = button(startingWith: "Unlock")

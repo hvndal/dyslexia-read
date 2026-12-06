@@ -14,14 +14,14 @@ final class PreviewTour: XCTestCase {
         let start = Date().timeIntervalSince1970
 
         pause(2)                                        // the reading page
-        for _ in 0..<3 { tap("Line down"); pause(0.8) } // the reading bar moves one line at a time
-        tap("Next"); pause(2)                           // instant page turn
+        for _ in 0..<3 { tap("Next line"); pause(0.8) } // the reading bar moves one line at a time
+        tap("Next page"); pause(2)                           // instant page turn
         tap("Comfort filter"); pause(3)                        // Comfort filter on
         tap("Comfort filter"); pause(1.5)                      // and off
         app.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.28)).press(forDuration: 0.8)
         pause(3)                                        // hear and see one word
-        tap("Close"); pause(0.5)
-        tap("Listen"); pause(5)                         // read aloud with the word highlighted
+        tap("Close the word card"); pause(0.5)
+        tap("Read aloud"); pause(5)                         // read aloud with the word highlighted
         tap("Settings"); pause(3)
 
         let end = Date().timeIntervalSince1970
