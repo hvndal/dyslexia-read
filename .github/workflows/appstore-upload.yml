@@ -12,16 +12,16 @@ on:
         required: true
       privacy_url:
         description: "Public Privacy Policy URL (required on first setup)"
-        default: ""
+        default: "https://www.mander.tech/apps/lagom/privacy"
       support_url:
         description: "Public Support URL (required on first setup)"
-        default: ""
+        default: "https://www.mander.tech/apps/lagom/support"
       marketing_url:
         description: "Optional Marketing URL"
-        default: ""
+        default: "https://www.mander.tech/apps/lagom"
       copyright:
         description: "Copyright line (e.g. © 2026 Your Name)"
-        default: ""
+        default: "© 2026 MANDER"
       set_categories:
         description: "Set Primary=Books, Secondary=Productivity"
         type: boolean
