@@ -543,6 +543,19 @@ final class ReaderViewModel {
         oneWord?.pause()
         guard !features.lockScreenAllowed, isListening else { return }
         pauseListening()
+        pausedForPlus = true
+    }
+
+    private var pausedForPlus = false
+    /// Asked once per launch, so locking the phone while listening does not become a nag.
+    private static var askedAboutBackground = false
+
+    /// True once, on the return after the voice was paused because background listening is part of Plus.
+    func takeBackgroundPausePrompt() -> Bool {
+        defer { pausedForPlus = false }
+        guard pausedForPlus, !Self.askedAboutBackground else { return false }
+        Self.askedAboutBackground = true
+        return true
     }
 
     private var effectiveSleepMinutes: Int {

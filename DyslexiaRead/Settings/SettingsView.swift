@@ -816,7 +816,14 @@ struct SettingsView: View {
                 canDecrease: SettingsStep.canDecrease(rate, lower: range.lowerBound),
                 canIncrease: SettingsStep.canIncrease(rate, upper: range.upperBound),
                 onDecrease: { model.settings.ttsRate = SettingsSpeed.moved(rate, by: -1) },
-                onIncrease: { model.settings.ttsRate = SettingsSpeed.moved(rate, by: 1) }
+                onIncrease: {
+                    let next = SettingsSpeed.moved(rate, by: 1)
+                    if SettingsSpeed.isPlus(next) && !SettingsPlusGate.allows(.fastSpeech) {
+                        model.showPlus(.fastSpeech)
+                    } else {
+                        model.settings.ttsRate = next
+                    }
+                }
             )
             if SettingsSpeed.isPlus(rate) {
                 SettingsPlusNote(theme: theme, text: Text("Speeds above 1.25\u{00D7} are part of Lagom Plus."))

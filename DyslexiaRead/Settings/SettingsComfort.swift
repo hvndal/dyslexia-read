@@ -112,6 +112,17 @@ struct SettingsComfortSection: View {
         }
     }
 
+    // MARK: Plus
+
+    /// Without Plus the filter cannot be on, so changing a part of it would show nothing. Ask for Plus instead.
+    private func edit(_ change: () -> Void) {
+        if model.settings.comfortOn || SettingsPlusGate.allows(.comfortFilter) {
+            change()
+        } else {
+            model.showPlus(.comfortFilter)
+        }
+    }
+
     // MARK: Evidence
 
     private var evidenceRow: some View {
@@ -203,7 +214,11 @@ struct SettingsComfortSection: View {
                     selected: comfort.tint == tint,
                     leading: AnyView(SettingsTintSwatch(theme: theme, tint: tint))
                 ) {
-                    model.settings.comfort.tint = tint
+                    edit {
+                        model.settings.comfort.tint = tint
+                        // Picking a colour should show it at once.
+                        if tint != .none { model.settings.comfortOn = true }
+                    }
                 }
             }
         }
@@ -220,8 +235,8 @@ struct SettingsComfortSection: View {
             increaseLabel: Text("Stronger tint"),
             canDecrease: SettingsStep.canDecrease(comfort.tintStrength, lower: range.lowerBound),
             canIncrease: SettingsStep.canIncrease(comfort.tintStrength, upper: range.upperBound),
-            onDecrease: { nudgeStrength(by: -1) },
-            onIncrease: { nudgeStrength(by: 1) }
+            onDecrease: { edit { nudgeStrength(by: -1) } },
+            onIncrease: { edit { nudgeStrength(by: 1) } }
         )
     }
 
@@ -246,8 +261,8 @@ struct SettingsComfortSection: View {
             increaseLabel: Text("Dim more"),
             canDecrease: SettingsStep.canDecrease(comfort.dim, lower: range.lowerBound),
             canIncrease: SettingsStep.canIncrease(comfort.dim, upper: range.upperBound),
-            onDecrease: { nudgeDim(by: -1) },
-            onIncrease: { nudgeDim(by: 1) }
+            onDecrease: { edit { nudgeDim(by: -1) } },
+            onIncrease: { edit { nudgeDim(by: 1) } }
         )
     }
 
@@ -269,7 +284,7 @@ struct SettingsComfortSection: View {
                 detail: Text("A fixed, very fine texture over the page. It never moves."),
                 isOn: comfort.grain
             ) {
-                model.settings.comfort.grain.toggle()
+                edit { model.settings.comfort.grain.toggle() }
             }
             if comfort.grain {
                 Hairline(theme: theme)
@@ -288,8 +303,8 @@ struct SettingsComfortSection: View {
             increaseLabel: Text("Stronger grain"),
             canDecrease: SettingsStep.canDecrease(comfort.grainOpacity, lower: range.lowerBound),
             canIncrease: SettingsStep.canIncrease(comfort.grainOpacity, upper: range.upperBound),
-            onDecrease: { nudgeGrain(by: -1) },
-            onIncrease: { nudgeGrain(by: 1) }
+            onDecrease: { edit { nudgeGrain(by: -1) } },
+            onIncrease: { edit { nudgeGrain(by: 1) } }
         )
     }
 
@@ -310,7 +325,7 @@ struct SettingsComfortSection: View {
             detail: Text("Dims the lines around the one you are on while you read. It moves one line at a time, only when you tap or press a key."),
             isOn: comfort.gentleFocus
         ) {
-            model.settings.comfort.gentleFocus.toggle()
+            edit { model.settings.comfort.gentleFocus.toggle() }
         }
     }
 
@@ -327,8 +342,8 @@ struct SettingsComfortSection: View {
             increaseLabel: Text("More line spacing"),
             canDecrease: SettingsStep.canDecrease(comfort.extraLineHeight, lower: range.lowerBound),
             canIncrease: SettingsStep.canIncrease(comfort.extraLineHeight, upper: range.upperBound),
-            onDecrease: { nudgeLineSpacing(by: -1) },
-            onIncrease: { nudgeLineSpacing(by: 1) }
+            onDecrease: { edit { nudgeLineSpacing(by: -1) } },
+            onIncrease: { edit { nudgeLineSpacing(by: 1) } }
         )
     }
 

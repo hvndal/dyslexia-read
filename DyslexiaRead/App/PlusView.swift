@@ -44,6 +44,9 @@ struct PlusView: View {
                         .lineSpacing(4)
                         .fixedSize(horizontal: false, vertical: true)
                         .padding(.top, AppMetrics.grid * 2)
+                    // The price and Unlock come first, so nobody has to scroll past the lists to buy.
+                    buyBlock
+                        .padding(.top, AppMetrics.sectionGap)
                 }
 
                 featureList(
@@ -58,11 +61,6 @@ struct PlusView: View {
                 )
                 .padding(.top, AppMetrics.sectionGap)
 
-                if !purchases.isPlus {
-                    buyBlock
-                        .padding(.top, AppMetrics.sectionGap)
-                }
-
                 notes
                     .padding(.top, AppMetrics.sectionGap)
             }
@@ -72,6 +70,13 @@ struct PlusView: View {
         .scrollBounceBehavior(.basedOnSize)
         .task {
             await purchases.loadProducts()
+        }
+        // Bought (or restored) after tapping a feature: go back to it. The Comfort filter is switched on, because
+        // that is what the tap asked for.
+        .onChange(of: purchases.isPlus) { was, now in
+            guard now, !was, let feature = model.plusFeature else { return }
+            if feature == .comfortFilter { model.settings.comfortOn = true }
+            model.closePlus()
         }
         .onChange(of: purchases.statusMessage) { _, message in
             if let message { UIAccessibility.post(notification: .announcement, argument: message) }
@@ -160,7 +165,7 @@ struct PlusView: View {
                 }
             }
             .buttonStyle(ThemedButtonStyle(theme: theme, kind: .primary))
-            .disabled(purchases.activity != .idle || purchases.plusProduct == nil)
+            .disabled(purchases.activity != .idle)
             .accessibilityHint("Opens the App Store purchase confirmation")
 
             Button("Restore purchase") {

@@ -503,8 +503,6 @@ struct ListenStripView: View {
     let content: ListenStrip.Content
     /// The sleep timer in minutes, 0 = off.
     let sleepMinutes: Int
-    /// Lagom Plus: the sleep timer is offered. Without it the button is not shown.
-    var sleepAllowed: Bool = true
     /// "Where was I?": the last sentences read, while the recap card is on show.
     var recapText: String? = nil
     /// The rest reminder on show.
@@ -592,9 +590,7 @@ struct ListenStripView: View {
                 listeningLabel
                     .frame(maxWidth: .infinity, alignment: .leading)
                 backFiveButton
-                if sleepAllowed {
-                    sleepButton
-                }
+                sleepButton
             }
             VStack(alignment: .leading, spacing: 6) {
                 HStack(spacing: 12) {
@@ -602,11 +598,9 @@ struct ListenStripView: View {
                     Spacer(minLength: 0)
                     backFiveButton
                 }
-                if sleepAllowed {
-                    HStack {
-                        Spacer(minLength: 0)
-                        sleepButton
-                    }
+                HStack {
+                    Spacer(minLength: 0)
+                    sleepButton
                 }
             }
             .padding(8)

@@ -46,10 +46,8 @@ struct RootView: View {
             $0.animation = nil
             $0.disablesAnimations = true
         }
-        // Keyed on the whole drawn theme, so a tint or dim change repaints the window too, not only a new theme id.
-        .onChange(of: theme, initial: true) { _, newTheme in
-            WindowChrome.apply(newTheme)
-        }
+        // Paints this app's own window in the page colour (see WindowPainter).
+        .background(WindowPainter(color: theme.uiBg))
         .onChange(of: purchases.isPlus, initial: true) { _, unlocked in
             library.isPlus = unlocked
         }
@@ -91,16 +89,35 @@ struct RootView: View {
     }
 }
 
-/// Paints the window itself in the theme colour so no system white or black shows during
-/// rotation or while the keyboard moves.
+/// Paints the window the app is drawn in with the page colour, so no system white or black shows during rotation or
+/// while the keyboard moves.
+///
+/// It must only ever touch that one window. The scene also holds hidden system windows (text effects, keyboard) that
+/// sit ABOVE the app once a text has been touched; giving one of those a background covers the whole app with a flat
+/// colour.
 @MainActor
-enum WindowChrome {
-    static func apply(_ theme: Theme) {
-        for scene in UIApplication.shared.connectedScenes {
-            guard let windowScene = scene as? UIWindowScene else { continue }
-            for window in windowScene.windows {
-                window.backgroundColor = theme.uiBg
-            }
+struct WindowPainter: UIViewRepresentable {
+    let color: UIColor
+
+    func makeUIView(context: Context) -> PainterView {
+        let view = PainterView()
+        view.isUserInteractionEnabled = false
+        view.color = color
+        return view
+    }
+
+    func updateUIView(_ view: PainterView, context: Context) {
+        view.color = color
+    }
+
+    final class PainterView: UIView {
+        var color: UIColor = .clear {
+            didSet { window?.backgroundColor = color }
+        }
+
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            window?.backgroundColor = color
         }
     }
 }

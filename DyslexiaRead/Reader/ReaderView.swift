@@ -123,17 +123,15 @@ struct ReaderView: View {
             if phase != .active { vm.persist() }
             if phase == .background { vm.didEnterBackground() }
             vm.setForeground(phase == .active)
+            if phase == .active, vm.takeBackgroundPausePrompt() {
+                vm.teardown()
+                model.showPlus(.lockScreenListening)
+            }
         }
     }
 
     private func reader(settings: ReaderSettings, theme: Theme, margin: CGFloat, features: ReaderFeatures) -> some View {
         let actions = makeActions(settings)
-        let sleepAllowed: Bool = {
-            #if DEBUG
-            if ShotMode.scene == "listening" { return true }
-            #endif
-            return features.sleepTimerAllowed
-        }()
         return ZStack {
             theme.bgColor.ignoresSafeArea()
             pageArea(settings: settings, theme: theme, margin: margin)
@@ -151,12 +149,19 @@ struct ReaderView: View {
             // The strip always keeps its height, so notes, the sleep button and the Word card never move the text.
             VStack(spacing: 0) {
                 ListenStripView(theme: theme, margin: margin, content: vm.stripContent,
-                                sleepMinutes: vm.sleepMinutes, sleepAllowed: sleepAllowed,
+                                sleepMinutes: vm.sleepMinutes,
                                 recapText: vm.recapText, restPrompt: vm.restPrompt,
                                 minutesLeft: vm.sleepMinutesLeft,
                                 card: vm.wordCard,
                                 cardLook: WordCardLook(fontId: settings.fontId, sizePt: settings.sizePt, letterEm: settings.letterEm),
-                                onSleepTimer: { vm.cycleSleepTimer() },
+                                onSleepTimer: {
+                                    if features.sleepTimerAllowed {
+                                        vm.cycleSleepTimer()
+                                    } else {
+                                        vm.teardown()
+                                        model.showPlus(.sleepTimer)
+                                    }
+                                },
                                 onListen: { vm.startListening(settings: settings) },
                                 onDismissNudge: { vm.dismissTiredNudge() },
                                 onDismissSleepNote: { vm.dismissSleepNote() },
