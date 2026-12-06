@@ -14,8 +14,9 @@ final class PlusFlowTests: XCTestCase {
         app.launchArguments = ["-LagomShot", "reading", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
 
-        let comfort = button(startingWith: "Comfort")
-        XCTAssertTrue(comfort.waitForExistence(timeout: 20), "reader did not open")
+        let opened = comfort.waitForExistence(timeout: 30)
+        try snapshot("reader")
+        XCTAssertTrue(opened, "reader did not open")
         comfort.tap()
 
         let notNow = app.buttons["Not now"]
@@ -25,17 +26,23 @@ final class PlusFlowTests: XCTestCase {
         XCTAssertFalse(notNow.exists, "offer did not close")
         XCTAssertTrue(button(startingWith: "Listen").exists, "Not now should leave you in the reader")
 
-        button(startingWith: "Comfort").tap()
+        comfort.tap()
         let unlock = button(startingWith: "Unlock")
         XCTAssertTrue(unlock.waitForExistence(timeout: 5))
         let ready = expectation(for: NSPredicate(format: "isEnabled == true"), evaluatedWith: unlock)
         wait(for: [ready], timeout: 15)
         unlock.tap()
 
-        XCTAssertTrue(button(startingWith: "Comfort on").waitForExistence(timeout: 20),
-                      "buying did not switch the feature on")
+        let on = expectation(for: NSPredicate(format: "value IN %@", ["On", "1"]), evaluatedWith: comfort)
+        let result = XCTWaiter().wait(for: [on], timeout: 25)
+        try snapshot("after_unlock")
+        XCTAssertEqual(result, .completed, "buying did not switch the feature on")
         XCTAssertFalse(app.buttons["Not now"].exists, "offer still up after buying")
-        try snapshot("unlocked")
+    }
+
+    /// The reader's Comfort control is announced as a switch, so look for it by name, whatever its type.
+    private var comfort: XCUIElement {
+        app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "Comfort filter")).firstMatch
     }
 
     private func button(startingWith label: String) -> XCUIElement {

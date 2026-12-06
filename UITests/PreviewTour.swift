@@ -16,8 +16,8 @@ final class PreviewTour: XCTestCase {
         pause(2)                                        // the reading page
         for _ in 0..<3 { tap("Line down"); pause(0.8) } // the reading bar moves one line at a time
         tap("Next"); pause(2)                           // instant page turn
-        tap("Comfort"); pause(3)                        // Comfort filter on
-        tap("Comfort"); pause(1.5)                      // and off
+        tap("Comfort filter"); pause(3)                        // Comfort filter on
+        tap("Comfort filter"); pause(1.5)                      // and off
         app.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.28)).press(forDuration: 0.8)
         pause(3)                                        // hear and see one word
         tap("Close"); pause(0.5)
@@ -29,7 +29,9 @@ final class PreviewTour: XCTestCase {
     }
 
     private func tap(_ label: String, wait: TimeInterval = 2) {
-        let button = app.buttons.matching(NSPredicate(format: "label BEGINSWITH[c] %@", label)).firstMatch
+        let named = NSPredicate(format: "label BEGINSWITH[c] %@", label)
+        var button = app.buttons.matching(named).firstMatch
+        if !button.exists, app.switches.matching(named).firstMatch.exists { button = app.switches.matching(named).firstMatch }
         if button.waitForExistence(timeout: wait), button.isHittable {
             button.tap()
         } else {
