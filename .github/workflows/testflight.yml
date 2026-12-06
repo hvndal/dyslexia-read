@@ -23,6 +23,7 @@ jobs:
       - run: xcodegen generate
       - name: Archive (signed, automatic signing through the API key)
         run: |
+          set -o pipefail
           xcodebuild -project DyslexiaRead.xcodeproj -scheme DyslexiaRead \
             -destination 'generic/platform=iOS' -configuration Release \
             -archivePath build/Lagom.xcarchive \
@@ -30,9 +31,11 @@ jobs:
             -allowProvisioningUpdates \
             -authenticationKeyPath ~/private_keys/AuthKey_${{ secrets.ASC_KEY_ID }}.p8 \
             -authenticationKeyID ${{ secrets.ASC_KEY_ID }} \
-            -authenticationKeyIssuerID ${{ secrets.ASC_ISSUER_ID }} archive | tail -5
+            -authenticationKeyIssuerID ${{ secrets.ASC_ISSUER_ID }} archive | tail -n 40
       - name: Export and upload to TestFlight
         run: |
+          set -o pipefail
+          mkdir -p build
           cat > build/export.plist <<PL
           <?xml version="1.0" encoding="UTF-8"?>
           <plist version="1.0"><dict>
@@ -45,7 +48,7 @@ jobs:
             -exportPath build/out -allowProvisioningUpdates \
             -authenticationKeyPath ~/private_keys/AuthKey_${{ secrets.ASC_KEY_ID }}.p8 \
             -authenticationKeyID ${{ secrets.ASC_KEY_ID }} \
-            -authenticationKeyIssuerID ${{ secrets.ASC_ISSUER_ID }} | tail -5
+            -authenticationKeyIssuerID ${{ secrets.ASC_ISSUER_ID }} | tail -n 40
       - name: Remove the key
         if: always()
         run: rm -rf ~/private_keys
