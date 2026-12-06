@@ -1,0 +1,30 @@
+name: screenshots
+# Native screenshots of the real app in every language (27 locales x 6 scenes) on an iPhone and an iPad simulator.
+# Manual: Actions > screenshots > Run workflow. Output is the "screenshots" artifact; copy it into assets/store/.
+on:
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: "Runner label"
+        default: "xcode-27"
+jobs:
+  shots:
+    runs-on: ${{ inputs.runner || 'xcode-27' }}
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - run: xcodegen generate
+      - name: Build Debug for the simulator
+        run: |
+          xcodebuild -project DyslexiaRead.xcodeproj -scheme DyslexiaRead \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
+            -configuration Debug CODE_SIGNING_ALLOWED=NO build | tail -3
+      - name: iPhone 6.9 inch shots
+        run: tools/screenshots/shoot.sh build/Build/Products/Debug-iphonesimulator/DyslexiaRead.app shots "iPhone .* Pro Max" iphone
+      - name: iPad 13 inch shots
+        run: tools/screenshots/shoot.sh build/Build/Products/Debug-iphonesimulator/DyslexiaRead.app shots "iPad Pro 13" ipad
+      - uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: shots

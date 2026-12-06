@@ -18,6 +18,9 @@ struct DyslexiaReadApp: App {
         WindowGroup {
             RootView(model: model, library: library)
                 .onOpenURL { url in openFromSystem(url) }
+                #if DEBUG
+                .task { ShotMode.apply(model, library) }
+                #endif
         }
     }
 
