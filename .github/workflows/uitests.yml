@@ -1,0 +1,26 @@
+name: uitests
+# Simulator regression tests that need a real screen. Manual.
+on:
+  workflow_dispatch:
+jobs:
+  blank_screen:
+    runs-on: xcode-27
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - run: xcodegen generate --spec preview.yml
+      - name: Blank-screen test
+        run: |
+          set -o pipefail
+          UDID=$(xcrun simctl list devices available | grep -E "iPhone [0-9]+ Pro \(" | head -1 | grep -oE '[0-9A-F-]{36}')
+          xcodebuild -project DyslexiaRead.xcodeproj -scheme Preview -destination "platform=iOS Simulator,id=$UDID" \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO -only-testing:LagomUITests/BlankScreenTests test 2>&1 \
+            | tee test.log | grep -E "error:|XCTAssert|Test Case|TEST (SUCCEEDED|FAILED)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: blank-screen
+          path: |
+            /tmp/lagom_after_theme.png
+            test.log

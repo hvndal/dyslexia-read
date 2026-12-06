@@ -29,6 +29,7 @@ enum ShotMode {
         switch scene {
         case "library": model.go(.library)
         case "settings": model.go(.settings)
+        case "paste": model.go(.paste)
         case "plus": model.go(.plus)
         default:
             if let doc = library.documents.first { model.open(doc.id) } else { model.go(.library) }
