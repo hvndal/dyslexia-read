@@ -39,6 +39,11 @@ on:
         type: boolean
         default: true
 
+# Only one upload at a time: two at once fill the same screenshot sets.
+concurrency:
+  group: appstore-upload
+  cancel-in-progress: false
+
 jobs:
   upload_metadata:
     runs-on: ubuntu-latest

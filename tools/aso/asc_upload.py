@@ -137,14 +137,20 @@ class ASCClient:
         }
         if data is not None:
             headers["Content-Type"] = "application/json"
-        req = urllib.request.Request(url, data=data, headers=headers, method=method)
-        try:
-            with urllib.request.urlopen(req, timeout=60) as resp:
-                raw = resp.read()
-                return json.loads(raw.decode("utf-8")) if raw else {}
-        except urllib.error.HTTPError as e:
-            detail = e.read().decode("utf-8", errors="replace")
-            raise RuntimeError(f"{method} {url} -> HTTP {e.code}: {detail}") from e
+        for attempt in range(5):
+            headers["Authorization"] = f"Bearer {self.token}"
+            req = urllib.request.Request(url, data=data, headers=headers, method=method)
+            try:
+                with urllib.request.urlopen(req, timeout=60) as resp:
+                    raw = resp.read()
+                    return json.loads(raw.decode("utf-8")) if raw else {}
+            except urllib.error.HTTPError as e:
+                detail = e.read().decode("utf-8", errors="replace")
+                # Apple returns passing 5xx and 429 errors. POST is only retried on 429, so nothing is created twice.
+                if attempt < 4 and (e.code == 429 or (e.code >= 500 and method != "POST")):
+                    time.sleep(5 * (attempt + 1))
+                    continue
+                raise RuntimeError(f"{method} {url} -> HTTP {e.code}: {detail}") from e
 
     def get_all(self, path: str) -> list[dict]:
         items: list[dict] = []
