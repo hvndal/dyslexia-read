@@ -103,6 +103,7 @@ targets:
                 - markdown
               public.mime-type:
                 - text/markdown
+        LSSupportsOpeningDocumentsInPlace: false
         ITSAppUsesNonExemptEncryption: false
         LSApplicationCategoryType: public.app-category.education
     settings:
