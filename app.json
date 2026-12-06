@@ -1,0 +1,44 @@
+{
+  "expo": {
+    "name": "DyslexiaRead",
+    "slug": "lagom",
+    "owner": "hermanify",
+    "version": "1.0",
+    "platforms": [
+      "ios"
+    ],
+    "ios": {
+      "bundleIdentifier": "com.lagomreader.app",
+      "entitlements": {
+        "com.apple.security.application-groups": [
+          "group.com.lagomreader.app"
+        ]
+      },
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "extra": {
+      "eas": {
+        "build": {
+          "experimental": {
+            "ios": {
+              "appExtensions": [
+                {
+                  "targetName": "DyslexiaReadShare",
+                  "bundleIdentifier": "com.lagomreader.app.share",
+                  "entitlements": {
+                    "com.apple.security.application-groups": [
+                      "group.com.lagomreader.app"
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "projectId": "3941922d-8c57-468f-938e-365f915465ba"
+      }
+    }
+  }
+}

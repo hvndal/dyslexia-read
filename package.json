@@ -1,0 +1,9 @@
+{
+  "name": "lagom",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Wrapper so Expo Application Services can build the native SwiftUI app. There is no React Native code.",
+  "dependencies": {
+    "expo": "^58.1.1"
+  }
+}

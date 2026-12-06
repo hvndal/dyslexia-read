@@ -1,0 +1,16 @@
+.git
+node_modules
+.build
+.build-*
+.swiftpm
+DerivedData
+*.xcodeproj
+*.log
+.DS_Store
+/assets/
+/appstore/
+/docs/
+/web-reference/
+/tools/
+/UITests/
+/.github/

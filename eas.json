@@ -1,0 +1,13 @@
+{
+  "cli": { "appVersionSource": "local" },
+  "build": {
+    "production": {
+      "distribution": "store",
+      "env": { "LAGOM_BUILD": "2", "EXPO_NO_CAPABILITY_SYNC": "1" },
+      "ios": { "config": "lagom-ios.yml", "image": "latest", "scheme": "DyslexiaRead" }
+    }
+  },
+  "submit": {
+    "production": { "ios": { "ascAppId": "6843716462" } }
+  }
+}
