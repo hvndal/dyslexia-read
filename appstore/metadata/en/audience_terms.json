@@ -1,122 +1,131 @@
 {
-  "locale": "en",
-  "language": "English",
-  "dyslexia": {
-    "main": "dyslexia",
-    "main_placement": "subtitle",
-    "keyword_alternates": [
-      "dyslexic"
-    ],
-    "why": "The word people type when they look for reading help. It sits in the subtitle as audience wording; the app makes no treatment claim."
-  },
-  "visual_snow": {
-    "term": "visual snow",
-    "placement": "keywords",
-    "confidence": "high",
-    "why": "The condition's usual English name; people who live with it search for calm, motion-free readers. Keyword field only, never in visible text."
-  },
-  "terms": [
-    {
-      "concept": "tired_eyes",
-      "words": [
-        "tired eyes"
-      ],
-      "placement": "subtitle",
-      "confidence": "high",
-      "why": "Audience line: people who want something gentler to read on when their eyes are tired. Audience wording, not a claim."
-    },
-    {
-      "concept": "tts",
-      "words": [
-        "text",
-        "speech",
-        "aloud"
-      ],
-      "placement": "keywords",
-      "confidence": "high",
-      "why": "Core feature and the largest search cluster: text to speech and read aloud, with the spoken word highlighted."
-    },
-    {
-      "concept": "epub",
-      "words": [
-        "epub"
-      ],
-      "placement": "keywords",
-      "confidence": "high",
-      "why": "File format the app imports; people search for EPUB readers by format name."
-    },
-    {
-      "concept": "pdf",
-      "words": [
-        "pdf"
-      ],
-      "placement": "keywords",
-      "confidence": "high",
-      "why": "File format the app imports (PDFs with real text); searched by format name."
-    },
-    {
-      "concept": "audiobook",
-      "words": [
-        "audiobook"
-      ],
-      "placement": "keywords",
-      "confidence": "high",
-      "why": "Audiobook searchers also look for apps that read their own texts aloud."
-    },
-    {
-      "concept": "eye_strain",
-      "words": [
-        "strain"
-      ],
-      "placement": "keywords",
-      "confidence": "high",
-      "why": "Need term: people search for ways to read on a screen with less eye strain. Keyword only, never stated as a benefit."
-    },
-    {
-      "concept": "accessible",
-      "words": [
-        "accessible"
-      ],
-      "placement": "keywords",
-      "confidence": "high",
-      "why": "Accessibility searches; the app is built for readers who need a calmer, more adjustable page."
-    },
-    {
-      "concept": "large_text",
-      "words": [
-        "large"
-      ],
-      "placement": "keywords",
-      "confidence": "high",
-      "why": "People look for large print or large text readers."
-    },
-    {
-      "concept": "ruler",
-      "words": [
-        "ruler"
-      ],
-      "placement": "keywords",
-      "confidence": "high",
-      "why": "Reading ruler or line guide searches; the app has a gray reading bar that marks one line."
-    },
-    {
-      "concept": "font",
-      "words": [
-        "font"
-      ],
-      "placement": "keywords",
-      "confidence": "high",
-      "why": "People look for readers with a choice of fonts; the app has a few clear fonts and a quick test to find the fastest one for you."
-    },
-    {
-      "concept": "focus",
-      "words": [
-        "focus"
-      ],
-      "placement": "keywords",
-      "confidence": "high",
-      "why": "Focus and line-guide searches; the app has a gray reading bar, shade, underline and a gentle focus band. Search word only, never a benefit claim."
-    }
+ "locale": "en",
+ "language": "English",
+ "dyslexia": {
+  "main": "dyslexia",
+  "main_placement": "subtitle",
+  "keyword_alternates": [
+   "dyslexic"
   ],
-  "review": "Source language. Owner: confirm every claim against the first working build (lock-screen controls, Personal Voice, screenshot text recognition, EPUB and PDF import, syllable split)."
+  "why": "The word people type when they look for reading help. It sits in the subtitle as audience wording; the app makes no treatment claim."
+ },
+ "visual_snow": {
+  "term": "visual snow",
+  "placement": "keywords",
+  "confidence": "high",
+  "why": "The condition's usual English name; people who live with it search for calm, motion-free readers. Keyword field only, never in visible text."
+ },
+ "terms": [
+  {
+   "concept": "tired_eyes",
+   "words": [
+    "tired eyes"
+   ],
+   "placement": "subtitle",
+   "confidence": "high",
+   "why": "Audience line: people who want something gentler to read on when their eyes are tired. Audience wording, not a claim."
+  },
+  {
+   "concept": "tts",
+   "words": [
+    "text",
+    "speech",
+    "aloud"
+   ],
+   "placement": "keywords",
+   "confidence": "high",
+   "why": "Core feature and the largest search cluster: text to speech and read aloud, with the spoken word highlighted."
+  },
+  {
+   "concept": "epub",
+   "words": [
+    "epub"
+   ],
+   "placement": "keywords",
+   "confidence": "high",
+   "why": "File format the app imports; people search for EPUB readers by format name."
+  },
+  {
+   "concept": "pdf",
+   "words": [
+    "pdf"
+   ],
+   "placement": "keywords",
+   "confidence": "high",
+   "why": "File format the app imports (PDFs with real text); searched by format name."
+  },
+  {
+   "concept": "audiobook",
+   "words": [
+    "audiobook"
+   ],
+   "placement": "keywords",
+   "confidence": "high",
+   "why": "Audiobook searchers also look for apps that read their own texts aloud."
+  },
+  {
+   "concept": "eye_strain",
+   "words": [
+    "strain"
+   ],
+   "placement": "keywords",
+   "confidence": "high",
+   "why": "Need term: people search for ways to read on a screen with less eye strain. Keyword only, never stated as a benefit."
+  },
+  {
+   "concept": "ruler",
+   "words": [
+    "ruler"
+   ],
+   "placement": "keywords",
+   "confidence": "high",
+   "why": "Reading ruler or line guide searches; the app has a gray reading bar that marks one line."
+  },
+  {
+   "concept": "font",
+   "words": [
+    "font"
+   ],
+   "placement": "keywords",
+   "confidence": "high",
+   "why": "People look for readers with a choice of fonts; the app has a few clear fonts and a quick test to find the fastest one for you."
+  },
+  {
+   "concept": "focus",
+   "words": [
+    "focus"
+   ],
+   "placement": "keywords",
+   "confidence": "high",
+   "why": "Focus and line-guide searches; the app has a gray reading bar, shade, underline and a gentle focus band. Search word only, never a benefit claim."
+  },
+  {
+   "concept": "reader",
+   "words": [
+    "reader"
+   ],
+   "placement": "keywords",
+   "confidence": "medium",
+   "why": "People search for a reader app; 'Reading' in the name does not cover this word."
+  },
+  {
+   "concept": "adhd",
+   "words": [
+    "adhd"
+   ],
+   "placement": "keywords",
+   "confidence": "medium",
+   "why": "Audience search term; the app has a reading ruler and focus options. Keyword only, no claim."
+  },
+  {
+   "concept": "books",
+   "words": [
+    "book"
+   ],
+   "placement": "keywords",
+   "confidence": "medium",
+   "why": "Combines with reader and audio searches; the app imports EPUB books."
+  }
+ ],
+ "review": "Source language. Owner: confirm every claim against the first working build (lock-screen controls, Personal Voice, screenshot text recognition, EPUB and PDF import, syllable split)."
 }
