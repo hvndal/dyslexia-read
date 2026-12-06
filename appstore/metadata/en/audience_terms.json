@@ -55,15 +55,6 @@
    "why": "File format the app imports (PDFs with real text); searched by format name."
   },
   {
-   "concept": "audiobook",
-   "words": [
-    "audiobook"
-   ],
-   "placement": "keywords",
-   "confidence": "high",
-   "why": "Audiobook searchers also look for apps that read their own texts aloud."
-  },
-  {
    "concept": "eye_strain",
    "words": [
     "strain"
@@ -125,6 +116,24 @@
    "placement": "keywords",
    "confidence": "medium",
    "why": "Combines with reader and audio searches; the app imports EPUB books."
+  },
+  {
+   "concept": "listen",
+   "words": [
+    "listen"
+   ],
+   "placement": "keywords",
+   "confidence": "medium",
+   "why": "App Store suggests 'listen to text'; the app reads aloud."
+  },
+  {
+   "concept": "tts_short",
+   "words": [
+    "tts"
+   ],
+   "placement": "keywords",
+   "confidence": "medium",
+   "why": "Short form of text to speech."
   }
  ],
  "review": "Source language. Owner: confirm every claim against the first working build (lock-screen controls, Personal Voice, screenshot text recognition, EPUB and PDF import, syllable split)."

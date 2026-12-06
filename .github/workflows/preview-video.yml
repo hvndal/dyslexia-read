@@ -1,0 +1,20 @@
+name: preview-video
+# App Store preview videos recorded from the real app in the simulator (iPhone 886x1920, iPad 1200x1600).
+# Manual. Download the "preview-video" artifact and add the files on the Version page > App Previews.
+# This is NOT the physical-device recording App Review may ask for (that must be made on a real iPhone).
+on:
+  workflow_dispatch:
+jobs:
+  record:
+    runs-on: xcode-27
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen ffmpeg
+      - run: xcodegen generate --spec preview.yml
+      - run: tools/screenshots/record.sh "iPhone [0-9]+ Pro \(" 886 1920 out/lagom-preview-iphone.mp4
+      - run: tools/screenshots/record.sh "iPad Pro 13" 1200 1600 out/lagom-preview-ipad.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preview-video
+          path: out

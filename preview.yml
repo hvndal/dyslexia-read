@@ -1,0 +1,22 @@
+# Only for the preview-video job: the normal project plus a UI test target. The release project never includes it.
+include: project.yml
+targets:
+  LagomUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies:
+      - target: DyslexiaRead
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.lagomreader.app.uitests
+        TEST_TARGET_NAME: DyslexiaRead
+schemes:
+  Preview:
+    build:
+      targets:
+        DyslexiaRead: all
+        LagomUITests: [test]
+    test:
+      targets: [LagomUITests]

@@ -1,1 +1,1 @@
-reader,text,speech,aloud,epub,pdf,book,audiobook,dyslexic,adhd,strain,font,focus,ruler,visual,snow
+reader,listen,text,speech,aloud,epub,pdf,book,dyslexic,adhd,strain,font,focus,ruler,visual,snow,tts

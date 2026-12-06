@@ -52,7 +52,14 @@ final class PurchaseManager {
     init(cache: PlusEntitlementCache = PlusEntitlementCache()) {
         self.cache = cache
         self.isPlus = cache.isPlus
+        #if DEBUG
+        if Self.forcePlusForRecording { self.isPlus = true }
+        #endif
     }
+
+    #if DEBUG
+    private static var forcePlusForRecording: Bool { ProcessInfo.processInfo.arguments.contains("-LagomPlus") }
+    #endif
 
     /// Starts listening for transactions and checks what the person owns. Call once at launch.
     func start() {
@@ -176,6 +183,10 @@ final class PurchaseManager {
     }
 
     private func setPlus(_ value: Bool) {
+        #if DEBUG
+        // The preview-video job (preview.yml) shows Plus features. Compiled out of release builds.
+        let value = value || Self.forcePlusForRecording
+        #endif
         if isPlus != value { isPlus = value }
         cache.isPlus = value
     }
