@@ -1,0 +1,60 @@
+# Free-minutes alternative to .github/workflows/testflight.yml (same steps, which uploaded build 1).
+# In Codemagic add an environment variable group called "appstore" with these four values, marked secret:
+#   ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8_BASE64 (the .p8 file, base64), APPLE_TEAM_ID
+# Then start the "testflight" workflow and set BUILD_NUMBER higher than the last upload.
+workflows:
+  testflight:
+    name: testflight
+    instance_type: mac_mini_m2
+    max_build_duration: 45
+    environment:
+      groups:
+        - appstore
+      vars:
+        BUILD_NUMBER: "2"
+      xcode: latest
+    scripts:
+      - name: Tools and project
+        script: |
+          brew install xcodegen
+          xcodegen generate
+      - name: Archive (unsigned) and stamp entitlements
+        script: |
+          set -euo pipefail
+          xcodebuild -project DyslexiaRead.xcodeproj -scheme DyslexiaRead \
+            -destination 'generic/platform=iOS' -configuration Release \
+            -archivePath build/Lagom.xcarchive CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
+            CODE_SIGNING_ALLOWED=NO archive | tail -n 40
+          APP=build/Lagom.xcarchive/Products/Applications/DyslexiaRead.app
+          for x in "$APP"/PlugIns/*.appex; do
+            codesign -f -s - --entitlements ShareExtension/ShareExtension.entitlements "$x"
+          done
+          codesign -f -s - --entitlements DyslexiaRead/DyslexiaRead.entitlements "$APP"
+      - name: Sign for the App Store, check, upload to TestFlight
+        script: |
+          set -euo pipefail
+          mkdir -p ~/private_keys
+          echo "$ASC_KEY_P8_BASE64" | base64 --decode > ~/private_keys/AuthKey_$ASC_KEY_ID.p8
+          cat > build/export.plist <<PL
+          <?xml version="1.0" encoding="UTF-8"?>
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>export</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>teamID</key><string>$APPLE_TEAM_ID</string>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict></plist>
+          PL
+          xcodebuild -exportArchive -archivePath build/Lagom.xcarchive -exportOptionsPlist build/export.plist \
+            -exportPath build/out -allowProvisioningUpdates \
+            -authenticationKeyPath ~/private_keys/AuthKey_$ASC_KEY_ID.p8 \
+            -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" | tail -n 40
+          unzip -q build/out/*.ipa -d build/check
+          APP=$(echo build/check/Payload/*.app)
+          for b in "$APP" "$APP"/PlugIns/*.appex; do
+            codesign -d --entitlements - --xml "$b" 2>/dev/null | grep -q "group.com.lagomreader.app" \
+              || { echo "App Group missing in $b"; exit 1; }
+          done
+          xcrun altool --upload-app -f build/out/*.ipa -t ios --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID" 2>&1 | tee upload.log | tail -n 30
+          ! grep -qE "UPLOAD FAILED|ERROR ITMS|Failed to upload" upload.log
+          rm -rf ~/private_keys
