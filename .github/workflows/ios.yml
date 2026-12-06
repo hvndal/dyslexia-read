@@ -1,11 +1,22 @@
 name: ios
 on:
+  # macOS minutes are billed at a high rate: only check pushes that can change the build.
   push:
+    paths:
+      - "DyslexiaRead/**"
+      - "ShareExtension/**"
+      - "Packages/**"
+      - "project.yml"
+      - ".github/workflows/ios.yml"
   workflow_dispatch:
     inputs:
       runner:
         description: "Runner label (xcode-27 = iOS 27 SDK, macos-26 = iOS 26 SDK)"
         default: "xcode-27"
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:

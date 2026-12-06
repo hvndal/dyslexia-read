@@ -15,7 +15,7 @@ xcrun simctl io "$UDID" recordVideo --codec=h264 --force raw.mp4 & REC=$!
 sleep 2; REC_START=$(date +%s)
 xcodebuild -project DyslexiaRead.xcodeproj -scheme Preview -destination "$DEST" -derivedDataPath build CODE_SIGNING_ALLOWED=NO -only-testing:LagomUITests/PreviewTour test-without-building | grep -E "PreviewTour|error:|TEST" || true
 sleep 1; kill -INT $REC; wait $REC || true
-read -r START END < /tmp/lagom_tour.txt
+read -r START END < /tmp/lagom_tour.txt || [ -n "$START" ]   # the file has no final newline
 OFFSET=$(python3 -c "print(max(0, $START - $REC_START))")
 LEN=$(python3 -c "print(min(29, max(16, $END - $START)))")   # Apple: 15 to 30 seconds
 mkdir -p "$(dirname "$OUT")"
