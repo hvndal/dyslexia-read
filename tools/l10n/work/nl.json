@@ -9,10 +9,6 @@
     "other": "%lld procent gelezen"
   },
   "%lld pt": "%lld pt",
-  "%lld words": {
-    "one": "%lld woord",
-    "other": "%lld woorden"
-  },
   "%lld words per minute": {
     "one": "%lld woord per minuut",
     "other": "%lld woorden per minuut"
@@ -553,5 +549,18 @@
   "theme.softDark.name": "Zacht donker",
   "theme.warmDark.blurb": "Donker met een warme toon, prettig 's avonds.",
   "theme.warmDark.name": "Warm donker",
-  "Does the voice sound robotic? Open iPhone Settings > Accessibility > Read & Speak (or Spoken Content) > Voices, and download an Enhanced or Premium voice. Lagom then uses it.": "Klinkt de stem als een robot? Open Instellingen > Toegankelijkheid > Lezen en spreken (of Gesproken materiaal) > Stemmen en download een verbeterde of premiumstem. Lagom gebruikt die dan."
+  "Does the voice sound robotic? Open iPhone Settings > Accessibility > Read & Speak (or Spoken Content) > Voices, and download an Enhanced or Premium voice. Lagom then uses it.": "Klinkt de stem als een robot? Open Instellingen > Toegankelijkheid > Lezen en spreken (of Gesproken materiaal) > Stemmen en download een verbeterde of premiumstem. Lagom gebruikt die dan.",
+  "A free computer-made voice that sounds less robotic. It runs on your phone, so your text never leaves it.": "Een gratis computerstem die minder als een robot klinkt. Ze draait op je telefoon, dus je tekst verlaat die nooit.",
+  "Download voice": "Stem downloaden",
+  "Looks like an ordinary book app: the device font, normal spacing and no guides. Turn it off to get your settings back.": "Ziet eruit als een gewone leesapp: het lettertype van het apparaat, normale afstanden en geen hulplijnen. Zet uit om je instellingen terug te krijgen.",
+  "Natural voice": "Natuurlijke stem",
+  "Natural voice %lld": "Natuurlijke stem %lld",
+  "One download of about 400 MB. Wi-Fi is best. Downloading means you agree to the voice license and its rules on use.": "Eén download van ongeveer 400 MB, liefst via wifi. Door te downloaden ga je akkoord met de stemlicentie en de gebruiksregels.",
+  "Plain reader": "Gewone lezer",
+  "Read the voice license": "Lees de stemlicentie",
+  "Remove the download": "Download verwijderen",
+  "The download did not finish. Check your connection and try again.": "De download is niet voltooid. Controleer je verbinding en probeer het opnieuw.",
+  "The highlighted word is estimated with this voice. Languages it cannot speak use the iPhone voice.": "Bij deze stem is het gemarkeerde woord geschat. Talen die ze niet spreekt gebruiken de iPhone-stem.",
+  "Use the iPhone voice": "iPhone-stem gebruiken",
+  "Downloading the voice.": "De stem wordt gedownload."
 }

@@ -13,6 +13,7 @@ struct LibraryView: View {
     @State private var addOpen = false
     @State private var pickingFile = false
     @State private var pendingDelete: UUID?
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     private var theme: Theme { model.settings.effectiveTheme }
     private var isEmpty: Bool { library.documents.isEmpty }
@@ -255,12 +256,18 @@ struct LibraryView: View {
 
     // MARK: List
 
+    /// Two or three books across on a phone, more on iPad; one when the text is very large.
+    private var shelfColumns: [GridItem] {
+        let minimum: CGFloat = dynamicTypeSize.isAccessibilitySize ? 260 : 140
+        return [GridItem(.adaptive(minimum: minimum, maximum: 260), spacing: AppMetrics.grid * 2, alignment: .top)]
+    }
+
     private var documentList: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            HairlineRule(theme: theme)
+        LazyVGrid(columns: shelfColumns, alignment: .leading, spacing: AppMetrics.sectionGap) {
             ForEach(library.documents) { doc in
-                DocumentRow(
+                BookCell(
                     doc: doc,
+                    cover: library.cover(doc.id),
                     theme: theme,
                     isConfirmingDelete: pendingDelete == doc.id,
                     waitingForPlus: library.isWaitingForPlus(doc.id),

@@ -9,10 +9,6 @@
     "other": "Elolvasva: %lld százalék"
   },
   "%lld pt": "%lld pt",
-  "%lld words": {
-    "one": "%lld szó",
-    "other": "%lld szó"
-  },
   "%lld words per minute": {
     "one": "%lld szó percenként",
     "other": "%lld szó percenként"
@@ -553,5 +549,18 @@
   "theme.softDark.name": "Lágy sötét",
   "theme.warmDark.blurb": "Sötét, meleg tónussal, éjszaka kellemes.",
   "theme.warmDark.name": "Meleg sötét",
-  "Does the voice sound robotic? Open iPhone Settings > Accessibility > Read & Speak (or Spoken Content) > Voices, and download an Enhanced or Premium voice. Lagom then uses it.": "Gépiesnek hangzik a hang? Nyisd meg: Beállítások > Kisegítő lehetőségek > Olvasás és beszéd (vagy Felolvasott tartalom) > Hangok, és tölts le egy továbbfejlesztett vagy prémium hangot. A Lagom azt fogja használni."
+  "Does the voice sound robotic? Open iPhone Settings > Accessibility > Read & Speak (or Spoken Content) > Voices, and download an Enhanced or Premium voice. Lagom then uses it.": "Gépiesnek hangzik a hang? Nyisd meg: Beállítások > Kisegítő lehetőségek > Olvasás és beszéd (vagy Felolvasott tartalom) > Hangok, és tölts le egy továbbfejlesztett vagy prémium hangot. A Lagom azt fogja használni.",
+  "A free computer-made voice that sounds less robotic. It runs on your phone, so your text never leaves it.": "Ingyenes, géppel előállított hang, amely kevésbé robotszerű. A telefonodon fut, így a szöveg sosem hagyja el.",
+  "Download voice": "Hang letöltése",
+  "Looks like an ordinary book app: the device font, normal spacing and no guides. Turn it off to get your settings back.": "Olyan, mint egy átlagos olvasóalkalmazás: a készülék betűtípusa, normál térközök, segédvonalak nélkül. Kikapcsolva visszakapod a beállításaidat.",
+  "Natural voice": "Természetes hang",
+  "Natural voice %lld": "Természetes hang %lld",
+  "One download of about 400 MB. Wi-Fi is best. Downloading means you agree to the voice license and its rules on use.": "Egyetlen, körülbelül 400 MB-os letöltés, lehetőleg Wi-Fi-n. A letöltéssel elfogadod a hang licencét és használati szabályait.",
+  "Plain reader": "Egyszerű olvasó",
+  "Read the voice license": "A hang licencének elolvasása",
+  "Remove the download": "Letöltés törlése",
+  "The download did not finish. Check your connection and try again.": "A letöltés nem fejeződött be. Ellenőrizd a kapcsolatot, és próbáld újra.",
+  "The highlighted word is estimated with this voice. Languages it cannot speak use the iPhone voice.": "Ennél a hangnál a kiemelt szó becsült. A nem ismert nyelveket az iPhone hangja olvassa.",
+  "Use the iPhone voice": "Az iPhone hangjának használata",
+  "Downloading the voice.": "A hang letöltése folyamatban."
 }

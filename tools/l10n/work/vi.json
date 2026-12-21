@@ -3,7 +3,6 @@
   "%lld of %lld passages done.": "Đã xong %1$lld trên %2$lld đoạn.",
   "%lld percent read": "Đã đọc %lld phần trăm",
   "%lld pt": "%lld pt",
-  "%lld words": "%lld từ",
   "%lld words per minute": "%lld từ mỗi phút",
   "%lld words, %lld%% read": "%1$lld từ, đã đọc %2$lld%%",
   "%lld words, not started": "%lld từ, chưa bắt đầu",
@@ -520,5 +519,18 @@
   "theme.softDark.name": "Tối dịu",
   "theme.warmDark.blurb": "Tối với tông ấm, dễ chịu vào ban đêm.",
   "theme.warmDark.name": "Tối ấm",
-  "Does the voice sound robotic? Open iPhone Settings > Accessibility > Read & Speak (or Spoken Content) > Voices, and download an Enhanced or Premium voice. Lagom then uses it.": "Giọng đọc nghe như máy? Mở Cài đặt > Trợ năng > Đọc và Nói (hoặc Nội dung được đọc) > Giọng nói, rồi tải giọng Nâng cao hoặc Cao cấp. Lagom sẽ dùng giọng đó."
+  "Does the voice sound robotic? Open iPhone Settings > Accessibility > Read & Speak (or Spoken Content) > Voices, and download an Enhanced or Premium voice. Lagom then uses it.": "Giọng đọc nghe như máy? Mở Cài đặt > Trợ năng > Đọc và Nói (hoặc Nội dung được đọc) > Giọng nói, rồi tải giọng Nâng cao hoặc Cao cấp. Lagom sẽ dùng giọng đó.",
+  "A free computer-made voice that sounds less robotic. It runs on your phone, so your text never leaves it.": "Giọng đọc miễn phí do máy tính tạo, ít giống máy hơn. Chạy ngay trên điện thoại nên văn bản không bao giờ rời máy.",
+  "Download voice": "Tải giọng đọc",
+  "Looks like an ordinary book app: the device font, normal spacing and no guides. Turn it off to get your settings back.": "Trông như ứng dụng đọc sách bình thường: phông chữ của máy, giãn cách thường và không có đường dẫn. Tắt đi để lấy lại cài đặt của bạn.",
+  "Natural voice": "Giọng tự nhiên",
+  "Natural voice %lld": "Giọng tự nhiên %lld",
+  "One download of about 400 MB. Wi-Fi is best. Downloading means you agree to the voice license and its rules on use.": "Tải một lần khoảng 400 MB, nên dùng Wi-Fi. Khi tải, bạn đồng ý với giấy phép giọng đọc và quy định sử dụng.",
+  "Plain reader": "Trình đọc đơn giản",
+  "Read the voice license": "Đọc giấy phép giọng đọc",
+  "Remove the download": "Xoá bản tải về",
+  "The download did not finish. Check your connection and try again.": "Tải chưa xong. Hãy kiểm tra kết nối và thử lại.",
+  "The highlighted word is estimated with this voice. Languages it cannot speak use the iPhone voice.": "Với giọng này, từ được tô sáng chỉ là ước tính. Ngôn ngữ nó không nói được sẽ dùng giọng iPhone.",
+  "Use the iPhone voice": "Dùng giọng iPhone",
+  "Downloading the voice.": "Đang tải giọng đọc."
 }

@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import UIKit
 import DRCore
 
 /// The user's documents. Wraps DRCore's `DocumentStore` (one JSON file per document) and keeps an
@@ -10,6 +11,17 @@ import DRCore
 final class LibraryModel {
     /// Newest updated first.
     private(set) var documents: [Document] = []
+
+    /// Cover pictures already read from disk, by document id.
+    @ObservationIgnored private var covers: [UUID: UIImage?] = [:]
+
+    /// The book's own cover, or nil when it has none and the title is shown instead.
+    func cover(_ id: UUID) -> UIImage? {
+        if let cached = covers[id] { return cached }
+        let image = store?.cover(id).flatMap(UIImage.init(data:))
+        covers[id] = image
+        return image
+    }
 
     /// A problem to show inline. Clear it with `clearMessages()`.
     var errorMessage: String?
@@ -184,6 +196,7 @@ final class LibraryModel {
             allowanceVersion += 1
         }
         documents.removeAll { $0.id == id }
+        covers[id] = nil
         guard let store else { return }
         do {
             try store.delete(id)
@@ -453,6 +466,11 @@ final class LibraryModel {
                 filename: file.fileName
             ) else {
                 return .failure(.unreadable)
+            }
+            if let cover = file.cover {
+                // A missing cover is harmless: the title is shown.
+                try? store?.saveCover(cover, for: doc.id)
+                covers[doc.id] = UIImage(data: cover)
             }
             infoMessage = String(localized: "Added \u{201C}\(doc.title)\u{201D}.")
             return .success(doc)

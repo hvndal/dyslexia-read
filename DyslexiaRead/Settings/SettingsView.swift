@@ -83,6 +83,9 @@ struct SettingsView: View {
                                 SettingsLabsSection(model: model, theme: theme)
                             }
                         }
+                        if moreOpen {
+                            plainReaderSection
+                        }
                         Group {
                             SettingsPlusSection(model: model, theme: theme)
                             researchSection
@@ -106,6 +109,25 @@ struct SettingsView: View {
         }
         .onDisappear {
             sampler.shutDown()
+        }
+    }
+
+    /// The quiet switch at the end of "More settings": an ordinary-looking reader, with the old look kept.
+    private var plainReaderSection: some View {
+        SettingsSection(
+            theme: theme,
+            title: Text("Plain reader"),
+            note: Text("Looks like an ordinary book app: the device font, normal spacing and no guides. Turn it off to get your settings back.")
+        ) {
+            Toggle(isOn: Binding(
+                get: { settings.isPlain },
+                set: { model.settings = settings.settingPlain($0) }
+            )) {
+                Text("Plain reader")
+                    .font(ChromeFont.label(.body))
+                    .foregroundStyle(theme.textColor)
+            }
+            .tint(theme.accentColor)
         }
     }
 
@@ -565,7 +587,8 @@ struct SettingsView: View {
         ) {
             VStack(alignment: .leading, spacing: 0) {
                 voiceSummaryRow
-                if onlyBasicVoices {
+                SettingsNaturalVoice(model: model, theme: theme)
+                if onlyBasicVoices && NaturalVoice.style(fromVoiceId: settings.voiceId) == nil {
                     SettingsNote(
                         theme: theme,
                         text: Text("Does the voice sound robotic? Open iPhone Settings > Accessibility > Read & Speak (or Spoken Content) > Voices, and download an Enhanced or Premium voice. Lagom then uses it.")

@@ -3,7 +3,6 @@
   "%lld of %lld passages done.": "%1$lld daripada %2$lld petikan selesai.",
   "%lld percent read": "%lld peratus dibaca",
   "%lld pt": "%lld pt",
-  "%lld words": "%lld perkataan",
   "%lld words per minute": "%lld perkataan seminit",
   "%lld words, %lld%% read": "%1$lld perkataan, %2$lld%% dibaca",
   "%lld words, not started": "%lld perkataan, belum dimulakan",
@@ -520,5 +519,18 @@
   "theme.softDark.name": "Gelap lembut",
   "theme.warmDark.blurb": "Gelap dengan nada hangat, selesa pada waktu malam.",
   "theme.warmDark.name": "Gelap hangat",
-  "Does the voice sound robotic? Open iPhone Settings > Accessibility > Read & Speak (or Spoken Content) > Voices, and download an Enhanced or Premium voice. Lagom then uses it.": "Suara bunyi seperti robot? Buka Seting > Kebolehcapaian > Baca & Sebut (atau Kandungan Pertuturan) > Suara, dan muat turun suara Dipertingkat atau Premium. Lagom akan menggunakannya."
+  "Does the voice sound robotic? Open iPhone Settings > Accessibility > Read & Speak (or Spoken Content) > Voices, and download an Enhanced or Premium voice. Lagom then uses it.": "Suara bunyi seperti robot? Buka Seting > Kebolehcapaian > Baca & Sebut (atau Kandungan Pertuturan) > Suara, dan muat turun suara Dipertingkat atau Premium. Lagom akan menggunakannya.",
+  "A free computer-made voice that sounds less robotic. It runs on your phone, so your text never leaves it.": "Suara janaan komputer percuma yang kurang bunyi robot. Ia berjalan pada telefon, jadi teks anda tidak keluar daripadanya.",
+  "Download voice": "Muat turun suara",
+  "Looks like an ordinary book app: the device font, normal spacing and no guides. Turn it off to get your settings back.": "Kelihatan seperti app buku biasa: fon peranti, jarak biasa dan tiada panduan. Matikan untuk mendapatkan semula tetapan anda.",
+  "Natural voice": "Suara semula jadi",
+  "Natural voice %lld": "Suara semula jadi %lld",
+  "One download of about 400 MB. Wi-Fi is best. Downloading means you agree to the voice license and its rules on use.": "Satu muat turun kira-kira 400 MB, sebaiknya melalui Wi-Fi. Dengan memuat turun, anda bersetuju dengan lesen suara dan peraturan penggunaannya.",
+  "Plain reader": "Pembaca biasa",
+  "Read the voice license": "Baca lesen suara",
+  "Remove the download": "Buang muat turun",
+  "The download did not finish. Check your connection and try again.": "Muat turun tidak selesai. Semak sambungan dan cuba lagi.",
+  "The highlighted word is estimated with this voice. Languages it cannot speak use the iPhone voice.": "Dengan suara ini, perkataan yang diserlahkan adalah anggaran. Bahasa yang tidak dikuasainya menggunakan suara iPhone.",
+  "Use the iPhone voice": "Guna suara iPhone",
+  "Downloading the voice.": "Memuat turun suara."
 }

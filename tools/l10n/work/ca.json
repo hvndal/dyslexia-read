@@ -9,10 +9,6 @@
     "other": "%lld per cent llegit"
   },
   "%lld pt": "%lld pt",
-  "%lld words": {
-    "one": "%lld paraula",
-    "other": "%lld paraules"
-  },
   "%lld words per minute": {
     "one": "%lld paraula per minut",
     "other": "%lld paraules per minut"
@@ -553,5 +549,18 @@
   "theme.softDark.name": "Fosc suau",
   "theme.warmDark.blurb": "Fosc amb un to càlid, còmode a la nit.",
   "theme.warmDark.name": "Fosc càlid",
-  "Does the voice sound robotic? Open iPhone Settings > Accessibility > Read & Speak (or Spoken Content) > Voices, and download an Enhanced or Premium voice. Lagom then uses it.": "La veu sona robòtica? Obre Configuració > Accessibilitat > Llegir i parlar (o Contingut parlat) > Veus i descarrega una veu millorada o premium. Lagom la farà servir."
+  "Does the voice sound robotic? Open iPhone Settings > Accessibility > Read & Speak (or Spoken Content) > Voices, and download an Enhanced or Premium voice. Lagom then uses it.": "La veu sona robòtica? Obre Configuració > Accessibilitat > Llegir i parlar (o Contingut parlat) > Veus i descarrega una veu millorada o premium. Lagom la farà servir.",
+  "A free computer-made voice that sounds less robotic. It runs on your phone, so your text never leaves it.": "Una veu gratuïta generada per ordinador, menys robòtica. Funciona al telèfon, així que el text no en surt mai.",
+  "Download voice": "Baixa la veu",
+  "Looks like an ordinary book app: the device font, normal spacing and no guides. Turn it off to get your settings back.": "Sembla una app de lectura corrent: la lletra del dispositiu, espaiat normal i sense guies. Desactiva-ho per recuperar la configuració.",
+  "Natural voice": "Veu natural",
+  "Natural voice %lld": "Veu natural %lld",
+  "One download of about 400 MB. Wi-Fi is best. Downloading means you agree to the voice license and its rules on use.": "Una sola baixada d’uns 400 MB, millor amb wifi. En baixar-la acceptes la llicència de la veu i les normes d’ús.",
+  "Plain reader": "Lector senzill",
+  "Read the voice license": "Llegeix la llicència de la veu",
+  "Remove the download": "Elimina la baixada",
+  "The download did not finish. Check your connection and try again.": "La baixada no ha acabat. Comprova la connexió i torna-ho a provar.",
+  "The highlighted word is estimated with this voice. Languages it cannot speak use the iPhone voice.": "Amb aquesta veu la paraula ressaltada és aproximada. Els idiomes que no parla fan servir la veu de l’iPhone.",
+  "Use the iPhone voice": "Fes servir la veu de l’iPhone",
+  "Downloading the voice.": "S’està baixant la veu."
 }

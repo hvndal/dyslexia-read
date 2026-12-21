@@ -44,6 +44,8 @@ final class Speaker {
 
     private let synthesizer = AVSpeechSynthesizer()
     private let bridge = SpeakerBridge()
+    /// The optional downloaded voice. Its callbacks are passed straight on.
+    private let natural = NaturalSpeaker()
     private var current: AVSpeechUtterance?
     private var request: Request?
     private var heardWord = false
@@ -52,6 +54,9 @@ final class Speaker {
     init() {
         bridge.owner = self
         synthesizer.delegate = bridge
+        natural.onWord = { [weak self] in self?.onWord?($0) }
+        natural.onFinish = { [weak self] in self?.onFinish?() }
+        natural.onInterrupted = { [weak self] in self?.onInterrupted?() }
     }
 
     // MARK: Control
@@ -60,6 +65,12 @@ final class Speaker {
     func start(_ r: Request) {
         stop()
         activateAudioSession()
+        // The natural voice when it was chosen, is downloaded and speaks this language; otherwise the system voice.
+        if let style = NaturalVoice.style(fromVoiceId: r.voiceId), NaturalVoiceStore.shared.isInstalled,
+           let language = NaturalVoice.language(for: r.languageCode) {
+            natural.start(words: r.words, language: language, style: style, rate: r.rate)
+            return
+        }
         let utterance = AVSpeechUtterance(string: r.text)
         utterance.rate = SpeechPlan.avRate(for: r.rate)
         utterance.voice = Self.voice(languageCode: r.languageCode, preferredId: r.voiceId)
@@ -73,6 +84,7 @@ final class Speaker {
     /// The synthesizer is only told to stop when an utterance of ours is live (or a paused one is left over
     /// from an interruption), so a stop right after `didFinish` cannot produce a stray cancel.
     func stop() {
+        natural.stop()
         let hadUtterance = current != nil
         timer?.cancel()
         timer = nil

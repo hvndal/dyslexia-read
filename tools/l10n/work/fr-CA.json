@@ -9,10 +9,6 @@
     "other": "%lld pour cent lu"
   },
   "%lld pt": "%lld pt",
-  "%lld words": {
-    "one": "%lld mot",
-    "other": "%lld mots"
-  },
   "%lld words per minute": {
     "one": "%lld mot par minute",
     "other": "%lld mots par minute"
@@ -553,5 +549,18 @@
   "theme.softDark.name": "Sombre doux",
   "theme.warmDark.blurb": "Sombre avec une teinte chaude, reposant le soir.",
   "theme.warmDark.name": "Sombre chaud",
-  "Does the voice sound robotic? Open iPhone Settings > Accessibility > Read & Speak (or Spoken Content) > Voices, and download an Enhanced or Premium voice. Lagom then uses it.": "La voix semble robotique ? Ouvrez Réglages > Accessibilité > Lire et énoncer (ou Contenu énoncé) > Voix, et téléchargez une voix améliorée ou premium. Lagom l’utilisera."
+  "Does the voice sound robotic? Open iPhone Settings > Accessibility > Read & Speak (or Spoken Content) > Voices, and download an Enhanced or Premium voice. Lagom then uses it.": "La voix semble robotique ? Ouvrez Réglages > Accessibilité > Lire et énoncer (ou Contenu énoncé) > Voix, et téléchargez une voix améliorée ou premium. Lagom l’utilisera.",
+  "A free computer-made voice that sounds less robotic. It runs on your phone, so your text never leaves it.": "Une voix gratuite générée par ordinateur, moins robotique. Elle fonctionne sur votre téléphone : votre texte n’en sort jamais.",
+  "Download voice": "Télécharger la voix",
+  "Looks like an ordinary book app: the device font, normal spacing and no guides. Turn it off to get your settings back.": "Ressemble à une app de lecture ordinaire : police de l’appareil, espacement normal et aucun guide. Désactivez pour retrouver vos réglages.",
+  "Natural voice": "Voix naturelle",
+  "Natural voice %lld": "Voix naturelle %lld",
+  "One download of about 400 MB. Wi-Fi is best. Downloading means you agree to the voice license and its rules on use.": "Un seul téléchargement d’environ 400 Mo, de préférence en Wi-Fi. Télécharger vaut acceptation de la licence de la voix et de ses règles d’usage.",
+  "Plain reader": "Lecteur simple",
+  "Read the voice license": "Lire la licence de la voix",
+  "Remove the download": "Supprimer le téléchargement",
+  "The download did not finish. Check your connection and try again.": "Le téléchargement n’a pas abouti. Vérifiez la connexion et réessayez.",
+  "The highlighted word is estimated with this voice. Languages it cannot speak use the iPhone voice.": "Avec cette voix, le mot surligné est estimé. Les langues qu’elle ne parle pas utilisent la voix de l’iPhone.",
+  "Use the iPhone voice": "Utiliser la voix de l’iPhone",
+  "Downloading the voice.": "Téléchargement de la voix."
 }

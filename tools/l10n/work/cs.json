@@ -13,12 +13,6 @@
     "other": "Přečteno %lld procent"
   },
   "%lld pt": "%lld pt",
-  "%lld words": {
-    "one": "%lld slovo",
-    "few": "%lld slova",
-    "many": "%lld slova",
-    "other": "%lld slov"
-  },
   "%lld words per minute": {
     "one": "%lld slovo za minutu",
     "few": "%lld slova za minutu",
@@ -575,5 +569,18 @@
   "theme.softDark.name": "Měkká tmavá",
   "theme.warmDark.blurb": "Tmavá s teplým tónem, příjemná v noci.",
   "theme.warmDark.name": "Teplá tmavá",
-  "Does the voice sound robotic? Open iPhone Settings > Accessibility > Read & Speak (or Spoken Content) > Voices, and download an Enhanced or Premium voice. Lagom then uses it.": "Zní hlas roboticky? Otevřete Nastavení > Zpřístupnění > Číst a mluvit (nebo Předčítání obsahu) > Hlasy a stáhněte vylepšený nebo prémiový hlas. Lagom ho pak použije."
+  "Does the voice sound robotic? Open iPhone Settings > Accessibility > Read & Speak (or Spoken Content) > Voices, and download an Enhanced or Premium voice. Lagom then uses it.": "Zní hlas roboticky? Otevřete Nastavení > Zpřístupnění > Číst a mluvit (nebo Předčítání obsahu) > Hlasy a stáhněte vylepšený nebo prémiový hlas. Lagom ho pak použije.",
+  "A free computer-made voice that sounds less robotic. It runs on your phone, so your text never leaves it.": "Bezplatný počítačově vytvořený hlas, který zní méně roboticky. Běží v telefonu, takže text ho nikdy neopustí.",
+  "Download voice": "Stáhnout hlas",
+  "Looks like an ordinary book app: the device font, normal spacing and no guides. Turn it off to get your settings back.": "Vypadá jako běžná čtečka: písmo zařízení, normální rozestupy a žádná vodítka. Vypnutím se vrátí vaše nastavení.",
+  "Natural voice": "Přirozený hlas",
+  "Natural voice %lld": "Přirozený hlas %lld",
+  "One download of about 400 MB. Wi-Fi is best. Downloading means you agree to the voice license and its rules on use.": "Jedno stažení asi 400 MB, nejlépe přes Wi-Fi. Stažením souhlasíte s licencí hlasu a pravidly jeho použití.",
+  "Plain reader": "Obyčejná čtečka",
+  "Read the voice license": "Přečíst licenci hlasu",
+  "Remove the download": "Odstranit stažené",
+  "The download did not finish. Check your connection and try again.": "Stahování se nedokončilo. Zkontrolujte připojení a zkuste to znovu.",
+  "The highlighted word is estimated with this voice. Languages it cannot speak use the iPhone voice.": "U tohoto hlasu je zvýrazněné slovo odhadované. Jazyky, které neumí, čte hlas iPhonu.",
+  "Use the iPhone voice": "Použít hlas iPhonu",
+  "Downloading the voice.": "Stahuje se hlas."
 }

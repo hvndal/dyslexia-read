@@ -5,7 +5,8 @@ the app's privacy policy page.
 
 **The short version.** The app collects nothing. Your texts, your settings and your place in each text stay on
 your phone or tablet. There are no accounts, no ads, no analytics and no tracking. The app uses the internet in
-one place only, and only when you tap a button that says so.
+two places only, and only when you tap a button that says so: fetching text from a link, and downloading the
+optional natural voice.
 
 ## What stays on your device
 
@@ -16,7 +17,10 @@ one place only, and only when you tap a button that says so.
 - **Pictures you share.** If you share a picture of text with "Send to reader", the words are read on your device
   by iOS text recognition. The picture is not saved and is not sent anywhere.
 - **Listening.** Text is spoken by the voices installed on your device. The app does not use an online voice
-  service. If you want a better voice, you download it in iOS Settings, and iOS does that download, not the app.
+  service. If you want a better voice, you can download one in iOS Settings, or the optional natural voice below.
+- **Natural voice (optional).** If you tap "Download voice" in Settings, the app downloads the voice files (about
+  400 MB) from Hugging Face. As with any download, that site sees your internet address at that time. Your text is
+  never sent: the voice then runs on your device. You can remove it again in Settings.
 - **Your own voice (Personal Voice).** If you turn this on, the app asks iOS for permission to speak with a voice
   you made in iOS Settings. That voice is made and kept on your device by iOS. The app can speak with it, but it
   cannot copy it, and nothing is uploaded. The app does not clone voices.
@@ -24,7 +28,7 @@ one place only, and only when you tap a button that says so.
 - **Backups.** Like most apps, the app's saved texts can be part of your device backup (iCloud or a computer) if
   you use backups. That is your device's own setting and it is under your control. The app has no sync of its own.
 
-## The one online action: fetching text from a link
+## Fetching text from a link
 
 The app can get the text of a web page or of a public post on X from its link. It does this **only when you tap**
 "Fetch from link (online)" on the Paste screen, or "Fetch text (online)" on a link waiting in your library. It never

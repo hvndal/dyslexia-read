@@ -9,10 +9,6 @@
     "other": "Yüzde %lld okundu"
   },
   "%lld pt": "%lld pt",
-  "%lld words": {
-    "one": "%lld kelime",
-    "other": "%lld kelime"
-  },
   "%lld words per minute": {
     "one": "dakikada %lld kelime",
     "other": "dakikada %lld kelime"
@@ -553,5 +549,18 @@
   "theme.softDark.name": "Yumuşak koyu",
   "theme.warmDark.blurb": "Sıcak tonlu koyu, geceleri rahat.",
   "theme.warmDark.name": "Sıcak koyu",
-  "Does the voice sound robotic? Open iPhone Settings > Accessibility > Read & Speak (or Spoken Content) > Voices, and download an Enhanced or Premium voice. Lagom then uses it.": "Ses robot gibi mi? Ayarlar > Erişilebilirlik > Oku ve Seslendir (veya Seslendirilen İçerik) > Sesler bölümünden Geliştirilmiş veya Premium bir ses indirin. Lagom onu kullanır."
+  "Does the voice sound robotic? Open iPhone Settings > Accessibility > Read & Speak (or Spoken Content) > Voices, and download an Enhanced or Premium voice. Lagom then uses it.": "Ses robot gibi mi? Ayarlar > Erişilebilirlik > Oku ve Seslendir (veya Seslendirilen İçerik) > Sesler bölümünden Geliştirilmiş veya Premium bir ses indirin. Lagom onu kullanır.",
+  "A free computer-made voice that sounds less robotic. It runs on your phone, so your text never leaves it.": "Daha az robot gibi duyulan, bilgisayarla üretilmiş ücretsiz bir ses. Telefonunuzda çalışır, metniniz telefondan çıkmaz.",
+  "Download voice": "Sesi indir",
+  "Looks like an ordinary book app: the device font, normal spacing and no guides. Turn it off to get your settings back.": "Sıradan bir okuma uygulaması gibi görünür: aygıtın yazı tipi, normal aralık ve kılavuz yok. Ayarlarınızı geri almak için kapatın.",
+  "Natural voice": "Doğal ses",
+  "Natural voice %lld": "Doğal ses %lld",
+  "One download of about 400 MB. Wi-Fi is best. Downloading means you agree to the voice license and its rules on use.": "Yaklaşık 400 MB’lik tek indirme. Wi-Fi önerilir. İndirerek ses lisansını ve kullanım kurallarını kabul edersiniz.",
+  "Plain reader": "Sade okuyucu",
+  "Read the voice license": "Ses lisansını oku",
+  "Remove the download": "İndirileni kaldır",
+  "The download did not finish. Check your connection and try again.": "İndirme tamamlanmadı. Bağlantınızı kontrol edip yeniden deneyin.",
+  "The highlighted word is estimated with this voice. Languages it cannot speak use the iPhone voice.": "Bu seste vurgulanan sözcük tahminidir. Konuşamadığı dillerde iPhone sesi kullanılır.",
+  "Use the iPhone voice": "iPhone sesini kullan",
+  "Downloading the voice.": "Ses indiriliyor."
 }

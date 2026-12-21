@@ -68,15 +68,34 @@ public final class DocumentStore: @unchecked Sendable {
         try data.write(to: fileURL(doc.id), options: .atomic)
     }
 
+    // MARK: Covers
+
+    /// The saved cover picture of a document, `<uuid>.cover` beside its JSON file.
+    public func cover(_ id: UUID) -> Data? {
+        lock.lock(); defer { lock.unlock() }
+        return try? Data(contentsOf: coverURL(id))
+    }
+
+    public func saveCover(_ data: Data, for id: UUID) throws {
+        lock.lock(); defer { lock.unlock() }
+        try fm.createDirectory(at: directory, withIntermediateDirectories: true)
+        try data.write(to: coverURL(id), options: .atomic)
+    }
+
     /// Deleting a document that is not there is not an error.
     public func delete(_ id: UUID) throws {
         lock.lock(); defer { lock.unlock() }
+        try? fm.removeItem(at: coverURL(id))
         let url = fileURL(id)
         guard fm.fileExists(atPath: url.path) else { return }
         try fm.removeItem(at: url)
     }
 
     // MARK: Private
+
+    private func coverURL(_ id: UUID) -> URL {
+        directory.appendingPathComponent(id.uuidString + ".cover", isDirectory: false)
+    }
 
     private func fileURL(_ id: UUID) -> URL {
         directory.appendingPathComponent(id.uuidString + ".json", isDirectory: false)

@@ -9,10 +9,6 @@
     "other": "Luettu %lld prosenttia"
   },
   "%lld pt": "%lld pt",
-  "%lld words": {
-    "one": "%lld sana",
-    "other": "%lld sanaa"
-  },
   "%lld words per minute": {
     "one": "%lld sana minuutissa",
     "other": "%lld sanaa minuutissa"
@@ -553,5 +549,18 @@
   "theme.softDark.name": "Pehmeä tumma",
   "theme.warmDark.blurb": "Tumma lämpimällä sävyllä, helppo illalla.",
   "theme.warmDark.name": "Lämmin tumma",
-  "Does the voice sound robotic? Open iPhone Settings > Accessibility > Read & Speak (or Spoken Content) > Voices, and download an Enhanced or Premium voice. Lagom then uses it.": "Kuulostaako ääni robottimaiselta? Avaa Asetukset > Käyttöapu > Lue ja puhu (tai Puhuttu sisältö) > Äänet ja lataa paranneltu tai premium-ääni. Lagom käyttää sitä sitten."
+  "Does the voice sound robotic? Open iPhone Settings > Accessibility > Read & Speak (or Spoken Content) > Voices, and download an Enhanced or Premium voice. Lagom then uses it.": "Kuulostaako ääni robottimaiselta? Avaa Asetukset > Käyttöapu > Lue ja puhu (tai Puhuttu sisältö) > Äänet ja lataa paranneltu tai premium-ääni. Lagom käyttää sitä sitten.",
+  "A free computer-made voice that sounds less robotic. It runs on your phone, so your text never leaves it.": "Ilmainen tietokoneen tuottama ääni, joka kuulostaa vähemmän robottimaiselta. Se toimii puhelimessasi, joten tekstisi ei lähde siitä.",
+  "Download voice": "Lataa ääni",
+  "Looks like an ordinary book app: the device font, normal spacing and no guides. Turn it off to get your settings back.": "Näyttää tavalliselta lukusovellukselta: laitteen fontti, normaalit välit eikä apuviivoja. Poista käytöstä, niin asetuksesi palaavat.",
+  "Natural voice": "Luonnollinen ääni",
+  "Natural voice %lld": "Luonnollinen ääni %lld",
+  "One download of about 400 MB. Wi-Fi is best. Downloading means you agree to the voice license and its rules on use.": "Yksi noin 400 Mt:n lataus, mieluiten Wi-Fissä. Lataamalla hyväksyt äänen lisenssin ja käyttösäännöt.",
+  "Plain reader": "Pelkkä lukija",
+  "Read the voice license": "Lue äänen lisenssi",
+  "Remove the download": "Poista lataus",
+  "The download did not finish. Check your connection and try again.": "Lataus ei valmistunut. Tarkista yhteys ja yritä uudelleen.",
+  "The highlighted word is estimated with this voice. Languages it cannot speak use the iPhone voice.": "Tällä äänellä korostettu sana on arvio. Kielet, joita se ei puhu, käyttävät iPhonen ääntä.",
+  "Use the iPhone voice": "Käytä iPhonen ääntä",
+  "Downloading the voice.": "Ääntä ladataan."
 }

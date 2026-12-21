@@ -59,6 +59,8 @@ public struct ReaderSettings: Codable, Equatable, Sendable {
     public var oneWordWPM: Int
     /// Labs: bold word starts (`BoldStart`). Default off. Drawn off while the comfort filter is on.
     public var labBoldStarts: Bool
+    /// The reading look to go back to while "Plain reader" is on; nil when it is off. See `settingPlain(_:)`.
+    public var plainBackup: ReadingLook?
 
     // MARK: Limits that are not part of `Typo`
 
@@ -103,6 +105,7 @@ public struct ReaderSettings: Codable, Equatable, Sendable {
         labOneWord = false
         oneWordWPM = RSVPPlan.defaultWPM
         labBoldStarts = false
+        plainBackup = nil
         sanitize()
     }
 
@@ -157,6 +160,7 @@ public struct ReaderSettings: Codable, Equatable, Sendable {
         case grain, grainOpacity, ttsRate, voiceId, onboarded, glassChrome, tiredNudgeMinutes, sleepTimerMinutes
         case comfortOn, comfort
         case paragraphSpacing, dimmer, highlightMode, recapEnabled, restReminder, labOneWord, oneWordWPM, labBoldStarts
+        case plainBackup
     }
 
     public init(from decoder: Decoder) throws {
@@ -195,6 +199,7 @@ public struct ReaderSettings: Codable, Equatable, Sendable {
         labOneWord = get(.labOneWord, labOneWord)
         oneWordWPM = get(.oneWordWPM, oneWordWPM)
         labBoldStarts = get(.labBoldStarts, labBoldStarts)
+        plainBackup = get(.plainBackup, plainBackup)
         sanitize()
     }
 
@@ -227,6 +232,7 @@ public struct ReaderSettings: Codable, Equatable, Sendable {
         try c.encode(labOneWord, forKey: .labOneWord)
         try c.encode(oneWordWPM, forKey: .oneWordWPM)
         try c.encode(labBoldStarts, forKey: .labBoldStarts)
+        try c.encodeIfPresent(plainBackup, forKey: .plainBackup)
     }
 
     // MARK: Helpers

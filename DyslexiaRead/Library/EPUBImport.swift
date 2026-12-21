@@ -20,7 +20,8 @@ enum EPUBImport {
                 text: text,
                 fileName: fileName,
                 isMarkdown: false,
-                title: title.isEmpty ? nil : title
+                title: title.isEmpty ? nil : title,
+                cover: EPUBImporter.coverImage(from: zip).flatMap(CoverImage.thumbnail)
             ))
         } catch let zipError as ZipReadError {
             return .failure(.book(zipError.message))

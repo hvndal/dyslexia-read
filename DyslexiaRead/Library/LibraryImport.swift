@@ -8,6 +8,8 @@ struct ImportedText: Sendable, Equatable {
     let isMarkdown: Bool
     /// A title from the file's own metadata (EPUB or PDF). `nil` means: use the file name.
     var title: String? = nil
+    /// The book's own cover picture, already made small. `nil` means the library shows the title instead.
+    var cover: Data? = nil
 }
 
 /// Why a file could not be imported. `message` is plain, friendly, already localised and safe to show inline.

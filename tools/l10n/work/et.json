@@ -9,10 +9,6 @@
     "other": "%lld protsenti loetud"
   },
   "%lld pt": "%lld pt",
-  "%lld words": {
-    "one": "%lld sõna",
-    "other": "%lld sõna"
-  },
   "%lld words per minute": {
     "one": "%lld sõna minutis",
     "other": "%lld sõna minutis"
@@ -553,5 +549,18 @@
   "theme.softDark.name": "Pehme tume",
   "theme.warmDark.blurb": "Tume soojas toonis, öösel mugav.",
   "theme.warmDark.name": "Soe tume",
-  "Does the voice sound robotic? Open iPhone Settings > Accessibility > Read & Speak (or Spoken Content) > Voices, and download an Enhanced or Premium voice. Lagom then uses it.": "Kas hääl kõlab robotlikult? Ava Seaded > Hõlbustus > Loe ja räägi (või Esitatav sisu) > Hääled ning laadi alla täiustatud või premium-hääl. Lagom kasutab siis seda."
+  "Does the voice sound robotic? Open iPhone Settings > Accessibility > Read & Speak (or Spoken Content) > Voices, and download an Enhanced or Premium voice. Lagom then uses it.": "Kas hääl kõlab robotlikult? Ava Seaded > Hõlbustus > Loe ja räägi (või Esitatav sisu) > Hääled ning laadi alla täiustatud või premium-hääl. Lagom kasutab siis seda.",
+  "A free computer-made voice that sounds less robotic. It runs on your phone, so your text never leaves it.": "Tasuta arvuti loodud hääl, mis kõlab vähem robotlikult. See töötab telefonis, nii et tekst ei lahku sealt.",
+  "Download voice": "Laadi hääl alla",
+  "Looks like an ordinary book app: the device font, normal spacing and no guides. Turn it off to get your settings back.": "Näeb välja nagu tavaline lugemisäpp: seadme kirjatüüp, tavaline vahe ja juhtjooni pole. Seadete tagasisaamiseks lülita välja.",
+  "Natural voice": "Loomulik hääl",
+  "Natural voice %lld": "Loomulik hääl %lld",
+  "One download of about 400 MB. Wi-Fi is best. Downloading means you agree to the voice license and its rules on use.": "Üks umbes 400 MB allalaadimine, soovitatavalt Wi-Fi kaudu. Alla laadides nõustud hääle litsentsi ja kasutusreeglitega.",
+  "Plain reader": "Lihtne lugeja",
+  "Read the voice license": "Loe hääle litsentsi",
+  "Remove the download": "Eemalda allalaaditu",
+  "The download did not finish. Check your connection and try again.": "Allalaadimine jäi pooleli. Kontrolli ühendust ja proovi uuesti.",
+  "The highlighted word is estimated with this voice. Languages it cannot speak use the iPhone voice.": "Selle häälega on esile tõstetud sõna hinnanguline. Keeltes, mida see ei räägi, kasutatakse iPhone’i häält.",
+  "Use the iPhone voice": "Kasuta iPhone’i häält",
+  "Downloading the voice.": "Häält laaditakse alla."
 }

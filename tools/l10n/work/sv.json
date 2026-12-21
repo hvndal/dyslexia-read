@@ -9,10 +9,6 @@
     "other": "%lld procent läst"
   },
   "%lld pt": "%lld pt",
-  "%lld words": {
-    "one": "%lld ord",
-    "other": "%lld ord"
-  },
   "%lld words per minute": {
     "one": "%lld ord per minut",
     "other": "%lld ord per minut"
@@ -553,5 +549,18 @@
   "theme.softDark.name": "Mjukt mörkt",
   "theme.warmDark.blurb": "Mörkt med varm ton, skonsamt på natten.",
   "theme.warmDark.name": "Varmt mörkt",
-  "Does the voice sound robotic? Open iPhone Settings > Accessibility > Read & Speak (or Spoken Content) > Voices, and download an Enhanced or Premium voice. Lagom then uses it.": "Låter rösten robotaktig? Öppna Inställningar > Hjälpmedel > Läs och tala (eller Uppläst innehåll) > Röster och hämta en förbättrad eller premiumröst. Lagom använder den sedan."
+  "Does the voice sound robotic? Open iPhone Settings > Accessibility > Read & Speak (or Spoken Content) > Voices, and download an Enhanced or Premium voice. Lagom then uses it.": "Låter rösten robotaktig? Öppna Inställningar > Hjälpmedel > Läs och tala (eller Uppläst innehåll) > Röster och hämta en förbättrad eller premiumröst. Lagom använder den sedan.",
+  "A free computer-made voice that sounds less robotic. It runs on your phone, so your text never leaves it.": "En gratis datorgjord röst som låter mindre robotaktig. Den körs i telefonen, så din text lämnar den aldrig.",
+  "Download voice": "Hämta rösten",
+  "Looks like an ordinary book app: the device font, normal spacing and no guides. Turn it off to get your settings back.": "Ser ut som en vanlig läsapp: enhetens typsnitt, normalt avstånd och inga hjälplinjer. Stäng av för att få tillbaka dina inställningar.",
+  "Natural voice": "Naturlig röst",
+  "Natural voice %lld": "Naturlig röst %lld",
+  "One download of about 400 MB. Wi-Fi is best. Downloading means you agree to the voice license and its rules on use.": "En hämtning på cirka 400 MB, helst via wifi. Genom att hämta godkänner du röstlicensen och dess användningsregler.",
+  "Plain reader": "Enkel läsare",
+  "Read the voice license": "Läs röstlicensen",
+  "Remove the download": "Ta bort hämtningen",
+  "The download did not finish. Check your connection and try again.": "Hämtningen blev inte klar. Kontrollera anslutningen och försök igen.",
+  "The highlighted word is estimated with this voice. Languages it cannot speak use the iPhone voice.": "Med den här rösten är det markerade ordet uppskattat. Språk den inte talar använder iPhone-rösten.",
+  "Use the iPhone voice": "Använd iPhone-rösten",
+  "Downloading the voice.": "Rösten hämtas."
 }

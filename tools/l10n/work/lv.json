@@ -11,11 +11,6 @@
     "other": "%lld procenti izlasīti"
   },
   "%lld pt": "%lld pt",
-  "%lld words": {
-    "zero": "%lld vārdu",
-    "one": "%lld vārds",
-    "other": "%lld vārdi"
-  },
   "%lld words per minute": {
     "zero": "%lld vārdu minūtē",
     "one": "%lld vārds minūtē",
@@ -564,5 +559,18 @@
   "theme.softDark.name": "Maigi tumša",
   "theme.warmDark.blurb": "Tumša ar siltu toni, ērta naktī.",
   "theme.warmDark.name": "Silti tumša",
-  "Does the voice sound robotic? Open iPhone Settings > Accessibility > Read & Speak (or Spoken Content) > Voices, and download an Enhanced or Premium voice. Lagom then uses it.": "Vai balss skan robotiski? Atveriet Iestatījumi > Pieejamība > Lasīt un runāt (vai Izrunātais saturs) > Balsis un lejupielādējiet uzlabotu vai premium balsi. Lagom to izmantos."
+  "Does the voice sound robotic? Open iPhone Settings > Accessibility > Read & Speak (or Spoken Content) > Voices, and download an Enhanced or Premium voice. Lagom then uses it.": "Vai balss skan robotiski? Atveriet Iestatījumi > Pieejamība > Lasīt un runāt (vai Izrunātais saturs) > Balsis un lejupielādējiet uzlabotu vai premium balsi. Lagom to izmantos.",
+  "A free computer-made voice that sounds less robotic. It runs on your phone, so your text never leaves it.": "Bezmaksas datorizēta balss, kas skan mazāk robotiski. Tā darbojas tālrunī, tāpēc teksts to nekad neatstāj.",
+  "Download voice": "Lejupielādēt balsi",
+  "Looks like an ordinary book app: the device font, normal spacing and no guides. Turn it off to get your settings back.": "Izskatās pēc parastas lasīšanas lietotnes: ierīces fonts, parastas atstarpes un bez palīglīnijām. Izslēdziet, lai atgūtu iestatījumus.",
+  "Natural voice": "Dabiska balss",
+  "Natural voice %lld": "Dabiska balss %lld",
+  "One download of about 400 MB. Wi-Fi is best. Downloading means you agree to the voice license and its rules on use.": "Viena apmēram 400 MB lejupielāde, vēlams Wi-Fi. Lejupielādējot jūs piekrītat balss licencei un lietošanas noteikumiem.",
+  "Plain reader": "Vienkāršs lasītājs",
+  "Read the voice license": "Lasīt balss licenci",
+  "Remove the download": "Noņemt lejupielādi",
+  "The download did not finish. Check your connection and try again.": "Lejupielāde netika pabeigta. Pārbaudiet savienojumu un mēģiniet vēlreiz.",
+  "The highlighted word is estimated with this voice. Languages it cannot speak use the iPhone voice.": "Ar šo balsi izceltais vārds ir aptuvens. Valodām, kuras tā nerunā, tiek izmantota iPhone balss.",
+  "Use the iPhone voice": "Izmantot iPhone balsi",
+  "Downloading the voice.": "Balss tiek lejupielādēta."
 }

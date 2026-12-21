@@ -2,22 +2,19 @@ import SwiftUI
 import UIKit
 import DRCore
 
-/// One document in the library, set like a line in a table of contents: serif title, one muted line of
-/// facts, a 2 pt progress tick, and a hairline underneath. Deleting is a two step inline confirm: no alert,
-/// no popup.
+/// One book on the shelf: its own cover, or its title set on paper when it has none, with the title and how far
+/// it has been read underneath. Deleting is the same two step inline confirm as before.
 @MainActor
-struct DocumentRow: View {
+struct BookCell: View {
     let doc: Document
+    let cover: UIImage?
     let theme: Theme
     let isConfirmingDelete: Bool
-    /// Came in through Share after the free ones: listed, saved, and opens once Plus is unlocked.
     var waitingForPlus: Bool = false
     let open: () -> Void
     let askDelete: () -> Void
     let confirmDelete: () -> Void
     let cancelDelete: () -> Void
-
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     private var progress: Double {
         let p = doc.progress
@@ -25,11 +22,8 @@ struct DocumentRow: View {
         return min(max(p, 0), 1)
     }
 
-    private var percentRead: Int {
-        Int((progress * 100).rounded())
-    }
+    private var percentRead: Int { Int((progress * 100).rounded()) }
 
-    /// For VoiceOver. One catalog entry per case, so every language can word it naturally.
     private var spokenSummary: LocalizedStringKey {
         percentRead == 0
             ? "\(doc.wordCount) words, not started"
@@ -37,80 +31,72 @@ struct DocumentRow: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            Group {
-                if isConfirmingDelete {
-                    confirmContent
-                } else {
-                    normalContent
-                }
-            }
-            .padding(.vertical, AppMetrics.grid * 2)
-            HairlineRule(theme: theme)
-        }
-    }
-
-    // MARK: Normal
-
-    private var openButton: some View {
-        Button(action: open) {
-            VStack(alignment: .leading, spacing: 8) {
-                Text(doc.title)
-                    .font(ChromeFont.serifTitle(.title3))
-                    .foregroundStyle(theme.textColor)
-                    .multilineTextAlignment(.leading)
-                HStack(spacing: 8) {
-                    Text("\(doc.wordCount) words")
-                    Text(verbatim: "\u{00B7}")
-                        .accessibilityHidden(true)
-                    if percentRead == 0 {
-                        Text("Not started")
-                    } else {
-                        Text("\(percentRead)% read")
-                    }
-                }
-                .font(ChromeFont.label(.subheadline))
-                .foregroundStyle(theme.mutedColor)
-                if waitingForPlus {
-                    Text("Saved from Share. Opens with Lagom Plus.")
-                        .font(ChromeFont.label(.subheadline))
+        VStack(alignment: .leading, spacing: 8) {
+            if isConfirmingDelete {
+                confirmContent
+            } else {
+                Button(action: open) {
+                    VStack(alignment: .leading, spacing: 8) {
+                        front
+                        Text(doc.title)
+                            .font(ChromeFont.label(.subheadline, bold: true))
+                            .foregroundStyle(theme.textColor)
+                            .multilineTextAlignment(.leading)
+                            .lineLimit(2)
+                        Group {
+                            if percentRead == 0 {
+                                Text("Not started")
+                            } else {
+                                Text("\(percentRead)% read")
+                            }
+                        }
+                        .font(ChromeFont.label(.footnote))
                         .foregroundStyle(theme.mutedColor)
+                        if waitingForPlus {
+                            Text("Saved from Share. Opens with Lagom Plus.")
+                                .font(ChromeFont.label(.footnote))
+                                .foregroundStyle(theme.mutedColor)
+                        }
+                        LibraryProgressTick(fraction: progress, theme: theme)
+                    }
+                    .contentShape(Rectangle())
                 }
-                LibraryProgressTick(fraction: progress, theme: theme)
-            }
-            .frame(maxWidth: .infinity, minHeight: AppMetrics.minTarget, alignment: .leading)
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(RowOpenButtonStyle(theme: theme))
-        .accessibilityLabel("Open \(doc.title)")
-        .accessibilityValue(spokenSummary)
-    }
+                .buttonStyle(RowOpenButtonStyle(theme: theme))
+                .accessibilityLabel("Open \(doc.title)")
+                .accessibilityValue(spokenSummary)
 
-    private var deleteButton: some View {
-        Button("Delete", action: askDelete)
-            .buttonStyle(LibraryRowActionStyle(theme: theme))
-            .lineLimit(1)
-            .fixedSize(horizontal: true, vertical: false)
-            .accessibilityHint("Asks you to confirm first")
-            .accessibilityLabel("Delete \(doc.title)")
-    }
-
-    @ViewBuilder
-    private var normalContent: some View {
-        if dynamicTypeSize.isAccessibilitySize {
-            VStack(alignment: .leading, spacing: 4) {
-                openButton
-                deleteButton
-            }
-        } else {
-            HStack(alignment: .top, spacing: 8) {
-                openButton
-                deleteButton
+                Button("Delete", action: askDelete)
+                    .buttonStyle(LibraryRowActionStyle(theme: theme))
+                    .accessibilityHint("Asks you to confirm first")
+                    .accessibilityLabel("Delete \(doc.title)")
             }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
-    // MARK: Confirm
+    /// Always the same 2 by 3 shape, so the shelf lines up.
+    private var front: some View {
+        RoundedRectangle(cornerRadius: 10, style: .continuous)
+            .fill(theme.borderColor.opacity(0.18))
+            .aspectRatio(2.0 / 3.0, contentMode: .fit)
+            .overlay {
+                if let cover {
+                    Image(uiImage: cover)
+                        .resizable()
+                        .scaledToFill()
+                } else {
+                    Text(doc.title)
+                        .font(ChromeFont.serifTitle(.title3))
+                        .foregroundStyle(theme.textColor)
+                        .multilineTextAlignment(.center)
+                        .minimumScaleFactor(0.7)
+                        .padding(10)
+                }
+            }
+            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(theme.borderColor, lineWidth: 1))
+            .accessibilityHidden(true)
+    }
 
     private var confirmContent: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -121,24 +107,14 @@ struct DocumentRow: View {
             Text("This cannot be undone.")
                 .font(ChromeFont.label(.subheadline))
                 .foregroundStyle(theme.mutedColor)
-            ViewThatFits(in: .horizontal) {
-                HStack(spacing: 16) { cancelButton; confirmButton }
-                VStack(alignment: .leading, spacing: 12) { cancelButton; confirmButton }
-            }
+            // The safe choice is the prominent one.
+            Button("Cancel", action: cancelDelete)
+                .buttonStyle(ThemedButtonStyle(theme: theme, kind: .primary))
+                .accessibilityHint("Keeps \(doc.title)")
+            Button("Delete", action: confirmDelete)
+                .buttonStyle(ThemedButtonStyle(theme: theme, kind: .secondary))
+                .accessibilityHint("Deletes \(doc.title) for good")
         }
-    }
-
-    // The safe choice is the prominent one.
-    private var cancelButton: some View {
-        Button("Cancel", action: cancelDelete)
-            .buttonStyle(ThemedButtonStyle(theme: theme, kind: .primary))
-            .accessibilityHint("Keeps \(doc.title)")
-    }
-
-    private var confirmButton: some View {
-        Button("Delete", action: confirmDelete)
-            .buttonStyle(ThemedButtonStyle(theme: theme, kind: .secondary))
-            .accessibilityHint("Deletes \(doc.title) for good")
     }
 }
 

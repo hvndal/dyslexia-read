@@ -79,6 +79,39 @@ public enum EPUBImporter {
         return (title, text)
     }
 
+    // MARK: Cover
+
+    /// The book's own cover picture, as stored in the archive (JPEG, PNG, GIF or WebP), or nil when the book
+    /// names none. Looks for the EPUB 3 `cover-image` property, then the EPUB 2 `<meta name="cover">`, then an
+    /// image whose id or file name says it is the cover.
+    public static func coverImage(from zip: ZipEntryReader) -> Data? {
+        guard let names = try? zip.entryNames() else { return nil }
+        let index = EntryIndex(names)
+        guard let containerName = index.find("META-INF/container.xml"),
+              let containerData = try? zip.data(for: containerName),
+              let opfRaw = rootFilePath(in: decode(containerData)) else { return nil }
+        let opfPath = normalizePath(percentDecoded(opfRaw))
+        guard let opfName = index.find(opfPath), let opfData = try? zip.data(for: opfName) else { return nil }
+        let package = parsePackage(decode(opfData))
+
+        func isImage(_ item: ManifestItem) -> Bool {
+            let type = item.mediaType.lowercased()
+            return ["image/jpeg", "image/jpg", "image/png", "image/gif", "image/webp"].contains(type)
+        }
+        let items = package.manifestOrder.compactMap { package.manifest[$0] }
+        let chosen = items.first { isImage($0) && $0.properties.split(separator: " ").contains("cover-image") }
+            ?? package.coverId.flatMap { package.manifest[$0] }.flatMap { isImage($0) ? $0 : nil }
+            ?? package.manifestOrder.first {
+                guard let item = package.manifest[$0], isImage(item) else { return false }
+                let file = item.href.split(separator: "/").last.map(String.init) ?? item.href
+                return $0.lowercased().contains("cover") || file.lowercased().contains("cover")
+            }.flatMap { package.manifest[$0] }
+        guard let item = chosen else { return nil }
+        let path = normalizePath(directory(of: opfPath) + percentDecoded(stripFragment(item.href)))
+        guard let name = index.find(path), let data = try? zip.data(for: name), !data.isEmpty else { return nil }
+        return data
+    }
+
     // MARK: Entry lookup
 
     private struct EntryIndex {
@@ -120,6 +153,8 @@ public enum EPUBImporter {
         var manifest: [String: ManifestItem] = [:]
         var manifestOrder: [String] = []
         var spine: [String] = []
+        /// EPUB 2: the manifest id named by `<meta name="cover" content="...">`.
+        var coverId: String?
     }
 
     private static func rootFilePath(in xml: String) -> String? {
@@ -146,6 +181,8 @@ public enum EPUBImporter {
                                                         properties: attrs["properties"] ?? "")
                         pkg.manifestOrder.append(id)
                     }
+                case "meta":
+                    if attrs["name"]?.lowercased() == "cover", let id = attrs["content"], !id.isEmpty { pkg.coverId = id }
                 case "itemref":
                     if let ref = attrs["idref"] { pkg.spine.append(ref) }
                 default: break

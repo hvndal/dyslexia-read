@@ -55,21 +55,6 @@
     ],
     "explicit": false
   },
-  "%lld words": {
-    "en": {
-      "one": "%lld word",
-      "other": "%lld words"
-    },
-    "comment": "Text (LibraryRows). Placeholders in order: %lld = doc.wordCount. Plural variations follow the first %lld",
-    "placeholders": [
-      "%lld"
-    ],
-    "plural": true,
-    "files": [
-      "DyslexiaRead/Library/LibraryRows.swift"
-    ],
-    "explicit": false
-  },
   "%lld words per minute": {
     "en": {
       "one": "%lld word per minute",
@@ -219,6 +204,16 @@
     "files": [
       "DyslexiaRead/Settings/SettingsComfort.swift",
       "DyslexiaRead/Settings/SettingsR4Sections.swift"
+    ],
+    "explicit": false
+  },
+  "A free computer-made voice that sounds less robotic. It runs on your phone, so your text never leaves it.": {
+    "en": "A free computer-made voice that sounds less robotic. It runs on your phone, so your text never leaves it.",
+    "comment": "Text (SettingsNaturalVoice)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Settings/SettingsNaturalVoice.swift"
     ],
     "explicit": false
   },
@@ -685,12 +680,13 @@
   },
   "Cancel": {
     "en": "Cancel",
-    "comment": "Button title (LibraryRows, PasteView)",
+    "comment": "Button title (LibraryRows, PasteView, SettingsNaturalVoice)",
     "placeholders": [],
     "plural": false,
     "files": [
       "DyslexiaRead/Library/LibraryRows.swift",
-      "DyslexiaRead/Library/PasteView.swift"
+      "DyslexiaRead/Library/PasteView.swift",
+      "DyslexiaRead/Settings/SettingsNaturalVoice.swift"
     ],
     "explicit": false
   },
@@ -1208,6 +1204,26 @@
     "plural": false,
     "files": [
       "DyslexiaRead/Reader/ReaderControls.swift"
+    ],
+    "explicit": false
+  },
+  "Download voice": {
+    "en": "Download voice",
+    "comment": "Button title (SettingsNaturalVoice)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Settings/SettingsNaturalVoice.swift"
+    ],
+    "explicit": false
+  },
+  "Downloading the voice.": {
+    "en": "Downloading the voice.",
+    "comment": "Text (SettingsNaturalVoice)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Settings/SettingsNaturalVoice.swift"
     ],
     "explicit": false
   },
@@ -2222,6 +2238,16 @@
     ],
     "explicit": false
   },
+  "Looks like an ordinary book app: the device font, normal spacing and no guides. Turn it off to get your settings back.": {
+    "en": "Looks like an ordinary book app: the device font, normal spacing and no guides. Turn it off to get your settings back.",
+    "comment": "Text (SettingsView)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Settings/SettingsView.swift"
+    ],
+    "explicit": false
+  },
   "Looser spacing": {
     "en": "Looser spacing",
     "comment": "Text (SettingsResearch)",
@@ -2342,6 +2368,28 @@
     "plural": false,
     "files": [
       "DyslexiaRead/Settings/SettingsView.swift"
+    ],
+    "explicit": false
+  },
+  "Natural voice": {
+    "en": "Natural voice",
+    "comment": "Text (SettingsNaturalVoice)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Settings/SettingsNaturalVoice.swift"
+    ],
+    "explicit": false
+  },
+  "Natural voice %lld": {
+    "en": "Natural voice %lld",
+    "comment": "Text (SettingsNaturalVoice). Placeholders in order: %lld = index + 1",
+    "placeholders": [
+      "%lld"
+    ],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Settings/SettingsNaturalVoice.swift"
     ],
     "explicit": false
   },
@@ -2571,6 +2619,16 @@
     "plural": false,
     "files": [
       "DyslexiaRead/Settings/SettingsView.swift"
+    ],
+    "explicit": false
+  },
+  "One download of about 400 MB. Wi-Fi is best. Downloading means you agree to the voice license and its rules on use.": {
+    "en": "One download of about 400 MB. Wi-Fi is best. Downloading means you agree to the voice license and its rules on use.",
+    "comment": "Text (SettingsNaturalVoice)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Settings/SettingsNaturalVoice.swift"
     ],
     "explicit": false
   },
@@ -2977,6 +3035,16 @@
     ],
     "explicit": false
   },
+  "Plain reader": {
+    "en": "Plain reader",
+    "comment": "Text (SettingsView)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Settings/SettingsView.swift"
+    ],
+    "explicit": false
+  },
   "Play": {
     "en": "Play",
     "comment": "Text; VoiceOver label (OneWordView)",
@@ -3172,6 +3240,16 @@
     ],
     "explicit": false
   },
+  "Read the voice license": {
+    "en": "Read the voice license",
+    "comment": "Link (SettingsNaturalVoice)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Settings/SettingsNaturalVoice.swift"
+    ],
+    "explicit": false
+  },
   "Read-along listening": {
     "en": "Read-along listening",
     "comment": "Text (SettingsResearch)",
@@ -3271,6 +3349,16 @@
     "plural": false,
     "files": [
       "DyslexiaRead/Library/LibraryRows.swift"
+    ],
+    "explicit": false
+  },
+  "Remove the download": {
+    "en": "Remove the download",
+    "comment": "Button title (SettingsNaturalVoice)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Settings/SettingsNaturalVoice.swift"
     ],
     "explicit": false
   },
@@ -4305,6 +4393,16 @@
     ],
     "explicit": false
   },
+  "The download did not finish. Check your connection and try again.": {
+    "en": "The download did not finish. Check your connection and try again.",
+    "comment": "Text (SettingsNaturalVoice)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Settings/SettingsNaturalVoice.swift"
+    ],
+    "explicit": false
+  },
   "The experiments below are part of Lagom Plus.": {
     "en": "The experiments below are part of Lagom Plus.",
     "comment": "Text (SettingsR4Sections)",
@@ -4322,6 +4420,16 @@
     "plural": false,
     "files": [
       "DyslexiaRead/Settings/SettingsR4Sections.swift"
+    ],
+    "explicit": false
+  },
+  "The highlighted word is estimated with this voice. Languages it cannot speak use the iPhone voice.": {
+    "en": "The highlighted word is estimated with this voice. Languages it cannot speak use the iPhone voice.",
+    "comment": "Text (SettingsNaturalVoice)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Settings/SettingsNaturalVoice.swift"
     ],
     "explicit": false
   },
@@ -4672,6 +4780,16 @@
     "plural": false,
     "files": [
       "DyslexiaRead/Reader/ReaderView.swift"
+    ],
+    "explicit": false
+  },
+  "Use the iPhone voice": {
+    "en": "Use the iPhone voice",
+    "comment": "Button title (SettingsNaturalVoice)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Settings/SettingsNaturalVoice.swift"
     ],
     "explicit": false
   },

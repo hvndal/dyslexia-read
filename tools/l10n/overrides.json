@@ -1,6 +1,8 @@
 {
   "_doc": "Hand-maintained inputs for extract.py. interpolations: Swift expression -> format specifier when its type cannot be resolved from declarations (e.g. \"x.y\": \"%lld\"). plural / not_plural: force a key plural-sensitive or not. plural_en: explicit English {one, other} forms. comments: translator comment per key (replaces the generated one). explicit_en: English for an explicit key that has no source in DRCore or a fallback literal.",
-  "interpolations": {},
+  "interpolations": {
+    "index + 1": "%lld"
+  },
   "plural": [],
   "not_plural": [],
   "plural_en": {},

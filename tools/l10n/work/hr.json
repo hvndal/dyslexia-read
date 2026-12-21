@@ -11,11 +11,6 @@
     "other": "%lld posto pročitano"
   },
   "%lld pt": "%lld pt",
-  "%lld words": {
-    "one": "%lld riječ",
-    "few": "%lld riječi",
-    "other": "%lld riječi"
-  },
   "%lld words per minute": {
     "one": "%lld riječ u minuti",
     "few": "%lld riječi u minuti",
@@ -564,5 +559,18 @@
   "theme.softDark.name": "Mekana tamna",
   "theme.warmDark.blurb": "Tamna s toplim tonom, ugodna noću.",
   "theme.warmDark.name": "Topla tamna",
-  "Does the voice sound robotic? Open iPhone Settings > Accessibility > Read & Speak (or Spoken Content) > Voices, and download an Enhanced or Premium voice. Lagom then uses it.": "Zvuči li glas robotski? Otvorite Postavke > Pristupačnost > Čitaj i govori (ili Izgovoreni sadržaj) > Glasovi i preuzmite poboljšani ili premium glas. Lagom će ga koristiti."
+  "Does the voice sound robotic? Open iPhone Settings > Accessibility > Read & Speak (or Spoken Content) > Voices, and download an Enhanced or Premium voice. Lagom then uses it.": "Zvuči li glas robotski? Otvorite Postavke > Pristupačnost > Čitaj i govori (ili Izgovoreni sadržaj) > Glasovi i preuzmite poboljšani ili premium glas. Lagom će ga koristiti.",
+  "A free computer-made voice that sounds less robotic. It runs on your phone, so your text never leaves it.": "Besplatan računalno stvoren glas koji zvuči manje robotski. Radi na telefonu pa tekst nikad ne odlazi s njega.",
+  "Download voice": "Preuzmi glas",
+  "Looks like an ordinary book app: the device font, normal spacing and no guides. Turn it off to get your settings back.": "Izgleda kao obična aplikacija za čitanje: font uređaja, normalni razmaci i bez vodilica. Isključite za povratak svojih postavki.",
+  "Natural voice": "Prirodni glas",
+  "Natural voice %lld": "Prirodni glas %lld",
+  "One download of about 400 MB. Wi-Fi is best. Downloading means you agree to the voice license and its rules on use.": "Jedno preuzimanje od oko 400 MB, najbolje preko Wi-Fi mreže. Preuzimanjem prihvaćate licencu glasa i pravila korištenja.",
+  "Plain reader": "Obični čitač",
+  "Read the voice license": "Pročitaj licencu glasa",
+  "Remove the download": "Ukloni preuzimanje",
+  "The download did not finish. Check your connection and try again.": "Preuzimanje nije dovršeno. Provjerite vezu i pokušajte ponovno.",
+  "The highlighted word is estimated with this voice. Languages it cannot speak use the iPhone voice.": "Kod ovog glasa istaknuta riječ je procijenjena. Jezike koje ne govori čita glas iPhonea.",
+  "Use the iPhone voice": "Koristi glas iPhonea",
+  "Downloading the voice.": "Glas se preuzima."
 }

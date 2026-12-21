@@ -13,12 +13,6 @@
     "other": "%lld procentų perskaityta"
   },
   "%lld pt": "%lld pt",
-  "%lld words": {
-    "one": "%lld žodis",
-    "few": "%lld žodžiai",
-    "many": "%lld žodžio",
-    "other": "%lld žodžių"
-  },
   "%lld words per minute": {
     "one": "%lld žodis per minutę",
     "few": "%lld žodžiai per minutę",
@@ -575,5 +569,18 @@
   "theme.softDark.name": "Švelniai tamsi",
   "theme.warmDark.blurb": "Tamsi šiltu tonu, patogi naktį.",
   "theme.warmDark.name": "Šiltai tamsi",
-  "Does the voice sound robotic? Open iPhone Settings > Accessibility > Read & Speak (or Spoken Content) > Voices, and download an Enhanced or Premium voice. Lagom then uses it.": "Balsas skamba robotiškai? Atverkite Nustatymai > Prieinamumas > Skaityti ir kalbėti (arba Įgarsinamas turinys) > Balsai ir atsisiųskite patobulintą ar premium balsą. Lagom jį naudos."
+  "Does the voice sound robotic? Open iPhone Settings > Accessibility > Read & Speak (or Spoken Content) > Voices, and download an Enhanced or Premium voice. Lagom then uses it.": "Balsas skamba robotiškai? Atverkite Nustatymai > Prieinamumas > Skaityti ir kalbėti (arba Įgarsinamas turinys) > Balsai ir atsisiųskite patobulintą ar premium balsą. Lagom jį naudos.",
+  "A free computer-made voice that sounds less robotic. It runs on your phone, so your text never leaves it.": "Nemokamas kompiuteriu sukurtas balsas, skambantis ne taip robotiškai. Jis veikia telefone, todėl tekstas iš jo neišeina.",
+  "Download voice": "Atsisiųsti balsą",
+  "Looks like an ordinary book app: the device font, normal spacing and no guides. Turn it off to get your settings back.": "Atrodo kaip įprasta skaitymo programėlė: įrenginio šriftas, įprasti tarpai ir jokių kreiptuvų. Išjunkite, kad grįžtų jūsų nuostatos.",
+  "Natural voice": "Natūralus balsas",
+  "Natural voice %lld": "Natūralus balsas %lld",
+  "One download of about 400 MB. Wi-Fi is best. Downloading means you agree to the voice license and its rules on use.": "Vienas maždaug 400 MB atsisiuntimas, geriausia per „Wi-Fi“. Atsisiųsdami sutinkate su balso licencija ir naudojimo taisyklėmis.",
+  "Plain reader": "Paprasta skaityklė",
+  "Read the voice license": "Skaityti balso licenciją",
+  "Remove the download": "Pašalinti atsisiuntimą",
+  "The download did not finish. Check your connection and try again.": "Atsisiuntimas nebaigtas. Patikrinkite ryšį ir bandykite dar kartą.",
+  "The highlighted word is estimated with this voice. Languages it cannot speak use the iPhone voice.": "Su šiuo balsu pažymėtas žodis yra apytikslis. Kalboms, kurių jis nemoka, naudojamas „iPhone“ balsas.",
+  "Use the iPhone voice": "Naudoti „iPhone“ balsą",
+  "Downloading the voice.": "Balsas atsisiunčiamas."
 }

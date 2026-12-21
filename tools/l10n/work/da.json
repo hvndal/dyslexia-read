@@ -9,10 +9,6 @@
     "other": "%lld procent læst"
   },
   "%lld pt": "%lld pt",
-  "%lld words": {
-    "one": "%lld ord",
-    "other": "%lld ord"
-  },
   "%lld words per minute": {
     "one": "%lld ord i minuttet",
     "other": "%lld ord i minuttet"
@@ -553,5 +549,18 @@
   "theme.softDark.name": "Blød mørk",
   "theme.warmDark.blurb": "Mørk med en varm tone, rar om natten.",
   "theme.warmDark.name": "Varm mørk",
-  "Does the voice sound robotic? Open iPhone Settings > Accessibility > Read & Speak (or Spoken Content) > Voices, and download an Enhanced or Premium voice. Lagom then uses it.": "Lyder stemmen robotagtig? Åbn Indstillinger > Tilgængelighed > Læs og tal (eller Oplæst indhold) > Stemmer, og hent en forbedret eller premiumstemme. Så bruger Lagom den."
+  "Does the voice sound robotic? Open iPhone Settings > Accessibility > Read & Speak (or Spoken Content) > Voices, and download an Enhanced or Premium voice. Lagom then uses it.": "Lyder stemmen robotagtig? Åbn Indstillinger > Tilgængelighed > Læs og tal (eller Oplæst indhold) > Stemmer, og hent en forbedret eller premiumstemme. Så bruger Lagom den.",
+  "A free computer-made voice that sounds less robotic. It runs on your phone, so your text never leaves it.": "En gratis computerskabt stemme, der lyder mindre robotagtig. Den kører på telefonen, så din tekst aldrig forlader den.",
+  "Download voice": "Hent stemmen",
+  "Looks like an ordinary book app: the device font, normal spacing and no guides. Turn it off to get your settings back.": "Ligner en almindelig læseapp: enhedens skrift, normal afstand og ingen hjælpelinjer. Slå fra for at få dine indstillinger tilbage.",
+  "Natural voice": "Naturlig stemme",
+  "Natural voice %lld": "Naturlig stemme %lld",
+  "One download of about 400 MB. Wi-Fi is best. Downloading means you agree to the voice license and its rules on use.": "Én download på ca. 400 MB, helst via wi-fi. Når du henter den, accepterer du stemmens licens og brugsregler.",
+  "Plain reader": "Enkel læser",
+  "Read the voice license": "Læs stemmens licens",
+  "Remove the download": "Fjern downloaden",
+  "The download did not finish. Check your connection and try again.": "Downloaden blev ikke færdig. Tjek forbindelsen, og prøv igen.",
+  "The highlighted word is estimated with this voice. Languages it cannot speak use the iPhone voice.": "Med denne stemme er det markerede ord anslået. Sprog, den ikke taler, bruger iPhone-stemmen.",
+  "Use the iPhone voice": "Brug iPhone-stemmen",
+  "Downloading the voice.": "Stemmen hentes."
 }

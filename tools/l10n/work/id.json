@@ -3,7 +3,6 @@
   "%lld of %lld passages done.": "%1$lld dari %2$lld bacaan selesai.",
   "%lld percent read": "%lld persen dibaca",
   "%lld pt": "%lld pt",
-  "%lld words": "%lld kata",
   "%lld words per minute": "%lld kata per menit",
   "%lld words, %lld%% read": "%1$lld kata, %2$lld%% dibaca",
   "%lld words, not started": "%lld kata, belum dimulai",
@@ -520,5 +519,18 @@
   "theme.softDark.name": "Gelap lembut",
   "theme.warmDark.blurb": "Gelap dengan nada hangat, nyaman di malam hari.",
   "theme.warmDark.name": "Gelap hangat",
-  "Does the voice sound robotic? Open iPhone Settings > Accessibility > Read & Speak (or Spoken Content) > Voices, and download an Enhanced or Premium voice. Lagom then uses it.": "Suaranya terdengar seperti robot? Buka Pengaturan > Aksesibilitas > Baca & Ucapkan (atau Konten Lisan) > Suara, lalu unduh suara Ditingkatkan atau Premium. Lagom akan memakainya."
+  "Does the voice sound robotic? Open iPhone Settings > Accessibility > Read & Speak (or Spoken Content) > Voices, and download an Enhanced or Premium voice. Lagom then uses it.": "Suaranya terdengar seperti robot? Buka Pengaturan > Aksesibilitas > Baca & Ucapkan (atau Konten Lisan) > Suara, lalu unduh suara Ditingkatkan atau Premium. Lagom akan memakainya.",
+  "A free computer-made voice that sounds less robotic. It runs on your phone, so your text never leaves it.": "Suara buatan komputer gratis yang tidak terlalu seperti robot. Berjalan di ponsel, jadi teks Anda tidak pernah keluar.",
+  "Download voice": "Unduh suara",
+  "Looks like an ordinary book app: the device font, normal spacing and no guides. Turn it off to get your settings back.": "Tampak seperti aplikasi buku biasa: font perangkat, spasi normal, tanpa panduan. Matikan untuk mengembalikan pengaturan Anda.",
+  "Natural voice": "Suara alami",
+  "Natural voice %lld": "Suara alami %lld",
+  "One download of about 400 MB. Wi-Fi is best. Downloading means you agree to the voice license and its rules on use.": "Sekali unduh sekitar 400 MB, sebaiknya lewat Wi-Fi. Dengan mengunduh, Anda menyetujui lisensi suara dan aturan pemakaiannya.",
+  "Plain reader": "Pembaca polos",
+  "Read the voice license": "Baca lisensi suara",
+  "Remove the download": "Hapus unduhan",
+  "The download did not finish. Check your connection and try again.": "Unduhan tidak selesai. Periksa koneksi dan coba lagi.",
+  "The highlighted word is estimated with this voice. Languages it cannot speak use the iPhone voice.": "Dengan suara ini, kata yang disorot hanya perkiraan. Bahasa yang tidak dikuasainya memakai suara iPhone.",
+  "Use the iPhone voice": "Pakai suara iPhone",
+  "Downloading the voice.": "Mengunduh suara."
 }
