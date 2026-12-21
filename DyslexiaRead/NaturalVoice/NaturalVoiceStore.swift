@@ -43,10 +43,8 @@ final class NaturalVoiceStore {
         state = .downloading(percent: 0)
         download = Task { [weak self] in
             do {
-                try await Self.fetchAll { percent in
-                    Task { @MainActor in
-                        if case .downloading = self?.state { self?.state = .downloading(percent: percent) }
-                    }
+                try await Self.fetchAll { [weak self] percent in
+                    Task { @MainActor [weak self] in self?.report(percent) }
                 }
                 self?.state = .installed
             } catch {
@@ -55,6 +53,11 @@ final class NaturalVoiceStore {
             }
             self?.download = nil
         }
+    }
+
+    /// Progress can arrive after the download ended or was cancelled; it is ignored then.
+    private func report(_ percent: Int) {
+        if case .downloading = state { state = .downloading(percent: percent) }
     }
 
     func cancel() {
