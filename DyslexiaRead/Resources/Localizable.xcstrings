@@ -21625,6 +21625,174 @@
         }
       }
     },
+    "Does the voice sound robotic? Open iPhone Settings > Accessibility > Read & Speak (or Spoken Content) > Voices, and download an Enhanced or Premium voice. Lagom then uses it." : {
+      "comment" : "Text (SettingsView)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La veu sona robòtica? Obre Configuració > Accessibilitat > Llegir i parlar (o Contingut parlat) > Veus i descarrega una veu millorada o premium. Lagom la farà servir."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zní hlas roboticky? Otevřete Nastavení > Zpřístupnění > Číst a mluvit (nebo Předčítání obsahu) > Hlasy a stáhněte vylepšený nebo prémiový hlas. Lagom ho pak použije."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lyder stemmen robotagtig? Åbn Indstillinger > Tilgængelighed > Læs og tal (eller Oplæst indhold) > Stemmer, og hent en forbedret eller premiumstemme. Så bruger Lagom den."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klingt die Stimme roboterhaft? Öffne Einstellungen > Bedienungshilfen > Lesen & Sprechen (oder Gesprochene Inhalte) > Stimmen und lade eine erweiterte oder Premium-Stimme. Lagom nutzt sie dann."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Does the voice sound robotic? Open iPhone Settings > Accessibility > Read & Speak (or Spoken Content) > Voices, and download an Enhanced or Premium voice. Lagom then uses it."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿La voz suena robótica? En el iPhone, abre Ajustes > Accesibilidad > Leer y hablar (o Contenido hablado) > Voces y descarga una voz mejorada o premium. Lagom la usará."
+          }
+        },
+        "et" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kas hääl kõlab robotlikult? Ava Seaded > Hõlbustus > Loe ja räägi (või Esitatav sisu) > Hääled ning laadi alla täiustatud või premium-hääl. Lagom kasutab siis seda."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kuulostaako ääni robottimaiselta? Avaa Asetukset > Käyttöapu > Lue ja puhu (tai Puhuttu sisältö) > Äänet ja lataa paranneltu tai premium-ääni. Lagom käyttää sitä sitten."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La voix semble robotique ? Ouvrez Réglages > Accessibilité > Lire et énoncer (ou Contenu énoncé) > Voix, et téléchargez une voix améliorée ou premium. Lagom l’utilisera."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La voix semble robotique ? Ouvrez Réglages > Accessibilité > Lire et énoncer (ou Contenu énoncé) > Voix, et téléchargez une voix améliorée ou premium. Lagom l’utilisera."
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zvuči li glas robotski? Otvorite Postavke > Pristupačnost > Čitaj i govori (ili Izgovoreni sadržaj) > Glasovi i preuzmite poboljšani ili premium glas. Lagom će ga koristiti."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gépiesnek hangzik a hang? Nyisd meg: Beállítások > Kisegítő lehetőségek > Olvasás és beszéd (vagy Felolvasott tartalom) > Hangok, és tölts le egy továbbfejlesztett vagy prémium hangot. A Lagom azt fogja használni."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suaranya terdengar seperti robot? Buka Pengaturan > Aksesibilitas > Baca & Ucapkan (atau Konten Lisan) > Suara, lalu unduh suara Ditingkatkan atau Premium. Lagom akan memakainya."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La voce sembra robotica? Apri Impostazioni > Accessibilità > Leggi e pronuncia (o Contenuto letto ad alta voce) > Voci e scarica una voce migliorata o premium. Lagom la userà."
+          }
+        },
+        "lt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Balsas skamba robotiškai? Atverkite Nustatymai > Prieinamumas > Skaityti ir kalbėti (arba Įgarsinamas turinys) > Balsai ir atsisiųskite patobulintą ar premium balsą. Lagom jį naudos."
+          }
+        },
+        "lv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vai balss skan robotiski? Atveriet Iestatījumi > Pieejamība > Lasīt un runāt (vai Izrunātais saturs) > Balsis un lejupielādējiet uzlabotu vai premium balsi. Lagom to izmantos."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suara bunyi seperti robot? Buka Seting > Kebolehcapaian > Baca & Sebut (atau Kandungan Pertuturan) > Suara, dan muat turun suara Dipertingkat atau Premium. Lagom akan menggunakannya."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Høres stemmen robotaktig ut? Åpne Innstillinger > Tilgjengelighet > Les og si (eller Opplest innhold) > Stemmer, og last ned en forbedret eller premiumstemme. Da bruker Lagom den."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klinkt de stem als een robot? Open Instellingen > Toegankelijkheid > Lezen en spreken (of Gesproken materiaal) > Stemmen en download een verbeterde of premiumstem. Lagom gebruikt die dan."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Głos brzmi jak robot? Otwórz Ustawienia > Dostępność > Czytaj i mów (lub Treść mówiona) > Głosy i pobierz głos ulepszony lub premium. Lagom będzie go używać."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A voz parece robótica? Abra Ajustes > Acessibilidade > Ler e Falar (ou Conteúdo Falado) > Vozes e baixe uma voz aprimorada ou premium. O Lagom passa a usá-la."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A voz parece robótica? Abra Definições > Acessibilidade > Ler e falar (ou Conteúdo falado) > Vozes e descarregue uma voz melhorada ou premium. O Lagom passa a usá-la."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vocea sună robotic? Deschide Configurări > Accesibilitate > Citire și rostire (sau Conținut rostit) > Voci și descarcă o voce îmbunătățită sau premium. Lagom o va folosi."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Znie hlas roboticky? Otvorte Nastavenia > Prístupnosť > Čítať a hovoriť (alebo Hovorený obsah) > Hlasy a stiahnite vylepšený alebo prémiový hlas. Lagom ho potom použije."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Låter rösten robotaktig? Öppna Inställningar > Hjälpmedel > Läs och tala (eller Uppläst innehåll) > Röster och hämta en förbättrad eller premiumröst. Lagom använder den sedan."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ses robot gibi mi? Ayarlar > Erişilebilirlik > Oku ve Seslendir (veya Seslendirilen İçerik) > Sesler bölümünden Geliştirilmiş veya Premium bir ses indirin. Lagom onu kullanır."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Giọng đọc nghe như máy? Mở Cài đặt > Trợ năng > Đọc và Nói (hoặc Nội dung được đọc) > Giọng nói, rồi tải giọng Nâng cao hoặc Cao cấp. Lagom sẽ dùng giọng đó."
+          }
+        }
+      }
+    },
     "Done" : {
       "comment" : "Button title; Text (CalibrationView, PlusView, ReaderControls, SettingsView)",
       "extractionState" : "manual",

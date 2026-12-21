@@ -552,5 +552,6 @@
   "theme.softDark.blurb": "Valgustundlikele. Söehall, mitte must.",
   "theme.softDark.name": "Pehme tume",
   "theme.warmDark.blurb": "Tume soojas toonis, öösel mugav.",
-  "theme.warmDark.name": "Soe tume"
+  "theme.warmDark.name": "Soe tume",
+  "Does the voice sound robotic? Open iPhone Settings > Accessibility > Read & Speak (or Spoken Content) > Voices, and download an Enhanced or Premium voice. Lagom then uses it.": "Kas hääl kõlab robotlikult? Ava Seaded > Hõlbustus > Loe ja räägi (või Esitatav sisu) > Hääled ning laadi alla täiustatud või premium-hääl. Lagom kasutab siis seda."
 }

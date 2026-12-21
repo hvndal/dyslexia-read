@@ -552,5 +552,6 @@
   "theme.softDark.blurb": "För ljuskänslighet. Kolgrått, inte svart.",
   "theme.softDark.name": "Mjukt mörkt",
   "theme.warmDark.blurb": "Mörkt med varm ton, skonsamt på natten.",
-  "theme.warmDark.name": "Varmt mörkt"
+  "theme.warmDark.name": "Varmt mörkt",
+  "Does the voice sound robotic? Open iPhone Settings > Accessibility > Read & Speak (or Spoken Content) > Voices, and download an Enhanced or Premium voice. Lagom then uses it.": "Låter rösten robotaktig? Öppna Inställningar > Hjälpmedel > Läs och tala (eller Uppläst innehåll) > Röster och hämta en förbättrad eller premiumröst. Lagom använder den sedan."
 }

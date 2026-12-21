@@ -563,5 +563,6 @@
   "theme.softDark.blurb": "Pentru sensibilitate la lumină. Cărbune, nu negru.",
   "theme.softDark.name": "Întunecat blând",
   "theme.warmDark.blurb": "Întunecat, cu ton cald, plăcut noaptea.",
-  "theme.warmDark.name": "Întunecat cald"
+  "theme.warmDark.name": "Întunecat cald",
+  "Does the voice sound robotic? Open iPhone Settings > Accessibility > Read & Speak (or Spoken Content) > Voices, and download an Enhanced or Premium voice. Lagom then uses it.": "Vocea sună robotic? Deschide Configurări > Accesibilitate > Citire și rostire (sau Conținut rostit) > Voci și descarcă o voce îmbunătățită sau premium. Lagom o va folosi."
 }

@@ -112,6 +112,7 @@ struct SettingsView: View {
     /// Reads the installed voices and the Personal Voice answer again.
     private func refreshVoices() {
         voices = SettingsVoices.available()
+        onlyBasicVoices = VoiceCatalog.hasOnlyBasicVoices(for: AppLanguage.code)
         personalAccess = SettingsPersonalVoice.access()
     }
 
@@ -562,7 +563,16 @@ struct SettingsView: View {
             title: Text("Listening"),
             note: Text("Hear your text read aloud while you follow along.")
         ) {
-            voiceSummaryRow
+            VStack(alignment: .leading, spacing: 0) {
+                voiceSummaryRow
+                if onlyBasicVoices {
+                    SettingsNote(
+                        theme: theme,
+                        text: Text("Does the voice sound robotic? Open iPhone Settings > Accessibility > Read & Speak (or Spoken Content) > Voices, and download an Enhanced or Premium voice. Lagom then uses it.")
+                    )
+                    .padding(.vertical, 12)
+                }
+            }
             if voiceListOpen {
                 Hairline(theme: theme)
                 voiceList

@@ -552,5 +552,6 @@
   "theme.softDark.blurb": "Per a la sensibilitat a la llum. Carbó, no negre.",
   "theme.softDark.name": "Fosc suau",
   "theme.warmDark.blurb": "Fosc amb un to càlid, còmode a la nit.",
-  "theme.warmDark.name": "Fosc càlid"
+  "theme.warmDark.name": "Fosc càlid",
+  "Does the voice sound robotic? Open iPhone Settings > Accessibility > Read & Speak (or Spoken Content) > Voices, and download an Enhanced or Premium voice. Lagom then uses it.": "La veu sona robòtica? Obre Configuració > Accessibilitat > Llegir i parlar (o Contingut parlat) > Veus i descarrega una veu millorada o premium. Lagom la farà servir."
 }

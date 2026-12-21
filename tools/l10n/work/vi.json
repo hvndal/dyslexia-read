@@ -519,5 +519,6 @@
   "theme.softDark.blurb": "Cho người nhạy sáng. Màu than, không phải đen.",
   "theme.softDark.name": "Tối dịu",
   "theme.warmDark.blurb": "Tối với tông ấm, dễ chịu vào ban đêm.",
-  "theme.warmDark.name": "Tối ấm"
+  "theme.warmDark.name": "Tối ấm",
+  "Does the voice sound robotic? Open iPhone Settings > Accessibility > Read & Speak (or Spoken Content) > Voices, and download an Enhanced or Premium voice. Lagom then uses it.": "Giọng đọc nghe như máy? Mở Cài đặt > Trợ năng > Đọc và Nói (hoặc Nội dung được đọc) > Giọng nói, rồi tải giọng Nâng cao hoặc Cao cấp. Lagom sẽ dùng giọng đó."
 }

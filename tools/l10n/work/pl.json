@@ -574,5 +574,6 @@
   "theme.softDark.blurb": "Dla wrażliwości na światło. Grafit, nie czerń.",
   "theme.softDark.name": "Miękka ciemność",
   "theme.warmDark.blurb": "Ciemny z ciepłym odcieniem, łatwy w nocy.",
-  "theme.warmDark.name": "Ciepła ciemność"
+  "theme.warmDark.name": "Ciepła ciemność",
+  "Does the voice sound robotic? Open iPhone Settings > Accessibility > Read & Speak (or Spoken Content) > Voices, and download an Enhanced or Premium voice. Lagom then uses it.": "Głos brzmi jak robot? Otwórz Ustawienia > Dostępność > Czytaj i mów (lub Treść mówiona) > Głosy i pobierz głos ulepszony lub premium. Lagom będzie go używać."
 }

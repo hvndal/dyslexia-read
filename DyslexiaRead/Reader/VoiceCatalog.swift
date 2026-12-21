@@ -88,6 +88,12 @@ enum VoiceCatalog {
         return ordered.compactMap { byId[$0.id] }
     }
 
+    /// True when every installed voice for `language` is of the basic quality, so read-aloud will sound flat.
+    static func hasOnlyBasicVoices(for language: String?) -> Bool {
+        let own = voices(for: language).filter { !isPersonal($0) }
+        return !own.isEmpty && own.allSatisfy { $0.quality == .default }
+    }
+
     // MARK: The voice the reader speaks with
 
     /// The voice for a text in `languageCode` ("en", "de" ... nil when unknown). `preferredId` is the voice chosen in

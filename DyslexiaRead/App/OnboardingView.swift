@@ -172,6 +172,7 @@ enum ReadingNeed: String, CaseIterable, Identifiable {
         }
     }
 
+    @MainActor
     static func settings(for needs: Set<ReadingNeed>, from base: ReaderSettings) -> ReaderSettings {
         var s = base
         if needs.contains(.glare) { s = AppModel.firstRunSpacing(Preset.light.applied(to: s)) }

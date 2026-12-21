@@ -563,5 +563,6 @@
   "theme.softDark.blurb": "Za osjetljivost na svjetlo. Ugljen, ne crna.",
   "theme.softDark.name": "Mekana tamna",
   "theme.warmDark.blurb": "Tamna s toplim tonom, ugodna noću.",
-  "theme.warmDark.name": "Topla tamna"
+  "theme.warmDark.name": "Topla tamna",
+  "Does the voice sound robotic? Open iPhone Settings > Accessibility > Read & Speak (or Spoken Content) > Voices, and download an Enhanced or Premium voice. Lagom then uses it.": "Zvuči li glas robotski? Otvorite Postavke > Pristupačnost > Čitaj i govori (ili Izgovoreni sadržaj) > Glasovi i preuzmite poboljšani ili premium glas. Lagom će ga koristiti."
 }

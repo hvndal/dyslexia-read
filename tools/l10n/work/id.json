@@ -519,5 +519,6 @@
   "theme.softDark.blurb": "Untuk kepekaan terhadap cahaya. Arang, bukan hitam.",
   "theme.softDark.name": "Gelap lembut",
   "theme.warmDark.blurb": "Gelap dengan nada hangat, nyaman di malam hari.",
-  "theme.warmDark.name": "Gelap hangat"
+  "theme.warmDark.name": "Gelap hangat",
+  "Does the voice sound robotic? Open iPhone Settings > Accessibility > Read & Speak (or Spoken Content) > Voices, and download an Enhanced or Premium voice. Lagom then uses it.": "Suaranya terdengar seperti robot? Buka Pengaturan > Aksesibilitas > Baca & Ucapkan (atau Konten Lisan) > Suara, lalu unduh suara Ditingkatkan atau Premium. Lagom akan memakainya."
 }

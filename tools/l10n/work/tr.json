@@ -552,5 +552,6 @@
   "theme.softDark.blurb": "Işığa duyarlılık için. Kömür rengi, siyah değil.",
   "theme.softDark.name": "Yumuşak koyu",
   "theme.warmDark.blurb": "Sıcak tonlu koyu, geceleri rahat.",
-  "theme.warmDark.name": "Sıcak koyu"
+  "theme.warmDark.name": "Sıcak koyu",
+  "Does the voice sound robotic? Open iPhone Settings > Accessibility > Read & Speak (or Spoken Content) > Voices, and download an Enhanced or Premium voice. Lagom then uses it.": "Ses robot gibi mi? Ayarlar > Erişilebilirlik > Oku ve Seslendir (veya Seslendirilen İçerik) > Sesler bölümünden Geliştirilmiş veya Premium bir ses indirin. Lagom onu kullanır."
 }
