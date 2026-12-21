@@ -174,12 +174,8 @@ struct SettingsEyeComfortSection: View {
                 detail: Text("After 20 minutes of reading, at the next page turn, a quiet line suggests looking up and away for 20 seconds. After 45 minutes it suggests a longer break. Never in the middle of a sentence."),
                 isOn: settings.settingsRestReminder
             ) {
-                SettingsPlusGate.toggle(isOn: settings.settingsRestReminder, .restReminder, ask: .restReminder, model: model) {
-                    model.settings.settingsRestReminder.toggle()
-                }
+                model.settings.settingsRestReminder.toggle()
             }
-            SettingsPlusNote(theme: theme, text: Text("The rest reminder is part of Lagom Plus."))
-                .padding(.bottom, 8)
         }
     }
 }

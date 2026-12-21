@@ -20,7 +20,7 @@ Name: **Lagom** (owner decision 2026-12-05; evidence in docs/NAMING.md). Bundle 
 ## Status
 - **Compiles:** GitHub Actions (macOS, Xcode 27, iOS 27 SDK) builds the app and an unsigned Release archive; core tests (807) and the localisation lint pass in CI. Simulator app is attached to each CI run as an artifact.
 - **Not yet done:** running it on a real iPhone, iPad or iPhone Duo; TestFlight (needs the Apple Developer account and signing); native-speaker review of the 27 languages; real-UI App Store screenshots (current ones in assets/store are Figma designs).
-- **Pricing:** free download plus one-time **Lagom Plus** unlock (`com.lagomreader.app.plus`, suggested USD 7.99-9.99, launch 4.99, Family Sharing). Free: reader, rulers, page colors, spacing, paste/.txt/.md, read-aloud up to 1.25x, hear-a-word, look up, recap. Plus: EPUB/PDF, share extension, fetch link, lock-screen listening and sleep timer, faster speeds, Comfort filter, Personal Voice, font test, Labs, rest reminder. Spec: docs/CONTRACT-R4.md.
+- **Pricing:** free download plus one-time **Lagom Plus** unlock (`com.lagomreader.app.plus`, suggested USD 7.99-9.99, launch 4.99, Family Sharing). Free: reader, rulers, page colors, spacing, paste/.txt/.md, read-aloud up to 1.25x, hear-a-word, look up, recap. Also free: Comfort filter, font test, rest reminder, numbers in words. Plus: EPUB/PDF, share extension, fetch link, lock-screen listening and sleep timer, faster speeds, Personal Voice, Labs. Spec: docs/CONTRACT-R4.md.
 - Research basis and exclusions: docs/RESEARCH.md. Plain-language explanation: docs/COMFORT.md.
 
 ## Layout

@@ -41,7 +41,6 @@ struct ReaderFeatures: Equatable {
     var boldStarts: Bool
     /// 0...0.6, the opacity of the on-screen dimmer. Free.
     var dimmer: Double
-    var comfortAllowed: Bool
 
     /// - Parameters:
     ///   - settings: the stored settings (`AppModel.settings`), not `effective()`; the Comfort filter's effect on the
@@ -66,16 +65,8 @@ struct ReaderFeatures: Equatable {
         boldStarts = labs && drawn.labBoldStarts
         dimmer = min(max(settings.dimmer.isFinite ? settings.dimmer : 0, ReaderSettings.dimmerRange.lowerBound),
                      ReaderSettings.dimmerRange.upperBound)
-        comfortAllowed = Entitlement.isAllowed(.comfortFilter, isPlus: isPlus)
     }
 
     /// The free app with default settings (before the view hands in the real ones).
     static let initial = ReaderFeatures(settings: ReaderSettings(), isPlus: false)
-
-    /// What the Comfort button does: switch the filter (Plus, or switching an existing filter off) or ask for Plus.
-    enum ComfortTap: Equatable { case toggle, askForPlus }
-
-    static func comfortTap(comfortOn: Bool, allowed: Bool) -> ComfortTap {
-        (allowed || comfortOn) ? .toggle : .askForPlus
-    }
 }

@@ -136,3 +136,17 @@ Recommended range changes (for the DRCore owner): letter spacing `0.02...0.20` (
 is the useful band, so keep the default near 0.08); line height `1.5...1.8`; paragraph gap raised to 1.0 line
 in the reader, with a settable maximum of 2 x font size; characters per line `25...60` with the tired
 preset at 35. Word spacing must keep growing at least 3.5 x the letter gap across the wider range.
+
+## Addendum: literature check, 2026-12-21
+
+A targeted search (PubMed and Consensus, abstracts only), not a systematic review.
+
+| Question | What the search found | What it changes |
+|---|---|---|
+| Tints for visual snow | A 10-person uncontrolled, unblinded pilot found short-term subjective relief ([Pansell and Ciuffreda 2026](https://doi.org/10.3390/jcm15228977)). The authors say efficacy is not established. A 2026 review calls tinted lenses promising but needing controlled studies ([Huang et al.](https://doi.org/10.1007/s00415-026-14137-w)). | Comfort filter stays labelled experimental, and is now free. |
+| Coloured overlays for reading | A review of 54 data sets does not endorse them ([Griffiths et al. 2016](https://consensus.app/papers/details/w:ea789df8-de9d-48bd-8d14-570087d95e0c/)). A review of controlled trials finds benefit possible for visual stress, not for dyslexia itself ([Evans et al. 2016](https://consensus.app/papers/details/w:ba0d4a06-3148-421c-9767-1875e8dc0404/)). | No overlay is sold as a fix. |
+| Typography and audio for dyslexia | Eye-tracking review: no consistent comprehension gain for adults; letter spacing shortens fixations ([Chatzipanagiotidis et al. 2026](https://consensus.app/papers/details/w:e4c53d2e-955f-437a-86b2-0b69343d4fc8/)). | Spacing and audio stay optional. No outcome claims. |
+| Adults with dyscalculia | Difficulty with time, money and measures in daily life ([Vigna et al. 2022](https://consensus.app/papers/details/w:7ab802d4-abcf-4b92-bb94-d21df851e176/)); reading numbers on financial documents ([Lavest et al. 2025](https://consensus.app/papers/details/w:df96b5ec-3486-4958-8073-846c584873db/)). | Press and hold a number: digit groups and words. No study has tested this feature. |
+
+Not built yet, worth considering: money and time helpers (change, durations, "in how long"), and a number line or
+magnitude comparison for prices. These need testing with people who have dyscalculia first.

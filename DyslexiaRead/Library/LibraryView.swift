@@ -289,11 +289,7 @@ struct LibraryView: View {
         VStack(alignment: .leading, spacing: 0) {
             HairlineRule(theme: theme)
             Button {
-                if library.isPlus {
-                    model.go(.calibration)
-                } else {
-                    model.showPlus(.fontTest) { model.go(.calibration) }
-                }
+                model.go(.calibration)
             } label: {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Find my fastest font")
@@ -303,11 +299,6 @@ struct LibraryView: View {
                         .font(ChromeFont.label(.subheadline))
                         .foregroundStyle(theme.mutedColor)
                         .lineSpacing(3)
-                    if !library.isPlus {
-                        Text("Part of Lagom Plus.")
-                            .font(ChromeFont.label(.subheadline))
-                            .foregroundStyle(theme.mutedColor)
-                    }
                 }
             }
             .buttonStyle(ThemedButtonStyle(theme: theme, kind: .row))

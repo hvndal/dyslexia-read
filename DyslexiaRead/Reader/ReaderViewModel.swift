@@ -810,13 +810,15 @@ final class ReaderViewModel {
               window.pages[cursor.pageIndex].words.contains(word),
               let token = window.token(forWord: word) else { return }
         let language = documentLanguage
-        guard let content = WordCardLogic.content(token: token, breaks: { WordSyllables.breaks(in: $0, language: language) })
+        let number = NumberReading.read(token, language: language)
+        guard let content = WordCardLogic.content(token: token, number: number,
+                                                  breaks: { WordSyllables.breaks(in: $0, language: language) })
         else { return }
         if isListening { pauseListening() }
         showWordHint = false
         recapText = nil
         wordCard = WordCardState(word: word, content: content,
-                                 canLookUp: DictionaryLookup.hasDefinition(content.spoken))
+                                 canLookUp: number == nil && DictionaryLookup.hasDefinition(content.spoken))
         sayWord()
     }
 

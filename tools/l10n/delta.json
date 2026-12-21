@@ -1,107 +1,26 @@
 {
-  "1.0× is the voice's normal pace.": {
-    "en": "1.0× is the voice's normal pace.",
-    "comment": "Text (SettingsView)",
+  "A soft bar keeps your place.": {
+    "en": "A soft bar keeps your place.",
+    "comment": "LocalizedStringKey (IntroVideo)",
     "placeholders": [],
     "plural": false,
     "files": [
-      "DyslexiaRead/Settings/SettingsView.swift"
+      "DyslexiaRead/App/IntroVideo.swift"
     ],
     "status": "new"
   },
-  "A 2017 study (Rello and Bigham) found that warm page colors such as peach helped people read, and the effect was not limited to one group of readers. Peach is one of the page colors you can choose.": {
-    "en": "A 2017 study (Rello and Bigham) found that warm page colors such as peach helped people read, and the effect was not limited to one group of readers. Peach is one of the page colors you can choose.",
-    "comment": "Text (SettingsResearch)",
+  "A soft dark page when light is too much.": {
+    "en": "A soft dark page when light is too much.",
+    "comment": "LocalizedStringKey (IntroVideo)",
     "placeholders": [],
     "plural": false,
     "files": [
-      "DyslexiaRead/Settings/SettingsResearch.swift"
+      "DyslexiaRead/App/IntroVideo.swift"
     ],
     "status": "new"
   },
-  "A 2024 study (Cai and colleagues) found that the spacing people read best with differs from person to person, so Lagom offers three clear steps instead of one right answer. It starts on Relaxed, the roomiest; Compact and Open are one tap away.": {
-    "en": "A 2024 study (Cai and colleagues) found that the spacing people read best with differs from person to person, so Lagom offers three clear steps instead of one right answer. It starts on Relaxed, the roomiest; Compact and Open are one tap away.",
-    "comment": "Text (SettingsResearch)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsResearch.swift"
-    ],
-    "status": "new"
-  },
-  "A calm suggestion to listen for a while, or to look up and away for 20 seconds. Short breaks are widely recommended, but the research on them is mostly observational.": {
-    "en": "A calm suggestion to listen for a while, or to look up and away for 20 seconds. Short breaks are widely recommended, but the research on them is mostly observational.",
-    "comment": "Text (SettingsResearch)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsResearch.swift"
-    ],
-    "status": "new",
-    "replaces": "A calm suggestion to listen for a while. Short breaks are widely recommended, but the research on them is mostly observational."
-  },
-  "A little more room between letters, lines and paragraphs.": {
-    "en": "A little more room between letters, lines and paragraphs.",
-    "comment": "Text (SettingsR4Sections)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsR4Sections.swift"
-    ],
-    "status": "new"
-  },
-  "A one-time purchase. Apple asks you to confirm.": {
-    "en": "A one-time purchase. Apple asks you to confirm.",
-    "comment": "VoiceOver hint (SettingsPlus)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsPlus.swift"
-    ],
-    "status": "new"
-  },
-  "A soft band under the sentence, and a steady mark on the word being said.": {
-    "en": "A soft band under the sentence, and a steady mark on the word being said.",
-    "comment": "Text (SettingsR4Sections)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsR4Sections.swift"
-    ],
-    "status": "new"
-  },
-  "A still shade over the whole app, for dim rooms and tired eyes. It is offered for comfort. No reading study has tested it.": {
-    "en": "A still shade over the whole app, for dim rooms and tired eyes. It is offered for comfort. No reading study has tested it.",
-    "comment": "Text (SettingsResearch)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsResearch.swift"
-    ],
-    "status": "new"
-  },
-  "A still, even shade over the whole app, so you can keep the phone's own brightness higher. Nothing moves or flickers.": {
-    "en": "A still, even shade over the whole app, so you can keep the phone's own brightness higher. Nothing moves or flickers.",
-    "comment": "Text (SettingsR4Sections)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsR4Sections.swift"
-    ],
-    "status": "new"
-  },
-  "After 20 minutes of reading, at the next page turn, a quiet line suggests looking up and away for 20 seconds. After 45 minutes it suggests a longer break. Never in the middle of a sentence.": {
-    "en": "After 20 minutes of reading, at the next page turn, a quiet line suggests looking up and away for 20 seconds. After 45 minutes it suggests a longer break. Never in the middle of a sentence.",
-    "comment": "Text (SettingsR4Sections)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsR4Sections.swift"
-    ],
-    "status": "new"
-  },
-  "Always free": {
-    "en": "Always free",
+  "Comfort filter, font test and rest reminder": {
+    "en": "Comfort filter, font test and rest reminder",
     "comment": "LocalizedStringKey (PlusView)",
     "placeholders": [],
     "plural": false,
@@ -110,727 +29,18 @@
     ],
     "status": "new"
   },
-  "Back 5 s": {
-    "en": "Back 5 s",
-    "comment": "Text (ReaderControls)",
+  "Crowded pages become calm, roomy ones.": {
+    "en": "Crowded pages become calm, roomy ones.",
+    "comment": "LocalizedStringKey (IntroVideo)",
     "placeholders": [],
     "plural": false,
     "files": [
-      "DyslexiaRead/Reader/ReaderControls.swift"
+      "DyslexiaRead/App/IntroVideo.swift"
     ],
     "status": "new"
   },
-  "Back 5 seconds": {
-    "en": "Back 5 seconds",
-    "comment": "VoiceOver label (ReaderControls)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Reader/ReaderControls.swift"
-    ],
-    "status": "new"
-  },
-  "Back sentence": {
-    "en": "Back sentence",
-    "comment": "Text (OneWordView)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Reader/OneWordView.swift"
-    ],
-    "status": "new"
-  },
-  "Back to page": {
-    "en": "Back to page",
-    "comment": "Text (OneWordView)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Reader/OneWordView.swift"
-    ],
-    "status": "new"
-  },
-  "Back to the start of the sentence": {
-    "en": "Back to the start of the sentence",
-    "comment": "VoiceOver label (OneWordView)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Reader/OneWordView.swift"
-    ],
-    "status": "new"
-  },
-  "Bold word starts": {
-    "en": "Bold word starts",
-    "comment": "Text (SettingsR4Sections)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsR4Sections.swift"
-    ],
-    "status": "new"
-  },
-  "Bold word starts (Labs)": {
-    "en": "Bold word starts (Labs)",
-    "comment": "Text (SettingsResearch)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsResearch.swift"
-    ],
-    "status": "new"
-  },
-  "Books, links and more, for one payment. Reading stays free.": {
-    "en": "Books, links and more, for one payment. Reading stays free.",
-    "comment": "Text (LibraryView)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Library/LibraryView.swift"
-    ],
-    "status": "new"
-  },
-  "Checking the App Store…": {
-    "en": "Checking the App Store…",
-    "comment": "Text (SettingsPlus)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsPlus.swift"
-    ],
-    "status": "new"
-  },
-  "Checking your purchases.": {
-    "en": "Checking your purchases.",
-    "comment": "Text (PlusView)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/App/PlusView.swift"
-    ],
-    "status": "new"
-  },
-  "Close-set letters and lines. Fits the most on a page.": {
-    "en": "Close-set letters and lines. Fits the most on a page.",
-    "comment": "Text (SettingsR4Sections)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsR4Sections.swift"
-    ],
-    "status": "new"
-  },
-  "Compact": {
-    "en": "Compact",
-    "comment": "Text (SettingsR4Sections)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsR4Sections.swift"
-    ],
-    "status": "new"
-  },
-  "Continue one word at a time": {
-    "en": "Continue one word at a time",
-    "comment": "VoiceOver label (OneWordView)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Reader/OneWordView.swift"
-    ],
-    "status": "new"
-  },
-  "Continue reading": {
-    "en": "Continue reading",
-    "comment": "VoiceOver label (ReaderControls)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Reader/ReaderControls.swift"
-    ],
-    "status": "new"
-  },
-  "Could not load the price. Check your connection.": {
-    "en": "Could not load the price. Check your connection.",
-    "comment": "Text (PlusView)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/App/PlusView.swift"
-    ],
-    "status": "new"
-  },
-  "Could not reach the App Store. Check your connection and try again.": {
-    "en": "Could not reach the App Store. Check your connection and try again.",
-    "comment": "Message built in code and shown in the UI (PurchaseManager)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/App/PurchaseManager.swift"
-    ],
-    "status": "new"
-  },
-  "Darker screen": {
-    "en": "Darker screen",
-    "comment": "Text (SettingsR4Sections)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsR4Sections.swift"
-    ],
-    "status": "new"
-  },
-  "Done, keep reading": {
-    "en": "Done, keep reading",
-    "comment": "LocalizedStringKey (ReaderControls)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Reader/ReaderControls.swift"
-    ],
-    "status": "new"
-  },
-  "EPUB and PDF come with Lagom Plus.": {
-    "en": "EPUB and PDF come with Lagom Plus.",
-    "comment": "Text (LibraryView)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Library/LibraryView.swift"
-    ],
-    "status": "new"
-  },
-  "Experiments you can try. All are off unless you turn them on.": {
-    "en": "Experiments you can try. All are off unless you turn them on.",
-    "comment": "Text (SettingsR4Sections)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsR4Sections.swift"
-    ],
-    "status": "new"
-  },
-  "Eye comfort": {
-    "en": "Eye comfort",
-    "comment": "Text (SettingsR4Sections)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsR4Sections.swift"
-    ],
-    "status": "new"
-  },
-  "Family Sharing included. People in your Family Sharing group get Plus too, at no extra cost.": {
-    "en": "Family Sharing included. People in your Family Sharing group get Plus too, at no extra cost.",
-    "comment": "Text (PlusView)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/App/PlusView.swift"
-    ],
-    "status": "new"
-  },
-  "Faster pace": {
-    "en": "Faster pace",
-    "comment": "Text (SettingsR4Sections)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsR4Sections.swift"
-    ],
-    "status": "new"
-  },
-  "Fetching from a link is part of Lagom Plus.": {
-    "en": "Fetching from a link is part of Lagom Plus.",
-    "comment": "Text (PasteView)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Library/PasteView.swift"
-    ],
-    "status": "new"
-  },
-  "Fetching text from a link is part of Lagom Plus.": {
-    "en": "Fetching text from a link is part of Lagom Plus.",
-    "comment": "Message built in code and shown in the UI (PlusAccess)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/App/PlusAccess.swift"
-    ],
-    "status": "new"
-  },
-  "Flashing single words as the default": {
-    "en": "Flashing single words as the default",
-    "comment": "Text (SettingsResearch)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsResearch.swift"
-    ],
-    "status": "new",
-    "replaces": "Flashing single words"
-  },
-  "Getting the price from the App Store.": {
-    "en": "Getting the price from the App Store.",
-    "comment": "Text (PlusView)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/App/PlusView.swift"
-    ],
-    "status": "new"
-  },
-  "Goes back": {
-    "en": "Goes back",
-    "comment": "VoiceOver hint (PlusView)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/App/PlusView.swift"
-    ],
-    "status": "new"
-  },
-  "Goes back a few words and carries on reading aloud.": {
-    "en": "Goes back a few words and carries on reading aloud.",
-    "comment": "VoiceOver hint (ReaderControls)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Reader/ReaderControls.swift"
-    ],
-    "status": "new"
-  },
-  "Goes back without buying": {
-    "en": "Goes back without buying",
-    "comment": "VoiceOver hint (PlusView)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/App/PlusView.swift"
-    ],
-    "status": "new"
-  },
-  "Highlight while listening": {
-    "en": "Highlight while listening",
-    "comment": "Text (SettingsR4Sections)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsR4Sections.swift"
-    ],
-    "status": "new"
-  },
-  "If you often see double, lines swim, or you get headaches while reading, an eye exam can help.": {
-    "en": "If you often see double, lines swim, or you get headaches while reading, an eye exam can help.",
-    "comment": "Text (SettingsR4Sections)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsR4Sections.swift"
-    ],
-    "status": "new"
-  },
-  "Importing EPUB and PDF books is part of Lagom Plus.": {
-    "en": "Importing EPUB and PDF books is part of Lagom Plus.",
-    "comment": "Message built in code and shown in the UI (LibraryImport, PlusAccess)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/App/PlusAccess.swift",
-      "DyslexiaRead/Library/LibraryImport.swift"
-    ],
-    "status": "new"
-  },
-  "Labs": {
-    "en": "Labs",
-    "comment": "Text (SettingsR4Sections)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsR4Sections.swift"
-    ],
-    "status": "new",
-    "replaces": "Lab"
-  },
-  "Labs experiments are part of Lagom Plus.": {
-    "en": "Labs experiments are part of Lagom Plus.",
-    "comment": "Message built in code and shown in the UI (PlusAccess)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/App/PlusAccess.swift"
-    ],
-    "status": "new"
-  },
-  "Lagom Plus": {
-    "en": "Lagom Plus",
-    "comment": "Text; VoiceOver label (LibraryView, PlusView, SettingsPlus)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/App/PlusView.swift",
-      "DyslexiaRead/Library/LibraryView.swift",
-      "DyslexiaRead/Settings/SettingsPlus.swift"
-    ],
-    "status": "new"
-  },
-  "Lagom Plus is not unlocked yet.": {
-    "en": "Lagom Plus is not unlocked yet.",
-    "comment": "Text (SettingsPlus)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsPlus.swift"
-    ],
-    "status": "new"
-  },
-  "Lagom Plus is unlocked on this device. Thank you for supporting Lagom.": {
-    "en": "Lagom Plus is unlocked on this device. Thank you for supporting Lagom.",
-    "comment": "Text (PlusView)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/App/PlusView.swift"
-    ],
-    "status": "new"
-  },
-  "Lagom Plus is unlocked.": {
-    "en": "Lagom Plus is unlocked.",
-    "comment": "Text (SettingsPlus)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsPlus.swift"
-    ],
-    "status": "new"
-  },
-  "Lagom Plus is unlocked. Thank you.": {
-    "en": "Lagom Plus is unlocked. Thank you.",
-    "comment": "Message built in code and shown in the UI (PurchaseManager)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/App/PurchaseManager.swift"
-    ],
-    "status": "new"
-  },
-  "Less space between paragraphs": {
-    "en": "Less space between paragraphs",
-    "comment": "Text (SettingsR4Sections)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsR4Sections.swift"
-    ],
-    "status": "new"
-  },
-  "Lighter screen": {
-    "en": "Lighter screen",
-    "comment": "Text (SettingsR4Sections)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsR4Sections.swift"
-    ],
-    "status": "new"
-  },
-  "Listen from this line": {
-    "en": "Listen from this line",
-    "comment": "VoiceOver custom action name (ReaderView)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Reader/ReaderView.swift"
-    ],
-    "status": "new"
-  },
-  "Listening from the Lock Screen is part of Lagom Plus.": {
-    "en": "Listening from the Lock Screen is part of Lagom Plus.",
-    "comment": "Message built in code and shown in the UI (PlusAccess)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/App/PlusAccess.swift"
-    ],
-    "status": "new"
-  },
-  "Look up": {
-    "en": "Look up",
-    "comment": "Text (WordCard)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Reader/WordCard.swift"
-    ],
-    "status": "new"
-  },
-  "Look up and away for 20 seconds": {
-    "en": "Look up and away for 20 seconds",
-    "comment": "Text (ReaderControls)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Reader/ReaderControls.swift"
-    ],
-    "status": "new"
-  },
-  "Look up the word in the dictionary": {
-    "en": "Look up the word in the dictionary",
-    "comment": "VoiceOver label (WordCard)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Reader/WordCard.swift"
-    ],
-    "status": "new"
-  },
-  "Measured in lines. 1.0 leaves one empty line between paragraphs.": {
-    "en": "Measured in lines. 1.0 leaves one empty line between paragraphs.",
-    "comment": "Text (SettingsR4Sections)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsR4Sections.swift"
-    ],
-    "status": "new"
-  },
-  "More space between paragraphs": {
-    "en": "More space between paragraphs",
-    "comment": "Text (SettingsR4Sections)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsR4Sections.swift"
-    ],
-    "status": "new"
-  },
-  "No highlight. Just listen.": {
-    "en": "No highlight. Just listen.",
-    "comment": "Text (SettingsR4Sections)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsR4Sections.swift"
-    ],
-    "status": "new"
-  },
-  "No purchase of Lagom Plus was found for this Apple Account.": {
-    "en": "No purchase of Lagom Plus was found for this Apple Account.",
-    "comment": "Message built in code and shown in the UI (PurchaseManager)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/App/PurchaseManager.swift"
-    ],
-    "status": "new"
-  },
-  "No study shows that bolding the start of each word helps reading. It is in Labs only because some people like the look.": {
-    "en": "No study shows that bolding the start of each word helps reading. It is in Labs only because some people like the look.",
-    "comment": "Text (SettingsResearch)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsResearch.swift"
-    ],
-    "status": "new"
-  },
-  "No study shows this helps; try it if you like it.": {
-    "en": "No study shows this helps; try it if you like it.",
-    "comment": "Text (SettingsR4Sections)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsR4Sections.swift"
-    ],
-    "status": "new"
-  },
-  "One payment, yours to keep. No subscription. Reading stays free.": {
-    "en": "One payment, yours to keep. No subscription. Reading stays free.",
-    "comment": "Text (PlusView)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/App/PlusView.swift"
-    ],
-    "status": "new"
-  },
-  "One purchase, no subscription. Family Sharing included. Reading the texts already in your library is always free.": {
-    "en": "One purchase, no subscription. Family Sharing included. Reading the texts already in your library is always free.",
-    "comment": "Text (SettingsPlus)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsPlus.swift"
-    ],
-    "status": "new"
-  },
-  "One small 2025 study (Moussaoui) tried a single-word view as a focus aid. Other studies found that seeing one word at a time can lower understanding, so it stays in Labs, off unless you turn it on, with no flashing beyond the change of word.": {
-    "en": "One small 2025 study (Moussaoui) tried a single-word view as a focus aid. Other studies found that seeing one word at a time can lower understanding, so it stays in Labs, off unless you turn it on, with no flashing beyond the change of word.",
-    "comment": "Text (SettingsResearch)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsResearch.swift"
-    ],
-    "status": "new"
-  },
-  "One small 2025 study (Moussaoui) tried this as a focus aid. Other studies found that seeing one word at a time can lower understanding, so it is never the default.": {
-    "en": "One small 2025 study (Moussaoui) tried this as a focus aid. Other studies found that seeing one word at a time can lower understanding, so it is never the default.",
-    "comment": "Text (SettingsR4Sections)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsR4Sections.swift"
-    ],
-    "status": "new"
-  },
-  "One word": {
-    "en": "One word",
-    "comment": "Text (ReaderControls)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Reader/ReaderControls.swift"
-    ],
-    "status": "new"
-  },
-  "One word at a time": {
-    "en": "One word at a time",
-    "comment": "Text; VoiceOver label (OneWordView, ReaderControls, SettingsR4Sections)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Reader/OneWordView.swift",
-      "DyslexiaRead/Reader/ReaderControls.swift",
-      "DyslexiaRead/Settings/SettingsR4Sections.swift"
-    ],
-    "status": "new"
-  },
-  "One word at a time (Labs)": {
-    "en": "One word at a time (Labs)",
-    "comment": "Text (SettingsResearch)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsResearch.swift"
-    ],
-    "status": "new"
-  },
-  "One-time price: %@": {
-    "en": "One-time price: %@",
-    "comment": "Text (PlusView). Placeholders in order: %@ = price",
-    "placeholders": [
-      "%@"
-    ],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/App/PlusView.swift"
-    ],
-    "status": "new"
-  },
-  "Only the sentence being said.": {
-    "en": "Only the sentence being said.",
-    "comment": "Text (SettingsR4Sections)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsR4Sections.swift"
-    ],
-    "status": "new"
-  },
-  "Only the word being said.": {
-    "en": "Only the word being said.",
-    "comment": "Text (SettingsR4Sections)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsR4Sections.swift"
-    ],
-    "status": "new"
-  },
-  "Open": {
-    "en": "Open",
-    "comment": "Text (SettingsR4Sections)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsR4Sections.swift"
-    ],
-    "status": "new"
-  },
-  "Opens the App Store purchase confirmation": {
-    "en": "Opens the App Store purchase confirmation",
-    "comment": "VoiceOver hint (PlusView)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/App/PlusView.swift"
-    ],
-    "status": "new"
-  },
-  "Pace": {
-    "en": "Pace",
-    "comment": "Text (SettingsR4Sections)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsR4Sections.swift"
-    ],
-    "status": "new"
-  },
-  "Part of Lagom Plus": {
-    "en": "Part of Lagom Plus",
-    "comment": "VoiceOver label (SettingsPlus)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsPlus.swift"
-    ],
-    "status": "new"
-  },
-  "Part of Lagom Plus.": {
-    "en": "Part of Lagom Plus.",
-    "comment": "Text (LibraryView)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Library/LibraryView.swift"
-    ],
-    "status": "new"
-  },
-  "Paused while the comfort filter is on, so the two never change the page at once. Turn the filter off to use them.": {
-    "en": "Paused while the comfort filter is on, so the two never change the page at once. Turn the filter off to use them.",
-    "comment": "Text (SettingsR4Sections)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsR4Sections.swift"
-    ],
-    "status": "new"
-  },
-  "Payment goes through your Apple Account. We never see your payment details, and the app keeps no account of its own.": {
-    "en": "Payment goes through your Apple Account. We never see your payment details, and the app keeps no account of its own.",
-    "comment": "Text (PlusView)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/App/PlusView.swift"
-    ],
-    "status": "new"
-  },
-  "Peach page": {
-    "en": "Peach page",
-    "comment": "Text (SettingsResearch)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsResearch.swift"
-    ],
-    "status": "new"
-  },
-  "Personal Voice is part of Lagom Plus.": {
-    "en": "Personal Voice is part of Lagom Plus.",
+  "Fewer settings": {
+    "en": "Fewer settings",
     "comment": "Text (SettingsView)",
     "placeholders": [],
     "plural": false,
@@ -839,490 +49,8 @@
     ],
     "status": "new"
   },
-  "Pick a starting point, then fine-tune it below.": {
-    "en": "Pick a starting point, then fine-tune it below.",
-    "comment": "Text (SettingsView)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsView.swift"
-    ],
-    "status": "new"
-  },
-  "Play": {
-    "en": "Play",
-    "comment": "Text; VoiceOver label (OneWordView)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Reader/OneWordView.swift"
-    ],
-    "status": "new"
-  },
-  "Plus": {
-    "en": "Plus",
-    "comment": "Text (SettingsPlus)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsPlus.swift"
-    ],
-    "status": "new"
-  },
-  "Reading aloud faster than 1.25x is part of Lagom Plus.": {
-    "en": "Reading aloud faster than 1.25x is part of Lagom Plus.",
-    "comment": "Message built in code and shown in the UI (PlusAccess)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/App/PlusAccess.swift"
-    ],
-    "status": "new"
-  },
-  "Relaxed": {
-    "en": "Relaxed",
-    "comment": "Text (SettingsR4Sections)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsR4Sections.swift"
-    ],
-    "status": "new"
-  },
-  "Relaxed spacing to start": {
-    "en": "Relaxed spacing to start",
-    "comment": "Text (SettingsResearch)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsResearch.swift"
-    ],
-    "status": "new"
-  },
-  "Rest reminder": {
-    "en": "Rest reminder",
-    "comment": "Text (SettingsR4Sections)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsR4Sections.swift"
-    ],
-    "status": "new"
-  },
-  "Restore purchase": {
-    "en": "Restore purchase",
-    "comment": "Button title; Text (PlusView, SettingsPlus)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/App/PlusView.swift",
-      "DyslexiaRead/Settings/SettingsPlus.swift"
-    ],
-    "status": "new"
-  },
-  "Restoring your purchase…": {
-    "en": "Restoring your purchase…",
-    "comment": "Text (SettingsPlus)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsPlus.swift"
-    ],
-    "status": "new"
-  },
-  "Saved from Share. Opens with Lagom Plus.": {
-    "en": "Saved from Share. Opens with Lagom Plus.",
-    "comment": "Text (LibraryRows)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Library/LibraryRows.swift"
-    ],
-    "status": "new"
-  },
-  "Saved from Share. Shared texts after the first 3 open with Lagom Plus.": {
-    "en": "Saved from Share. Shared texts after the first 3 open with Lagom Plus.",
-    "comment": "Message built in code and shown in the UI (LibraryModel)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Library/LibraryModel.swift"
-    ],
-    "status": "new"
-  },
-  "Screen dimmer": {
-    "en": "Screen dimmer",
-    "comment": "Text (SettingsR4Sections, SettingsResearch)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsR4Sections.swift",
-      "DyslexiaRead/Settings/SettingsResearch.swift"
-    ],
-    "status": "new"
-  },
-  "Sentence": {
-    "en": "Sentence",
-    "comment": "Text (SettingsR4Sections)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsR4Sections.swift"
-    ],
-    "status": "new"
-  },
-  "Sentence and word": {
-    "en": "Sentence and word",
-    "comment": "Text (SettingsR4Sections)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsR4Sections.swift"
-    ],
-    "status": "new"
-  },
-  "Show where I left off": {
-    "en": "Show where I left off",
-    "comment": "Text (SettingsR4Sections)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsR4Sections.swift"
-    ],
-    "status": "new"
-  },
-  "Shows one word in the middle of the screen at a steady pace, with short holds after commas and periods. Back sentence and Pause buttons, no flashing beyond the change of word, and a pause every 10 minutes.": {
-    "en": "Shows one word in the middle of the screen at a steady pace, with short holds after commas and periods. Back sentence and Pause buttons, no flashing beyond the change of word, and a pause every 10 minutes.",
-    "comment": "Text (SettingsR4Sections)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsR4Sections.swift"
-    ],
-    "status": "new"
-  },
-  "Shows the text one word at a time. A Labs experiment.": {
-    "en": "Shows the text one word at a time. A Labs experiment.",
-    "comment": "VoiceOver hint (ReaderControls)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Reader/ReaderControls.swift"
-    ],
-    "status": "new"
-  },
-  "Slower pace": {
-    "en": "Slower pace",
-    "comment": "Text (SettingsR4Sections)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsR4Sections.swift"
-    ],
-    "status": "new"
-  },
-  "Space between paragraphs": {
-    "en": "Space between paragraphs",
-    "comment": "Text (SettingsR4Sections)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsR4Sections.swift"
-    ],
-    "status": "new"
-  },
-  "Speeds above 1.25× are part of Lagom Plus.": {
-    "en": "Speeds above 1.25× are part of Lagom Plus.",
-    "comment": "Text (SettingsView)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsView.swift"
-    ],
-    "status": "new"
-  },
-  "Steady marks that follow the voice. They never flash.": {
-    "en": "Steady marks that follow the voice. They never flash.",
-    "comment": "Text (SettingsR4Sections)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsR4Sections.swift"
-    ],
-    "status": "new"
-  },
-  "Studies suggest it lowers understanding, and a flicker in one spot can bother sensitive eyes. The one-word view in Labs is opt-in and changes words without any flash.": {
-    "en": "Studies suggest it lowers understanding, and a flicker in one spot can bother sensitive eyes. The one-word view in Labs is opt-in and changes words without any flash.",
-    "comment": "Text (SettingsResearch)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsResearch.swift"
-    ],
-    "status": "new",
-    "replaces": "Studies suggest it lowers understanding, and a flicker in one spot can bother sensitive eyes."
-  },
-  "Take a short pause. Look away from the screen for a moment.": {
-    "en": "Take a short pause. Look away from the screen for a moment.",
-    "comment": "Text (OneWordView)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Reader/OneWordView.swift"
-    ],
-    "status": "new"
-  },
-  "Texts already in your library always open, with or without Plus.": {
-    "en": "Texts already in your library always open, with or without Plus.",
-    "comment": "Text (PlusView)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/App/PlusView.swift"
-    ],
-    "status": "new"
-  },
-  "The App Store could not confirm this purchase. Nothing was unlocked. Try Restore purchase later.": {
-    "en": "The App Store could not confirm this purchase. Nothing was unlocked. Try Restore purchase later.",
-    "comment": "Message built in code and shown in the UI (PurchaseManager)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/App/PurchaseManager.swift"
-    ],
-    "status": "new"
-  },
-  "The Comfort filter is part of Lagom Plus.": {
-    "en": "The Comfort filter is part of Lagom Plus.",
-    "comment": "Message built in code and shown in the UI; Text (PlusAccess, SettingsComfort)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/App/PlusAccess.swift",
-      "DyslexiaRead/Settings/SettingsComfort.swift"
-    ],
-    "status": "new"
-  },
-  "The experiments below are part of Lagom Plus.": {
-    "en": "The experiments below are part of Lagom Plus.",
-    "comment": "Text (SettingsR4Sections)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsR4Sections.swift"
-    ],
-    "status": "new"
-  },
-  "The fastest-font test is part of Lagom Plus.": {
-    "en": "The fastest-font test is part of Lagom Plus.",
-    "comment": "Message built in code and shown in the UI; Text (PlusAccess, SettingsView)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/App/PlusAccess.swift",
-      "DyslexiaRead/Settings/SettingsView.swift"
-    ],
-    "status": "new"
-  },
-  "The first part of each longer word is set a little bolder.": {
-    "en": "The first part of each longer word is set a little bolder.",
-    "comment": "Text (SettingsR4Sections)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsR4Sections.swift"
-    ],
-    "status": "new"
-  },
-  "The most room. Where Lagom starts.": {
-    "en": "The most room. Where Lagom starts.",
-    "comment": "Text (SettingsR4Sections)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsR4Sections.swift"
-    ],
-    "status": "new"
-  },
-  "The purchase did not go through. Nothing was charged. You can try again.": {
-    "en": "The purchase did not go through. Nothing was charged. You can try again.",
-    "comment": "Message built in code and shown in the UI (PurchaseManager)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/App/PurchaseManager.swift"
-    ],
-    "status": "new"
-  },
-  "The rest reminder is part of Lagom Plus.": {
-    "en": "The rest reminder is part of Lagom Plus.",
-    "comment": "Message built in code and shown in the UI; Text (PlusAccess, SettingsR4Sections)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/App/PlusAccess.swift",
-      "DyslexiaRead/Settings/SettingsR4Sections.swift"
-    ],
-    "status": "new"
-  },
-  "The sleep timer is part of Lagom Plus.": {
-    "en": "The sleep timer is part of Lagom Plus.",
-    "comment": "Message built in code and shown in the UI; Text (PlusAccess, SettingsView)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/App/PlusAccess.swift",
-      "DyslexiaRead/Settings/SettingsView.swift"
-    ],
-    "status": "new"
-  },
-  "Tired-eyes and rest reminders": {
-    "en": "Tired-eyes and rest reminders",
-    "comment": "Text (SettingsResearch)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsResearch.swift"
-    ],
-    "status": "new"
-  },
-  "Try again": {
-    "en": "Try again",
-    "comment": "Button title (PlusView)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/App/PlusView.swift"
-    ],
-    "status": "new"
-  },
-  "Unlock": {
-    "en": "Unlock",
-    "comment": "Text (PlusView, SettingsPlus)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/App/PlusView.swift",
-      "DyslexiaRead/Settings/SettingsPlus.swift"
-    ],
-    "status": "new"
-  },
-  "Unlock for %@": {
-    "en": "Unlock for %@",
-    "comment": "Text (PlusView, SettingsPlus). Placeholders in order: %@ = price",
-    "placeholders": [
-      "%@"
-    ],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/App/PlusView.swift",
-      "DyslexiaRead/Settings/SettingsPlus.swift"
-    ],
-    "status": "new"
-  },
-  "Unlocked": {
-    "en": "Unlocked",
-    "comment": "Label (PlusView)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/App/PlusView.swift"
-    ],
-    "status": "new"
-  },
-  "Unlocked. Thank you.": {
-    "en": "Unlocked. Thank you.",
-    "comment": "Text (LibraryView)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Library/LibraryView.swift"
-    ],
-    "status": "new"
-  },
-  "Unlocks Plus again if you or your family already bought it": {
-    "en": "Unlocks Plus again if you or your family already bought it",
-    "comment": "VoiceOver hint (PlusView)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/App/PlusView.swift"
-    ],
-    "status": "new"
-  },
-  "Using your own voice (Personal Voice) is part of Lagom Plus.": {
-    "en": "Using your own voice (Personal Voice) is part of Lagom Plus.",
-    "comment": "Message built in code and shown in the UI (PlusAccess)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/App/PlusAccess.swift"
-    ],
-    "status": "new"
-  },
-  "Waiting for approval. Plus unlocks by itself once the purchase is approved.": {
-    "en": "Waiting for approval. Plus unlocks by itself once the purchase is approved.",
-    "comment": "Message built in code and shown in the UI (PurchaseManager)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/App/PurchaseManager.swift"
-    ],
-    "status": "new"
-  },
-  "Waiting for the App Store.": {
-    "en": "Waiting for the App Store.",
-    "comment": "Text (PlusView)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/App/PlusView.swift"
-    ],
-    "status": "new"
-  },
-  "Waiting for the App Store…": {
-    "en": "Waiting for the App Store…",
-    "comment": "Text (SettingsPlus)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsPlus.swift"
-    ],
-    "status": "new"
-  },
-  "What Plus includes": {
-    "en": "What Plus includes",
-    "comment": "Text (SettingsPlus)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsPlus.swift"
-    ],
-    "status": "new"
-  },
-  "When you come back to a text after 15 minutes or more, a calm card shows the last two sentences you read, with a Continue button.": {
-    "en": "When you come back to a text after 15 minutes or more, a calm card shows the last two sentences you read, with a Continue button.",
-    "comment": "Text (SettingsR4Sections)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Settings/SettingsR4Sections.swift"
-    ],
-    "status": "new"
-  },
-  "Where was I?": {
-    "en": "Where was I?",
-    "comment": "Text (ReaderControls, SettingsR4Sections)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Reader/ReaderControls.swift",
-      "DyslexiaRead/Settings/SettingsR4Sections.swift"
-    ],
-    "status": "new"
-  },
-  "With Plus": {
-    "en": "With Plus",
+  "Labs experiments": {
+    "en": "Labs experiments",
     "comment": "LocalizedStringKey (PlusView)",
     "placeholders": [],
     "plural": false,
@@ -1331,95 +59,144 @@
     ],
     "status": "new"
   },
-  "Word": {
-    "en": "Word",
-    "comment": "Text (SettingsR4Sections)",
+  "Listen while each word is marked.": {
+    "en": "Listen while each word is marked.",
+    "comment": "LocalizedStringKey (IntroVideo)",
     "placeholders": [],
     "plural": false,
     "files": [
-      "DyslexiaRead/Settings/SettingsR4Sections.swift"
+      "DyslexiaRead/App/IntroVideo.swift"
     ],
     "status": "new"
   },
-  "Words a minute. 220 is a calm start.": {
-    "en": "Words a minute. 220 is a calm start.",
-    "comment": "Text (SettingsR4Sections)",
+  "More settings": {
+    "en": "More settings",
+    "comment": "Text (SettingsView)",
     "placeholders": [],
     "plural": false,
     "files": [
-      "DyslexiaRead/Settings/SettingsR4Sections.swift"
+      "DyslexiaRead/Settings/SettingsView.swift"
     ],
     "status": "new"
   },
-  "You have read for a long time. A longer break may feel good.": {
-    "en": "You have read for a long time. A longer break may feel good.",
-    "comment": "Text (ReaderControls)",
+  "Numbers shown in words": {
+    "en": "Numbers shown in words",
+    "comment": "LocalizedStringKey (PlusView)",
     "placeholders": [],
     "plural": false,
     "files": [
-      "DyslexiaRead/Reader/ReaderControls.swift"
+      "DyslexiaRead/App/PlusView.swift"
     ],
     "status": "new"
   },
-  "You left the app while reading, so that read was not counted. Start again to read this passage.": {
-    "en": "You left the app while reading, so that read was not counted. Start again to read this passage.",
-    "comment": "Text (CalibrationView)",
+  "Pause video": {
+    "en": "Pause video",
+    "comment": "Text (IntroVideo)",
     "placeholders": [],
     "plural": false,
     "files": [
-      "DyslexiaRead/Settings/CalibrationView.swift"
+      "DyslexiaRead/App/IntroVideo.swift"
     ],
     "status": "new"
   },
-  "Your own spacing. Pick a card to start again from one of these.": {
-    "en": "Your own spacing. Pick a card to start again from one of these.",
-    "comment": "Text (SettingsR4Sections)",
+  "Pick any that fit, or none. You can change everything later.": {
+    "en": "Pick any that fit, or none. You can change everything later.",
+    "comment": "LocalizedStringKey (OnboardingView)",
     "placeholders": [],
     "plural": false,
     "files": [
-      "DyslexiaRead/Settings/SettingsR4Sections.swift"
+      "DyslexiaRead/App/OnboardingView.swift"
+    ],
+    "status": "new",
+    "replaces": "Pick a starting point and see it on this page. You can change everything later in Settings."
+  },
+  "Play video": {
+    "en": "Play video",
+    "comment": "Text (IntroVideo)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/App/IntroVideo.swift"
     ],
     "status": "new"
   },
-  "Your shared text is saved. Opening more than 3 shared texts is part of Lagom Plus.": {
-    "en": "Your shared text is saved. Opening more than 3 shared texts is part of Lagom Plus.",
-    "comment": "Message built in code and shown in the UI (PlusAccess)",
+  "Press and hold a word or a number for help.": {
+    "en": "Press and hold a word or a number for help.",
+    "comment": "LocalizedStringKey (IntroVideo)",
     "placeholders": [],
     "plural": false,
     "files": [
-      "DyslexiaRead/App/PlusAccess.swift"
+      "DyslexiaRead/App/IntroVideo.swift"
     ],
     "status": "new"
   },
-  "theme.peach.blurb": {
-    "en": "A warm peach paper, calm and low glare.",
-    "comment": "One-line description of a page color theme (shown under its name)",
+  "Press and hold any number to see it in groups and in words.": {
+    "en": "Press and hold any number to see it in groups and in words.",
+    "comment": "LocalizedStringKey (OnboardingView)",
     "placeholders": [],
     "plural": false,
     "files": [
-      "DyslexiaRead/App/Localized.swift",
-      "Packages/DRCore/Sources/DRCore/Theme.swift"
+      "DyslexiaRead/App/OnboardingView.swift"
     ],
     "status": "new"
   },
-  "theme.peach.name": {
-    "en": "Peach",
-    "comment": "Name of a page color theme",
+  "Read one line at a time. Take your time. You can change the page whenever you like.": {
+    "en": "Read one line at a time. Take your time. You can change the page whenever you like.",
+    "comment": "Text (OnboardingView)",
     "placeholders": [],
     "plural": false,
     "files": [
-      "DyslexiaRead/App/Localized.swift",
-      "Packages/DRCore/Sources/DRCore/Theme.swift"
+      "DyslexiaRead/App/OnboardingView.swift"
     ],
     "status": "new"
   },
-  "extension:Saved. Shared texts after the first 3 open with Lagom Plus.": {
-    "en": "Saved. Shared texts after the first 3 open with Lagom Plus.",
-    "comment": "Share extension message (ShareExtension/Localizable.xcstrings, not the app catalog). Add to tools/l10n/extension_strings.json with all 27 locales.",
+  "Reading, made calmer": {
+    "en": "Reading, made calmer",
+    "comment": "LocalizedStringKey (OnboardingView)",
     "placeholders": [],
     "plural": false,
     "files": [
-      "ShareExtension/ShareViewController.swift"
+      "DyslexiaRead/App/OnboardingView.swift"
+    ],
+    "status": "new"
+  },
+  "Skip": {
+    "en": "Skip",
+    "comment": "Button title (OnboardingView)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/App/OnboardingView.swift"
+    ],
+    "status": "new"
+  },
+  "Start reading": {
+    "en": "Start reading",
+    "comment": "LocalizedStringKey (OnboardingView)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/App/OnboardingView.swift"
+    ],
+    "status": "new"
+  },
+  "What makes reading hard for you?": {
+    "en": "What makes reading hard for you?",
+    "comment": "LocalizedStringKey (OnboardingView)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/App/OnboardingView.swift"
+    ],
+    "status": "new"
+  },
+  "Your page is ready": {
+    "en": "Your page is ready",
+    "comment": "LocalizedStringKey (OnboardingView)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/App/OnboardingView.swift"
     ],
     "status": "new"
   }

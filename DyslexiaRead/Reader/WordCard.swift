@@ -84,8 +84,20 @@ struct WordCardView: View {
 
     /// The word, large. `fixed` keeps it on one line at full size (so `ViewThatFits` can tell whether it fits next to
     /// the buttons). Otherwise a very long word shrinks, to at most half, rather than wrap or be cut.
-    @ViewBuilder
     private func word(fixed: Bool) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            largeWord(fixed: fixed)
+            if let words = state.content.numberWords {
+                Text(verbatim: words)
+                    .font(ChromeFont.label(.body))
+                    .foregroundStyle(theme.textColor)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func largeWord(fixed: Bool) -> some View {
         let text = Text(verbatim: state.content.display)
             .font(Self.wordFont(look))
             .kerning(CGFloat(look.letterEm) * look.wordSize)

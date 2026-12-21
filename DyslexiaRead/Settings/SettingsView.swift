@@ -28,6 +28,7 @@ struct SettingsView: View {
     @State private var sampler = SettingsSpeechSampler()
     @State private var voices: [SettingsVoice] = []
     @State private var voiceListOpen = false
+    @State private var moreOpen = false
     @State private var personalAccess: PersonalVoiceAccess = .notDetermined
 
     @Environment(\.horizontalSizeClass) private var sizeClass
@@ -56,26 +57,31 @@ struct SettingsView: View {
                 topBar
                 ScrollView {
                     VStack(alignment: .leading, spacing: 0) {
-                        // Two groups: a ViewBuilder block is safest at ten children or fewer.
+                        // Groups: a ViewBuilder block is safest at ten children or fewer.
                         Group {
                             previewSection(width: contentWidth)
-                            SettingsComfortSection(model: model, width: contentWidth)
                             startPointSection
+                            SettingsComfortSection(model: model, width: contentWidth)
                             pageColourSection
                             fontSection
                             textSizeSection
-                            lineLengthSection(available: available)
-                            spacingSection
-                            lineHeightSection(width: contentWidth)
+                            listeningSection
+                            moreButton
+                        }
+                        if moreOpen {
+                            Group {
+                                lineLengthSection(available: available)
+                                spacingSection
+                                lineHeightSection(width: contentWidth)
+                                readingGuideSection
+                                marginGuideSection
+                                SettingsEyeComfortSection(model: model, theme: theme)
+                                lookSection
+                                SettingsRecapSection(model: model, theme: theme)
+                                SettingsLabsSection(model: model, theme: theme)
+                            }
                         }
                         Group {
-                            readingGuideSection
-                            marginGuideSection
-                            SettingsEyeComfortSection(model: model, theme: theme)
-                            lookSection
-                            listeningSection
-                            SettingsRecapSection(model: model, theme: theme)
-                            SettingsLabsSection(model: model, theme: theme)
                             SettingsPlusSection(model: model, theme: theme)
                             researchSection
                             doneRow
@@ -141,6 +147,24 @@ struct SettingsView: View {
             doneButton
             Spacer(minLength: 0)
         }
+    }
+
+    /// Shows or hides the fine tuning, at once.
+    private var moreButton: some View {
+        Button {
+            moreOpen.toggle()
+        } label: {
+            Group {
+                if moreOpen {
+                    Text("Fewer settings")
+                } else {
+                    Text("More settings")
+                }
+            }
+            .frame(maxWidth: .infinity)
+        }
+        .buttonStyle(ThemedButtonStyle(theme, kind: .secondary))
+        .padding(.vertical, 16)
     }
 
     // MARK: Live preview
@@ -253,12 +277,7 @@ struct SettingsView: View {
             }
             VStack(alignment: .leading, spacing: 12) {
                 Button {
-                    // The font test is Lagom Plus (CONTRACT-R4 section 6), the same check as the Library's button.
-                    if PurchaseManager.shared.isPlus {
-                        model.go(.calibration)
-                    } else {
-                        model.showPlus(.fontTest) { model.go(.calibration) }
-                    }
+                    model.go(.calibration)
                 } label: {
                     Text("Find my fastest font")
                 }
@@ -267,7 +286,6 @@ struct SettingsView: View {
                     theme: theme,
                     text: Text("Read a few short passages in different fonts and see which one is quickest for you.")
                 )
-                SettingsPlusNote(theme: theme, text: Text("The fastest-font test is part of Lagom Plus."))
             }
             .padding(.top, 16)
         }

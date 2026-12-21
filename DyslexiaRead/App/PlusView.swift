@@ -71,11 +71,9 @@ struct PlusView: View {
         .task {
             await purchases.loadProducts()
         }
-        // Bought (or restored) after tapping a feature: go back to it. The Comfort filter is switched on, because
-        // that is what the tap asked for.
+        // Bought (or restored) after tapping a feature: go back to it.
         .onChange(of: purchases.isPlus) { was, now in
-            guard now, !was, let feature = model.plusFeature else { return }
-            if feature == .comfortFilter { model.settings.comfortOn = true }
+            guard now, !was, model.plusFeature != nil else { return }
             model.closePlus()
         }
         .onChange(of: purchases.statusMessage) { _, message in
@@ -109,15 +107,15 @@ struct PlusView: View {
         "Fetch text from a web link",
         "Listen from the Lock Screen, with a sleep timer",
         "Read aloud faster than 1.25x",
-        "Comfort filter",
         "Your own voice (Personal Voice)",
-        "Find my fastest font",
-        "Labs experiments and the rest reminder",
+        "Labs experiments",
     ]
 
     /// What every person gets, with or without Plus.
     private static let freeItems: [LocalizedStringKey] = [
         "The reader, the gray bar and the other reading guides",
+        "Comfort filter, font test and rest reminder",
+        "Numbers shown in words",
         "Page colors and spacing",
         "Paste text, and import .txt and .md files",
         "Read aloud from 0.7x to 1.25x, with highlight",

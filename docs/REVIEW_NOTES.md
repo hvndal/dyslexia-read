@@ -5,7 +5,7 @@
    - Codemagic (free minutes): `codemagic.yaml` is ready; add the variable group `appstore` (see the top of that file), run `testflight`; or
    - after the GitHub billing is fixed: `gh workflow run testflight.yml -f build_number=2`.
 2. App Store Connect > Version 1.0: select build 2 (build 1 has the blank-screen bug).
-3. Install build 2, record the review video on the iPhone (start at app launch; sample text; press and hold a word; Listen; tap Comfort and buy Plus; Listen, then Home Screen for 15 s).
+3. Install build 2, record the review video on the iPhone (start at app launch; sample text; press and hold a word; Listen; tap Comfort (free); open Settings > More settings > Labs and buy Plus; Listen, then Home Screen for 15 s).
 4. Attach the video under App Review Information, add contact details, paste the notes below if the field is empty, Save.
 5. Add for Review on Version 1.0 and on the Lagom Plus purchase, then the owner presses Submit.
 
@@ -28,7 +28,7 @@ SETUP AND MAIN FEATURES (no account, login or sample files needed)
 PAID FEATURES
 Lagom Plus is a one-time non-consumable purchase (com.lagomreader.app.plus). Tapping a Plus feature (for example "Comfort off" at the top of the reader) shows an offer on the same screen with the price, "Unlock", "Restore purchase" and "Not now". The full list is also under Settings and in the library.
 Free: reading, rulers, page colors, spacing, paste and .txt/.md import, read-aloud up to 1.25x.
-Plus: EPUB/PDF import, shared texts beyond the first 3, fetch from link, background and Lock Screen listening, sleep timer, faster speech, Comfort filter, Personal Voice, font test, Labs, rest reminder.
+Plus: EPUB/PDF import, shared texts beyond the first 3, fetch from link, background and Lock Screen listening, sleep timer, faster speech, Personal Voice, Labs.
 Text already in the library is never locked.
 
 BACKGROUND AUDIO (why the audio background mode is declared)

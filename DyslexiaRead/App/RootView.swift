@@ -75,7 +75,7 @@ struct RootView: View {
     private var screen: some View {
         switch model.route {
         case .onboarding:
-            OnboardingView(model: model)
+            OnboardingView(model: model, library: library)
         case .library:
             LibraryView(model: model, library: library)
         case .paste:

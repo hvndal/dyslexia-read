@@ -153,17 +153,6 @@ final class AppModel {
         settings = preset.applied(to: settings)
     }
 
-    /// First-run setup: a preset's look on top of the first-run spacing (relaxed), so choosing a starting point
-    /// on the first screen never takes the relaxed spacing away. Settings can change the spacing later.
-    func applyOnboardingPreset(_ preset: Preset) {
-        settings = Self.onboardingSettings(preset, from: settings)
-    }
-
-    /// `preset` applied to `settings`, then the first-run spacing density. Used to show which preset is on.
-    static func onboardingSettings(_ preset: Preset, from settings: ReaderSettings) -> ReaderSettings {
-        firstRunSpacing(preset.applied(to: settings))
-    }
-
     /// `settings` with the first-run spacing density (relaxed: letter 0.06 em, line 1.65, paragraph 1.2).
     static func firstRunSpacing(_ settings: ReaderSettings) -> ReaderSettings {
         settings.applying(SpacingDensity.firstRunDefault)

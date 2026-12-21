@@ -81,6 +81,8 @@ struct WordCardContent: Equatable {
     var spoken: String
     /// The word cut for display only: syllable-style pieces, and the parts of an elision or a hyphenated compound.
     var pieces: [String]
+    /// A pressed number written out in words. nil for everything else.
+    var numberWords: String? = nil
 
     /// The pieces joined with a middle dot, which is what the card shows large.
     var display: String { pieces.joined(separator: WordCardLogic.separator) }
@@ -100,7 +102,12 @@ enum WordCardLogic {
     /// a compound "c’est-à-dire" gives four), and each part is then cut at the break points `breaks` reports for it
     /// (UTF-16 offsets inside that part, in any order). The break source is Core Foundation hyphenation on a device;
     /// when it has none (language not supported, short word) the part stays whole.
-    static func content(token: String, breaks: (String) -> [Int]) -> WordCardContent? {
+    static func content(token: String, number: NumberReading? = nil, breaks: (String) -> [Int]) -> WordCardContent? {
+        if let number {
+            // Currency and percent signs are kept, so the voice says them.
+            let spoken = token.trimmingCharacters(in: CharacterSet(charactersIn: ".,;:!?()[]\"'“”‘’«»„"))
+            return WordCardContent(spoken: spoken, pieces: [number.grouped], numberWords: number.words)
+        }
         let spoken = WordLookup.core(token)
         guard !spoken.isEmpty else { return nil }
         var pieces: [String] = []

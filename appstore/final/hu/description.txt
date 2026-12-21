@@ -30,7 +30,7 @@ Magánjellegű
 
 Lagom Plus
 • Egyszeri fizetés, és az Öné marad. Nincs előfizetés. Az olvasás ingyenes marad.
-• Plus csomaggal: EPUB- és PDF-könyvek importálása, Mentés a Megosztás menüből, ahányszor csak szeretné, Szöveg lekérése webes hivatkozásból, Hallgatás a zárolási képernyőről, elalvási időzítővel, 1,25x-nél gyorsabb felolvasás, Kényelmi szűrő, A saját hangja (Személyes hang), Leggyorsabb betűtípusom megkeresése, A Kísérletek funkciói és a pihenési emlékeztető.
+• Plus csomaggal: EPUB- és PDF-könyvek importálása, Mentés a Megosztás menüből, ahányszor csak szeretné, Szöveg lekérése webes hivatkozásból, Hallgatás a zárolási képernyőről, elalvási időzítővel, 1,25x-nél gyorsabb felolvasás, A saját hangja (Személyes hang), Labs-kísérletek.
 • A Családi megosztás is benne van. A Családi megosztási csoport tagjai is megkapják a Plus csomagot, külön költség nélkül.
 
 Az olvasás kényelmét segítő app. Nem orvosi eszköz.

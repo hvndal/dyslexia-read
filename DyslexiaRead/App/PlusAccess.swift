@@ -31,11 +31,8 @@ enum PlusFeature: String, CaseIterable, Sendable {
     case lockScreenListening
     case sleepTimer
     case fastSpeech         // read-aloud faster than 1.25x
-    case comfortFilter
     case personalVoice
-    case fontTest           // "Find my fastest font"
     case labs
-    case restReminder
 
     /// One line for the paywall: why the person is here. Already localised.
     var reason: String {
@@ -52,16 +49,10 @@ enum PlusFeature: String, CaseIterable, Sendable {
             return String(localized: "The sleep timer is part of Lagom Plus.")
         case .fastSpeech:
             return String(localized: "Reading aloud faster than 1.25x is part of Lagom Plus.")
-        case .comfortFilter:
-            return String(localized: "The Comfort filter is part of Lagom Plus.")
         case .personalVoice:
             return String(localized: "Using your own voice (Personal Voice) is part of Lagom Plus.")
-        case .fontTest:
-            return String(localized: "The fastest-font test is part of Lagom Plus.")
         case .labs:
             return String(localized: "Labs experiments are part of Lagom Plus.")
-        case .restReminder:
-            return String(localized: "The rest reminder is part of Lagom Plus.")
         }
     }
 }

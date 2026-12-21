@@ -264,7 +264,7 @@
   },
   "A reading-comfort app. Not a medical device.": {
     "en": "A reading-comfort app. Not a medical device.",
-    "comment": "Text (OnboardingView, SettingsResearch)",
+    "comment": "LocalizedStringKey; Text (OnboardingView, SettingsResearch)",
     "placeholders": [],
     "plural": false,
     "files": [
@@ -310,6 +310,26 @@
     "plural": false,
     "files": [
       "DyslexiaRead/Settings/SettingsResearch.swift"
+    ],
+    "explicit": false
+  },
+  "A soft bar keeps your place.": {
+    "en": "A soft bar keeps your place.",
+    "comment": "LocalizedStringKey (IntroVideo)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/App/IntroVideo.swift"
+    ],
+    "explicit": false
+  },
+  "A soft dark page when light is too much.": {
+    "en": "A soft dark page when light is too much.",
+    "comment": "LocalizedStringKey (IntroVideo)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/App/IntroVideo.swift"
     ],
     "explicit": false
   },
@@ -532,16 +552,6 @@
     ],
     "explicit": false
   },
-  "Applies this setup to the page": {
-    "en": "Applies this setup to the page",
-    "comment": "VoiceOver hint (OnboardingView)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/App/OnboardingView.swift"
-    ],
-    "explicit": false
-  },
   "Asks you to confirm first": {
     "en": "Asks you to confirm first",
     "comment": "VoiceOver hint (LibraryRows)",
@@ -554,10 +564,11 @@
   },
   "Back": {
     "en": "Back",
-    "comment": "Text (ReaderControls)",
+    "comment": "Button title; Text (OnboardingView, ReaderControls)",
     "placeholders": [],
     "plural": false,
     "files": [
+      "DyslexiaRead/App/OnboardingView.swift",
       "DyslexiaRead/Reader/ReaderControls.swift"
     ],
     "explicit": false
@@ -662,6 +673,16 @@
     ],
     "explicit": false
   },
+  "Bright pages tire my eyes": {
+    "en": "Bright pages tire my eyes",
+    "comment": "LocalizedStringKey (OnboardingView)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/App/OnboardingView.swift"
+    ],
+    "explicit": false
+  },
   "Cancel": {
     "en": "Cancel",
     "comment": "Button title (LibraryRows, PasteView)",
@@ -715,10 +736,11 @@
   },
   "Checking your purchases.": {
     "en": "Checking your purchases.",
-    "comment": "Text (PlusView)",
+    "comment": "Text (PlusPromptCard, PlusView)",
     "placeholders": [],
     "plural": false,
     "files": [
+      "DyslexiaRead/App/PlusPromptCard.swift",
       "DyslexiaRead/App/PlusView.swift"
     ],
     "explicit": false
@@ -796,14 +818,23 @@
   },
   "Comfort filter": {
     "en": "Comfort filter",
-    "comment": "LocalizedStringKey; Text; VoiceOver label (PlusView, ReaderControls, SettingsComfort, SettingsResearch)",
+    "comment": "Text; VoiceOver label (ReaderControls, SettingsComfort, SettingsResearch)",
     "placeholders": [],
     "plural": false,
     "files": [
-      "DyslexiaRead/App/PlusView.swift",
       "DyslexiaRead/Reader/ReaderControls.swift",
       "DyslexiaRead/Settings/SettingsComfort.swift",
       "DyslexiaRead/Settings/SettingsResearch.swift"
+    ],
+    "explicit": false
+  },
+  "Comfort filter, font test and rest reminder": {
+    "en": "Comfort filter, font test and rest reminder",
+    "comment": "LocalizedStringKey (PlusView)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/App/PlusView.swift"
     ],
     "explicit": false
   },
@@ -827,16 +858,6 @@
     ],
     "explicit": false
   },
-  "Comfortable reading starts here": {
-    "en": "Comfortable reading starts here",
-    "comment": "Text (OnboardingView)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/App/OnboardingView.swift"
-    ],
-    "explicit": false
-  },
   "Compact": {
     "en": "Compact",
     "comment": "Text (SettingsR4Sections)",
@@ -849,11 +870,10 @@
   },
   "Continue": {
     "en": "Continue",
-    "comment": "Button title; Text (OnboardingView, OneWordView, ReaderControls)",
+    "comment": "Text (OneWordView, ReaderControls)",
     "placeholders": [],
     "plural": false,
     "files": [
-      "DyslexiaRead/App/OnboardingView.swift",
       "DyslexiaRead/Reader/OneWordView.swift",
       "DyslexiaRead/Reader/ReaderControls.swift"
     ],
@@ -911,10 +931,11 @@
   },
   "Could not load the price. Check your connection.": {
     "en": "Could not load the price. Check your connection.",
-    "comment": "Text (PlusView)",
+    "comment": "Text (PlusPromptCard, PlusView)",
     "placeholders": [],
     "plural": false,
     "files": [
+      "DyslexiaRead/App/PlusPromptCard.swift",
       "DyslexiaRead/App/PlusView.swift"
     ],
     "explicit": false
@@ -1006,6 +1027,16 @@
     "plural": false,
     "files": [
       "DyslexiaRead/Library/LibraryModel.swift"
+    ],
+    "explicit": false
+  },
+  "Crowded pages become calm, roomy ones.": {
+    "en": "Crowded pages become calm, roomy ones.",
+    "comment": "LocalizedStringKey (IntroVideo)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/App/IntroVideo.swift"
     ],
     "explicit": false
   },
@@ -1396,13 +1427,22 @@
     ],
     "explicit": false
   },
-  "Find my fastest font": {
-    "en": "Find my fastest font",
-    "comment": "LocalizedStringKey; Text; VoiceOver label (CalibrationView, LibraryView, PlusView, SettingsResearch, SettingsView)",
+  "Fewer settings": {
+    "en": "Fewer settings",
+    "comment": "Text (SettingsView)",
     "placeholders": [],
     "plural": false,
     "files": [
-      "DyslexiaRead/App/PlusView.swift",
+      "DyslexiaRead/Settings/SettingsView.swift"
+    ],
+    "explicit": false
+  },
+  "Find my fastest font": {
+    "en": "Find my fastest font",
+    "comment": "Text; VoiceOver label (CalibrationView, LibraryView, SettingsResearch, SettingsView)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
       "DyslexiaRead/Library/LibraryView.swift",
       "DyslexiaRead/Settings/CalibrationView.swift",
       "DyslexiaRead/Settings/SettingsResearch.swift",
@@ -1662,6 +1702,16 @@
     ],
     "explicit": false
   },
+  "I lose my place between lines": {
+    "en": "I lose my place between lines",
+    "comment": "LocalizedStringKey (OnboardingView)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/App/OnboardingView.swift"
+    ],
+    "explicit": false
+  },
   "If you often see double, lines swim, or you get headaches while reading, an eye exam can help.": {
     "en": "If you often see double, lines swim, or you get headaches while reading, an eye exam can help.",
     "comment": "Text (SettingsR4Sections)",
@@ -1735,16 +1785,6 @@
     ],
     "explicit": false
   },
-  "Keeps this setup and opens your library": {
-    "en": "Keeps this setup and opens your library",
-    "comment": "VoiceOver hint (OnboardingView)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/App/OnboardingView.swift"
-    ],
-    "explicit": false
-  },
   "Labs": {
     "en": "Labs",
     "comment": "Text (SettingsR4Sections)",
@@ -1755,8 +1795,8 @@
     ],
     "explicit": false
   },
-  "Labs experiments and the rest reminder": {
-    "en": "Labs experiments and the rest reminder",
+  "Labs experiments": {
+    "en": "Labs experiments",
     "comment": "LocalizedStringKey (PlusView)",
     "placeholders": [],
     "plural": false,
@@ -1777,10 +1817,11 @@
   },
   "Lagom Plus": {
     "en": "Lagom Plus",
-    "comment": "Text; VoiceOver label (LibraryView, PlusView, SettingsPlus)",
+    "comment": "Text; VoiceOver label (LibraryView, PlusPromptCard, PlusView, SettingsPlus)",
     "placeholders": [],
     "plural": false,
     "files": [
+      "DyslexiaRead/App/PlusPromptCard.swift",
       "DyslexiaRead/App/PlusView.swift",
       "DyslexiaRead/Library/LibraryView.swift",
       "DyslexiaRead/Settings/SettingsPlus.swift"
@@ -2059,6 +2100,16 @@
     ],
     "explicit": false
   },
+  "Listen while each word is marked.": {
+    "en": "Listen while each word is marked.",
+    "comment": "LocalizedStringKey (IntroVideo)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/App/IntroVideo.swift"
+    ],
+    "explicit": false
+  },
   "Listening": {
     "en": "Listening",
     "comment": "Text (ReaderControls, SettingsView)",
@@ -2098,6 +2149,16 @@
     "files": [
       "DyslexiaRead/Settings/SettingsComfort.swift",
       "DyslexiaRead/Settings/SettingsView.swift"
+    ],
+    "explicit": false
+  },
+  "Long words are hard to take in": {
+    "en": "Long words are hard to take in",
+    "comment": "LocalizedStringKey (OnboardingView)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/App/OnboardingView.swift"
     ],
     "explicit": false
   },
@@ -2222,6 +2283,16 @@
     ],
     "explicit": false
   },
+  "More settings": {
+    "en": "More settings",
+    "comment": "Text (SettingsView)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Settings/SettingsView.swift"
+    ],
+    "explicit": false
+  },
   "More space between lines": {
     "en": "More space between lines",
     "comment": "Text (SettingsView)",
@@ -2266,10 +2337,11 @@
   },
   "Next": {
     "en": "Next",
-    "comment": "Text (ReaderControls)",
+    "comment": "LocalizedStringKey; Text (OnboardingView, ReaderControls)",
     "placeholders": [],
     "plural": false,
     "files": [
+      "DyslexiaRead/App/OnboardingView.swift",
       "DyslexiaRead/Reader/ReaderControls.swift"
     ],
     "explicit": false
@@ -2408,10 +2480,11 @@
   },
   "Not now": {
     "en": "Not now",
-    "comment": "Button title; Text (PlusView, ReaderControls)",
+    "comment": "Button title; Text (PlusPromptCard, PlusView, ReaderControls)",
     "placeholders": [],
     "plural": false,
     "files": [
+      "DyslexiaRead/App/PlusPromptCard.swift",
       "DyslexiaRead/App/PlusView.swift",
       "DyslexiaRead/Reader/ReaderControls.swift"
     ],
@@ -2434,6 +2507,26 @@
     "plural": false,
     "files": [
       "DyslexiaRead/Library/LibraryRows.swift"
+    ],
+    "explicit": false
+  },
+  "Numbers are hard to read": {
+    "en": "Numbers are hard to read",
+    "comment": "LocalizedStringKey (OnboardingView)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/App/OnboardingView.swift"
+    ],
+    "explicit": false
+  },
+  "Numbers shown in words": {
+    "en": "Numbers shown in words",
+    "comment": "LocalizedStringKey (PlusView)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/App/PlusView.swift"
     ],
     "explicit": false
   },
@@ -2473,10 +2566,11 @@
   },
   "One payment, yours to keep. No subscription. Reading stays free.": {
     "en": "One payment, yours to keep. No subscription. Reading stays free.",
-    "comment": "Text (PlusView)",
+    "comment": "Text (PlusPromptCard, PlusView)",
     "placeholders": [],
     "plural": false,
     "files": [
+      "DyslexiaRead/App/PlusPromptCard.swift",
       "DyslexiaRead/App/PlusView.swift"
     ],
     "explicit": false
@@ -2629,10 +2723,11 @@
   },
   "Opens the App Store purchase confirmation": {
     "en": "Opens the App Store purchase confirmation",
-    "comment": "VoiceOver hint (PlusView)",
+    "comment": "VoiceOver hint (PlusPromptCard, PlusView)",
     "placeholders": [],
     "plural": false,
     "files": [
+      "DyslexiaRead/App/PlusPromptCard.swift",
       "DyslexiaRead/App/PlusView.swift"
     ],
     "explicit": false
@@ -2704,16 +2799,6 @@
     "plural": false,
     "files": [
       "DyslexiaRead/Settings/SettingsPlus.swift"
-    ],
-    "explicit": false
-  },
-  "Part of Lagom Plus.": {
-    "en": "Part of Lagom Plus.",
-    "comment": "Text (LibraryView)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/Library/LibraryView.swift"
     ],
     "explicit": false
   },
@@ -2802,6 +2887,16 @@
     ],
     "explicit": false
   },
+  "Pause video": {
+    "en": "Pause video",
+    "comment": "Text (IntroVideo)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/App/IntroVideo.swift"
+    ],
+    "explicit": false
+  },
   "Paused while the comfort filter is on, so the two never change the page at once. Turn the filter off to use them.": {
     "en": "Paused while the comfort filter is on, so the two never change the page at once. Turn the filter off to use them.",
     "comment": "Text (SettingsR4Sections)",
@@ -2852,16 +2947,6 @@
     ],
     "explicit": false
   },
-  "Pick a starting point and see it on this page. You can change everything later in Settings.": {
-    "en": "Pick a starting point and see it on this page. You can change everything later in Settings.",
-    "comment": "Text (OnboardingView)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/App/OnboardingView.swift"
-    ],
-    "explicit": false
-  },
   "Pick a starting point, then fine-tune it below.": {
     "en": "Pick a starting point, then fine-tune it below.",
     "comment": "Text (SettingsView)",
@@ -2872,6 +2957,16 @@
     ],
     "explicit": false
   },
+  "Pick any that fit, or none. You can change everything later.": {
+    "en": "Pick any that fit, or none. You can change everything later.",
+    "comment": "LocalizedStringKey (OnboardingView)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/App/OnboardingView.swift"
+    ],
+    "explicit": false
+  },
   "Play": {
     "en": "Play",
     "comment": "Text; VoiceOver label (OneWordView)",
@@ -2879,6 +2974,16 @@
     "plural": false,
     "files": [
       "DyslexiaRead/Reader/OneWordView.swift"
+    ],
+    "explicit": false
+  },
+  "Play video": {
+    "en": "Play video",
+    "comment": "Text (IntroVideo)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/App/IntroVideo.swift"
     ],
     "explicit": false
   },
@@ -2904,6 +3009,16 @@
     ],
     "explicit": false
   },
+  "Press and hold a word or a number for help.": {
+    "en": "Press and hold a word or a number for help.",
+    "comment": "LocalizedStringKey (IntroVideo)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/App/IntroVideo.swift"
+    ],
+    "explicit": false
+  },
   "Press and hold a word to hear it": {
     "en": "Press and hold a word to hear it",
     "comment": "Text (ReaderControls)",
@@ -2921,6 +3036,16 @@
     "plural": false,
     "files": [
       "DyslexiaRead/Settings/SettingsResearch.swift"
+    ],
+    "explicit": false
+  },
+  "Press and hold any number to see it in groups and in words.": {
+    "en": "Press and hold any number to see it in groups and in words.",
+    "comment": "LocalizedStringKey (OnboardingView)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/App/OnboardingView.swift"
     ],
     "explicit": false
   },
@@ -3027,6 +3152,16 @@
     ],
     "explicit": false
   },
+  "Read one line at a time. Take your time. You can change the page whenever you like.": {
+    "en": "Read one line at a time. Take your time. You can change the page whenever you like.",
+    "comment": "Text (OnboardingView)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/App/OnboardingView.swift"
+    ],
+    "explicit": false
+  },
   "Read-along listening": {
     "en": "Read-along listening",
     "comment": "Text (SettingsResearch)",
@@ -3064,6 +3199,16 @@
     "plural": false,
     "files": [
       "DyslexiaRead/Library/LibraryView.swift"
+    ],
+    "explicit": false
+  },
+  "Reading, made calmer": {
+    "en": "Reading, made calmer",
+    "comment": "LocalizedStringKey (OnboardingView)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/App/OnboardingView.swift"
     ],
     "explicit": false
   },
@@ -3141,10 +3286,11 @@
   },
   "Restore purchase": {
     "en": "Restore purchase",
-    "comment": "Button title; Text (PlusView, SettingsPlus)",
+    "comment": "Button title; Text (PlusPromptCard, PlusView, SettingsPlus)",
     "placeholders": [],
     "plural": false,
     "files": [
+      "DyslexiaRead/App/PlusPromptCard.swift",
       "DyslexiaRead/App/PlusView.swift",
       "DyslexiaRead/Settings/SettingsPlus.swift"
     ],
@@ -3293,11 +3439,10 @@
   },
   "Selected": {
     "en": "Selected",
-    "comment": "Label; Text (OnboardingView, SettingsControls)",
+    "comment": "Text (SettingsControls)",
     "placeholders": [],
     "plural": false,
     "files": [
-      "DyslexiaRead/App/OnboardingView.swift",
       "DyslexiaRead/Settings/SettingsControls.swift"
     ],
     "explicit": false
@@ -3411,6 +3556,16 @@
     "plural": false,
     "files": [
       "DyslexiaRead/Reader/ReaderControls.swift"
+    ],
+    "explicit": false
+  },
+  "Skip": {
+    "en": "Skip",
+    "comment": "Button title (OnboardingView)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/App/OnboardingView.swift"
     ],
     "explicit": false
   },
@@ -3635,6 +3790,16 @@
     "plural": false,
     "files": [
       "DyslexiaRead/Settings/SettingsView.swift"
+    ],
+    "explicit": false
+  },
+  "Start reading": {
+    "en": "Start reading",
+    "comment": "LocalizedStringKey (OnboardingView)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/App/OnboardingView.swift"
     ],
     "explicit": false
   },
@@ -4110,17 +4275,6 @@
     ],
     "explicit": false
   },
-  "The Comfort filter is part of Lagom Plus.": {
-    "en": "The Comfort filter is part of Lagom Plus.",
-    "comment": "Message built in code and shown in the UI; Text (PlusAccess, SettingsComfort)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/App/PlusAccess.swift",
-      "DyslexiaRead/Settings/SettingsComfort.swift"
-    ],
-    "explicit": false
-  },
   "The comfort filter adds a little space between lines while it is on.": {
     "en": "The comfort filter adds a little space between lines while it is on.",
     "comment": "Text (SettingsView)",
@@ -4148,17 +4302,6 @@
     "plural": false,
     "files": [
       "DyslexiaRead/Settings/SettingsR4Sections.swift"
-    ],
-    "explicit": false
-  },
-  "The fastest-font test is part of Lagom Plus.": {
-    "en": "The fastest-font test is part of Lagom Plus.",
-    "comment": "Message built in code and shown in the UI; Text (PlusAccess, SettingsView)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/App/PlusAccess.swift",
-      "DyslexiaRead/Settings/SettingsView.swift"
     ],
     "explicit": false
   },
@@ -4209,17 +4352,6 @@
     "plural": false,
     "files": [
       "DyslexiaRead/App/PlusView.swift"
-    ],
-    "explicit": false
-  },
-  "The rest reminder is part of Lagom Plus.": {
-    "en": "The rest reminder is part of Lagom Plus.",
-    "comment": "Message built in code and shown in the UI; Text (PlusAccess, SettingsR4Sections)",
-    "placeholders": [],
-    "plural": false,
-    "files": [
-      "DyslexiaRead/App/PlusAccess.swift",
-      "DyslexiaRead/Settings/SettingsR4Sections.swift"
     ],
     "explicit": false
   },
@@ -4316,10 +4448,11 @@
   },
   "This is how the reader will set your text.": {
     "en": "This is how the reader will set your text.",
-    "comment": "Text (SettingsView)",
+    "comment": "LocalizedStringKey; Text (OnboardingView, SettingsView)",
     "placeholders": [],
     "plural": false,
     "files": [
+      "DyslexiaRead/App/OnboardingView.swift",
       "DyslexiaRead/Settings/SettingsView.swift"
     ],
     "explicit": false
@@ -4436,10 +4569,11 @@
   },
   "Unlock": {
     "en": "Unlock",
-    "comment": "Text (PlusView, SettingsPlus)",
+    "comment": "Text (PlusPromptCard, PlusView, SettingsPlus)",
     "placeholders": [],
     "plural": false,
     "files": [
+      "DyslexiaRead/App/PlusPromptCard.swift",
       "DyslexiaRead/App/PlusView.swift",
       "DyslexiaRead/Settings/SettingsPlus.swift"
     ],
@@ -4447,12 +4581,13 @@
   },
   "Unlock for %@": {
     "en": "Unlock for %@",
-    "comment": "Text (PlusView, SettingsPlus). Placeholders in order: %@ = price",
+    "comment": "Text (PlusPromptCard, PlusView, SettingsPlus). Placeholders in order: %@ = price",
     "placeholders": [
       "%@"
     ],
     "plural": false,
     "files": [
+      "DyslexiaRead/App/PlusPromptCard.swift",
       "DyslexiaRead/App/PlusView.swift",
       "DyslexiaRead/Settings/SettingsPlus.swift"
     ],
@@ -4614,10 +4749,11 @@
   },
   "Waiting for the App Store.": {
     "en": "Waiting for the App Store.",
-    "comment": "Text (PlusView)",
+    "comment": "Text (PlusPromptCard, PlusView)",
     "placeholders": [],
     "plural": false,
     "files": [
+      "DyslexiaRead/App/PlusPromptCard.swift",
       "DyslexiaRead/App/PlusView.swift"
     ],
     "explicit": false
@@ -4665,10 +4801,11 @@
   },
   "What Plus includes": {
     "en": "What Plus includes",
-    "comment": "Text (SettingsPlus)",
+    "comment": "Button title; Text (PlusPromptCard, SettingsPlus)",
     "placeholders": [],
     "plural": false,
     "files": [
+      "DyslexiaRead/App/PlusPromptCard.swift",
       "DyslexiaRead/Settings/SettingsPlus.swift"
     ],
     "explicit": false
@@ -4680,6 +4817,16 @@
     "plural": false,
     "files": [
       "DyslexiaRead/Settings/SettingsResearch.swift"
+    ],
+    "explicit": false
+  },
+  "What makes reading hard for you?": {
+    "en": "What makes reading hard for you?",
+    "comment": "LocalizedStringKey (OnboardingView)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/App/OnboardingView.swift"
     ],
     "explicit": false
   },
@@ -4876,6 +5023,16 @@
     "plural": false,
     "files": [
       "DyslexiaRead/Settings/CalibrationView.swift"
+    ],
+    "explicit": false
+  },
+  "Your page is ready": {
+    "en": "Your page is ready",
+    "comment": "LocalizedStringKey (OnboardingView)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/App/OnboardingView.swift"
     ],
     "explicit": false
   },

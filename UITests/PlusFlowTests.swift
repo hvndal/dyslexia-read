@@ -12,38 +12,39 @@ final class PlusFlowTests: XCTestCase {
         session.disableDialogs = true
         session.clearTransactions()
 
-        app.launchArguments = ["-LagomShot", "reading", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launchArguments = ["-LagomShot", "settings", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
 
-        let opened = comfort.waitForExistence(timeout: 30)
-        try snapshot("reader")
-        XCTAssertTrue(opened, "reader did not open")
-        comfort.tap()
+        let more = app.buttons["More settings"]
+        for _ in 0..<12 where !more.isHittable { app.swipeUp() }
+        more.tap()
+        for _ in 0..<12 where !oneWord.isHittable { app.swipeUp() }
+        try snapshot("labs")
+        oneWord.tap()
 
         let notNow = app.buttons["Not now"]
         XCTAssertTrue(notNow.waitForExistence(timeout: 5), "no offer after tapping a Plus feature")
         try snapshot("prompt")
         notNow.tap()
         XCTAssertFalse(notNow.exists, "offer did not close")
-        XCTAssertTrue(button(startingWith: "Read aloud").exists, "Not now should leave you in the reader")
 
-        comfort.tap()
-        let unlock = button(startingWith: "Unlock")
+        oneWord.tap()
+        let unlock = button(startingWith: "Unlock for")
         XCTAssertTrue(unlock.waitForExistence(timeout: 5))
         let ready = expectation(for: NSPredicate(format: "isEnabled == true"), evaluatedWith: unlock)
         wait(for: [ready], timeout: 15)
         unlock.tap()
 
-        let on = expectation(for: NSPredicate(format: "value IN %@", ["On", "1"]), evaluatedWith: comfort)
+        let on = expectation(for: NSPredicate(format: "value IN %@", ["On", "1"]), evaluatedWith: oneWord)
         let result = XCTWaiter().wait(for: [on], timeout: 25)
         try snapshot("after_unlock")
         XCTAssertEqual(result, .completed, "buying did not switch the feature on")
         XCTAssertFalse(app.buttons["Not now"].exists, "offer still up after buying")
     }
 
-    /// The reader's Comfort control is announced as a switch, so look for it by name, whatever its type.
-    private var comfort: XCUIElement {
-        app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "Comfort filter")).firstMatch
+    /// A Labs switch (Plus). Found by name, whatever its type.
+    private var oneWord: XCUIElement {
+        app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", "One word at a time")).firstMatch
     }
 
     private func button(startingWith label: String) -> XCUIElement {

@@ -26,6 +26,11 @@ public enum LagomFeature: String, CaseIterable, Codable, Sendable {
     case lookUp
     /// "Where was I?"
     case recap
+    /// The Comfort filter.
+    case comfortFilter
+    /// "Find my fastest font".
+    case fontTest
+    case restReminder
 
     // Plus (raw values match the app's PlusFeature)
     /// EPUB and PDF import.
@@ -37,12 +42,8 @@ public enum LagomFeature: String, CaseIterable, Codable, Sendable {
     case sleepTimer
     /// Read aloud faster than 1.25x.
     case fastSpeech
-    case comfortFilter
     case personalVoice
-    /// "Find my fastest font".
-    case fontTest
     case labs
-    case restReminder
 
     /// True for features that need Lagom Plus.
     public var requiresPlus: Bool { Entitlement.plusFeatures.contains(self) }
@@ -58,10 +59,12 @@ public enum Entitlement {
 
     public static let freeFeatures: [LagomFeature] = [
         .reader, .rulers, .pageColors, .spacing, .pasteAndTextImport, .readAloud, .hearWord, .lookUp, .recap,
+        // Comfort for the eyes and finding a readable font are never sold.
+        .comfortFilter, .fontTest, .restReminder,
     ]
     public static let plusFeatures: [LagomFeature] = [
-        .books, .shareSaves, .fetchLink, .lockScreenListening, .sleepTimer, .fastSpeech, .comfortFilter,
-        .personalVoice, .fontTest, .labs, .restReminder,
+        .books, .shareSaves, .fetchLink, .lockScreenListening, .sleepTimer, .fastSpeech,
+        .personalVoice, .labs,
     ]
 
     /// Free features are always allowed; Plus features only with Plus.

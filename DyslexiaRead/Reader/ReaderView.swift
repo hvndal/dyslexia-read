@@ -198,14 +198,7 @@ struct ReaderView: View {
                 vm.teardown()
                 model.go(.settings)
             },
-            toggleComfort: {
-                switch ReaderFeatures.comfortTap(comfortOn: model.settings.comfortOn, allowed: features.comfortAllowed) {
-                case .toggle:
-                    model.settings.comfortOn.toggle()
-                case .askForPlus:
-                    model.showPlus(.comfortFilter) { model.settings.comfortOn = true }
-                }
-            },
+            toggleComfort: { model.settings.comfortOn.toggle() },
             openOneWord: { vm.openOneWord() }
         )
     }

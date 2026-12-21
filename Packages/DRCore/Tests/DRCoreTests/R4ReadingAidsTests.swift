@@ -186,11 +186,12 @@ final class R4ReadingAidsTests: XCTestCase {
 
     func testFeatureListsMatchTheContract() {
         XCTAssertEqual(Entitlement.freeFeatures.map(\.rawValue),
-                       ["reader", "rulers", "pageColors", "spacing", "pasteAndTextImport", "readAloud", "hearWord", "lookUp", "recap"])
+                       ["reader", "rulers", "pageColors", "spacing", "pasteAndTextImport", "readAloud", "hearWord", "lookUp", "recap",
+                        "comfortFilter", "fontTest", "restReminder"])
         // Raw values equal the app's PlusFeature cases (DyslexiaRead/App/PlusAccess.swift).
         XCTAssertEqual(Entitlement.plusFeatures.map(\.rawValue),
-                       ["books", "shareSaves", "fetchLink", "lockScreenListening", "sleepTimer", "fastSpeech", "comfortFilter",
-                        "personalVoice", "fontTest", "labs", "restReminder"])
+                       ["books", "shareSaves", "fetchLink", "lockScreenListening", "sleepTimer", "fastSpeech",
+                        "personalVoice", "labs"])
         XCTAssertEqual(Set(Entitlement.freeFeatures + Entitlement.plusFeatures), Set(LagomFeature.allCases))
         XCTAssertTrue(Set(Entitlement.freeFeatures).isDisjoint(with: Entitlement.plusFeatures))
         XCTAssertEqual(Entitlement.productID, "com.lagomreader.app.plus")
@@ -202,7 +203,7 @@ final class R4ReadingAidsTests: XCTestCase {
             XCTAssertEqual(Entitlement.isAllowed(f, isPlus: false), !f.requiresPlus, f.rawValue)
         }
         XCTAssertTrue(Entitlement.isAllowed(.reader, isPlus: false), "reading the library is never blocked")
-        XCTAssertFalse(Entitlement.isAllowed(.restReminder, isPlus: false))
+        XCTAssertTrue(Entitlement.isAllowed(.comfortFilter, isPlus: false), "eye comfort is free")
     }
 
     func testFreeSpeedLimit() {
