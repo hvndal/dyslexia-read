@@ -29,6 +29,8 @@ struct SettingsView: View {
     @State private var voices: [SettingsVoice] = []
     @State private var voiceListOpen = false
     @State private var moreOpen = false
+    /// True when the phone only has the basic, flat-sounding voice for this language.
+    @State private var onlyBasicVoices = false
     @State private var personalAccess: PersonalVoiceAccess = .notDetermined
 
     @Environment(\.horizontalSizeClass) private var sizeClass

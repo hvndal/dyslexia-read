@@ -11,3 +11,4 @@ web-reference/
 *.xcodeproj
 DerivedData
 .swiftpm
+__pycache__/
