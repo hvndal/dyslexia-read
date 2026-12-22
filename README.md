@@ -40,6 +40,8 @@ The screens in `site/img` are **preview drawings, not screenshots** of the app. 
 - `testflight`: signs and uploads to TestFlight. Needs the variables described at the top of the file.
 
 ## Status
+
+**Next step: first build on 1 January 2027.** On Codemagic, run the `check` workflow on branch `claude/funny-hawking-tqn62z` (GitHub Actions is blocked by a billing problem). Fix any compile errors, then run `testflight` and take real screenshots. The repository stays private.
 - **The newest code has not been compiled.** GitHub Actions is not starting jobs (account billing or spending limit). The library shelf, plain reader, natural voice, new onboarding and voice settings have never been built or run. The core package tests pass on Linux and the app's Swift files parse.
 - **Not yet done:** fixing the build; running on a real iPhone or iPad; TestFlight; native-speaker review of the 27 languages; real app screenshots. The images in `assets/store` are Figma designs and do not show the new screens. When the build works, run Actions > screenshots, then `tools/screenshots/compose.py`.
 - **Before release:** add the voice licence's use restrictions to the app's terms (docs/NATURAL_VOICE.md).
