@@ -2,6 +2,7 @@ import Foundation
 import DRCore
 #if canImport(PDFKit)
 import PDFKit
+import UIKit
 
 /// Reads the text layer of a PDF with PDFKit and tidies it with DRCore's `PDFTextCleaner`.
 /// Nothing is sent anywhere and no text recognition is done: a scanned PDF has no text layer and is

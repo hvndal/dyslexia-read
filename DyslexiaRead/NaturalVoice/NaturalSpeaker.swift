@@ -58,7 +58,7 @@ final class NaturalSpeaker {
                 try await NaturalVoiceEngine.shared().synthesize(text, language: language, style: style, speed: rate)
             }
         }
-        var next = pieces.first.map(make)
+        var next = pieces.isEmpty ? nil : make(pieces[0])
         defer { next?.cancel() }
         for (index, range) in pieces.enumerated() {
             guard let making = next else { return }
