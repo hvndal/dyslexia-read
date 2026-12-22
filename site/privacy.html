@@ -1,62 +1,28 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Privacy Policy — Lagom</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lagom privacy and questions</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main>
-    <nav aria-label="Primary">
-      <a class="brand" href="index.html">Lagom</a>
-      <a href="support.html">Support</a>
-      <a href="privacy.html" aria-current="page">Privacy</a>
-    </nav>
-
-    <h1>Privacy Policy</h1>
-    <p class="lead">This page says, in plain words, what Lagom does with your information.</p>
-
-    <div class="panel">
-      <p><strong>The short version.</strong> Lagom collects nothing. Your texts, your settings, and your place in each text stay on your phone or tablet. There are no accounts, no ads, no analytics, and no tracking. The app uses the internet in one place only, and only when you tap a button that says so.</p>
-    </div>
-
-    <h2>What stays on your device</h2>
-    <ul>
-      <li><strong>Your texts.</strong> Pasted text, imported files (.txt, .md, .epub, .pdf), and fetched articles are saved inside the app's private storage on your device. The app never uploads them.</li>
-      <li><strong>Your place and your settings.</strong> Where you stopped reading, your page color, font, spacing, reading guide, and speech choices are saved on your device.</li>
-      <li><strong>Pictures you share.</strong> If you share a picture of text with "Send to reader", the words are read on your device by iOS text recognition. The picture is not saved and is not sent anywhere.</li>
-      <li><strong>Listening.</strong> Text is spoken by the voices installed on your device. The app does not use an online voice service. If you download additional voices in iOS Settings, iOS handles that download directly.</li>
-      <li><strong>Your own voice (Personal Voice).</strong> If you turn this on, the app asks iOS for permission to speak with a voice you made in iOS Settings. That voice stays on your device. Lagom cannot copy it, and nothing is uploaded.</li>
-      <li><strong>Timers.</strong> The tired-eyes reminder, rest reminder, and sleep timer are plain timers on your device.</li>
-      <li><strong>Backups.</strong> Saved texts may be included in your own device backups (such as iCloud or a computer backup) according to your device settings. Lagom has no cloud sync of its own.</li>
-    </ul>
-
-    <h2>The one online action: fetching text from a link</h2>
-    <p>Lagom can retrieve the text of a public web page or a public post on X from its link. It does this <strong>only when you tap</strong> "Fetch from link (online)" on the Paste screen, or "Fetch text (online)" on a link waiting in your library. It never fetches anything on its own or in the background.</p>
-    <ul>
-      <li>The app requests that single address over HTTPS once. Nothing else is sent: no account, no cookies, no device name, and no list of your texts. Tracking parameters such as <code>utm_source</code> are removed first.</li>
-      <li>The request uses a generic browser user-agent shared by all users and standard browser language headers. The site you requested sees a normal page visit from your internet connection; we never see it.</li>
-      <li>For a post on X, the app requests the public embed text via X's embed endpoint (<code>publish.twitter.com</code> / <code>publish.x.com</code>) rather than opening the full page.</li>
-      <li>Redirects are followed only to public HTTPS sites (up to 5 redirects, 15-second timeout, 5 MB limit). Local network addresses are blocked. No cookies, caches, or logins are used.</li>
-      <li>Lagom does not contact Facebook or Instagram, because they do not allow apps to read posts.</li>
-      <li>Links shared via "Send to reader" stay in "Links waiting" on your device until you tap fetch or remove them.</li>
-    </ul>
-    <p>We run no server. Requests go directly from your device to the site you chose and never pass through us.</p>
-
-    <h2>Share extension and the shared folder</h2>
-    <p>"Send to reader" hands text, text recognized from a picture, or a link to Lagom through a private App Group container on your device (<code>group.com.lagomreader.app</code>). Only Lagom and its share extension can access it. When Lagom opens, it moves the item into your library and removes the temporary shared copy. The share extension uses no internet connection.</p>
-
-    <h2>App Store privacy label</h2>
-    <p>On the App Store, Lagom's privacy label is <strong>Data Not Collected</strong>. Nothing leaves the app for us or for any third party, and no tracking SDKs are included.</p>
-
-    <h2>If this ever changes</h2>
-    <p>If a future version adds any new network feature, this page and the App Store privacy label will be updated before that version is released, and any such feature will be opt-in.</p>
-    <p>If you have questions about privacy, please reach us through our <a href="support.html">Support page</a>.</p>
-
-    <footer>
-      <p>A reading-comfort app. Not a medical device.</p>
-    </footer>
-  </main>
+<header><a class="brand" href="index.html">Lagom</a><nav><a href="index.html">What it is</a><a href="tour.html">A look inside</a><a href="privacy.html" aria-current="page">Privacy and questions</a></nav></header>
+<main>
+<h1>Privacy and questions</h1>
+<h2>What happens to my text?</h2>
+<p>It stays on your device. There are no accounts, no ads, no analytics and no tracking.</p>
+<h2>Does it use the internet?</h2>
+<p>Only when you tap something that says so: fetching text from a link, or downloading the natural voice (about 400 MB, from Hugging Face). Your text is never sent for reading aloud. Purchases are handled by Apple.</p>
+<h2>What is free?</h2>
+<p>The reader and reading guides, comfort filter, font test, rest reminder, reading aloud at 0.7x to 1.25x with highlighting, numbers in words, the natural voice, the plain reader, and pasting or importing .txt and .md files.</p>
+<h2>What is paid?</h2>
+<p>Lagom Plus is a one-time unlock, not a subscription. It adds EPUB and PDF import, unlimited saving from the Share menu, fetching from links, Lock Screen listening with a sleep timer, faster speeds, your own Personal Voice and experiments.</p>
+<h2>Which languages?</h2>
+<p>The app is written for 27 languages that use the Latin alphabet. The translations are machine-made and still need checking. The natural voice does not speak Catalan, Malay or Norwegian; those use the iPhone voice.</p>
+<h2>Which phones?</h2>
+<p>iPhone and iPad with iOS 17 or later. The natural voice needs a device with more memory.</p>
+</main>
+<footer>Lagom is a reading-comfort app, not a medical device. It is in development and not yet on the App Store.</footer>
 </body>
 </html>

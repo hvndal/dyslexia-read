@@ -1,131 +1,22 @@
-:root {
-  --bg: #fbf8f0;
-  --surface: #f4efe3;
-  --ink: #1c1b18;
-  --muted: #5a554c;
-  --accent: #6b3a1c;
-  --accent-ink: #fbf8f0;
-  --border: #d8d0c1;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #1e1d1b;
-    --surface: #272522;
-    --ink: #eae5d9;
-    --muted: #b5ae9f;
-    --accent: #dfc29b;
-    --accent-ink: #1e1d1b;
-    --border: #3d3933;
-  }
-}
-
-* {
-  box-sizing: border-box;
-}
-
-html {
-  background: var(--bg);
-  color: var(--ink);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-  line-height: 1.65;
-  -webkit-text-size-adjust: 100%;
-}
-
-body {
-  margin: 0;
-  padding: 2rem 1.25rem 4rem;
-}
-
-main {
-  max-width: 40rem;
-  margin: 0 auto;
-}
-
-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem 1.5rem;
-  align-items: baseline;
-  padding-bottom: 1.25rem;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 2.25rem;
-}
-
-nav .brand {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 1.35rem;
-  font-weight: 600;
-  color: var(--ink);
-  text-decoration: none;
-  margin-right: auto;
-}
-
-nav a {
-  color: var(--accent);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
-h1, h2, h3 {
-  font-family: Georgia, "Times New Roman", serif;
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
-}
-
-h1 {
-  font-size: clamp(1.8rem, 4vw, 2.3rem);
-  margin: 0 0 0.75rem;
-}
-
-h2 {
-  font-size: 1.35rem;
-  margin: 2.25rem 0 0.75rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--border);
-}
-
-p, li {
-  font-size: 1.05rem;
-  max-width: 62ch;
-}
-
-.lead {
-  font-size: 1.15rem;
-  color: var(--muted);
-  margin-bottom: 1.5rem;
-}
-
-.panel {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 1rem 1.25rem;
-  margin: 1.25rem 0;
-}
-
-ul {
-  padding-left: 1.25rem;
-}
-
-li {
-  margin-bottom: 0.55rem;
-}
-
-a {
-  color: var(--accent);
-}
-
-a:focus-visible {
-  outline: 3px solid var(--ink);
-  outline-offset: 3px;
-}
-
-footer {
-  margin-top: 3rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--border);
-  color: var(--muted);
-  font-size: 0.95rem;
-}
+@font-face{font-family:Atkinson;src:url(fonts/AtkinsonHyperlegible-Regular.ttf)}
+@font-face{font-family:Atkinson;font-weight:700;src:url(fonts/AtkinsonHyperlegible-Bold.ttf)}
+@font-face{font-family:Literata;src:url(fonts/Literata-Regular.ttf)}
+:root{color-scheme:light dark;--bg:#FBF8F0;--text:#1F1F1F;--muted:#4F4A41;--surface:#F3EEE2;--accent:#6B4423;--on:#FBF8F0}
+@media (prefers-color-scheme:dark){:root{--bg:#24221f;--text:#e8e3d8;--muted:#bdb6a8;--surface:#2e2b27;--accent:#d9ae82;--on:#24221f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:1.125rem/1.65 Atkinson,system-ui,sans-serif;letter-spacing:.01em}
+header,main,footer{max-width:60rem;margin:0 auto;padding:1.25rem}
+header{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:baseline}
+nav{display:flex;flex-wrap:wrap;gap:1.25rem}
+a{color:var(--accent)}a[aria-current]{font-weight:700}
+.brand{font:1.5rem Literata,serif;text-decoration:none;color:var(--text)}
+h1,h2{font-family:Literata,serif;font-weight:400;line-height:1.2}
+h1{font-size:2.6rem;margin:1rem 0}h2{margin-top:3rem}h3{margin:0 0 .25rem;font-size:1.15rem}
+p{max-width:36rem}.lead{font-size:1.3rem;color:var(--muted)}
+.hero{display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));align-items:center}
+.button{display:inline-block;background:var(--accent);color:var(--on);padding:.8rem 1.4rem;border-radius:.6rem;text-decoration:none;font-weight:700}
+.cards,.grid{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));padding:0;list-style:none}
+.cards li{background:var(--surface);border-radius:.75rem;padding:1.25rem}
+figure{margin:0;text-align:center;color:var(--muted);font-size:1rem}
+figure img{width:100%;max-width:19rem;height:auto;border:1px solid var(--muted);border-radius:1.5rem}
+footer{color:var(--muted);font-size:.95rem;margin-top:3rem}
