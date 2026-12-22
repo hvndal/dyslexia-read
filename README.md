@@ -32,6 +32,13 @@ The screens in `site/img` are **preview drawings, not screenshots** of the app. 
 
 ![Six steps: meet Lagom, say what is hard, pick a book, keep your place, hold a word, or listen. Preview drawings.](site/img/story.png)
 
+## Building on Codemagic
+
+`codemagic.yaml` has two workflows. Add this repository as an app in Codemagic, pick the branch, then start:
+
+- `check`: core tests and a simulator build. No Apple account needed. Start here.
+- `testflight`: signs and uploads to TestFlight. Needs the variables described at the top of the file.
+
 ## Status
 - **The newest code has not been compiled.** GitHub Actions is not starting jobs (account billing or spending limit). The library shelf, plain reader, natural voice, new onboarding and voice settings have never been built or run. The core package tests pass on Linux and the app's Swift files parse.
 - **Not yet done:** fixing the build; running on a real iPhone or iPad; TestFlight; native-speaker review of the 27 languages; real app screenshots. The images in `assets/store` are Figma designs and do not show the new screens. When the build works, run Actions > screenshots, then `tools/screenshots/compose.py`.

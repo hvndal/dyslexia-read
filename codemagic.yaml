@@ -3,6 +3,30 @@
 #   ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8_BASE64 (the .p8 file, base64), APPLE_TEAM_ID
 # Then start the "testflight" workflow and set BUILD_NUMBER higher than the last upload.
 workflows:
+  # Compiles the app and runs the core tests. Needs no Apple account or secrets: run this before testflight.
+  check:
+    name: check
+    instance_type: mac_mini_m2
+    max_build_duration: 40
+    environment:
+      xcode: latest
+    scripts:
+      - name: Core tests and localisation lint
+        script: |
+          set -euo pipefail
+          (cd Packages/DRCore && swift test)
+          python3 tools/l10n/lint.py
+      - name: Build for the simulator
+        script: |
+          set -euo pipefail
+          brew install xcodegen
+          xcodegen generate
+          xcodebuild -project DyslexiaRead.xcodeproj -scheme DyslexiaRead \
+            -destination 'generic/platform=iOS Simulator' -configuration Debug \
+            CODE_SIGNING_ALLOWED=NO build 2>&1 | tee build.log | grep -E "error:|BUILD (SUCCEEDED|FAILED)" || true
+          grep -q "BUILD SUCCEEDED" build.log
+    artifacts:
+      - build.log
   testflight:
     name: testflight
     instance_type: mac_mini_m2
