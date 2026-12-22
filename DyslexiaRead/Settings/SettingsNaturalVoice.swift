@@ -7,6 +7,14 @@ import DRCore
 struct SettingsNaturalVoice: View {
     let model: AppModel
     let theme: Theme
+    /// Called after a voice is picked, so it can be heard at once.
+    let chosenVoice: () -> Void
+
+    init(model: AppModel, theme: Theme, chosen: @escaping () -> Void) {
+        self.model = model
+        self.theme = theme
+        chosenVoice = chosen
+    }
 
     private var store: NaturalVoiceStore { NaturalVoiceStore.shared }
     private var chosen: String? { NaturalVoice.style(fromVoiceId: model.settings.voiceId) }
@@ -54,6 +62,7 @@ struct SettingsNaturalVoice: View {
             ForEach(Array(NaturalVoice.styles.enumerated()), id: \.element) { index, style in
                 Button {
                     model.settings.voiceId = NaturalVoice.voiceId(style: style)
+                    chosenVoice()
                 } label: {
                     HStack {
                         Text("Natural voice \(index + 1)")

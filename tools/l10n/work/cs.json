@@ -582,5 +582,7 @@
   "The download did not finish. Check your connection and try again.": "Stahování se nedokončilo. Zkontrolujte připojení a zkuste to znovu.",
   "The highlighted word is estimated with this voice. Languages it cannot speak use the iPhone voice.": "U tohoto hlasu je zvýrazněné slovo odhadované. Jazyky, které neumí, čte hlas iPhonu.",
   "Use the iPhone voice": "Použít hlas iPhonu",
-  "Downloading the voice.": "Stahuje se hlas."
+  "Downloading the voice.": "Stahuje se hlas.",
+  "Natural voice and plain reader": "Přirozený hlas a obyčejná čtečka",
+  "Edit": "Upravit"
 }

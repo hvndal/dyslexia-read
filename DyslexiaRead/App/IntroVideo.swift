@@ -40,7 +40,7 @@ struct IntroVideo: View {
                     .aspectRatio(0.8, contentMode: .fit)
                     .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
                     .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).strokeBorder(theme.borderColor, lineWidth: 1))
-                    .frame(maxWidth: .infinity, maxHeight: 420)
+                    .frame(maxWidth: .infinity, maxHeight: 360)
                     .accessibilityHidden(true)
 
                 Text(Self.captions[scene])

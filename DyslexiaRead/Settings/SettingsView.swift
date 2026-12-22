@@ -1,3 +1,4 @@
+import AVFoundation
 import SwiftUI
 import DRCore
 
@@ -26,6 +27,8 @@ struct SettingsView: View {
     let model: AppModel
 
     @State private var sampler = SettingsSpeechSampler()
+    @State private var naturalSampler = NaturalSpeaker()
+    @State private var naturalSampling = false
     @State private var voices: [SettingsVoice] = []
     @State private var voiceListOpen = false
     @State private var moreOpen = false
@@ -108,6 +111,7 @@ struct SettingsView: View {
             }
         }
         .onDisappear {
+            stopSample()
             sampler.shutDown()
         }
     }
@@ -587,7 +591,11 @@ struct SettingsView: View {
         ) {
             VStack(alignment: .leading, spacing: 0) {
                 voiceSummaryRow
-                SettingsNaturalVoice(model: model, theme: theme)
+                if voiceListOpen {
+                    Hairline(theme: theme)
+                    voiceList
+                }
+                SettingsNaturalVoice(model: model, theme: theme, chosen: speakSample)
                 if onlyBasicVoices && NaturalVoice.style(fromVoiceId: settings.voiceId) == nil {
                     SettingsNote(
                         theme: theme,
@@ -595,10 +603,6 @@ struct SettingsView: View {
                     )
                     .padding(.vertical, 12)
                 }
-            }
-            if voiceListOpen {
-                Hairline(theme: theme)
-                voiceList
             }
             Hairline(theme: theme)
             personalVoiceBlock
@@ -669,8 +673,15 @@ struct SettingsView: View {
         }
     }
 
+    /// The chosen natural voice, when one is chosen and downloaded.
+    private var naturalStyle: String? {
+        NaturalVoiceStore.shared.isInstalled ? NaturalVoice.style(fromVoiceId: settings.voiceId) : nil
+    }
+
     private var effectiveVoiceId: String? {
-        SettingsVoices.effectiveId(settings.voiceId, in: voices)
+        // Its own id, so no iPhone voice in the list is shown as selected.
+        if naturalStyle != nil { return settings.voiceId }
+        return SettingsVoices.effectiveId(settings.voiceId, in: voices)
     }
 
     private var currentVoice: SettingsVoice? {
@@ -713,6 +724,10 @@ struct SettingsView: View {
     }
 
     private var currentVoiceName: Text {
+        if let style = naturalStyle {
+            let index = NaturalVoice.styles.firstIndex(of: style) ?? 0
+            return Text("Natural voice \(index + 1)")
+        }
         if let voice = currentVoice {
             return Text(verbatim: voice.name)
         }
@@ -887,16 +902,16 @@ struct SettingsView: View {
     private var sampleButton: some View {
         HStack {
             Button {
-                if sampler.isSpeaking {
-                    sampler.stop()
+                if isSampling {
+                    stopSample()
                 } else {
                     speakSample()
                 }
             } label: {
                 HStack(spacing: 8) {
-                    Image(systemName: sampler.isSpeaking ? "stop.fill" : "speaker.wave.2")
+                    Image(systemName: isSampling ? "stop.fill" : "speaker.wave.2")
                         .imageScale(.small)
-                    if sampler.isSpeaking {
+                    if isSampling {
                         Text("Stop sample")
                     } else {
                         Text("Hear a sample")
@@ -911,7 +926,26 @@ struct SettingsView: View {
     private func speakSample() {
         // The speed the reader would really use: above 1.25x only with Plus (same rule as ReaderFeatures).
         let rate = Entitlement.allowedTTSRate(settings.ttsRate, isPlus: PurchaseManager.shared.isPlus)
+        stopSample()
+        if let style = naturalStyle, let language = NaturalVoice.language(for: AppLanguage.code) {
+            naturalSampling = true
+            naturalSampler.onFinish = { naturalSampling = false }
+            naturalSampler.onInterrupted = { naturalSampling = false }
+            try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio)
+            try? AVAudioSession.sharedInstance().setActive(true)
+            let words = sampleSentence().split(separator: " ").map(String.init)
+            naturalSampler.start(words: words, language: language, style: style, rate: rate)
+            return
+        }
         sampler.speak(sampleSentence(), voiceId: effectiveVoiceId, ttsRate: rate)
+    }
+
+    private var isSampling: Bool { naturalSampling || sampler.isSpeaking }
+
+    private func stopSample() {
+        naturalSampler.stop()
+        naturalSampling = false
+        sampler.stop()
     }
 
     private static let englishSample = "This is how the voice sounds at this speed."

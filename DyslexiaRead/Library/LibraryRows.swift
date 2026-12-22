@@ -10,6 +10,7 @@ struct BookCell: View {
     let cover: UIImage?
     let theme: Theme
     let isConfirmingDelete: Bool
+    let isEditing: Bool
     var waitingForPlus: Bool = false
     let open: () -> Void
     let askDelete: () -> Void
@@ -64,11 +65,15 @@ struct BookCell: View {
                 .buttonStyle(RowOpenButtonStyle(theme: theme))
                 .accessibilityLabel("Open \(doc.title)")
                 .accessibilityValue(spokenSummary)
+                // VoiceOver can delete without going through "Edit".
+                .accessibilityAction(named: Text("Delete"), askDelete)
 
-                Button("Delete", action: askDelete)
-                    .buttonStyle(LibraryRowActionStyle(theme: theme))
-                    .accessibilityHint("Asks you to confirm first")
-                    .accessibilityLabel("Delete \(doc.title)")
+                if isEditing {
+                    Button("Delete", action: askDelete)
+                        .buttonStyle(LibraryRowActionStyle(theme: theme))
+                        .accessibilityHint("Asks you to confirm first")
+                        .accessibilityLabel("Delete \(doc.title)")
+                }
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)

@@ -562,5 +562,7 @@
   "The download did not finish. Check your connection and try again.": "A letöltés nem fejeződött be. Ellenőrizd a kapcsolatot, és próbáld újra.",
   "The highlighted word is estimated with this voice. Languages it cannot speak use the iPhone voice.": "Ennél a hangnál a kiemelt szó becsült. A nem ismert nyelveket az iPhone hangja olvassa.",
   "Use the iPhone voice": "Az iPhone hangjának használata",
-  "Downloading the voice.": "A hang letöltése folyamatban."
+  "Downloading the voice.": "A hang letöltése folyamatban.",
+  "Natural voice and plain reader": "Természetes hang és egyszerű olvasó",
+  "Edit": "Szerkesztés"
 }

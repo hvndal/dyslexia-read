@@ -30,6 +30,13 @@ struct OnboardingView: View {
         }
         .id(step)
         .scrollBounceBehavior(.basedOnSize)
+        // The way forward is always on screen, however tall the step is.
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            footer
+                .screenMargins()
+                .padding(.bottom, AppMetrics.grid * 2)
+                .background(theme.bgColor)
+        }
         .onAppear { if base == nil { base = model.settings } }
     }
 
@@ -68,7 +75,16 @@ struct OnboardingView: View {
             Text(text).frame(maxWidth: .infinity)
         }
         .buttonStyle(ThemedButtonStyle(theme: theme, kind: .primary))
-        .padding(.top, AppMetrics.sectionGap)
+        .padding(.top, AppMetrics.grid * 2)
+    }
+
+    @ViewBuilder
+    private var footer: some View {
+        switch step {
+        case 0: primary("Next") { step = 1 }
+        case 1: primary("Next") { step = 2 }
+        default: primary("Start reading") { finish(openSample: true) }
+        }
     }
 
     // MARK: Steps
@@ -78,7 +94,6 @@ struct OnboardingView: View {
             title("Reading, made calmer")
             IntroVideo(theme: theme)
                 .padding(.top, AppMetrics.grid * 2)
-            primary("Next") { step = 1 }
             note("A reading-comfort app. Not a medical device.")
         }
     }
@@ -94,7 +109,6 @@ struct OnboardingView: View {
                 }
             }
             .padding(.top, AppMetrics.sectionGap)
-            primary("Next") { step = 2 }
         }
     }
 
@@ -134,7 +148,6 @@ struct OnboardingView: View {
                 note("Press and hold any number to see it in groups and in words.")
                     .padding(.top, AppMetrics.sectionGap)
             }
-            primary("Start reading") { finish(openSample: true) }
         }
     }
 

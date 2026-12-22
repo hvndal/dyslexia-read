@@ -1048,7 +1048,7 @@
   },
   "Delete": {
     "en": "Delete",
-    "comment": "Button title (LibraryRows)",
+    "comment": "Button title; VoiceOver custom action name (LibraryRows)",
     "placeholders": [],
     "plural": false,
     "files": [
@@ -1186,11 +1186,12 @@
   },
   "Done": {
     "en": "Done",
-    "comment": "Button title; Text (CalibrationView, PlusView, ReaderControls, SettingsView)",
+    "comment": "Button title; Text (CalibrationView, LibraryView, PlusView, ReaderControls, SettingsView)",
     "placeholders": [],
     "plural": false,
     "files": [
       "DyslexiaRead/App/PlusView.swift",
+      "DyslexiaRead/Library/LibraryView.swift",
       "DyslexiaRead/Reader/ReaderControls.swift",
       "DyslexiaRead/Settings/CalibrationView.swift",
       "DyslexiaRead/Settings/SettingsView.swift"
@@ -1254,6 +1255,16 @@
     "plural": false,
     "files": [
       "DyslexiaRead/Settings/SettingsView.swift"
+    ],
+    "explicit": false
+  },
+  "Edit": {
+    "en": "Edit",
+    "comment": "Text (LibraryView)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/Library/LibraryView.swift"
     ],
     "explicit": false
   },
@@ -2383,13 +2394,24 @@
   },
   "Natural voice %lld": {
     "en": "Natural voice %lld",
-    "comment": "Text (SettingsNaturalVoice). Placeholders in order: %lld = index + 1",
+    "comment": "Text (SettingsNaturalVoice, SettingsView). Placeholders in order: %lld = index + 1",
     "placeholders": [
       "%lld"
     ],
     "plural": false,
     "files": [
-      "DyslexiaRead/Settings/SettingsNaturalVoice.swift"
+      "DyslexiaRead/Settings/SettingsNaturalVoice.swift",
+      "DyslexiaRead/Settings/SettingsView.swift"
+    ],
+    "explicit": false
+  },
+  "Natural voice and plain reader": {
+    "en": "Natural voice and plain reader",
+    "comment": "LocalizedStringKey (PlusView)",
+    "placeholders": [],
+    "plural": false,
+    "files": [
+      "DyslexiaRead/App/PlusView.swift"
     ],
     "explicit": false
   },

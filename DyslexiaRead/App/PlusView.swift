@@ -116,6 +116,7 @@ struct PlusView: View {
         "The reader, the gray bar and the other reading guides",
         "Comfort filter, font test and rest reminder",
         "Numbers shown in words",
+        "Natural voice and plain reader",
         "Page colors and spacing",
         "Paste text, and import .txt and .md files",
         "Read aloud from 0.7x to 1.25x, with highlight",

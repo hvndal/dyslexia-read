@@ -562,5 +562,7 @@
   "The download did not finish. Check your connection and try again.": "La baixada no ha acabat. Comprova la connexió i torna-ho a provar.",
   "The highlighted word is estimated with this voice. Languages it cannot speak use the iPhone voice.": "Amb aquesta veu la paraula ressaltada és aproximada. Els idiomes que no parla fan servir la veu de l’iPhone.",
   "Use the iPhone voice": "Fes servir la veu de l’iPhone",
-  "Downloading the voice.": "S’està baixant la veu."
+  "Downloading the voice.": "S’està baixant la veu.",
+  "Natural voice and plain reader": "Veu natural i lector senzill",
+  "Edit": "Edita"
 }

@@ -562,5 +562,7 @@
   "The download did not finish. Check your connection and try again.": "Downloaden blev ikke færdig. Tjek forbindelsen, og prøv igen.",
   "The highlighted word is estimated with this voice. Languages it cannot speak use the iPhone voice.": "Med denne stemme er det markerede ord anslået. Sprog, den ikke taler, bruger iPhone-stemmen.",
   "Use the iPhone voice": "Brug iPhone-stemmen",
-  "Downloading the voice.": "Stemmen hentes."
+  "Downloading the voice.": "Stemmen hentes.",
+  "Natural voice and plain reader": "Naturlig stemme og enkel læser",
+  "Edit": "Rediger"
 }

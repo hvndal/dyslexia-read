@@ -562,5 +562,7 @@
   "The download did not finish. Check your connection and try again.": "Allalaadimine jäi pooleli. Kontrolli ühendust ja proovi uuesti.",
   "The highlighted word is estimated with this voice. Languages it cannot speak use the iPhone voice.": "Selle häälega on esile tõstetud sõna hinnanguline. Keeltes, mida see ei räägi, kasutatakse iPhone’i häält.",
   "Use the iPhone voice": "Kasuta iPhone’i häält",
-  "Downloading the voice.": "Häält laaditakse alla."
+  "Downloading the voice.": "Häält laaditakse alla.",
+  "Natural voice and plain reader": "Loomulik hääl ja lihtne lugeja",
+  "Edit": "Muuda"
 }

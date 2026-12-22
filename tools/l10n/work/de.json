@@ -562,5 +562,7 @@
   "The download did not finish. Check your connection and try again.": "Der Download wurde nicht abgeschlossen. Prüfe die Verbindung und versuche es erneut.",
   "The highlighted word is estimated with this voice. Languages it cannot speak use the iPhone voice.": "Bei dieser Stimme ist das markierte Wort geschätzt. Für Sprachen, die sie nicht spricht, gilt die iPhone-Stimme.",
   "Use the iPhone voice": "iPhone-Stimme verwenden",
-  "Downloading the voice.": "Die Stimme wird geladen."
+  "Downloading the voice.": "Die Stimme wird geladen.",
+  "Natural voice and plain reader": "Natürliche Stimme und schlichter Leser",
+  "Edit": "Bearbeiten"
 }

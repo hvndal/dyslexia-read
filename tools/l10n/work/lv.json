@@ -572,5 +572,7 @@
   "The download did not finish. Check your connection and try again.": "Lejupielāde netika pabeigta. Pārbaudiet savienojumu un mēģiniet vēlreiz.",
   "The highlighted word is estimated with this voice. Languages it cannot speak use the iPhone voice.": "Ar šo balsi izceltais vārds ir aptuvens. Valodām, kuras tā nerunā, tiek izmantota iPhone balss.",
   "Use the iPhone voice": "Izmantot iPhone balsi",
-  "Downloading the voice.": "Balss tiek lejupielādēta."
+  "Downloading the voice.": "Balss tiek lejupielādēta.",
+  "Natural voice and plain reader": "Dabiska balss un vienkāršs lasītājs",
+  "Edit": "Rediģēt"
 }

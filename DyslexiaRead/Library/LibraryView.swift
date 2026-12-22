@@ -13,6 +13,8 @@ struct LibraryView: View {
     @State private var addOpen = false
     @State private var pickingFile = false
     @State private var pendingDelete: UUID?
+    /// "Edit" shows a Delete button under each book; otherwise the shelf is just covers.
+    @State private var editing = false
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     private var theme: Theme { model.settings.effectiveTheme }
@@ -56,8 +58,23 @@ struct LibraryView: View {
                 }
 
                 if !isEmpty {
+                    HStack {
+                        Spacer(minLength: 0)
+                        Button {
+                            editing.toggle()
+                            pendingDelete = nil
+                        } label: {
+                            if editing {
+                                Text("Done")
+                            } else {
+                                Text("Edit")
+                            }
+                        }
+                        .buttonStyle(ThemedButtonStyle(theme: theme, kind: .quiet))
+                    }
+                    .padding(.top, AppMetrics.sectionGap)
                     documentList
-                        .padding(.top, AppMetrics.sectionGap)
+                        .padding(.top, AppMetrics.grid)
                 }
 
                 fontFinder
@@ -270,6 +287,7 @@ struct LibraryView: View {
                     cover: library.cover(doc.id),
                     theme: theme,
                     isConfirmingDelete: pendingDelete == doc.id,
+                    isEditing: editing,
                     waitingForPlus: library.isWaitingForPlus(doc.id),
                     open: {
                         // Only shared texts past the free ones wait for Plus. Everything else always opens.

@@ -582,5 +582,7 @@
   "The download did not finish. Check your connection and try again.": "Atsisiuntimas nebaigtas. Patikrinkite ryšį ir bandykite dar kartą.",
   "The highlighted word is estimated with this voice. Languages it cannot speak use the iPhone voice.": "Su šiuo balsu pažymėtas žodis yra apytikslis. Kalboms, kurių jis nemoka, naudojamas „iPhone“ balsas.",
   "Use the iPhone voice": "Naudoti „iPhone“ balsą",
-  "Downloading the voice.": "Balsas atsisiunčiamas."
+  "Downloading the voice.": "Balsas atsisiunčiamas.",
+  "Natural voice and plain reader": "Natūralus balsas ir paprasta skaityklė",
+  "Edit": "Keisti"
 }

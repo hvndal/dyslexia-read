@@ -572,5 +572,7 @@
   "The download did not finish. Check your connection and try again.": "Preuzimanje nije dovršeno. Provjerite vezu i pokušajte ponovno.",
   "The highlighted word is estimated with this voice. Languages it cannot speak use the iPhone voice.": "Kod ovog glasa istaknuta riječ je procijenjena. Jezike koje ne govori čita glas iPhonea.",
   "Use the iPhone voice": "Koristi glas iPhonea",
-  "Downloading the voice.": "Glas se preuzima."
+  "Downloading the voice.": "Glas se preuzima.",
+  "Natural voice and plain reader": "Prirodni glas i obični čitač",
+  "Edit": "Uredi"
 }
