@@ -24,7 +24,7 @@ class UploadToolsTest(unittest.TestCase):
     def tearDown(self):
         shutil.rmtree(self.tmp, ignore_errors=True)
 
-    def test_set_urls_populates_all_25_locales(self):
+    def test_set_urls_populates_all_28_locales(self):
         rc = set_urls.main([
             "--out", str(self.tmp / "meta"),
             "--support-url", "https://example.com/support",
@@ -47,7 +47,7 @@ class UploadToolsTest(unittest.TestCase):
             support_url="https://example.com/support",
             include_whats_new=False,
         )
-        self.assertEqual(len(payloads), 25)
+        self.assertEqual(len(payloads), 28)
         self.assertEqual(payloads["en-US"]["appInfo"]["name"], "Lagom: Reading Aid")
         self.assertEqual(payloads["en-US"]["appInfo"]["privacyPolicyUrl"], "https://example.com/privacy")
         self.assertEqual(payloads["no"]["appInfo"]["subtitle"], payloads["no"]["appInfo"]["subtitle"])

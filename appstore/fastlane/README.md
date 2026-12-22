@@ -3,7 +3,7 @@
 Made by `python3 tools/aso/to_fastlane.py` from `appstore/final/` (which `tools/aso/render.py` writes). Do not edit these
 files by hand; change `appstore/metadata/<locale>/` and render again.
 
-Brand: Lagom, name pattern B. 25 store localisations. Every file is the exact field value (no trailing newline).
+Brand: Lagom, name pattern B. 28 store localisations. Every file is the exact field value (no trailing newline).
 
 ## Before you run `fastlane deliver`
 1. TODO (owner): fill `support_url.txt` (required by App Store Connect) and, if you want one, `marketing_url.txt` in every folder.

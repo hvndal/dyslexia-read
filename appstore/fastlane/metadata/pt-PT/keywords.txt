@@ -1,1 +1,1 @@
-voz,texto,ler,alta,fala,pdf,epub,fadiga visual,acessível,audiolivro,disléxicos,neve,letra,grande
+leitor,livro,ouvir,texto,voz,alta,pdf,epub,discalculia,disléxico,letra,grande,cansaço,foco,ecrã

@@ -230,7 +230,7 @@ class RenderAndFastlane(unittest.TestCase):
         self.assertEqual(rc, 0)
         meta = self.tmp / "fl" / "metadata"
         codes = sorted(p.name for p in meta.iterdir())
-        self.assertEqual(len(codes), 25)
+        self.assertEqual(len(codes), 28)
         for code in ("en-US", "es-ES", "es-MX", "no", "pt-PT", "nl-NL", "fr-CA"):
             self.assertIn(code, codes)
         for gone in ("et", "lv", "lt", "nb", "en", "es"):
@@ -244,7 +244,7 @@ class RenderAndFastlane(unittest.TestCase):
             rows = list(csv.reader(f))
         self.assertEqual(rows[0], ["locale", "field", "value", "length", "limit", "status"])
         body = rows[1:]
-        self.assertEqual(len(body), 25 * 8 + 3 * 6)
+        self.assertEqual(len(body), 28 * 8 + 3 * 6)
         for loc, field, value, length, limit, status in body:
             self.assertEqual(int(length), len(value))
             if limit:
@@ -255,6 +255,16 @@ class RenderAndFastlane(unittest.TestCase):
     def test_fastlane_needs_render_first(self):
         rc, _ = quiet(to_fastlane.main, ["--final", str(self.tmp / "nothing"), "--out", str(self.tmp / "m"), "--csv", str(self.tmp / "c.csv")])
         self.assertEqual(rc, 1)
+
+
+class KeywordVariantTests(unittest.TestCase):
+    def test_variants_fit_and_no_two_markets_of_a_language_match(self):
+        meta = C.ROOT / "appstore" / "fastlane" / "metadata"
+        for group in (["en-US", "en-GB", "en-CA", "en-AU"], ["es-ES", "es-MX"], ["fr-FR", "fr-CA"], ["pt-BR", "pt-PT"]):
+            texts = [(meta / code / "keywords.txt").read_text(encoding="utf-8") for code in group]
+            self.assertEqual(len(set(texts)), len(group), group)
+            for text in texts:
+                self.assertLessEqual(len(text), C.LIMITS["keywords"])
 
 
 if __name__ == "__main__":

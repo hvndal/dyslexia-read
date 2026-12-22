@@ -12,14 +12,20 @@ Name: **Lagom** (owner decision 2026-12-05; evidence in docs/NAMING.md). Bundle 
 - **Press and hold a word** to hear it and see it large, split into syllables (the fix for b/d style mix-ups).
 - **Bring text in:** paste, .txt, .md, .epub, .pdf, "Open in" from other apps, Share -> "Send to reader" (text, or a screenshot read on the device),
   and an optional "Fetch from link (online)" for public pages and X posts. Facebook blocks apps from reading posts, so share the text or a screenshot instead.
+- **Library:** a shelf of covers, taken from the EPUB itself or a PDF's first page when it has a picture; otherwise the title.
+- **Natural voice (optional, free):** an on-device computer voice, about 400 MB, downloaded only when asked (docs/NATURAL_VOICE.md). Not on phones with little memory.
+- **Plain reader:** one switch at the end of "More settings" for an ordinary book-app look; the previous settings come back when it is turned off.
+- **Numbers:** press and hold to see one grouped and written in words.
+- **Onboarding:** three skippable steps, with a short silent intro video.
 - **Find my fastest font:** short timed passages, wrong answers do not count.
-- **Private:** no accounts, no analytics, no tracking. The only online action is the fetch you tap (docs/PRIVACY.md).
+- **Private:** no accounts, no analytics, no tracking. The only online actions are the ones you tap: fetching a link and downloading the natural voice (docs/PRIVACY.md).
 - **27 interface languages** (Latin script): en es fr fr-CA de it pt-BR pt-PT nl sv da nb fi pl cs sk hu ro hr ca tr id ms vi et lv lt.
   Welcome guide and font test passages in 9 of them. Machine-written translations: native review needed before release.
 
 ## Status
-- **Compiles:** GitHub Actions (macOS, Xcode 27, iOS 27 SDK) builds the app and an unsigned Release archive; core tests (807) and the localisation lint pass in CI. Simulator app is attached to each CI run as an artifact.
-- **Not yet done:** running it on a real iPhone, iPad or iPhone Duo; TestFlight (needs the Apple Developer account and signing); native-speaker review of the 27 languages; real-UI App Store screenshots (current ones in assets/store are Figma designs).
+- **The newest code has not been compiled.** GitHub Actions is not starting jobs (account billing or spending limit). The library shelf, plain reader, natural voice, new onboarding and voice settings have never been built or run. The core package tests pass on Linux and the app's Swift files parse.
+- **Not yet done:** fixing the build; running on a real iPhone or iPad; TestFlight; native-speaker review of the 27 languages; real app screenshots. The images in `assets/store` are Figma designs and do not show the new screens. When the build works, run Actions > screenshots, then `tools/screenshots/compose.py`.
+- **Before release:** add the voice licence's use restrictions to the app's terms (docs/NATURAL_VOICE.md).
 - **Pricing:** free download plus one-time **Lagom Plus** unlock (`com.lagomreader.app.plus`, suggested USD 7.99-9.99, launch 4.99, Family Sharing). Free: reader, rulers, page colors, spacing, paste/.txt/.md, read-aloud up to 1.25x, hear-a-word, look up, recap. Also free: Comfort filter, font test, rest reminder, numbers in words. Plus: EPUB/PDF, share extension, fetch link, lock-screen listening and sleep timer, faster speeds, Personal Voice, Labs. Spec: docs/CONTRACT-R4.md.
 - Research basis and exclusions: docs/RESEARCH.md. Plain-language explanation: docs/COMFORT.md.
 
@@ -41,8 +47,10 @@ Full detail, field limits, the locale map and the screenshot plan are in **docs/
 1. Name and price are decided (Lagom, free + Lagom Plus). Re-render after any text change: `python3 tools/aso/render.py --brand Lagom --pattern B`.
 2. **App Information:** name, subtitle, categories (Books + Productivity suggested, never Health), privacy policy URL, content rights, age rating answers (no medical content),
    privacy label "Data Not Collected", accessibility labels (only what is tested), pricing and territories, Family Sharing, export compliance.
-3. **Per language (24 store localisations; Estonian, Latvian and Lithuanian are not offered):** name, subtitle, keywords (100), promotional text, description, what's new,
-   support and marketing URLs, copyright. Files: `appstore/final/<locale>/`.
+3. **Per store localisation (28; Estonian, Latvian and Lithuanian are not offered):** name, subtitle, keywords (100), promotional text, description, what's new,
+   support and marketing URLs, copyright. Files: `appstore/fastlane/metadata/<code>/`.
+   Keywords differ by market: US, UK, Canadian and Australian English, Spain and Mexico, France and French Canada, Brazil and Portugal each have their own.
+   Overrides are in `appstore/keyword_variants/<code>.txt`; rebuild with `python3 tools/aso/to_fastlane.py`. They have not been checked against search-volume data.
 4. **Screenshots for every language's product page:** 6 per language on iPhone 6.9" (1320x2868) and iPad 13" (2064x2752): reading page, comfort filter, soft dark + settings,
    listening, press-and-hold word card, share/import. Real UI in that language (CI screenshot job, planned) plus caption, a small app-name wordmark and a faint `{{STORE_URL}}` line.
 5. **Review information and TestFlight:** contact details, notes explaining the share extension, Personal Voice, Open in, fetch-on-tap, background audio; beta description and what to test.

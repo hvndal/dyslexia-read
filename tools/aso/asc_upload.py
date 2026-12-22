@@ -48,6 +48,9 @@ BUNDLE_ID = "com.lagomreader.app"
 # Fastlane/ASC locale -> repo assets/store/<locale> folder
 ASSET_LOCALE_MAP = {
     "en-US": "en",
+    "en-GB": "en",
+    "en-CA": "en",
+    "en-AU": "en",
     "es-ES": "es",
     "es-MX": "es",
     "fr-FR": "fr",
@@ -521,7 +524,7 @@ def main(argv=None) -> int:
     ap.add_argument("--support-url", default="")
     ap.add_argument("--marketing-url", default="")
     ap.add_argument("--copyright", default="")
-    ap.add_argument("--locale", default="", help="Comma-separated ASC locales (default all 25)")
+    ap.add_argument("--locale", default="", help="Comma-separated ASC locales (default all 28)")
     ap.add_argument("--set-categories", action="store_true", help="Set Books + Productivity categories")
     ap.add_argument("--upload-screenshots", action="store_true", help="Upload iPhone 6.9\" and iPad 13\" screenshots")
     ap.add_argument("--replace-screenshots", action="store_true", help="Delete and re-upload existing screenshot sets")

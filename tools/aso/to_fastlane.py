@@ -11,9 +11,10 @@ Writes appstore/fastlane/metadata/<code>/{name,subtitle,keywords,promotional_tex
        appstore/listing.csv   columns: locale, field, value, length, limit, status
 
 Locale map (ours to App Store Connect / fastlane):
-  en en-US | es es-ES and es-MX (same text) | fr fr-FR | fr-CA fr-CA | de de-DE | it it | pt-BR pt-BR | pt-PT pt-PT |
+  en en-US, en-GB, en-CA, en-AU | es es-ES and es-MX | fr fr-FR | fr-CA fr-CA | de de-DE | it it | pt-BR pt-BR | pt-PT pt-PT |
   nl nl-NL | sv sv | da da | nb no | fi fi | pl pl | cs cs | sk sk | hu hu | ro ro | hr hr | ca ca | tr tr | id id |
-  ms ms | vi vi.   et, lv and lt have no App Store localisation, as far as we know (verify): they are skipped here and
+  ms ms | vi vi.
+appstore/keyword_variants/<code>.txt gives one of these its own keywords.   et, lv and lt have no App Store localisation, as far as we know (verify): they are skipped here and
   appear in listing.csv only, with the status 'skipped'.
 
 Status values in listing.csv: ready (English source text) | needs native review (every translation) |
@@ -34,7 +35,7 @@ from pathlib import Path
 import aso_common as C
 
 STORE_MAP = {
-    "en": ["en-US"], "es": ["es-ES", "es-MX"], "fr": ["fr-FR"], "fr-CA": ["fr-CA"], "de": ["de-DE"], "it": ["it"],
+    "en": ["en-US", "en-GB", "en-CA", "en-AU"], "es": ["es-ES", "es-MX"], "fr": ["fr-FR"], "fr-CA": ["fr-CA"], "de": ["de-DE"], "it": ["it"],
     "pt-BR": ["pt-BR"], "pt-PT": ["pt-PT"], "nl": ["nl-NL"], "sv": ["sv"], "da": ["da"], "nb": ["no"], "fi": ["fi"],
     "pl": ["pl"], "cs": ["cs"], "sk": ["sk"], "hu": ["hu"], "ro": ["ro"], "hr": ["hr"], "ca": ["ca"], "tr": ["tr"],
     "id": ["id"], "ms": ["ms"], "vi": ["vi"],
@@ -42,6 +43,8 @@ STORE_MAP = {
 SKIPPED = ["et", "lv", "lt"]
 TEXT_FIELDS = ["name", "subtitle", "keywords", "promotional_text", "description", "release_notes"]
 URL_FIELDS = ["support_url", "marketing_url"]
+# Store localisations that share a language but search differently: <code>.txt replaces the keywords for that code.
+VARIANTS = C.ROOT / "appstore" / "keyword_variants"
 
 README = """# fastlane metadata (generated)
 
@@ -103,6 +106,18 @@ def main(argv=None) -> int:
     rows = []   # csv rows
     written = []
 
+    # Files this script does not write (copyright, privacy URL) and the owner's URLs survive a rebuild. A new
+    # localisation starts with the English ones.
+    kept = {}
+    for loc_codes in STORE_MAP.values():
+        for code in loc_codes:
+            folder = out / code if (out / code).is_dir() else out / "en-US"
+            if loc_codes[0] != "en-US" and not (out / code).is_dir():
+                continue
+            for p in sorted(folder.glob("*.txt")):
+                if p.stem not in TEXT_FIELDS:
+                    kept.setdefault(code, {})[p.name] = p.read_text(encoding="utf-8")
+
     # clean only the folders this script owns
     for codes in STORE_MAP.values():
         for code in codes:
@@ -118,15 +133,17 @@ def main(argv=None) -> int:
         codes = STORE_MAP.get(loc, [])
         targets = codes if codes else [loc]
         for code in targets:
+            variant = VARIANTS / f"{code}.txt"
+            own = dict(values, keywords=variant.read_text(encoding="utf-8")) if variant.is_file() else values
             for field in TEXT_FIELDS:
-                v = values[field]
+                v = own[field]
                 limit = C.LIMITS[field]
                 if len(v) > limit:
                     status = "blocked: over limit"
                     problems.append(f"{code}: {field} has {len(v)} characters (limit {limit})")
                 elif not codes:
                     status = "skipped: no store localisation (kept for later)"
-                elif is_source:
+                elif is_source and code == "en-US":
                     status = "ready"
                 else:
                     status = "needs native review"
@@ -136,10 +153,14 @@ def main(argv=None) -> int:
                     rows.append([code, field, "", 0, "", "needs owner (TODO: public URL)"])
         if codes and len(problems) == before:
             for code in codes:
+                variant = VARIANTS / f"{code}.txt"
                 for field in TEXT_FIELDS:
-                    C.write_exact(out / code / f"{field}.txt", values[field])
+                    v = variant.read_text(encoding="utf-8") if field == "keywords" and variant.is_file() else values[field]
+                    C.write_exact(out / code / f"{field}.txt", v)
                 for field in URL_FIELDS:
                     C.write_exact(out / code / f"{field}.txt", "")
+                for name, text in kept.get(code, {}).items():
+                    (out / code / name).write_text(text, encoding="utf-8")
                 written.append(code)
 
     csv_path.parent.mkdir(parents=True, exist_ok=True)

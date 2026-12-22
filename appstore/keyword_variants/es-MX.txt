@@ -1,0 +1,1 @@
+lector,libro,voz,alta,escuchar,texto,pdf,epub,discalculia,disléxico,letra,grande,cansancio,enfoque
