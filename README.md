@@ -28,9 +28,9 @@ A three-page product site is in `site/` (what it is, a look inside, privacy and 
 
 The screens in `site/img` are **preview drawings, not screenshots** of the app. Do not upload them to the App Store. Redraw them with `node tools/screenshots/mockups.js` (needs Playwright and ffmpeg).
 
-| Welcome | Library | Voice |
-|---|---|---|
-| ![Welcome preview](site/img/onboarding.png) | ![Library preview](site/img/library.png) | ![Voice preview](site/img/voice.png) |
+**How it works, with one book:**
+
+![Six steps: meet Lagom, say what is hard, pick a book, keep your place, hold a word, or listen. Preview drawings.](site/img/story.png)
 
 ## Status
 - **The newest code has not been compiled.** GitHub Actions is not starting jobs (account billing or spending limit). The library shelf, plain reader, natural voice, new onboarding and voice settings have never been built or run. The core package tests pass on Linux and the app's Swift files parse.
