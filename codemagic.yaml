@@ -65,6 +65,29 @@ workflows:
           mkdir -p "$DEST/objectivec"
           tar -xzf "$TMP/ort-src.tar.gz" -C "$DEST/objectivec" --strip-components=2 "onnxruntime-${ORT_VER}/objectivec"
           test -f "$DEST/objectivec/cxx_api.h"
+          # Fix MinimumOSVersion (Apple ITMS-90208) to match the Mach-O minos in each slice
+          python3 - <<'PY'
+          import os, plistlib, re, subprocess
+          xcf = "Packages/OnnxRuntimeLocal/onnxruntime.xcframework"
+          for entry in sorted(os.listdir(xcf)):
+              fw = os.path.join(xcf, entry, "onnxruntime.framework")
+              plist_p = os.path.join(fw, "Info.plist")
+              bin_p = os.path.join(fw, "onnxruntime")
+              if not (os.path.isfile(plist_p) and os.path.isfile(bin_p)):
+                  continue
+              out = subprocess.check_output(["xcrun", "vtool", "-show-build", bin_p], text=True, stderr=subprocess.STDOUT)
+              m = re.search(r"\bminos\s+([0-9]+(?:\.[0-9]+)*)", out)
+              minos = m.group(1) if m else None
+              with open(plist_p, "rb") as f:
+                  pl = plistlib.load(f)
+              print(f"== {entry}: plist MinimumOSVersion={pl.get('MinimumOSVersion')}, macho minos={minos}, platform={pl.get('CFBundleSupportedPlatforms')}")
+              if minos:
+                  pl["MinimumOSVersion"] = minos
+              pl.setdefault("CFBundleShortVersionString", "1.24.2")
+              pl.setdefault("CFBundleVersion", "1.24.2")
+              with open(plist_p, "wb") as f:
+                  plistlib.dump(pl, f)
+          PY
           # Ensure Info.plist + module map check and print xcframework slices
           ls -la "$DEST/onnxruntime.xcframework"
 
@@ -91,6 +114,13 @@ workflows:
             }
           grep -q "ARCHIVE SUCCEEDED" build/logs/archive.log || { tail -n 60 build/logs/archive.log; exit 1; }
           APP=build/Lagom.xcarchive/Products/Applications/DyslexiaRead.app
+          if [ -d "$APP/Frameworks" ]; then
+            for fw in "$APP"/Frameworks/*.framework; do
+              [ -d "$fw" ] || continue
+              echo "== Inspecting and preparing embedded framework: $fw"
+              codesign -f -s - "$fw"
+            done
+          fi
           for x in "$APP"/PlugIns/*.appex; do
             codesign -f -s - --entitlements ShareExtension/ShareExtension.entitlements "$x"
           done
@@ -201,6 +231,23 @@ workflows:
           rm -rf build/check
           unzip -q build/out/*.ipa -d build/check
           APP=$(echo build/check/Payload/*.app)
+          echo "== Verifying exported app & framework signatures"
+          codesign -d --verbose=2 "$APP" 2>&1 | grep -E "Authority=|Identifier=|TeamIdentifier=" || true
+          if [ -d "$APP/Frameworks" ]; then
+            for fw in "$APP"/Frameworks/*.framework; do
+              [ -d "$fw" ] || continue
+              echo "-- Framework: $fw"
+              codesign -d --verbose=2 "$fw" 2>&1 | grep -E "Authority=|Identifier=|TeamIdentifier=|not signed" || true
+              # Check MinimumOSVersion vs Mach-O minos inside final IPA
+              PLIST="$fw/Info.plist"
+              BIN="$fw/$(basename "$fw" .framework)"
+              if [ -f "$PLIST" ] && [ -f "$BIN" ]; then
+                echo "   Info.plist MinimumOSVersion: $(/usr/libexec/PlistBuddy -c 'Print :MinimumOSVersion' "$PLIST" 2>/dev/null || echo MISSING)"
+                xcrun vtool -show-build "$BIN" 2>/dev/null | grep -E "platform|minos|sdk" || true
+              fi
+              codesign --verify --strict --verbose=2 "$fw"
+            done
+          fi
           for b in "$APP" "$APP"/PlugIns/*.appex; do
             codesign -d --entitlements - --xml "$b" 2>/dev/null | grep -q "group.com.lagomreader.app" \
               || { echo "App Group missing in $b"; exit 1; }
