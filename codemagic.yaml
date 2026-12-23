@@ -109,21 +109,35 @@ workflows:
           APP_BIN="$APP/DyslexiaRead"
           echo "== Main app binary: $(ls -lh "$APP_BIN" | awk '{print $5}')"
           otool -L "$APP_BIN" | tee build/logs/app-otool.txt
+          : > build/logs/all-otool.txt
+          otool -L "$APP_BIN" >> build/logs/all-otool.txt
+          for x in "$APP"/PlugIns/*.appex; do
+            [ -d "$x" ] || continue
+            XBIN="$x/$(basename "$x" .appex)"
+            if [ -f "$XBIN" ]; then
+              otool -L "$XBIN" >> build/logs/all-otool.txt
+            fi
+          done
+          echo "== Undefined ORT symbols in app binary (should be empty):"
+          nm -u "$APP_BIN" 2>/dev/null | grep -iE "OrtGetApiBase|OBJC_CLASS_\$_ORT" | head -n 20 || true
           if [ -d "$APP/Frameworks" ]; then
             for fw in "$APP"/Frameworks/*.framework; do
               [ -d "$fw" ] || continue
               FW_NAME="$(basename "$fw" .framework)"
               FW_BIN="$fw/$FW_NAME"
               FW_TYPE="$(file -b "$FW_BIN" 2>/dev/null || echo missing)"
-              echo "== Embedded framework: $fw ($FW_TYPE)"
-              if echo "$FW_TYPE" | grep -q "ar archive"; then
-                if otool -L "$APP_BIN" | grep -q "${FW_NAME}.framework/${FW_NAME}"; then
-                  echo "error: $FW_NAME is dynamically referenced by app binary yet is an ar archive!" >&2
-                  exit 1
-                fi
-                echo "== Removing statically linked archive framework from bundle: $fw (prevents ITMS-90208/90035)"
+              FW_SIZE="$(ls -lh "$FW_BIN" 2>/dev/null | awk '{print $5}' || echo '?')"
+              FW_MINOS="$(/usr/libexec/PlistBuddy -c 'Print :MinimumOSVersion' "$fw/Info.plist" 2>/dev/null || echo MISSING)"
+              echo "== Embedded framework: $fw ($FW_SIZE, plist MinimumOSVersion=$FW_MINOS)"
+              echo "   type: $FW_TYPE"
+              if [ -f "$FW_BIN" ]; then
+                xcrun vtool -arch arm64 -show-build "$FW_BIN" 2>&1 | grep -E "platform|minos|sdk|error" | head -n 10 || true
+              fi
+              if ! grep -q "${FW_NAME}\.framework/${FW_NAME}" build/logs/all-otool.txt; then
+                echo "== Removing unreferenced framework (already statically linked into app): $fw"
                 rm -rf "$fw"
               else
+                echo "== Framework is dynamically referenced; keeping and re-signing: $fw"
                 codesign -f -s - "$fw"
               fi
             done
@@ -255,6 +269,10 @@ workflows:
               FW_BIN="$fw/$FW_NAME"
               FW_TYPE="$(file -b "$FW_BIN" 2>/dev/null || echo missing)"
               echo "-- Framework: $fw ($FW_TYPE)"
+              if [ "$FW_NAME" = "onnxruntime" ]; then
+                echo "error: unreferenced onnxruntime.framework still embedded in IPA: $fw" >&2
+                exit 1
+              fi
               if printf '%s\n' "$FW_TYPE" | grep -q "ar archive"; then
                 echo "error: static archive framework still embedded in IPA: $fw" >&2
                 exit 1
