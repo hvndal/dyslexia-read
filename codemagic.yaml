@@ -1,9 +1,7 @@
-# Free-minutes alternative to .github/workflows/testflight.yml (same steps, which uploaded build 1).
-# In Codemagic add an environment variable group called "appstore" with these four values, marked secret:
-#   ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8_BASE64 (the .p8 file, base64), APPLE_TEAM_ID
-# Then start the "testflight" workflow and set BUILD_NUMBER higher than the last upload.
+# Codemagic workflows for Lagom (com.lagomreader.app).
+# Uses the Personal Account Developer Portal integration "turnfork-admin" (3B7W4S8SP5, Admin).
 workflows:
-  # Compiles the app and runs the core tests. Needs no Apple account or secrets: run this before testflight.
+  # Compiles the app and runs the core tests. Needs no Apple account or secrets.
   check:
     name: check
     instance_type: mac_mini_m2
@@ -27,58 +25,160 @@ workflows:
           grep -q "BUILD SUCCEEDED" build.log
     artifacts:
       - build.log
+
   testflight:
     name: testflight
     instance_type: mac_mini_m2
-    max_build_duration: 45
+    max_build_duration: 60
+    integrations:
+      app_store_connect: turnfork-admin
     environment:
-      groups:
-        - appstore
       vars:
-        BUILD_NUMBER: "2"
+        APPLE_TEAM_ID: UM7HFC7Z5H
       xcode: latest
     scripts:
       - name: Tools and project
         script: |
+          set -euo pipefail
           brew install xcodegen
           xcodegen generate
+
       - name: Archive (unsigned) and stamp entitlements
         script: |
           set -euo pipefail
+          mkdir -p build/logs
+          BUILD_NUMBER="$(date -u +%y%m%d%H%M)"
+          echo "BUILD_NUMBER=${BUILD_NUMBER}" >> "$CM_ENV"
+          echo "== Archiving Lagom 1.1 (build ${BUILD_NUMBER})"
           xcodebuild -project DyslexiaRead.xcodeproj -scheme DyslexiaRead \
             -destination 'generic/platform=iOS' -configuration Release \
             -archivePath build/Lagom.xcarchive CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
-            CODE_SIGNING_ALLOWED=NO archive | tail -n 40
+            CODE_SIGNING_ALLOWED=NO archive > build/logs/archive.log 2>&1 || {
+              grep -E "error:|\*\* ARCHIVE" build/logs/archive.log | sort -u | head -n 100 || true
+              tail -n 60 build/logs/archive.log
+              exit 1
+            }
+          grep -q "ARCHIVE SUCCEEDED" build/logs/archive.log || { tail -n 60 build/logs/archive.log; exit 1; }
           APP=build/Lagom.xcarchive/Products/Applications/DyslexiaRead.app
           for x in "$APP"/PlugIns/*.appex; do
             codesign -f -s - --entitlements ShareExtension/ShareExtension.entitlements "$x"
           done
           codesign -f -s - --entitlements DyslexiaRead/DyslexiaRead.entitlements "$APP"
+          echo "== Archive succeeded (build ${BUILD_NUMBER})"
+
       - name: Sign for the App Store, check, upload to TestFlight
         script: |
           set -euo pipefail
-          mkdir -p ~/private_keys
-          echo "$ASC_KEY_P8_BASE64" | base64 --decode > ~/private_keys/AuthKey_$ASC_KEY_ID.p8
+          mkdir -p ~/private_keys build/logs
+
+          ASC_KEY_ID="${APP_STORE_CONNECT_KEY_IDENTIFIER:-${ASC_KEY_ID:-}}"
+          ASC_ISSUER_ID="${APP_STORE_CONNECT_ISSUER_ID:-${ASC_ISSUER_ID:-}}"
+          ASC_KEY_P8="${APP_STORE_CONNECT_PRIVATE_KEY:-${ASC_KEY_P8:-}}"
+          for v in ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_P8 APPLE_TEAM_ID; do
+            [ -n "${!v:-}" ] || { echo "error: $v is not set." >&2; exit 1; }
+          done
+
+          KEY_PATH="$HOME/private_keys/AuthKey_${ASC_KEY_ID}.p8"
+          export KEY_PATH ASC_KEY_P8
+          python3 - <<'PY'
+          import base64, os, re, sys
+
+          key_path = os.environ["KEY_PATH"]
+          raw = os.environ.get("ASC_KEY_P8", "").strip()
+          if len(raw) >= 2 and raw[0] == raw[-1] and raw[0] in ("'", '"'):
+              raw = raw[1:-1].strip()
+
+          def fmt_pem(label, body_str):
+              body = re.sub(r"\s+", "", body_str)
+              lines = [body[i:i+64] for i in range(0, len(body), 64)]
+              return f"-----BEGIN {label}-----\n" + "\n".join(lines) + f"\n-----END {label}-----\n"
+
+          def normalize(val):
+              if val.startswith("@file:") and os.path.isfile(val[6:]):
+                  return "at_file", open(val[6:], "r", encoding="utf-8", errors="ignore").read()
+              if val.startswith("@env:"):
+                  return "at_env", os.environ.get(val[5:], "")
+              if "\n" not in val and len(val) < 512 and os.path.isfile(val):
+                  return "file", open(val, "r", encoding="utf-8", errors="ignore").read()
+              return "inline", val
+
+          src_kind, txt = normalize(raw)
+          if src_kind == "at_env":
+              src_kind, txt = normalize(txt)
+          txt = txt.replace("\\r\\n", "\n").replace("\\n", "\n").replace("\r\n", "\n").replace("\r", "\n")
+
+          pem = None
+          mode = None
+          for label in ("PRIVATE KEY", "EC PRIVATE KEY", "RSA PRIVATE KEY"):
+              m = re.search(rf"-----BEGIN {label}-----(.*?)-----END {label}-----", txt, re.S)
+              if m:
+                  pem = fmt_pem(label, m.group(1))
+                  mode = f"{src_kind}:pem:{label}"
+                  break
+          if pem is None:
+              compact = re.sub(r"\s+", "", txt)
+              for fn in (base64.b64decode, base64.urlsafe_b64decode):
+                  try:
+                      dec = fn(compact + "=" * (-len(compact) % 4))
+                  except Exception:
+                      continue
+                  dec_txt = dec.decode("utf-8", errors="ignore")
+                  for label in ("PRIVATE KEY", "EC PRIVATE KEY", "RSA PRIVATE KEY"):
+                      m = re.search(rf"-----BEGIN {label}-----(.*?)-----END {label}-----", dec_txt, re.S)
+                      if m:
+                          pem = fmt_pem(label, m.group(1))
+                          mode = f"{src_kind}:b64_pem:{label}"
+                          break
+                  if pem is not None:
+                      break
+                  if dec.startswith(b"\x30") and len(dec) > 64:
+                      pem = fmt_pem("PRIVATE KEY", base64.b64encode(dec).decode("ascii"))
+                      mode = f"{src_kind}:b64_der"
+                      break
+          if pem is None:
+              print(f"error: could not parse ASC_KEY_P8 (src={src_kind}, len={len(raw)})", file=sys.stderr)
+              sys.exit(1)
+          with open(key_path, "w", encoding="utf-8") as f:
+              f.write(pem)
+          os.chmod(key_path, 0o600)
+          print(f"== Parsed ASC key cleanly (mode={mode}, out_bytes={len(pem)})")
+          PY
+          trap 'rm -rf "$HOME/private_keys"' EXIT
+          openssl pkey -in "$KEY_PATH" -noout
+
           cat > build/export.plist <<PL
           <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
           <plist version="1.0"><dict>
             <key>method</key><string>app-store-connect</string>
             <key>destination</key><string>export</string>
             <key>signingStyle</key><string>automatic</string>
-            <key>teamID</key><string>$APPLE_TEAM_ID</string>
+            <key>teamID</key><string>${APPLE_TEAM_ID}</string>
             <key>manageAppVersionAndBuildNumber</key><false/>
           </dict></plist>
           PL
+
           xcodebuild -exportArchive -archivePath build/Lagom.xcarchive -exportOptionsPlist build/export.plist \
             -exportPath build/out -allowProvisioningUpdates \
-            -authenticationKeyPath ~/private_keys/AuthKey_$ASC_KEY_ID.p8 \
-            -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" | tail -n 40
+            -authenticationKeyPath "$KEY_PATH" \
+            -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            > build/logs/export.log 2>&1 || {
+              tail -n 60 build/logs/export.log
+              exit 1
+            }
+
+          rm -rf build/check
           unzip -q build/out/*.ipa -d build/check
           APP=$(echo build/check/Payload/*.app)
           for b in "$APP" "$APP"/PlugIns/*.appex; do
             codesign -d --entitlements - --xml "$b" 2>/dev/null | grep -q "group.com.lagomreader.app" \
               || { echo "App Group missing in $b"; exit 1; }
           done
-          xcrun altool --upload-app -f build/out/*.ipa -t ios --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID" 2>&1 | tee upload.log | tail -n 30
-          ! grep -qE "UPLOAD FAILED|ERROR ITMS|Failed to upload" upload.log
-          rm -rf ~/private_keys
+          echo "== Verified App Group entitlement in app and ShareExtension"
+
+          xcrun altool --upload-app -f build/out/*.ipa -t ios --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID" \
+            2>&1 | tee build/logs/upload.log | tail -n 30
+          ! grep -qE "UPLOAD FAILED|ERROR ITMS|Failed to upload" build/logs/upload.log
+          echo "== Uploaded Lagom 1.1 (build ${BUILD_NUMBER}) to TestFlight!"
+    artifacts:
+      - build/logs/*
