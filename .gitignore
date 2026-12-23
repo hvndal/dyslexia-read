@@ -8,6 +8,8 @@ playwright-report
 web-reference/
 .build
 .build-*
+Packages/OnnxRuntimeLocal/objectivec/
+Packages/OnnxRuntimeLocal/onnxruntime.xcframework/
 *.xcodeproj
 DerivedData
 .swiftpm

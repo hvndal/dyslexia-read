@@ -9,8 +9,7 @@ packages:
   DRCore:
     path: Packages/DRCore
   onnxruntime:
-    url: https://github.com/microsoft/onnxruntime-swift-package-manager
-    from: "1.20.0"
+    path: Packages/OnnxRuntimeLocal
 settings:
   base:
     SWIFT_VERSION: "5"
