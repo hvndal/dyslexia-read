@@ -1,5 +1,12 @@
 import Foundation
 
+/// How the reader shows a text. Pages is the default and the only layout of version 1.1.
+public enum ReadingLayout: String, Codable, CaseIterable, Identifiable, Sendable {
+    case pages, scroll
+
+    public var id: String { rawValue }
+}
+
 /// Everything the reader and settings screens persist. Always call `sanitize()` after editing.
 public struct ReaderSettings: Codable, Equatable, Sendable {
     public var themeId: String {
@@ -62,6 +69,33 @@ public struct ReaderSettings: Codable, Equatable, Sendable {
     /// The reading look to go back to while "Plain reader" is on; nil when it is off. See `settingPlain(_:)`.
     public var plainBackup: ReadingLook?
 
+    // New in 1.2 (CONTRACT-R5 section 2.4). The value set by `init()` is what a person who updates gets, so it is what
+    // 1.1 did; `freshInstall` holds the few that differ for new people.
+
+    /// Pages or Scroll. Default `.pages`.
+    public var layout: ReadingLayout
+    /// Pictures in a text are drawn. Default on.
+    public var showPictures: Bool
+    /// Pictures are dimmed a little on dark pages. Default on.
+    public var softPictures: Bool
+    /// The description of a picture is read aloud. Default off.
+    public var listenPictures: Bool
+    /// "About 12 minutes left" in the reader. Off for people who update, on for a fresh install.
+    public var showTimeLeft: Bool
+    /// How strong the area colours are. Default `.full`.
+    public var areaColors: AreaColorStrength
+    /// The screen stays on while reading, for up to 10 minutes without a touch. Off for people who update, on for a
+    /// fresh install.
+    public var keepAwake: Bool
+
+    /// What a new install starts from (the welcome may still change `layout` and the look).
+    public static let freshInstall: ReaderSettings = {
+        var s = ReaderSettings()
+        s.showTimeLeft = true
+        s.keepAwake = true
+        return s
+    }()
+
     // MARK: Limits that are not part of `Typo`
 
     public static let lightboxDimMin: Double = 0.10
@@ -106,6 +140,13 @@ public struct ReaderSettings: Codable, Equatable, Sendable {
         oneWordWPM = RSVPPlan.defaultWPM
         labBoldStarts = false
         plainBackup = nil
+        layout = .pages
+        showPictures = true
+        softPictures = true
+        listenPictures = false
+        showTimeLeft = false
+        areaColors = .full
+        keepAwake = false
         sanitize()
     }
 
@@ -161,6 +202,7 @@ public struct ReaderSettings: Codable, Equatable, Sendable {
         case comfortOn, comfort
         case paragraphSpacing, dimmer, highlightMode, recapEnabled, restReminder, labOneWord, oneWordWPM, labBoldStarts
         case plainBackup
+        case layout, showPictures, softPictures, listenPictures, showTimeLeft, areaColors, keepAwake
     }
 
     public init(from decoder: Decoder) throws {
@@ -200,6 +242,13 @@ public struct ReaderSettings: Codable, Equatable, Sendable {
         oneWordWPM = get(.oneWordWPM, oneWordWPM)
         labBoldStarts = get(.labBoldStarts, labBoldStarts)
         plainBackup = get(.plainBackup, plainBackup)
+        layout = get(.layout, layout)
+        showPictures = get(.showPictures, showPictures)
+        softPictures = get(.softPictures, softPictures)
+        listenPictures = get(.listenPictures, listenPictures)
+        showTimeLeft = get(.showTimeLeft, showTimeLeft)
+        areaColors = get(.areaColors, areaColors)
+        keepAwake = get(.keepAwake, keepAwake)
         sanitize()
     }
 
@@ -233,6 +282,13 @@ public struct ReaderSettings: Codable, Equatable, Sendable {
         try c.encode(oneWordWPM, forKey: .oneWordWPM)
         try c.encode(labBoldStarts, forKey: .labBoldStarts)
         try c.encodeIfPresent(plainBackup, forKey: .plainBackup)
+        try c.encode(layout, forKey: .layout)
+        try c.encode(showPictures, forKey: .showPictures)
+        try c.encode(softPictures, forKey: .softPictures)
+        try c.encode(listenPictures, forKey: .listenPictures)
+        try c.encode(showTimeLeft, forKey: .showTimeLeft)
+        try c.encode(areaColors, forKey: .areaColors)
+        try c.encode(keepAwake, forKey: .keepAwake)
     }
 
     // MARK: Helpers
@@ -287,11 +343,16 @@ public struct Preset: Identifiable, Equatable, Sendable {
         var paragraphSpacing: Double
         var ruler: RulerMode
         var lightboxDim: Double
+        /// nil: the preset leaves the person's choice alone. `SettingsPresetMatch` in the app ignores both, so adding
+        /// them took nobody's "Selected" mark away.
+        var glassChrome: Bool? = nil
+        var layout: ReadingLayout? = nil
     }
     let values: Values
 
     /// Returns `s` with this preset's look applied (page, font, size, line length, letter, line and paragraph spacing,
-    /// reading guide). Voice, speech speed, highlight mode, margin guide, grain strength, the glass-bars choice, the
+    /// reading guide). Voice, speech speed, highlight mode, margin guide, grain strength, the glass-bars choice and the layout (except
+    /// "Light-sensitive", which turns glass off and uses pages), the
     /// break nudge, the sleep timer, the dimmer, the comfort filter (on or off, and its bundle), the recap and rest
     /// reminder choices, the Labs switches and the onboarded flag are kept. Grain is switched off because it is an
     /// experimental extra.
@@ -307,6 +368,8 @@ public struct Preset: Identifiable, Equatable, Sendable {
         r.ruler = values.ruler
         r.lightboxDim = values.lightboxDim
         r.grain = false
+        if let glass = values.glassChrome { r.glassChrome = glass }
+        if let layout = values.layout { r.layout = layout }
         r.sanitize()
         return r
     }
@@ -320,7 +383,8 @@ public struct Preset: Identifiable, Equatable, Sendable {
         id: "light", name: "Light-sensitive",
         blurb: "Soft dark page, gentle focus band, no motion.",
         values: Values(themeId: "softDark", fontId: "atkinson", sizePt: 22, cpl: 40, letterEm: 0.06,
-                       lineHeight: 1.65, paragraphSpacing: 1.2, ruler: .lightbox, lightboxDim: 0.35))
+                       lineHeight: 1.65, paragraphSpacing: 1.2, ruler: .lightbox, lightboxDim: 0.35,
+                       glassChrome: false, layout: .pages))
     public static let narrow = Preset(
         id: "narrow", name: "Narrow focus",
         blurb: "Short lines for crowded text. About 30 characters.",

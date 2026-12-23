@@ -187,11 +187,11 @@ final class R4ReadingAidsTests: XCTestCase {
     func testFeatureListsMatchTheContract() {
         XCTAssertEqual(Entitlement.freeFeatures.map(\.rawValue),
                        ["reader", "rulers", "pageColors", "spacing", "pasteAndTextImport", "readAloud", "hearWord", "lookUp", "recap",
-                        "comfortFilter", "fontTest", "restReminder"])
+                        "comfortFilter", "fontTest", "restReminder", "study", "scrolling", "freeBooks", "search", "compare"])
         // Raw values equal the app's PlusFeature cases (DyslexiaRead/App/PlusAccess.swift).
         XCTAssertEqual(Entitlement.plusFeatures.map(\.rawValue),
                        ["books", "shareSaves", "fetchLink", "lockScreenListening", "sleepTimer", "fastSpeech",
-                        "personalVoice", "labs"])
+                        "personalVoice", "labs", "scan", "sounds"])
         XCTAssertEqual(Set(Entitlement.freeFeatures + Entitlement.plusFeatures), Set(LagomFeature.allCases))
         XCTAssertTrue(Set(Entitlement.freeFeatures).isDisjoint(with: Entitlement.plusFeatures))
         XCTAssertEqual(Entitlement.productID, "com.lagomreader.app.plus")

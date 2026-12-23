@@ -277,7 +277,8 @@ final class SettingsTests: XCTestCase {
             XCTAssertFalse(p.applied(to: off).glassChrome, p.id)
             var on = ReaderSettings()
             on.glassChrome = true
-            XCTAssertTrue(p.applied(to: on).glassChrome, p.id)
+            // CONTRACT-R5 section 2.4: "Light-sensitive" alone turns glass off.
+            XCTAssertEqual(p.applied(to: on).glassChrome, p.id != "light", p.id)
         }
     }
 

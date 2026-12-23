@@ -7,13 +7,14 @@ import DRCore
 struct RootView: View {
     let model: AppModel
     let library: LibraryModel
+    let study: StudyModel
     var purchases: PurchaseManager = .shared
 
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.horizontalSizeClass) private var sizeClass
 
     /// The reader draws its own grain over the page. Every other screen gets grain from here so the
     /// Settings screen shows the real effect while it is being adjusted.
-    /// Set to `false` if ReaderView does not draw `GrainOverlay`.
     static let readerDrawsOwnGrain = true
 
     private var isReader: Bool {
@@ -30,18 +31,30 @@ struct RootView: View {
         ZStack {
             theme.bgColor.ignoresSafeArea()
             screen
+                .safeAreaInset(edge: .bottom, spacing: 0) {
+                    if model.showsTabBar { tabBar(theme, floating: settings.glassChrome) }
+                }
             if settings.grain && !(isReader && Self.readerDrawsOwnGrain) {
                 GrainOverlay(settings: settings)
+            }
+            // A break and the end of a session come over any screen, also over a page that is being read.
+            if let overlay = study.overlay {
+                StudyOverlayView(overlay: overlay)
             }
             if let feature = model.plusPrompt, !purchases.isPlus {
                 PlusPromptCard(model: model, purchases: purchases, feature: feature, theme: theme)
             }
+            // The dimmer lies over everything, so no screen is brighter than the page.
+            DimmerScrim(theme: theme, opacity: settings.dimmer)
         }
         .environment(model)
         .environment(library)
+        .environment(study)
         .environment(purchases)
         .environment(\.drTheme, theme)
+        .environment(\.drAreaStrength, settings.areaColors)
         .environment(\.drGlassChrome, settings.glassChrome)
+        .resolvesChromeLook(wanted: settings.glassChrome)
         .tint(theme.accentColor)
         .preferredColorScheme(theme.colorScheme)
         // Zero motion: no implicit or explicit animation passes through this view.
@@ -53,12 +66,17 @@ struct RootView: View {
         .background(WindowPainter(color: theme.uiBg))
         .onChange(of: purchases.isPlus, initial: true) { _, unlocked in
             library.isPlus = unlocked
-            if unlocked { model.plusPromptUnlocked() }
+            study.isPlus = unlocked
+            if unlocked { model.plusUnlocked() }
         }
         .onChange(of: model.route) { _, _ in
             UIAccessibility.post(notification: .screenChanged, argument: nil)
         }
+        .onChange(of: study.overlay) { _, _ in
+            UIAccessibility.post(notification: .screenChanged, argument: nil)
+        }
         .onChange(of: scenePhase, initial: true) { _, phase in
+            study.setFront(phase == .active)
             if phase == .active {
                 UIView.setAnimationsEnabled(false)
                 // Shared texts past the free ones wait for Plus; the library needs to know before it imports them.
@@ -71,22 +89,59 @@ struct RootView: View {
         }
     }
 
+    private func tabBar(_ theme: Theme, floating: Bool) -> some View {
+        ChromeTabBar(
+            theme: theme,
+            floating: floating,
+            margin: sizeClass == .regular ? AppMetrics.marginPad : ChromeMetrics.barMarginPhone,
+            tabs: [
+                ChromeTab(id: AppModel.Tab.library, title: LocalizedStringKey("Library"), symbol: "books.vertical", area: .library),
+                ChromeTab(id: AppModel.Tab.study, title: LocalizedStringKey("Study"), symbol: "timer", area: .study),
+                ChromeTab(id: AppModel.Tab.settings, title: LocalizedStringKey("Settings"), symbol: "gearshape", area: .comfort),
+            ],
+            selected: model.tab,
+            // Covers pass behind the bar in the library. Study and Settings are mostly words, so their bar has a calm strip.
+            backdrop: model.route == .library ? .content : .strip,
+            onSelect: { model.openTab($0) }
+        )
+    }
+
     @ViewBuilder
     private var screen: some View {
         switch model.route {
         case .onboarding:
-            OnboardingView(model: model, library: library)
+            OnboardingView()
         case .library:
-            LibraryView(model: model, library: library)
+            LibraryView()
+        case .addText:
+            AddTextView()
         case .paste:
-            PasteView(model: model, library: library)
+            PasteView()
+        case .gallery:
+            GalleryView()
+        case .book(let id):
+            BookView(bookID: id)
+        case .importReport(let id):
+            ImportReportView(documentID: id)
         case .reader(let id):
-            ReaderView(documentID: id, model: model, library: library)
+            ReaderView(documentID: id, model: model, library: library, study: study)
                 .id(id)
+        case .findPlace(let id):
+            FindPlaceView(documentID: id)
+        case .study:
+            StudyView()
+        case .ownSession:
+            OwnSessionView()
+        case .chooseText:
+            ChooseTextView()
         case .settings:
-            SettingsView(model: model)
+            SettingsView()
         case .calibration:
             CalibrationView(model: model)
+        case .tryHub:
+            TryView()
+        case .compare(let topic):
+            CompareView(topic: topic)
         case .plus:
             PlusView(model: model, purchases: purchases)
         }

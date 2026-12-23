@@ -129,7 +129,7 @@ struct ChromeTab<ID: Hashable>: Identifiable {
     let area: AppArea
 }
 
-/// Library, Study, Settings. The chosen tab has a check mark, a bold word and a solid block in its area's colour.
+/// Library, Study, Settings. The chosen tab has a bold word on a solid block in its area's colour.
 ///
 /// Backdrop: `.content` on the library (covers scroll behind it), `.strip` on screens that are mostly words (Study,
 /// Settings).
@@ -144,6 +144,7 @@ struct ChromeTabBar<ID: Hashable>: View {
     let onSelect: (ID) -> Void
 
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.drAreaStrength) private var strength
 
     var body: some View {
         // Up to the largest ordinary text size the bar is one row, and its words stop growing at the size where all three
@@ -190,11 +191,11 @@ struct ChromeTabBar<ID: Hashable>: View {
             .background {
                 if isSelected {
                     RoundedRectangle(cornerRadius: ChromeMetrics.blockRadius, style: .continuous)
-                        .fill(theme.washColor(item.area))
+                        .fill(theme.washColor(item.area, strength))
                 }
             }
         }
-        .buttonStyle(ReaderControlStyle(theme: theme, tint: isSelected ? theme.inkColor(item.area) : nil))
+        .buttonStyle(ReaderControlStyle(theme: theme, tint: isSelected ? theme.inkColor(item.area, strength) : nil))
         .accessibilityLabel(Text(item.title))
         .accessibilityAddTraits(isSelected ? .isSelected : [])
         .accessibilityShowsLargeContentViewer {
@@ -224,17 +225,10 @@ struct ChromeTabBar<ID: Hashable>: View {
     }
 
     private func word(_ item: ChromeTab<ID>, selected: Bool) -> some View {
-        HStack(spacing: 4) {
-            if selected {
-                Image(systemName: "checkmark")
-                    .imageScale(.small)
-                    .accessibilityHidden(true)
-            }
-            Text(item.title)
-                .lineLimit(1)
-        }
-        .font(ChromeFont.label(.caption, bold: selected))
-        .fixedSize()
+        Text(item.title)
+            .lineLimit(1)
+            .font(ChromeFont.label(.footnote, bold: selected))
+            .fixedSize()
     }
 }
 
@@ -364,10 +358,12 @@ struct ChromeAction: Identifiable {
     let id: String
     let title: LocalizedStringKey
     let symbol: String
+    /// nil: a quiet action without a block.
+    var area: AppArea?
     let run: () -> Void
 }
 
-/// One main action as a solid block in its area's colour, and up to two quiet ones beside it.
+/// One main action as a solid block in its area's colour, and up to two others beside it, each a solid block in its own.
 struct ChromeActionBar: View {
     let theme: Theme
     /// `settings.glassChrome`
@@ -378,6 +374,8 @@ struct ChromeActionBar: View {
     let others: [ChromeAction]
     /// The page of a book is text that scrolls, so a strip is the default.
     var backdrop: ChromeBackdrop = .strip
+
+    @Environment(\.drAreaStrength) private var strength
 
     var body: some View {
         ChromeDock(theme: theme, floating: floating, margin: margin, backdrop: backdrop) {
@@ -399,19 +397,22 @@ struct ChromeActionBar: View {
             words(main, bold: true)
                 .padding(.horizontal, 16)
                 .frame(maxWidth: .infinity, minHeight: ChromeMetrics.controlHeight)
-                .background(theme.inkColor(mainArea),
+                .background(AreaPaint(theme: theme, area: mainArea, strength: strength).fill,
                             in: RoundedRectangle(cornerRadius: ChromeMetrics.blockRadius, style: .continuous))
         }
-        .buttonStyle(ReaderControlStyle(theme: theme, tint: theme.accentTextColor))
+        .buttonStyle(ReaderControlStyle(theme: theme, tint: AreaPaint(theme: theme, area: mainArea, strength: strength).onFill))
     }
 
     private func quiet(_ action: ChromeAction) -> some View {
-        Button(action: action.run) {
-            words(action, bold: false)
+        let paint = action.area.map { AreaPaint(theme: theme, area: $0, strength: strength) }
+        return Button(action: action.run) {
+            words(action, bold: paint != nil)
                 .padding(.horizontal, 12)
                 .frame(maxWidth: .infinity, minHeight: ChromeMetrics.controlHeight)
+                .background(paint?.fill ?? Color.clear,
+                            in: RoundedRectangle(cornerRadius: ChromeMetrics.blockRadius, style: .continuous))
         }
-        .buttonStyle(ReaderControlStyle(theme: theme))
+        .buttonStyle(ReaderControlStyle(theme: theme, tint: paint?.onFill))
     }
 
     private func words(_ action: ChromeAction, bold: Bool) -> some View {

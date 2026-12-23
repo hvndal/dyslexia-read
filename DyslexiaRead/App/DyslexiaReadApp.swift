@@ -6,6 +6,7 @@ import UIKit
 struct DyslexiaReadApp: App {
     @State private var model = AppModel()
     @State private var library = LibraryModel()
+    @State private var study = StudyModel()
 
     init() {
         // Zero motion app-wide. RootView also clears SwiftUI animations on every transaction.
@@ -16,7 +17,7 @@ struct DyslexiaReadApp: App {
 
     var body: some Scene {
         WindowGroup {
-            RootView(model: model, library: library)
+            RootView(model: model, library: library, study: study)
                 .onOpenURL { url in openFromSystem(url) }
                 #if DEBUG
                 .task { ShotMode.apply(model, library) }
@@ -24,20 +25,44 @@ struct DyslexiaReadApp: App {
         }
     }
 
-    /// A file handed over by the system: another app's "Open in", the share sheet, or Files. It is copied
-    /// into the library the same way as a picked file, then opened. During first-run setup it is only
-    /// added, so the setup screens are not skipped.
+    /// A file handed over by the system: another app's "Open in", the share sheet, or Files. It is read into the library the
+    /// same way as a picked file, then opened. During first-run setup it is only added, so the setup screens are not skipped.
     private func openFromSystem(_ url: URL) {
         guard url.isFileURL else { return }
-        let model = self.model
         let setupPending = model.route == .onboarding
-        library.importFile(at: url) { result in
-            guard !setupPending else { return }
-            switch result {
-            case .success(let doc): model.go(.reader(doc.id))
-            case .failure(.needsPlus): model.showPlus(.books)
-            case .failure: model.go(.library)
-            }
+        library.importFile(at: url) { [model, library] result in
+            FileOpener.finish(result, model: model, library: library, opens: !setupPending)
+        }
+    }
+}
+
+/// What happens after a file was read, the same from every place that opens files.
+@MainActor
+enum FileOpener {
+    static func finish(_ result: Result<Document, ImportFailure>, model: AppModel, library: LibraryModel, opens: Bool = true) {
+        switch result {
+        case .success(let doc):
+            if opens { show(doc, model: model, library: library) }
+        case .failure(.needsPlus):
+            // The file has been read and waits. Buying opens it at once; "Not now" forgets it and changes nothing else.
+            guard opens else { return library.dropReadyFile() }
+            model.offerPlus(.books, then: {
+                if let doc = library.addReadyFile() { show(doc, model: model, library: library) }
+            }, declined: {
+                library.dropReadyFile()
+            })
+        case .failure:
+            // The reason is shown where a text would have appeared.
+            if opens { model.openTab(.library) }
+        }
+    }
+
+    /// "Ready to read" first when pages were left out, otherwise straight to the page.
+    static func show(_ doc: Document, model: AppModel, library: LibraryModel) {
+        if library.hasReport(doc.id) {
+            model.go(.importReport(doc.id))
+        } else {
+            model.open(doc.id)
         }
     }
 }

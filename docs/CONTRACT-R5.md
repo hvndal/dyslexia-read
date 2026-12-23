@@ -18,7 +18,7 @@ These rules come first. A change that breaks one of them is not finished.
 
 1. Never rename or remove a stored key, a file name, a folder, a theme id, a font id or a raw value. Never reset `onboarded`.
 2. A saved place is a word number. The word numbers of a text that is already stored never change. `TextModel`'s rules for
-   stored texts are frozen as **text rules 1**.
+   stored texts are frozen.
 3. Clean-up, pictures and new text rules apply only while a text is being imported.
 4. Every new stored field is optional or has a tolerant default. For `ReaderSettings`, the default for a missing key is
    exactly what 1.1 does. Every new field in `ReadingLook` is optional.
@@ -113,7 +113,7 @@ public enum TextSearch {
 ### 2.2 Documents (`Document.swift`, `DocumentStore.swift`)
 
 New optional fields, read tolerantly, written only when set: `catalogID: String?`, `pictures: [DocumentPicture]?`,
-`savedPlaces: [SavedPlace]?`, `finished: Bool?`, `textRules: Int?` (nil means 1).
+`savedPlaces: [SavedPlace]?`, `finished: Bool?`, `segmentation: Int?` (2.12).
 
 ```swift
 public struct DocumentPicture: Codable, Equatable, Sendable { public var file: String; public var width: Int; public var height: Int; public var alt: String; public var caption: String? }
@@ -320,7 +320,12 @@ equals `pictures.count`, no Project Gutenberg name or licence is left, every cre
 
 ### 2.12 Text rules for other scripts
 
-SCRIPTS_SLOT
+Russian, Ukrainian, Greek and Korean texts read well already. Japanese, Chinese and Thai have no spaces between words, so 1.1 takes a
+whole paragraph for one word. `Document.segmentation: Int?` (nil or 0: the rule of 1.1, every text people already have; 1: the text
+holds invisible marks, U+200B, where a word starts without a space). `Segmentation.prepare` sets it once, when a text is added, and
+only for a text with at least four letters in a row of such a script. Nothing recomputes it. Four phrase files (170 KB, BudouX,
+Apache 2.0) lie in `Resources/Phrases`. Also: old Japanese and Russian text files are read (`LegacyText`), joined letters of Arabic and
+Hindi stay together (no letter spacing), right-to-left texts align right. Not in this release: the app itself in those languages.
 
 ---
 
@@ -367,6 +372,65 @@ sentence: bring in books and pages, and get more to listen to.
   see it.
 - Fresh installs get no sample texts. The localised samples are offered in the gallery as "Short texts" in the person's language.
 
+### 3.3 Interfaces between the parts
+
+Written once, used by everyone. Whoever needs something else asks for it instead of adding a second way.
+
+**`AppModel`** (done, `App/AppModel.swift`): `go(_:)`, `back()`, `openTab(_:)`, `open(_ id:, listening:)`, `openSettings(_ page:)`,
+`settingsBack()`, `settingsPage`, `tab`, `history`, `showsTabBar`, `backTitle`, `pasteTitle`, `pasteText`, `pace`, `showsWhatsNew`,
+`dismissWhatsNew()`, `showPlus(_:then:)`, `offerPlus(_:then:declined:)`, `openPlusScreen()`, `closePlus()`, `apply(_ preset:)`, `finishOnboarding(with:)`.
+
+**`StudyModel`** (done, `Study/StudyModel.swift`): `settings`, `session`, `minutesLeft`, `overlay`, `heard`, `trying`, `isRunning`,
+`isFinishing`, `isPaused`, `chosenSound`, `start(_:documentID:)`, `pause()`, `resume()`, `sentenceEnded()`, `chapterEnded()`, `readOn()`,
+`restNow()`, `stop()`, `closeDone()`, `minutesRead`, `choose(_:)`, `tryOut(_:)`, `endTrying()`, `setVolume(_:)`, `voiceIsSpeaking(_:)`.
+
+**`LibraryModel`** (keeps everything it has; new):
+
+```swift
+// Free books
+var books: [PictureBook] { get }                                   // in shelf order, read once from Resources/Books/catalog.json
+func book(_ id: String) -> PictureBook?
+func bookCover(_ id: String) -> UIImage?                           // small cache, decoded at the size it is drawn
+func openedBook(_ id: String) -> Document?                         // the copy in the library, if it was opened before
+func openBook(_ id: String) -> Document?                           // the copy, made on first opening; keeps its place later
+var shortTexts: [(title: String, text: String, isMarkdown: Bool)]  // the localised samples, offered in the gallery
+func openShortText(_ index: Int) -> Document?
+// Pictures in a text
+func pictureURL(_ picture: DocumentPicture, of document: Document) -> URL?     // the reader decodes and caches
+// Files
+var readyFile: ReadyFile? { get }                                  // read, waiting for Lagom Plus: title, cover, pages
+func addReadyFile() -> Document?
+func dropReadyFile()
+var importProgress: ImportProgress? { get }                        // name, page, pages; nil when nothing is read
+func cancelImport()
+func addScan(_ pages: [String], title: String) -> Document?
+// What was left out
+func report(_ id: UUID) -> ImportCleanup?                          // nil when nothing was left out
+func hasReport(_ id: UUID) -> Bool                                 // something other than page furniture was left out
+func setPutBack(_ reasons: Set<LeftOutReason>, for id: UUID)       // changes the text and moves the place with it
+// Places
+func setPosition(_ id: UUID, position: Int)                        // writes a small file, not the text
+func markFinished(_ id: UUID, _ finished: Bool)
+func savePlace(_ id: UUID, word: Int, snippet: String)
+func removePlace(_ id: UUID, place: UUID)
+func rename(_ id: UUID, to title: String)
+func startOver(_ id: UUID)                                         // "Mark as not started"
+```
+
+`FileOpener.finish` and `FileOpener.show` (done, `App/DyslexiaReadApp.swift`) say what happens after a file was read. Every place
+that opens files uses them.
+
+**Views and their files** (one owner each): `LibraryView`, `AddTextView`, `PasteView`, `GalleryView`, `BookView(bookID:)`,
+`ImportReportView(documentID:)` in `Library/`; `ReaderView(documentID:model:library:study:)`, `FindPlaceView(documentID:)` in `Reader/`;
+`StudyView`, `OwnSessionView`, `ChooseTextView`, `StudyOverlayView(overlay:)` in `Study/`; `SettingsView`, `CalibrationView(model:)` in
+`Settings/`; `TryView`, `CompareView(topic:)` in `Try/`; `OnboardingView`, `PlusView`, `PlusPromptCard` in `App/`. Views without
+parameters read `AppModel`, `LibraryModel`, `StudyModel`, `PurchaseManager` with `@Environment(...)`.
+
+**`App/Kit.swift`** (done) has every shared part: `ScreenScroll`, `ScreenTitle`, `SectionTitle`, `ScreenNote`, `SmallPrint`, `BackButton`,
+`AreaButton`, `AreaButtonStyle`, `AreaCard`, `AreaLink`, `IconTile`, `PlusTag`, `SelectedMark`, `ProgressBar`, `RuledRow`, `LinkRow`,
+`OnOffRow`, `StepRow`, `ChoiceRow`, `ChoicePill`, `WrapRow`, `BookCover`, `AreaPaint`, `Painted`. A screen sets its area once with
+`.environment(\.drArea, .study)`. The older `ThemedButtonStyle` and `SettingsControls` go away as their screens move over.
+
 ---
 
 ## 4. Screens
@@ -395,10 +459,10 @@ The plan is `r5/map-reader.md`, with these choices:
 - Bottom bar: four places (Previous page, Next page, Listen, Settings), words at 15 pt. "Line up" and "Line down" are two large
   buttons in the strip above the bar while a guide is on. The strip has a fixed height, so the page never moves, and shows one thing
   at a time: word card, listening tools, session tools, a note, "Put it back" after a change of look, or the line buttons.
-- Pictures are layers over a line that keeps their room, not attachments: at most 60% of the page high (never higher than the page),
-  1.2 times the column in Scroll. The ruler stops on a picture as on a line. A tap on one turns the page; press and hold says its
+- Pictures are layers over a line that keeps their room, not attachments: at most 60% of the page high (picture and caption never
+  higher than the page), 1.2 times the column in Scroll. The ruler stops on a picture as on a line. A tap on one turns the page; press and hold says its
   description. With `softPictures`, pictures on dark pages and with Comfort on lie under a 30% veil of the page colour. The caption is
-  a small paragraph after the picture.
+  drawn under the picture in the muted colour, inside the room the picture keeps: it is not part of the words.
 - Scroll: tiles, slices and the correction in `layoutSubviews` as in the plan. When scrolling stops, a whole line rests at the top
   (`scrollViewWillEndDragging` moves the target to a line). Behind the top and bottom controls lies the solid page colour, so no
   half-hidden lines show. No scroll bar: the percent is at the top. A single tap does nothing.

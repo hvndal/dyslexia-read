@@ -79,6 +79,7 @@ struct ChromeGlassModifier<S: Shape>: ViewModifier {
 
     @Environment(\.drChromeLook) private var look
     @Environment(\.colorSchemeContrast) private var contrast
+    @Environment(\.drAreaStrength) private var strength
 
     @ViewBuilder
     func body(content: Content) -> some View {
@@ -123,11 +124,11 @@ struct ChromeGlassModifier<S: Shape>: ViewModifier {
 
     /// nil is plain glass. The strength leaves the theme's text far above 7:1 on the tinted page.
     private var tint: Color? {
-        area.map { theme.inkColor($0).opacity(theme.dark ? 0.12 : 0.16) }
+        area.map { theme.inkColor($0, strength).opacity(theme.dark ? 0.12 : 0.16) }
     }
 
     private var fill: Color {
-        area.map { theme.washColor($0) } ?? theme.surfaceColor
+        area.map { theme.washColor($0, strength) } ?? theme.surfaceColor
     }
 }
 
@@ -157,10 +158,10 @@ struct ChromeGlassGroup<Content: View>: View {
 }
 
 extension Theme {
-    /// The area's colour for words, symbols and solid fills.
-    func inkColor(_ area: AppArea) -> Color { Color(hex: areaInk(area)) }
+    /// The area's colour for words, symbols and outlines.
+    func inkColor(_ area: AppArea, _ strength: AreaColorStrength = .full) -> Color { Color(hex: areaInk(area, strength)) }
     /// The soft, opaque block behind a chosen tab or an area's card.
-    func washColor(_ area: AppArea) -> Color { Color(hex: areaWash(area)) }
+    func washColor(_ area: AppArea, _ strength: AreaColorStrength = .full) -> Color { Color(hex: areaTint(area, strength)) }
 }
 
 /// A labelled button on static glass (or the flat fallback), for the few controls that are allowed on glass.
