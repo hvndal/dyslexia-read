@@ -24,7 +24,7 @@ A mother bear sits on a strip of gravel with her two young. They lean close agai
 
 ![A mother bear sits by the water with her two young pressed close beside her.](mother.webp "A mother and her two young")
 
-Behind them the grass is long and green. A young bear has a lot to learn, and a mother nearby is a comfort. Brown bears can even climb trees, although grown ones are not very good at it.
+Behind them the grass is long and green. Young bears here usually stay with their mother for two and a half years. There is a lot to learn, and a mother nearby is a comfort.
 
 ## The salmon come
 

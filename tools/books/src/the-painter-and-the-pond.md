@@ -14,9 +14,9 @@ sources: https://www.artic.edu/artworks/14598 https://www.artic.edu/artworks/165
 
 Boats are pulled up on a pale beach, and clouds cover the whole sky. The year is 1867. Claude Monet is staying with his aunt at Sainte-Adresse, on the coast of France.
 
-He grew up near here, by the port of Le Havre. He began this picture out of doors and changed it later indoors. He added more visitors and yachts, then painted over them again. Now a few people stand by the boats, and brown sails move far out.
+He grew up near here, by the port of Le Havre. He began this picture outdoors and probably finished it in his studio. At first it showed yachts and tourists. Then he turned it into a beach with fishing boats. Two visitors still sit there, and one looks through a telescope.
 
-![Fishing boats lie on a pale beach beside a green sea under a grey, cloudy sky.](beach.webp "The beach at Sainte-Adresse")
+![Fishing boats lie on a pale beach beside a green sea under a gray, cloudy sky.](beach.webp "The beach at Sainte-Adresse")
 
 ## A garden at home
 
@@ -42,7 +42,7 @@ Why paint a stack of wheat more than once? The stack stays put, but the light do
 
 On a dull winter day, the snow is blue and white. The sun is only a pale smudge. The stack sits heavy and brown in the middle of it. Behind it, snowy roofs and hills fade into blue.
 
-![One big stack of wheat stands in a snowy field under a pale sun.](grey-snow.webp "A grey day with snow")
+![One big stack of wheat stands in a snowy field under a pale sun.](grey-snow.webp "A gray day with snow")
 
 At sunset, the whole world changes color. The sky turns orange, and the snow takes on pink and violet. In May 1891, Monet hung 15 of these pictures together in one small room in Paris. The show was a great success.
 
@@ -50,11 +50,11 @@ At sunset, the whole world changes color. The sky turns orange, and the snow tak
 
 ## Cold days, early mornings
 
-In 1895 he went to Norway with his stepson Jacques, who lived there. In two months, Monet painted 29 pictures. Some show the village of Sandvika under deep snow. Its iron bridge may have reminded him of a bridge back home.
+In 1895 Monet toured snowy Norway with his stepson Jacques, who lived there. In two months he painted 29 pictures. Some show the village of Sandvika under deep snow. Its iron bridge may have reminded him of a bridge back home.
 
 ![Snow covers a village with red houses and a dark bridge, with a mountain behind.](norway.webp "Sandvika in Norway")
 
-Back in France, he got up before sunrise for months. He rowed a boat to the same place on the river Seine. There he worked on 14 pictures, changing from one to another as the light changed.
+Back in France, he got up before sunrise for months. A boat took him to the same place on the river Seine. There he worked on 14 pictures at once, changing from one to the next with the light. They were numbered, and his gardener handed him the right one.
 
 In the mist, the trees and the water nearly melt into each other. Everything is lilac, blue and the palest pink. It takes a moment to tell which part is river.
 

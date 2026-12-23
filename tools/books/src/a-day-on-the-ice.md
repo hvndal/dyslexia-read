@@ -3,7 +3,7 @@ id: a-day-on-the-ice
 title: A Day on the Ice
 short: A Day on the Ice
 byline: Pictures by Hendrick Avercamp
-kind: story
+kind: art
 blurb: One old winter painting, looked at piece by piece. There are skaters, a red sleigh, and someone who has just fallen.
 credit: Pictures: Hendrick Avercamp (1585-1634), Winter Landscape with Ice Skaters, about 1608, shown whole and in details. Rijksmuseum, Amsterdam. Public domain. Words: Lagom.
 language: en
@@ -16,7 +16,7 @@ The ice goes back as far as you can see. People are all over it, small and dark 
 
 ![Hundreds of people are out on a wide frozen river under a pale winter sky, with a church and a brick house on the left.](whole.webp "The whole picture")
 
-There are more than two hundred of them in this one painting. Hendrick Avercamp painted it in Amsterdam, around 1608. He was about 23 years old.
+There are about two hundred of them in this one painting. Hendrick Avercamp painted it in Amsterdam, around 1608. He was about 23 years old.
 
 We look down from a high place, so nothing stays hidden for long. There is no hurry, and you can start anywhere. Each small group is busy with something of its own.
 
@@ -26,7 +26,7 @@ Begin at the top, where it is quiet. Birds sit in the bare branches, and others 
 
 ![Dark birds sit in a bare tree above the green point of a church tower.](birds.webp "Birds in a bare tree")
 
-Below them rises the pointed green roof of a church tower. No leaves are left, so every twig shows. The winter of 1608 was bitterly cold. The water stayed frozen for a very long time.
+Below them rises the pointed green roof of a church tower. No leaves are left, so every twig shows. The winter of 1608 was bitterly cold. It had not frozen so hard for more than forty years.
 
 ## The brick house
 
@@ -38,7 +38,7 @@ A man looks out from a window upstairs. A bucket hangs from a long pole, above a
 
 ![A man with a bucket, a woman and a small dog cross the snow, and a child stands to the left.](snow.webp "Across the snow")
 
-On the snow, a man carries a bucket. A woman in a blue skirt walks nearby, with a small dog. The snow is full of footprints. It never seems to be falling in Avercamp's pictures. His skies hold birds, but no flakes.
+On the snow, a man carries a bucket. A woman in a blue skirt walks nearby, with a small dog. The snow is full of footprints. No new snow is falling to cover them.
 
 ## A game with a stick
 
@@ -54,7 +54,7 @@ The long boats will not be going anywhere today. They are stuck fast, and they m
 
 ## Down
 
-Skating was the favorite winter fun that year. It did not always go well.
+When the water froze, skating was what people liked best. It did not always go well.
 
 ![A skater has fallen flat on the ice while others glide past.](fall.webp "A fall")
 
@@ -66,7 +66,7 @@ Rich people and poor people share the same ice.
 
 ![A group of people in rich clothes and tall feathered hats stands on the ice.](clothes.webp "Fine clothes")
 
-These ones have dressed to be seen, with feathers, ruffs and shining cloth. Some rich women in the painting wear masks against the cold. Elsewhere, one person is asking for money.
+These people have dressed to be seen, with feathers, ruffs and shining cloth. Some of the rich women wear velvet masks to keep the cold off their faces. Elsewhere in the painting, a beggar asks for money.
 
 ![A horse with feathers on its head pulls a red sleigh full of people over the ice.](sleigh.webp "The red sleigh")
 
@@ -82,6 +82,8 @@ This man and woman move together, holding hands. Her dark skirt swings as she go
 
 Avercamp could not speak, and he was probably deaf. He looked at people closely and made many drawings of them. Many figures from his drawings appear again in other paintings.
 
+He grew up in the town of Kampen and learned to paint in Amsterdam. He was the first Dutch artist to make winter his special subject. He signed this picture on the wall of a wooden shed, among some other scribbles.
+
 ## Far away
 
 Last of all, look far into the distance.
@@ -89,5 +91,3 @@ Last of all, look far into the distance.
 ![Skaters grow smaller and paler the farther away they are.](far.webp "Far away")
 
 The people shrink to little marks, and the colors fade into the winter air. Even out there, they go on skating.
-
-He grew up in the town of Kampen and learned to paint in Amsterdam. He was the first Dutch artist to make winter his special subject. On a wooden shed at the right side, he wrote his name.

@@ -5,18 +5,18 @@ short: Rivers of Fire
 byline: Photos: US Geological Survey
 kind: places
 blurb: Red lava on black rock in Hawaii: fountains, rivers, and the place where fire meets the sea.
-credit: Photos: US Geological Survey (J.D. Griggs, K. Mulliken, D. Downs, M. Zoeller). Public domain. Words: Lagom.
+credit: Photos: US Geological Survey (J.D. Griggs, K. Mulliken, D. Downs, M. Zoeller). Public domain. Words: Lagom. Two photos cropped and lightly cleaned by Lagom.
 language: en
 order: 190
-sources: https://www.usgs.gov/media/images/pahoehoe-kilauea-eruption-1989 https://www.usgs.gov/media/images/kilauea-volcano-night-fountains-fissure-8 https://www.usgs.gov/media/images/november-30-2022-mauna-loa-fissure-3 https://www.usgs.gov/observatories/hvo/news/photo-and-video-chronology-mauna-loa-november-30-2022 https://www.usgs.gov/media/images/december-1-2022-closeup-view-fissure-3-mauna-loa https://www.usgs.gov/media/images/december-1-2022-mauna-loa-eruption https://www.usgs.gov/media/images/december-1-2022-mauna-loa-lava-channel-flowing-downhill https://www.usgs.gov/media/images/december-1-2022-branching-lava-channels-mauna-loa https://www.usgs.gov/media/images/february-4-2025-telephoto-view-kilauea-summit-eruption-lava-fountains https://www.usgs.gov/media/images/kilaueas-kamokuna-ocean-entry https://www.usgs.gov/news/photo-and-video-chronology-kilauea-february-8-2017 https://www.usgs.gov/faqs/how-hot-a-hawaiian-volcano https://www.usgs.gov/news/volcano-watch-pahoehoe-and-aa-lava-flows
+sources: https://www.usgs.gov/media/images/pahoehoe-kilauea-eruption-1989 https://www.usgs.gov/media/images/kilauea-volcano-night-fountains-fissure-8 https://www.usgs.gov/media/images/november-30-2022-mauna-loa-fissure-3 https://www.usgs.gov/observatories/hvo/news/photo-and-video-chronology-mauna-loa-november-30-2022 https://www.usgs.gov/media/images/december-1-2022-closeup-view-fissure-3-mauna-loa https://www.usgs.gov/media/images/december-1-2022-mauna-loa-eruption https://www.usgs.gov/media/images/december-1-2022-mauna-loa-lava-channel-flowing-downhill https://www.usgs.gov/media/images/december-1-2022-branching-lava-channels-mauna-loa https://www.usgs.gov/media/images/february-4-2025-telephoto-view-kilauea-summit-eruption-lava-fountains https://www.usgs.gov/media/images/kilaueas-kamokuna-ocean-entry https://www.usgs.gov/news/photo-and-video-chronology-kilauea-february-8-2017 https://www.usgs.gov/faqs/how-hot-a-hawaiian-volcano https://www.usgs.gov/news/volcano-watch-pahoehoe-and-aa-lava-flows https://volcanoes.usgs.gov/vsc/glossary/aa.html
 ---
 ## Ropes of stone
 
-A red tongue of lava slides out from under black rock. As it runs down, its skin cools and wrinkles. The wrinkles pile into thick folds, like coils of rope. Hawaii has a word for this smooth, ropy lava: pahoehoe. This picture was taken in June 1989.
+A red tongue of lava slides out from under black rock. As it runs down, its skin cools and wrinkles. The wrinkles pile into thick folds, like coils of rope. Hawaii has a word for this smooth, ropy lava: pahoehoe. Once it is cold, it can look like the top of a pan of brownies. This picture was taken in June 1989.
 
 ![Red-hot lava runs downhill and cools into dark folds that look like thick ropes.](ropes.webp "Lava like ropes, Kilauea, 1989")
 
-There is another word, aa, for lava that is rough, jagged and crunchy. You would want good boots to walk on that kind.
+There is another word, aa, for lava that is rough, jagged and crunchy. You say it like this: ah-ah. You would want good boots to walk on that kind.
 
 Lava from Kilauea, a volcano in Hawaii, comes out at about 2,140 degrees Fahrenheit. The moment it meets the air, its surface begins to cool. It can lose hundreds of degrees in a single second.
 

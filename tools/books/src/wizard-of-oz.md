@@ -4,15 +4,15 @@ title: The Wonderful Wizard of Oz
 short: Wizard of Oz
 byline: L. Frank Baum, pictures by W. W. Denslow
 kind: story
-blurb: A cyclone lifts a small gray house in Kansas and sets it down somewhere full of color.
-credit: Words: L. Frank Baum (1856-1919), chapters 1 and 2, 1900. Pictures: W. W. Denslow (1856-1915). Public domain. Scans: Library of Congress.
+blurb: A cyclone lifts a small gray house in Kansas and sets it down somewhere full of color. The first two chapters.
+credit: Words: L. Frank Baum (1856-1919), chapters 1 and 2, 1900. Pictures: W. W. Denslow (1856-1915). Public domain. Scans: Library of Congress. Pictures cropped and lightly cleaned by Lagom.
 language: en
 order: 80
 sources: https://www.gutenberg.org/ebooks/43936 https://www.loc.gov/item/03032405/
 ---
 ## The cyclone
 
-![A girl with long braids looks out over flat land under a low pale sun, while a small black dog sits below.](prairie.webp "The Kansas prairie")
+![A girl with long braids looks out over flat land under a low pale sun, while a small black dog stands below.](prairie.webp "The Kansas prairie")
 
 Dorothy lived in the midst of the great Kansas prairies, with Uncle Henry, who was a farmer, and Aunt Em, who was the farmer's wife. Their house was small, for the lumber to build it had to be carried by wagon many miles. There were four walls, a floor and a roof, which made one room; and this room contained a rusty looking cooking stove, a cupboard for the dishes, a table, three or four chairs, and the beds. Uncle Henry and Aunt Em had a big bed in one corner, and Dorothy a little bed in another corner. There was no garret at all, and no cellar—except a small hole, dug in the ground, called a cyclone cellar, where the family could go in case one of those great whirlwinds arose, mighty enough to crush any building in its path. It was reached by a trap-door in the middle of the floor, from which a ladder led down into the small, dark hole.
 
@@ -70,13 +70,13 @@ The cyclone had set the house down, very gently—for a cyclone—in the midst o
 
 While she stood looking eagerly at the strange and beautiful sights, she noticed coming toward her a group of the queerest people she had ever seen. They were not as big as the grown folk she had always been used to; but neither were they very small. In fact, they seemed about as tall as Dorothy, who was a well-grown child for her age, although they were, so far as looks go, many years older.
 
-![Three small bearded men in pointed hats and tall boots stand close together.](munchkins.webp "The Munchkins")
+![Three small men in pointed hats and tall boots stand close together. Two of them have long beards.](munchkins.webp "The Munchkins")
 
 Three were men and one a woman, and all were oddly dressed. They wore round hats that rose to a small point a foot above their heads, with little bells around the brims that tinkled sweetly as they moved. The hats of the men were blue; the little woman's hat was white, and she wore a white gown that hung in plaits from her shoulders; over it were sprinkled little stars that glistened in the sun like diamonds. The men were dressed in blue, of the same shade as their hats, and wore well polished boots with a deep roll of blue at the tops. The men, Dorothy thought, were about as old as Uncle Henry, for two of them had beards. But the little woman was doubtless much older: her face was covered with wrinkles, her hair was nearly white, and she walked rather stiffly.
 
 When these people drew near the house where Dorothy was standing in the doorway, they paused and whispered among themselves, as if afraid to come farther. But the little old woman walked up to Dorothy, made a low bow and said, in a sweet voice,
 
-![A girl in a red dress and a dog face a woman in white with a tall hat and a wand, and four small men.](witch-of-the-north.webp "The Witch of the North")
+![A girl in a red dress and a dog face a woman in white with a tall hat and a wand, and three small men.](witch-of-the-north.webp "The Witch of the North")
 
 "You are welcome, most noble Sorceress, to the land of the Munchkins. We are so grateful to you for having killed the wicked Witch of the East, and for setting our people free from bondage."
 
@@ -134,8 +134,6 @@ The Witch of the North seemed to think for a time, with her head bowed and her e
 
 Dorothy was going to ask another question, but just then the Munchkins, who had been standing silently by, gave a loud shout and pointed to the corner of the house where the Wicked Witch had been lying.
 
-![A girl bends to look round the corner of a wooden house, with a black dog at her side.](corner.webp "The corner of the house")
-
 "What is it?" asked the little old woman; and looked, and began to laugh. The feet of the dead Witch had disappeared entirely and nothing was left but the silver shoes.
 
 "She was so old," explained the Witch of the North, "that she dried up quickly in the sun. That is the end of her. But the silver shoes are yours, and you shall have them to wear." She reached down and picked up the shoes, and after shaking the dust out of them handed them to Dorothy.
@@ -158,7 +156,7 @@ The Munchkins and the Witch first looked at one another, and then at Dorothy, an
 
 Dorothy began to sob, at this, for she felt lonely among all these strange people. Her tears seemed to grieve the kind-hearted Munchkins, for they immediately took out their handkerchiefs and began to weep also. As for the little old woman, she took off her cap and balanced the point on the end of her nose, while she counted "one, two, three" in a solemn voice. At once the cap changed to a slate, on which was written in big, white chalk marks:
 
-"let dorothy go to the city of emeralds."
+"LET DOROTHY GO TO THE CITY OF EMERALDS."
 
 The little old woman took the slate from her nose, and, having read the words on it, asked,
 

@@ -12,17 +12,19 @@ sources: https://www.gutenberg.org/ebooks/24022 https://archive.org/details/chri
 ---
 ## Old Marley
 
-Marley was dead, to begin with. There is no doubt whatever about that. The register of his burial was signed by the clergyman, the clerk, the undertaker, and the chief mourner. Scrooge signed it. And Scrooge's name was good upon 'Change for anything he chose to put his hand to. Old Marley was as dead as a door-nail.
+Marley was dead, to begin with. There is no doubt whatever about that. The register of his burial was signed by the clergyman, the clerk, the undertaker, and the chief mourner. Scrooge signed it. And Scrooge's name was good upon ’Change for anything he chose to put his hand to. Old Marley was as dead as a door-nail.
 
 Scrooge never painted out Old Marley's name. There it stood, years afterwards, above the warehouse door: Scrooge and Marley. The firm was known as Scrooge and Marley. Sometimes people new to the business called Scrooge Scrooge, and sometimes Marley, but he answered to both names. It was all the same to him.
 
-Oh! but he was a tight-fisted hand at the grindstone, Scrooge! a squeezing, wrenching, grasping, scraping, clutching, covetous old sinner! Hard and sharp as flint, from which no steel had ever struck out generous fire; secret, and self-contained, and solitary as an oyster. The cold within him froze his old features, nipped his pointed nose, shrivelled his cheek, stiffened his gait; made his eyes red, his thin lips blue; and spoke out shrewdly in his grating voice. A frosty rime was on his head, and on his eyebrows, and his wiry chin. He carried his own low temperature always about with him; he iced his office in the dog-days, and didn't thaw it one degree at Christmas.
+![Two old gentlemen in tall hats stand face to face, and one leans on a long cane.](two-men.webp "Two men of business")
 
-![A pale see-through ghost wrapped in chains points upward beside an old man sitting in a red gown.](ghost.webp "Marley's Ghost")
+Oh! but he was a tight-fisted hand at the grindstone, Scrooge! a squeezing, wrenching, grasping, scraping, clutching, covetous old sinner! Hard and sharp as flint, from which no steel had ever struck out generous fire; secret, and self-contained, and solitary as an oyster. The cold within him froze his old features, nipped his pointed nose, shrivelled his cheek, stiffened his gait; made his eyes red, his thin lips blue; and spoke out shrewdly in his grating voice. A frosty rime was on his head, and on his eyebrows, and his wiry chin. He carried his own low temperature always about with him; he iced his office in the dog-days, and didn't thaw it one degree at Christmas.
 
 ## Christmas Eve
 
 Once upon a time—of all the good days in the year, on Christmas Eve—old Scrooge sat busy in his counting-house. It was cold, bleak, biting weather; foggy withal; and he could hear the people in the court outside go wheezing up and down, beating their hands upon their breasts, and stamping their feet upon the pavement stones to warm them. The City clocks had only just gone three, but it was quite dark already—it had not been light all day—and candles were flaring in the windows of the neighbouring offices, like ruddy smears upon the palpable brown air. The fog came pouring in at every chink and keyhole, and was so dense without, that, although the court was of the narrowest, the houses opposite were mere phantoms. To see the dingy cloud come drooping down, obscuring everything, one might have thought that nature lived hard by, and was brewing on a large scale.
+
+![A boy throws a snowball at a woman with a bonnet and an umbrella.](snowball.webp "A snowball")
 
 The door of Scrooge's counting-house was open, that he might keep his eye upon his clerk, who in a dismal little cell beyond, a sort of tank, was copying letters. Scrooge had a very small fire, but the clerk's fire was so very much smaller that it looked like one coal. But he couldn't replenish it, for Scrooge kept the coal-box in his own room; and so surely as the clerk came in with the shovel, the master predicted that it would be necessary for them to part. Wherefore the clerk put on his white comforter, and tried to warm himself at the candle; in which effort, not being a man of strong imagination, he failed.
 
@@ -42,7 +44,7 @@ Scrooge, having no better answer ready on the spur of the moment, said, 'Bah!' a
 
 'Don't be cross, uncle!' said the nephew.
 
-'What else can I be,' returned the uncle, 'when I live in such a world of fools as this? Merry Christmas! Out upon merry Christmas! What's Christmas-time to you but a time for paying bills without money; a time for finding yourself a year older, and not an hour richer; a time for balancing your books, and having every item in 'em through a round dozen of months presented dead against you? If I could work my will,' said Scrooge indignantly, 'every idiot who goes about with "Merry Christmas" on his lips should be boiled with his own pudding, and buried with a stake of holly through his heart. He should!'
+'What else can I be,' returned the uncle, 'when I live in such a world of fools as this? Merry Christmas! Out upon merry Christmas! What's Christmas-time to you but a time for paying bills without money; a time for finding yourself a year older, and not an hour richer; a time for balancing your books, and having every item in ’em through a round dozen of months presented dead against you? If I could work my will,' said Scrooge indignantly, 'every idiot who goes about with "Merry Christmas" on his lips should be boiled with his own pudding, and buried with a stake of holly through his heart. He should!'
 
 'Uncle!' pleaded the nephew.
 
@@ -82,21 +84,31 @@ The clerk promised that he would; and Scrooge walked out with a growl. The offic
 
 Scrooge took his melancholy dinner in his usual melancholy tavern; and having read all the newspapers, and beguiled the rest of the evening with his banker's book, went home to bed. He lived in chambers which had once belonged to his deceased partner. They were a gloomy suite of rooms, in a lowering pile of building up a yard, where it had so little business to be, that one could scarcely help fancying it must have run there when it was a young house, playing at hide-and-seek with other houses, and have forgotten the way out again. It was old enough now, and dreary enough; for nobody lived in it but Scrooge, the other rooms being all let out as offices. The yard was so dark that even Scrooge, who knew its every stone, was fain to grope with his hands. The fog and frost so hung about the black old gateway of the house, that it seemed as if the Genius of the Weather sat in mournful meditation on the threshold.
 
-Now, it is a fact that there was nothing at all particular about the knocker on the door, except that it was very large. It is also a fact that Scrooge had seen it, night and morning, during his whole residence in that place; also that Scrooge had as little of what is called fancy about him as any man in the City of London, even including—which is a bold word—the corporation, aldermen, and livery. Let it also be borne in mind that Scrooge had not bestowed one thought on Marley since his last mention of his seven-years'-dead partner that afternoon. And then let any man explain to me, if he can, how it happened that Scrooge, having his key in the lock of the door, saw in the knocker, without its undergoing any intermediate process of change—not a knocker, but Marley's face.
+Now, it is a fact that there was nothing at all particular about the knocker on the door, except that it was very large. It is also a fact that Scrooge had seen it, night and morning, during his whole residence in that place; also that Scrooge had as little of what is called fancy about him as any man in the City of London, even including—which is a bold word—the corporation, aldermen, and livery. And then let any man explain to me, if he can, how it happened that Scrooge, having his key in the lock of the door, saw in the knocker, without its undergoing any intermediate process of change—not a knocker, but Marley's face.
 
 Marley's face. It was not in impenetrable shadow, as the other objects in the yard were, but had a dismal light about it, like a bad lobster in a dark cellar. It was not angry or ferocious, but looked at Scrooge as Marley used to look; with ghostly spectacles turned up on its ghostly forehead. The hair was curiously stirred, as if by breath or hot air; and, though the eyes were wide open, they were perfectly motionless. That, and its livid colour, made it horrible; but its horror seemed to be in spite of the face, and beyond its control, rather than a part of its own expression.
 
 ![A man's frowning face, with spectacles pushed up and a cloth tied under the chin, sits between two doors.](knocker.webp "Marley's face")
 
+As Scrooge looked fixedly at this phenomenon, it was a knocker again.
+
 To say that he was not startled, or that his blood was not conscious of a terrible sensation to which it had been a stranger from infancy, would be untrue. But he put his hand upon the key he had relinquished, turned it sturdily, walked in, and lighted his candle.
 
+He did pause, with a moment's irresolution, before he shut the door; and he did look cautiously behind it first, as if he half expected to be terrified with the sight of Marley's pigtail sticking out into the hall. But there was nothing on the back of the door, except the screws and nuts that held the knocker on, so he said, 'Pooh, pooh!' and closed it with a bang.
+
+The sound resounded through the house like thunder. Every room above, and every cask in the wine-merchant's cellars below, appeared to have a separate peal of echoes of its own. Scrooge was not a man to be frightened by echoes. He fastened the door, and walked across the hall, and up the stairs: slowly, too: trimming his candle as he went.
+
 ## Behind a locked door
+
+Darkness is cheap, and Scrooge liked it. But, before he shut his heavy door, he walked through his rooms to see that all was right. He had just enough recollection of the face to desire to do that.
 
 Sitting-room, bedroom, lumber-room. All as they should be. Nobody under the table, nobody under the sofa; a small fire in the grate; spoon and basin ready; and the little saucepan of gruel (Scrooge had a cold in his head) upon the hob. Nobody under the bed; nobody in the closet; nobody in his dressing-gown, which was hanging up in a suspicious attitude against the wall. Lumber-room as usual. Old fire-guard, old shoes, two fish baskets, washing-stand on three legs, and a poker.
 
 ![An old man in a top hat and long coat bends to peer at a dressing-gown hanging on the wall.](dressing-gown.webp "A suspicious dressing-gown")
 
 Quite satisfied, he closed his door, and locked himself in; double locked himself in, which was not his custom. Thus secured against surprise, he took off his cravat; put on his dressing-gown and slippers, and his nightcap; and sat down before the fire to take his gruel.
+
+'Humbug!' said Scrooge; and walked across the room.
 
 After several turns he sat down again. As he threw his head back in the chair, his glance happened to rest upon a bell, a disused bell, that hung in the room, and communicated, for some purpose now forgotten, with a chamber in the highest storey of the building. It was with great astonishment, and with a strange, inexplicable dread, that, as he looked, he saw this bell begin to swing. It swung so softly in the outset that it scarcely made a sound; but soon it rang out loudly, and so did every bell in the house.
 
@@ -110,6 +122,8 @@ His colour changed, though, when, without a pause, it came on through the heavy 
 
 The same face: the very same. Marley in his pigtail, usual waistcoat, tights, and boots; the tassels on the latter bristling, like his pigtail, and his coat-skirts, and the hair upon his head. The chain he drew was clasped about his middle. It was long, and wound about him like a tail; and it was made (for Scrooge observed it closely) of cash-boxes, keys, padlocks, ledgers, deeds, and heavy purses wrought in steel. His body was transparent: so that Scrooge, observing him, and looking through his waistcoat, could see the two buttons on his coat behind.
 
+![A pale see-through ghost wrapped in chains points upward beside an old man sitting in a red gown.](ghost.webp "Marley's Ghost")
+
 ## Marley's Ghost
 
 'How now!' said Scrooge, caustic and cold as ever. 'What do you want with me?'
@@ -120,7 +134,27 @@ The same face: the very same. Marley in his pigtail, usual waistcoat, tights, an
 
 'Ask me who I was.'
 
+'Who were you, then?' said Scrooge, raising his voice. 'You're particular, for a shade.' He was going to say 'to a shade,' but substituted this, as more appropriate.
+
+'In life I was your partner, Jacob Marley.'
+
+'Can you—can you sit down?' asked Scrooge, looking doubtfully at him.
+
+'I can.'
+
+'Do it, then.'
+
+Scrooge asked the question, because he didn't know whether a ghost so transparent might find himself in a condition to take a chair; and felt that in the event of its being impossible, it might involve the necessity of an embarrassing explanation. But the Ghost sat down on the opposite side of the fireplace, as if he were quite used to it.
+
 'You don't believe in me,' observed the Ghost.
+
+'I don't,' said Scrooge.
+
+'What evidence would you have of my reality beyond that of your own senses?'
+
+'I don't know,' said Scrooge.
+
+'Why do you doubt your senses?'
 
 'Because,' said Scrooge, 'a little thing affects them. A slight disorder of the stomach makes them cheats. You may be an undigested bit of beef, a blot of mustard, a crumb of cheese, a fragment of an underdone potato. There's more of gravy than of grave about you, whatever you are!'
 
@@ -142,13 +176,19 @@ Again the spectre raised a cry, and shook its chain and wrung its shadowy hands.
 
 'I wear the chain I forged in life,' replied the Ghost. 'I made it link by link, and yard by yard; I girded it on of my own free will, and of my own free will I wore it. Is its pattern strange to you?'
 
+Scrooge trembled more and more.
+
 'Or would you know,' pursued the Ghost, 'the weight and length of the strong coil you bear yourself? It was full as heavy and as long as this seven Christmas Eves ago. You have laboured on it since. It is a ponderous chain!'
 
 ## The warning
 
+Scrooge glanced about him on the floor, in the expectation of finding himself surrounded by some fifty or sixty fathoms of iron cable; but he could see nothing.
+
 'Jacob!' he said imploringly. 'Old Jacob Marley, tell me more! Speak comfort to me, Jacob!'
 
 'I have none to give,' the Ghost replied. 'It comes from other regions, Ebenezer Scrooge, and is conveyed by other ministers, to other kinds of men. Nor can I tell you what I would. A very little more is all permitted to me. I cannot rest, I cannot stay, I cannot linger anywhere. My spirit never walked beyond our counting-house—mark me;—in life my spirit never roved beyond the narrow limits of our money-changing hole; and weary journeys lie before me!'
+
+It was a habit with Scrooge, whenever he became thoughtful, to put his hands in his breeches pockets. Pondering on what the Ghost had said, he did so now, but without lifting up his eyes, or getting off his knees.
 
 'You must have been very slow about it, Jacob,' Scrooge observed in a business-like manner, though with humility and deference.
 
@@ -164,13 +204,35 @@ Again the spectre raised a cry, and shook its chain and wrung its shadowy hands.
 
 ![An old man in black flies through the dark sky with arms raised, high above a distant shore.](wings.webp "On the wings of the wind")
 
+'You might have got over a great quantity of ground in seven years,' said Scrooge.
+
+The Ghost, on hearing this, set up another cry, and clanked its chain so hideously in the dead silence of the night, that the Ward would have been justified in indicting it for a nuisance.
+
+'Oh! captive, bound, and double-ironed,' cried the phantom, 'not to know that ages of incessant labour, by immortal creatures, for this earth must pass into eternity before the good of which it is susceptible is all developed! Not to know that any Christian spirit working kindly in its little sphere, whatever it may be, will find its mortal life too short for its vast means of usefulness! Not to know that no space of regret can make amends for one life's opportunities misused! Yet such was I! Oh, such was I!'
+
 'But you were always a good man of business, Jacob,' faltered Scrooge, who now began to apply this to himself.
 
 ![Dark figures stream across the sky above black windblown trees.](night-sky.webp "The wind at night")
 
 'Business!' cried the Ghost, wringing its hands again. 'Mankind was my business. The common welfare was my business; charity, mercy, forbearance, and benevolence were, all, my business. The dealings of my trade were but a drop of water in the comprehensive ocean of my business!'
 
+It held up its chain at arm's-length, as if that were the cause of all its unavailing grief, and flung it heavily upon the ground again.
+
+'At this time of the rolling year,' the spectre said, 'I suffer most. Why did I walk through crowds of fellow-beings with my eyes turned down, and never raise them to that blessed Star which led the Wise Men to a poor abode? Were there no poor homes to which its light would have conducted me?'
+
+Scrooge was very much dismayed to hear the spectre going on at this rate, and began to quake exceedingly.
+
+'Hear me!' cried the Ghost. 'My time is nearly gone.'
+
+'I will,' said Scrooge. 'But don't be hard upon me! Don't be flowery, Jacob! Pray!'
+
+'How it is that I appear before you in a shape that you can see, I may not tell. I have sat invisible beside you many and many a day.'
+
+It was not an agreeable idea. Scrooge shivered, and wiped the perspiration from his brow.
+
 'That is no light part of my penance,' pursued the Ghost. 'I am here to-night to warn you that you have yet a chance and hope of escaping my fate. A chance and hope of my procuring, Ebenezer.'
+
+'You were always a good friend to me,' said Scrooge. 'Thankee!'
 
 'You will be haunted,' resumed the Ghost, 'by Three Spirits.'
 
@@ -184,7 +246,7 @@ Scrooge's countenance fell almost as low as the Ghost's had done.
 
 'Without their visits,' said the Ghost, 'you cannot hope to shun the path I tread. Expect the first to-morrow when the bell tolls One.'
 
-'Couldn't I take 'em all at once, and have it over, Jacob?' hinted Scrooge.
+'Couldn't I take ’em all at once, and have it over, Jacob?' hinted Scrooge.
 
 'Expect the second on the next night at the same hour. The third, upon the next night when the last stroke of Twelve has ceased to vibrate. Look to see me no more; and look that, for your own sake, you remember what has passed between us!'
 
@@ -193,6 +255,8 @@ Scrooge's countenance fell almost as low as the Ghost's had done.
 When it had said these words, the spectre took its wrapper from the table, and bound it round its head as before. Scrooge knew this by the smart sound its teeth made when the jaws were brought together by the bandage. He ventured to raise his eyes again, and found his supernatural visitor confronting him in an erect attitude, with its chain wound over and about its arm.
 
 The apparition walked backward from him; and, at every step it took, the window raised itself a little, so that, when the spectre reached it, it was wide open. It beckoned Scrooge to approach, which he did. When they were within two paces of each other, Marley's Ghost held up its hand, warning him to come no nearer. Scrooge stopped.
+
+Not so much in obedience as in surprise and fear; for, on the raising of the hand, he became sensible of confused noises in the air; incoherent sounds of lamentation and regret; wailings inexpressibly sorrowful and self-accusatory. The spectre, after listening for a moment, joined in the mournful dirge; and floated out upon the bleak, dark night.
 
 Scrooge followed to the window: desperate in his curiosity. He looked out.
 

@@ -8,7 +8,7 @@ blurb: One mountain, seen from many sides. Can you find it in every picture?
 credit: Pictures: Katsushika Hokusai (1760-1849), Thirty-Six Views of Mount Fuji. Art Institute of Chicago. CC0. Words: Lagom.
 language: en
 order: 60
-sources: https://www.artic.edu/artworks/24645 https://www.artic.edu/artworks/87008 https://www.artic.edu/artworks/24758 https://www.artic.edu/artworks/77328 https://www.artic.edu/artworks/24704 https://www.artic.edu/artworks/24756 https://www.artic.edu/artworks/24573 https://www.artic.edu/artworks/24746 https://www.artic.edu/artworks/24786 https://www.artic.edu/artworks/24800 https://www.artic.edu/artworks/86988 https://www.artic.edu/artworks/87003 https://www.artic.edu/artworks/24696
+sources: https://www.artic.edu/artworks/24645 https://www.artic.edu/artworks/87008 https://www.artic.edu/artworks/24758 https://www.artic.edu/artworks/77328 https://www.artic.edu/artworks/24704 https://www.artic.edu/artworks/24756 https://www.artic.edu/artworks/24573 https://www.artic.edu/artworks/24746 https://www.artic.edu/artworks/24786 https://www.artic.edu/artworks/24800 https://www.artic.edu/artworks/86988 https://www.artic.edu/artworks/87003 https://www.artic.edu/artworks/24696 https://en.wikipedia.org/wiki/Mount_Fuji https://en.wikipedia.org/wiki/Thirty-six_Views_of_Mount_Fuji
 ---
 ## The mountain
 
@@ -16,17 +16,17 @@ The mountain rises in one clean slope, red under a sky full of small clouds. Thi
 
 ![Mount Fuji glows red under a blue sky full of small white clouds.](red-fuji.webp "A fine day with a mild breeze")
 
-It stands about 3,775 meters high, or 12,385 feet. People honored it as a sacred mountain for a very long time. Its last great eruption was in 1707. Here the weather is fine and the breeze is mild. The slope is warm red, and a dark forest spreads below.
+It stands 3,776 meters high, or about 12,390 feet. People have held it sacred since ancient times. It is a volcano, but a quiet one. Its last eruption began in 1707.
 
-In 1830, an artist named Hokusai began a set of prints about it. He was 70 years old. A print is made by pressing paper onto carved and inked wood. One block of wood can make many copies of a picture.
+Around 1830, an artist named Hokusai began a set of prints about it. He was about 70 years old. A print is made by pressing paper onto carved and inked wood. The same blocks can make many copies of a picture.
 
-Here a lake lies under the mountain. Look at the water, where Fuji shows upside down. The mountain above is bare and golden brown. The one below is white. A little boat slides across the quiet water. Small roofs huddle among the trees on the shore.
+Here a lake lies under the mountain. Look at the water, where Fuji shows upside down. The mountain above is bare and golden brown. The one in the water is white with snow. Look twice, and it is still so. A little boat slides across the quiet water. Small roofs huddle among the trees on the shore.
 
 ![Mount Fuji stands above a calm lake, and its white shape shows in the water near a small boat.](lake.webp "A lake like a mirror")
 
 ## Far above the storm
 
-Hokusai called the set Thirty-Six Views of Mount Fuji. It was so well liked that it grew. In the end there were 46 pictures.
+Hokusai called the set Thirty-Six Views of Mount Fuji. It was a success, so ten more were added. In the end there were 46 pictures.
 
 In this one, the top of the mountain is calm and clear. Far down on the dark slope, lightning cracks. Someone down there is getting very wet. Up here, streaks of snow run down from the peak. White clouds pile up behind the mountain like heaps of wool.
 
@@ -86,4 +86,4 @@ And there, under the curve, sits the mountain. It looks smaller than the water, 
 
 ![A giant blue wave with white foam rises over narrow boats, and Mount Fuji looks small far away.](great-wave.webp "The Great Wave")
 
-Hokusai used plenty of a deep color called Berlin blue for sea and sky. People had only just become able to afford it. His prints made pictures of landscape popular, and people still love to look at them.
+Hokusai used a great deal of Berlin blue for sea and sky. This deep color had only just become cheap enough to use freely. His prints made landscapes popular. People still love to look at them, and to look for the mountain.

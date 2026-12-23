@@ -1,0 +1,1767 @@
+{
+ "version": 1,
+ "books": [
+  {
+   "id": "the-pied-piper",
+   "title": "The Pied Piper of Hamelin",
+   "shortTitle": "The Pied Piper",
+   "byline": "Robert Browning, pictures by Kate Greenaway",
+   "kind": "poem",
+   "blurb": "A town full of rats, a man with a pipe, and a promise the Mayor would not keep.",
+   "credit": "Words: Robert Browning (1812-1889). Pictures: Kate Greenaway (1846-1901), 1888. Public domain. The words are as Browning wrote them in 1842.",
+   "language": "en",
+   "cover": "cover.webp",
+   "text": "text.txt",
+   "words": 2133,
+   "pictures": [
+    {
+     "file": "p06.webp",
+     "width": 1000,
+     "height": 603,
+     "alt": "A woman kneels and clutches a baby beside a wooden cradle, while a rat runs off.",
+     "caption": "A rat by the cradle"
+    },
+    {
+     "file": "p16.webp",
+     "width": 1000,
+     "height": 878,
+     "alt": "Three children climb and hop to get away from a crowd of rats running around their feet.",
+     "caption": "Rats underfoot"
+    },
+    {
+     "file": "p12.webp",
+     "width": 947,
+     "height": 988,
+     "alt": "A crowd of townspeople in long robes and caps presses toward the door of a tall stone hall.",
+     "caption": "To the Town Hall"
+    },
+    {
+     "file": "p15.webp",
+     "width": 813,
+     "height": 1000,
+     "alt": "A tall thin man in a long orange and yellow coat stands in an arched doorway, holding a pipe.",
+     "caption": "The Piper at the door"
+    },
+    {
+     "file": "p18.webp",
+     "width": 958,
+     "height": 986,
+     "alt": "The Piper walks through the town square playing, with rats streaming after him, as people watch.",
+     "caption": "The rats follow"
+    },
+    {
+     "file": "p20.webp",
+     "width": 982,
+     "height": 906,
+     "alt": "Men carrying long wooden poles march along, while a woman holding children sits behind them.",
+     "caption": "Long poles for the nests"
+    },
+    {
+     "file": "p21.webp",
+     "width": 861,
+     "height": 1000,
+     "alt": "The Piper, in a red cap and a red and yellow coat, holds out his open hand, his pipe at his side.",
+     "caption": "My thousand guilders"
+    },
+    {
+     "file": "p23.webp",
+     "width": 847,
+     "height": 1000,
+     "alt": "The Mayor and councillors in long red robes stand crowded together, facing the Piper in yellow.",
+     "caption": "The Mayor and the Piper"
+    },
+    {
+     "file": "p41.webp",
+     "width": 1000,
+     "height": 894,
+     "alt": "The Piper in a long red coat and pointed cap plays his pipe, leading a crowd of children.",
+     "caption": "The children follow"
+    },
+    {
+     "file": "p42.webp",
+     "width": 990,
+     "height": 945,
+     "alt": "The Mayor and councillors stand stiffly on a stone step, watching the children go off down the street.",
+     "caption": "Unable to move a step"
+    },
+    {
+     "file": "p44.webp",
+     "width": 745,
+     "height": 1000,
+     "alt": "A boy in a long green coat and black hat stands on crutches, with old stone towers behind him.",
+     "caption": "Left outside the hill"
+    },
+    {
+     "file": "p47.webp",
+     "width": 961,
+     "height": 1000,
+     "alt": "Three women grieve together on a grassy bank, one hiding her face and one standing.",
+     "caption": "The children are gone"
+    }
+   ],
+   "order": 10
+  },
+  {
+   "id": "a-home-in-sweden",
+   "title": "A Home in Sweden",
+   "shortTitle": "A Home in Sweden",
+   "byline": "Pictures by Carl Larsson",
+   "kind": "places",
+   "blurb": "A red house, a big family and a painter who drew their rooms.",
+   "credit": "Pictures: Carl Larsson (1853-1919), watercolors from A Home. Nationalmuseum, Stockholm. Public domain. Words: Lagom.",
+   "language": "en",
+   "cover": "cover.webp",
+   "text": "text.txt",
+   "words": 864,
+   "pictures": [
+    {
+     "file": "house.webp",
+     "width": 976,
+     "height": 658,
+     "alt": "A red wooden house with an orange roof stands behind a wild green garden.",
+     "caption": "The house in Sundborn"
+    },
+    {
+     "file": "steps.webp",
+     "width": 976,
+     "height": 661,
+     "alt": "A brown dog lies on the steps of a wooden porch with red flowers above it.",
+     "caption": "The front steps"
+    },
+    {
+     "file": "dining-room.webp",
+     "width": 976,
+     "height": 657,
+     "alt": "A green dining room has a yellow wooden table, a red painted door and colored pictures in the window.",
+     "caption": "The dining room"
+    },
+    {
+     "file": "kitchen.webp",
+     "width": 976,
+     "height": 665,
+     "alt": "Two girls stand by a window in a bright yellow kitchen, and a small white cat sits near the stove.",
+     "caption": "The kitchen"
+    },
+    {
+     "file": "windowsill.webp",
+     "width": 976,
+     "height": 656,
+     "alt": "A girl waters a long row of plants in clay pots at a sunny window.",
+     "caption": "Flowers on the windowsill"
+    },
+    {
+     "file": "corner-sofa.webp",
+     "width": 976,
+     "height": 666,
+     "alt": "A brown dog sleeps on a striped rug beside a blue and white sofa.",
+     "caption": "The cozy corner"
+    },
+    {
+     "file": "corner-chair.webp",
+     "width": 976,
+     "height": 664,
+     "alt": "A boy sits alone on a white chair next to a tall stove covered in flower tiles.",
+     "caption": "In the corner"
+    },
+    {
+     "file": "nap.webp",
+     "width": 976,
+     "height": 663,
+     "alt": "A small girl sleeps on the floor beside a bed, among white and red clothes.",
+     "caption": "Brita takes a nap"
+    },
+    {
+     "file": "breakfast.webp",
+     "width": 976,
+     "height": 663,
+     "alt": "A family and their dog sit at a long table under a big birch tree.",
+     "caption": "Breakfast under the birch"
+    },
+    {
+     "file": "fishing.webp",
+     "width": 976,
+     "height": 663,
+     "alt": "A girl in a red hat leans on a wooden railing and fishes in a still lake.",
+     "caption": "Lisbeth goes fishing"
+    },
+    {
+     "file": "crayfish.webp",
+     "width": 976,
+     "height": 668,
+     "alt": "Children catch crayfish at the edge of a lake, with a heap of red crayfish in front.",
+     "caption": "Catching crayfish"
+    },
+    {
+     "file": "winter-yard.webp",
+     "width": 976,
+     "height": 663,
+     "alt": "A small child in a long coat moves a sled through deep snow near red wooden houses.",
+     "caption": "The yard in winter"
+    },
+    {
+     "file": "christmas.webp",
+     "width": 976,
+     "height": 659,
+     "alt": "A woman holds a small child dressed in red in a dim room lit by candles.",
+     "caption": "Between Christmas and New Year"
+    },
+    {
+     "file": "evening.webp",
+     "width": 976,
+     "height": 664,
+     "alt": "Grown-ups sit by an oil lamp at a round table, and the window behind them is dark blue.",
+     "caption": "The children have gone to bed"
+    }
+   ],
+   "order": 20
+  },
+  {
+   "id": "from-the-sea-to-the-sky",
+   "title": "From the Sea to the Sky",
+   "shortTitle": "Sea to Sky",
+   "byline": "Pictures by Ernst Haeckel and Adolf Giltsch",
+   "kind": "nature",
+   "blurb": "Old color plates of jellyfish, sea stars, turtles, orchids and hummingbirds, each with something true to know.",
+   "credit": "Pictures: Ernst Haeckel (1834-1919), drawn on stone by the printer Adolf Giltsch, Germany, 1899-1904. Scans: Smithsonian Libraries. Public domain. Words: Lagom.",
+   "language": "en",
+   "cover": "cover.webp",
+   "text": "text.txt",
+   "words": 637,
+   "pictures": [
+    {
+     "file": "threads.webp",
+     "width": 656,
+     "height": 901,
+     "alt": "Blue, orange and yellow jellyfish with long, tangled pink threads.",
+     "caption": "Jellyfish with long threads"
+    },
+    {
+     "file": "white.webp",
+     "width": 645,
+     "height": 910,
+     "alt": "White jellyfish on a green ground, like umbrellas made of lace.",
+     "caption": "White jellyfish"
+    },
+    {
+     "file": "anemones.webp",
+     "width": 645,
+     "height": 910,
+     "alt": "Red, yellow, green and purple sea anemones stand close together under water.",
+     "caption": "Sea anemones"
+    },
+    {
+     "file": "stars.webp",
+     "width": 670,
+     "height": 901,
+     "alt": "Orange-red sea stars of different shapes, with a large one in the middle.",
+     "caption": "Sea stars"
+    },
+    {
+     "file": "slugs.webp",
+     "width": 667,
+     "height": 901,
+     "alt": "Sea slugs with frilly backs in orange, pink, yellow and blue.",
+     "caption": "Sea slugs"
+    },
+    {
+     "file": "squirts.webp",
+     "width": 644,
+     "height": 910,
+     "alt": "Round and oval sea squirts in orange, blue and yellow on a dark ground.",
+     "caption": "Sea squirts"
+    },
+    {
+     "file": "octopus.webp",
+     "width": 656,
+     "height": 901,
+     "alt": "Three squids above and two octopuses below, all with long, curling arms.",
+     "caption": "Squids and octopuses"
+    },
+    {
+     "file": "seaweed.webp",
+     "width": 693,
+     "height": 910,
+     "alt": "Pink and red seaweeds in many leafy shapes on a pale ground.",
+     "caption": "Red seaweed"
+    },
+    {
+     "file": "turtles.webp",
+     "width": 646,
+     "height": 910,
+     "alt": "Turtles swim in the sea and tortoises sit on rocks.",
+     "caption": "Turtles and tortoises"
+    },
+    {
+     "file": "pitchers.webp",
+     "width": 675,
+     "height": 910,
+     "alt": "Pitcher plants with red and green jugs on curling stems.",
+     "caption": "Pitcher plants"
+    },
+    {
+     "file": "orchids.webp",
+     "width": 640,
+     "height": 897,
+     "alt": "A crowd of orchids in white, pink, yellow and dark red.",
+     "caption": "Orchids"
+    },
+    {
+     "file": "hummingbirds.webp",
+     "width": 632,
+     "height": 884,
+     "alt": "Many small hummingbirds with green, red and blue feathers fly and sit among leaves.",
+     "caption": "Hummingbirds"
+    }
+   ],
+   "order": 30
+  },
+  {
+   "id": "the-selfish-giant",
+   "title": "The Selfish Giant",
+   "shortTitle": "The Selfish Giant",
+   "byline": "Oscar Wilde, pictures by Charles Robinson",
+   "kind": "story",
+   "blurb": "A giant builds a wall around his garden, and spring will not come in.",
+   "credit": "Words: Oscar Wilde (1854-1900), 1888. Pictures: Charles Robinson (1870-1937), 1913. Public domain. Pictures cropped and lightly cleaned by Lagom.",
+   "language": "en",
+   "cover": "cover.webp",
+   "text": "text.txt",
+   "words": 1665,
+   "pictures": [
+    {
+     "file": "north-wind.webp",
+     "width": 800,
+     "height": 1100,
+     "alt": "An old man’s bearded head blows two long lines of breath down into a round puff of cloud.",
+     "caption": "The North Wind"
+    },
+    {
+     "file": "tower.webp",
+     "width": 800,
+     "height": 1100,
+     "alt": "A tall thin stone tower with small windows rises out of heaps of rounded cloud.",
+     "caption": "The cold white castle"
+    },
+    {
+     "file": "in-every-tree.webp",
+     "width": 932,
+     "height": 1189,
+     "alt": "A girl sits on a branch heavy with pink and white blossom, and a small child peeps up from below.",
+     "caption": "In every tree there was a little child"
+    },
+    {
+     "file": "giant-face.webp",
+     "width": 620,
+     "height": 1000,
+     "alt": "A line drawing of an old man’s face seen from the side, with a long flowing beard and a cap.",
+     "caption": "The Giant"
+    },
+    {
+     "file": "little-boy.webp",
+     "width": 887,
+     "height": 1179,
+     "alt": "A child in a long yellow robe, with a soft light around the head, stands barefoot by a white tree.",
+     "caption": "The little boy he had loved"
+    }
+   ],
+   "order": 40
+  },
+  {
+   "id": "the-night-sky",
+   "title": "The Night Sky by Hand",
+   "shortTitle": "The Night Sky",
+   "byline": "Pictures by E. L. Trouvelot",
+   "kind": "space",
+   "blurb": "Planets, a comet and northern lights, drawn by a man who watched them through telescopes.",
+   "credit": "Pictures: E. L. Trouvelot (1827-1895), 1881-1882. Public domain. Words: Lagom.",
+   "language": "en",
+   "cover": "cover.webp",
+   "text": "text.txt",
+   "words": 766,
+   "pictures": [
+    {
+     "file": "sunspots.webp",
+     "width": 1347,
+     "height": 1028,
+     "alt": "Two large swirling spots with dark centers, joined by thin dark cracks, on a pale speckled ground.",
+     "caption": "A group of sunspots, 1875"
+    },
+    {
+     "file": "flames.webp",
+     "width": 880,
+     "height": 1180,
+     "alt": "Tall curling red flames rise from a bright red line against a deeper red sky.",
+     "caption": "Red flames at the edge of the Sun"
+    },
+    {
+     "file": "eclipse.webp",
+     "width": 1349,
+     "height": 1017,
+     "alt": "A black disk in a dark green sky, ringed by pale rays and two long wide wings of light.",
+     "caption": "Total eclipse, July 29, 1878"
+    },
+    {
+     "file": "aurora.webp",
+     "width": 1338,
+     "height": 1011,
+     "alt": "Pale green beams fan up from a dark half circle on the horizon, with pink clouds of light and stars.",
+     "caption": "Aurora, March 1, 1872"
+    },
+    {
+     "file": "moon.webp",
+     "width": 1354,
+     "height": 1019,
+     "alt": "A wide smooth gray plain on the Moon, ringed by many craters with deep shadows.",
+     "caption": "The Sea of Moisture"
+    },
+    {
+     "file": "moon-eclipse.webp",
+     "width": 1011,
+     "height": 1352,
+     "alt": "A full round Moon, mostly a deep reddish brown, with one bright curved edge.",
+     "caption": "The Earth’s shadow on the Moon"
+    },
+    {
+     "file": "mars.webp",
+     "width": 1341,
+     "height": 1012,
+     "alt": "A round planet with soft pink and gray-green patches and a small white cap at the top.",
+     "caption": "Mars, September 3, 1877"
+    },
+    {
+     "file": "jupiter.webp",
+     "width": 1347,
+     "height": 1018,
+     "alt": "A pale banded planet with a large salmon-colored oval, small white moons and round black shadows.",
+     "caption": "Jupiter, November 1, 1880"
+    },
+    {
+     "file": "saturn.webp",
+     "width": 1348,
+     "height": 1023,
+     "alt": "A pale yellow planet with soft bands, circled by broad flat rings in white and gray.",
+     "caption": "Saturn, November 30, 1874"
+    },
+    {
+     "file": "comet.webp",
+     "width": 1009,
+     "height": 1345,
+     "alt": "A bright comet with a long straight tail hangs above a small domed observatory with one lit window.",
+     "caption": "The Great Comet of 1881"
+    },
+    {
+     "file": "meteors.webp",
+     "width": 1019,
+     "height": 1350,
+     "alt": "Many shooting stars with long curved trails pour down the sky above dark bushes.",
+     "caption": "The November meteors, 1868"
+    },
+    {
+     "file": "milky-way.webp",
+     "width": 1007,
+     "height": 1350,
+     "alt": "A broad, cloudy band of pale light, split by dark gaps, rises from the horizon into a sky of stars.",
+     "caption": "Part of the Milky Way"
+    }
+   ],
+   "order": 50
+  },
+  {
+   "id": "looking-at-mount-fuji",
+   "title": "Looking at Mount Fuji",
+   "shortTitle": "Mount Fuji",
+   "byline": "Pictures by Hokusai",
+   "kind": "places",
+   "blurb": "One mountain, seen from many sides. Can you find it in every picture?",
+   "credit": "Pictures: Katsushika Hokusai (1760-1849), Thirty-Six Views of Mount Fuji. Art Institute of Chicago. CC0. Words: Lagom.",
+   "language": "en",
+   "cover": "cover.webp",
+   "text": "text.txt",
+   "words": 810,
+   "pictures": [
+    {
+     "file": "red-fuji.webp",
+     "width": 1180,
+     "height": 783,
+     "alt": "Mount Fuji glows red under a blue sky full of small white clouds.",
+     "caption": "A fine day with a mild breeze"
+    },
+    {
+     "file": "lake.webp",
+     "width": 1180,
+     "height": 792,
+     "alt": "Mount Fuji stands above a calm lake, and its white shape shows in the water near a small boat.",
+     "caption": "A lake like a mirror"
+    },
+    {
+     "file": "storm.webp",
+     "width": 1180,
+     "height": 803,
+     "alt": "The top of Mount Fuji is clear, while red lightning flashes low on its dark side.",
+     "caption": "A storm far below"
+    },
+    {
+     "file": "snow-morning.webp",
+     "width": 1180,
+     "height": 791,
+     "alt": "People sit in an open wooden house and look across deep snow at a small white Mount Fuji.",
+     "caption": "A snowy morning"
+    },
+    {
+     "file": "blossom.webp",
+     "width": 1159,
+     "height": 795,
+     "alt": "People walk and picnic under flowering cherry trees, with the sea and a small Mount Fuji behind.",
+     "caption": "Cherry blossom"
+    },
+    {
+     "file": "barrel.webp",
+     "width": 1180,
+     "height": 797,
+     "alt": "A man works inside a huge wooden ring, and a tiny Mount Fuji shows through it.",
+     "caption": "Inside the tub"
+    },
+    {
+     "file": "bridge.webp",
+     "width": 1180,
+     "height": 799,
+     "alt": "People cross a high wooden bridge, boats pass below, and a tiny Mount Fuji shows between the posts.",
+     "caption": "Under the bridge"
+    },
+    {
+     "file": "giant-tree.webp",
+     "width": 1180,
+     "height": 791,
+     "alt": "Travelers stretch their arms around a giant tree, with blue Mount Fuji behind it.",
+     "caption": "The giant tree"
+    },
+    {
+     "file": "wind.webp",
+     "width": 1180,
+     "height": 790,
+     "alt": "The wind carries papers and a hat into the air while people on a field path bend low.",
+     "caption": "A windy road"
+    },
+    {
+     "file": "sea-gate.webp",
+     "width": 1180,
+     "height": 801,
+     "alt": "People with baskets wade in shallow water under tall wooden gates, with Fuji tiny in the distance.",
+     "caption": "Gates in the sea"
+    },
+    {
+     "file": "fisherman.webp",
+     "width": 1180,
+     "height": 792,
+     "alt": "A fisherman on a high rock holds his lines over white waves, and Mount Fuji rises from the mist.",
+     "caption": "The fisherman"
+    },
+    {
+     "file": "ferry.webp",
+     "width": 1180,
+     "height": 792,
+     "alt": "A full ferry boat crosses a dark blue river, with a long bridge and a dark Mount Fuji behind.",
+     "caption": "The evening ferry"
+    },
+    {
+     "file": "great-wave.webp",
+     "width": 1180,
+     "height": 795,
+     "alt": "A giant blue wave with white foam rises over narrow boats, and Mount Fuji looks small far away.",
+     "caption": "The Great Wave"
+    }
+   ],
+   "order": 60
+  },
+  {
+   "id": "cats-through-time",
+   "title": "Cats Through Time",
+   "shortTitle": "Cats Through Time",
+   "byline": "Pictures by many artists",
+   "kind": "art",
+   "blurb": "Ten cats from Egypt, China, England, Japan and France. They sit, fish, play and, above all, rest.",
+   "credit": "Pictures: Cat, Egypt, 664-30 BCE; Cat, Bird and Crabapple, China, 1662-1735; Sleeping Cat, Japan, early to mid-1800s (makers unknown, Cleveland Museum of Art). Cat, England, about 1760 (maker unknown); Isoda Koryusai (1735-1790); Totoya Hokkei (1780-1850); George Baxter (1804-1867); Utagawa Hiroshige (1797-1858); Théophile-Alexandre Steinlen (1859-1923) (all Art Institute of Chicago). CC0. Words: Lagom.",
+   "language": "en",
+   "cover": "cover.webp",
+   "text": "text.txt",
+   "words": 604,
+   "pictures": [
+    {
+     "file": "egypt.webp",
+     "width": 1250,
+     "height": 1220,
+     "alt": "A dark bronze cat sits up straight and wears a gold earring.",
+     "caption": "Egypt, more than 2,000 years ago"
+    },
+    {
+     "file": "china.webp",
+     "width": 768,
+     "height": 1250,
+     "alt": "A blue bird sits in a flowering tree, and a black and white cat rests by blue rocks below.",
+     "caption": "China, 1662 to 1735"
+    },
+    {
+     "file": "england.webp",
+     "width": 1150,
+     "height": 1250,
+     "alt": "A white pottery cat with blue and brown marks sits and looks ahead.",
+     "caption": "England, about 1760"
+    },
+    {
+     "file": "goldfish.webp",
+     "width": 791,
+     "height": 1082,
+     "alt": "A striped cat dips its paw into a big bowl of goldfish.",
+     "caption": "The cat and the goldfish, 1770s"
+    },
+    {
+     "file": "butterfly.webp",
+     "width": 800,
+     "height": 966,
+     "alt": "A gray and white cat with a green bow plays with a toy butterfly on a striped stick.",
+     "caption": "The toy butterfly, 1828"
+    },
+    {
+     "file": "asleep.webp",
+     "width": 1250,
+     "height": 868,
+     "alt": "A white and orange porcelain cat sleeps curled up with a bell at its neck.",
+     "caption": "Fast asleep, early to mid-1800s"
+    },
+    {
+     "file": "nap.webp",
+     "width": 1250,
+     "height": 883,
+     "alt": "A striped cat naps on the grass while small mice stand up behind it.",
+     "caption": "A cat nap, 1856"
+    },
+    {
+     "file": "window.webp",
+     "width": 754,
+     "height": 1121,
+     "alt": "A white cat sits in a window and looks over the fields to Mount Fuji.",
+     "caption": "The cat at the window, 1857"
+    },
+    {
+     "file": "winter.webp",
+     "width": 1250,
+     "height": 1003,
+     "alt": "A striped cat lies on a big red cushion.",
+     "caption": "Winter, 1909"
+    },
+    {
+     "file": "summer.webp",
+     "width": 1233,
+     "height": 1007,
+     "alt": "A striped cat rests on a wooden rail and lets its paws hang down.",
+     "caption": "Summer, 1909"
+    }
+   ],
+   "order": 70
+  },
+  {
+   "id": "wizard-of-oz",
+   "title": "The Wonderful Wizard of Oz",
+   "shortTitle": "Wizard of Oz",
+   "byline": "L. Frank Baum, pictures by W. W. Denslow",
+   "kind": "story",
+   "blurb": "A cyclone lifts a small gray house in Kansas and sets it down somewhere full of color. The first two chapters.",
+   "credit": "Words: L. Frank Baum (1856-1919), chapters 1 and 2, 1900. Pictures: W. W. Denslow (1856-1915). Public domain. Scans: Library of Congress. Pictures cropped and lightly cleaned by Lagom.",
+   "language": "en",
+   "cover": "cover.webp",
+   "text": "text.txt",
+   "words": 3145,
+   "pictures": [
+    {
+     "file": "prairie.webp",
+     "width": 593,
+     "height": 859,
+     "alt": "A girl with long braids looks out over flat land under a low pale sun, while a small black dog stands below.",
+     "caption": "The Kansas prairie"
+    },
+    {
+     "file": "doorstep.webp",
+     "width": 600,
+     "height": 736,
+     "alt": "A bearded man sits on the step, a girl stands in the doorway, and a woman washes dishes inside.",
+     "caption": "Watching the sky"
+    },
+    {
+     "file": "toto.webp",
+     "width": 877,
+     "height": 1243,
+     "alt": "A girl leans out of a trap door in a wooden floor and holds a small dog by the ear above swirling air.",
+     "caption": "She caught Toto by the ear"
+    },
+    {
+     "file": "asleep.webp",
+     "width": 588,
+     "height": 800,
+     "alt": "A girl lies asleep on a bed with a small dog, inside a round dark shape ringed by sweeping wind.",
+     "caption": "Fast asleep"
+    },
+    {
+     "file": "munchkins.webp",
+     "width": 600,
+     "height": 745,
+     "alt": "Three small men in pointed hats and tall boots stand close together. Two of them have long beards.",
+     "caption": "The Munchkins"
+    },
+    {
+     "file": "witch-of-the-north.webp",
+     "width": 899,
+     "height": 1245,
+     "alt": "A girl in a red dress and a dog face a woman in white with a tall hat and a wand, and three small men.",
+     "caption": "The Witch of the North"
+    }
+   ],
+   "order": 80
+  },
+  {
+   "id": "down-in-the-deep-sea",
+   "title": "Down in the Deep Sea",
+   "shortTitle": "The Deep Sea",
+   "byline": "Photos: NOAA Ocean Exploration",
+   "kind": "nature",
+   "blurb": "A slow dive past red jellyfish, pink coral and a small white octopus, far below the sunlight.",
+   "credit": "Photos: NOAA Ocean Exploration. NOAA has not approved or sponsored this book. Words: Lagom.",
+   "language": "en",
+   "cover": "cover.webp",
+   "text": "text.txt",
+   "words": 667,
+   "pictures": [
+    {
+     "file": "red-jellyfish.webp",
+     "width": 1400,
+     "height": 788,
+     "alt": "A bright red jellyfish with pale threads floats in deep blue water.",
+     "caption": "A red jellyfish"
+    },
+    {
+     "file": "orange-octopus.webp",
+     "width": 1400,
+     "height": 788,
+     "alt": "The orange skin and yellow eye of an octopus, beside the spiny pink arms of a brittle star.",
+     "caption": "An octopus, 1,289 feet down"
+    },
+    {
+     "file": "coral-jelly.webp",
+     "width": 1400,
+     "height": 630,
+     "alt": "Pink coral branches covered in small round polyps, with a round red jellyfish among them.",
+     "caption": "Coral and a small jellyfish"
+    },
+    {
+     "file": "basket-star.webp",
+     "width": 1400,
+     "height": 662,
+     "alt": "A pale pink basket star with many curling arms, in green-blue water.",
+     "caption": "A basket star, 4,091 feet down"
+    },
+    {
+     "file": "pink-coral.webp",
+     "width": 1400,
+     "height": 788,
+     "alt": "Bright pink coral with bumpy branches and pale brittle stars with long thin arms on top.",
+     "caption": "Bubblegum coral, 5,289 feet down"
+    },
+    {
+     "file": "sea-stars.webp",
+     "width": 1400,
+     "height": 788,
+     "alt": "Many pink-red sea stars with curled arms gather on a rocky mound on the sea floor.",
+     "caption": "A crowd of sea stars"
+    },
+    {
+     "file": "feather-star.webp",
+     "width": 1400,
+     "height": 645,
+     "alt": "An orange feather star with long feathery arms spread over dark rock.",
+     "caption": "A feather star"
+    },
+    {
+     "file": "dancing-cucumber.webp",
+     "width": 1400,
+     "height": 788,
+     "alt": "A large dark red sea cucumber rises through dark blue water.",
+     "caption": "A sea cucumber that dances"
+    },
+    {
+     "file": "swimming-cucumber.webp",
+     "width": 1400,
+     "height": 678,
+     "alt": "A see-through pink sea cucumber swims in black water.",
+     "caption": "A swimming sea cucumber"
+    },
+    {
+     "file": "white-octopus.webp",
+     "width": 1400,
+     "height": 788,
+     "alt": "A small white octopus sits on the brown sea floor with its arms spread.",
+     "caption": "A small white octopus"
+    }
+   ],
+   "order": 90
+  },
+  {
+   "id": "maria-and-the-butterflies",
+   "title": "Maria and the Butterflies",
+   "shortTitle": "Maria’s Butterflies",
+   "byline": "Pictures by Maria Sibylla Merian",
+   "kind": "nature",
+   "blurb": "In 1699 Maria Sibylla Merian sailed to South America to find out how butterflies begin, and to paint them.",
+   "credit": "Pictures: Maria Sibylla Merian (1647-1717), from her book on the insects of Suriname, 1705. Engraved by Merian, Joseph Mulder, Pieter Sluyter and Daniel Stoopendael. Scans: Smithsonian Libraries. Public domain. Words: Lagom.",
+   "language": "en",
+   "cover": "cover.webp",
+   "text": "text.txt",
+   "words": 628,
+   "pictures": [
+    {
+     "file": "pineapple.webp",
+     "width": 701,
+     "height": 1150,
+     "alt": "A ripe yellow pineapple with green leaves, butterflies and small red insects.",
+     "caption": "A pineapple and its butterflies"
+    },
+    {
+     "file": "cherry.webp",
+     "width": 853,
+     "height": 1150,
+     "alt": "A branch with red cherries, a blue butterfly below and a brown one above.",
+     "caption": "Cherries and a blue butterfly"
+    },
+    {
+     "file": "cotton.webp",
+     "width": 718,
+     "height": 1150,
+     "alt": "A cotton plant with green leaves, white cotton, caterpillars and small pale moths.",
+     "caption": "Cotton"
+    },
+    {
+     "file": "palisade.webp",
+     "width": 848,
+     "height": 1150,
+     "alt": "A branch with yellow and red flowers, large brown moths and caterpillars.",
+     "caption": "Yellow flowers and brown moths"
+    },
+    {
+     "file": "banana-flower.webp",
+     "width": 879,
+     "height": 1150,
+     "alt": "A bunch of bananas above a huge red flower, with a green caterpillar and a moth.",
+     "caption": "A banana flower"
+    },
+    {
+     "file": "pomegranate.webp",
+     "width": 907,
+     "height": 1150,
+     "alt": "An open pomegranate with red flowers, a yellow caterpillar, a blue butterfly and a brown one.",
+     "caption": "A pomegranate"
+    },
+    {
+     "file": "lizard.webp",
+     "width": 961,
+     "height": 1150,
+     "alt": "Two bananas, one cut open, with a blue lizard and two butterflies.",
+     "caption": "Bananas and a blue lizard"
+    },
+    {
+     "file": "rose.webp",
+     "width": 940,
+     "height": 1150,
+     "alt": "A pink rose and a white rose with a blue-green butterfly and a yellow and black one.",
+     "caption": "The rose that changes color"
+    },
+    {
+     "file": "moths.webp",
+     "width": 838,
+     "height": 1150,
+     "alt": "Two pale moths with fine wavy lines and a dark striped caterpillar on a branch.",
+     "caption": "Two pale moths"
+    },
+    {
+     "file": "orange.webp",
+     "width": 806,
+     "height": 1150,
+     "alt": "A branch with oranges and white flowers, a green caterpillar and a large red-brown moth.",
+     "caption": "An orange branch"
+    },
+    {
+     "file": "citron.webp",
+     "width": 848,
+     "height": 1150,
+     "alt": "A big yellow citron fruit with a long-legged black and red beetle on it.",
+     "caption": "A citron and a beetle"
+    },
+    {
+     "file": "frogs.webp",
+     "width": 795,
+     "height": 1150,
+     "alt": "A tall purple flower grows from a pond with frogs and tadpoles, and large water bugs are nearby.",
+     "caption": "A water flower and frogs"
+    },
+    {
+     "file": "blue.webp",
+     "width": 785,
+     "height": 1150,
+     "alt": "A shining blue butterfly flies above a branch with a brown butterfly and a caterpillar.",
+     "caption": "The loveliest blue"
+    }
+   ],
+   "order": 100
+  },
+  {
+   "id": "a-christmas-carol",
+   "title": "A Christmas Carol: Marley’s Ghost",
+   "shortTitle": "A Christmas Carol",
+   "byline": "Charles Dickens, pictures by Arthur Rackham",
+   "kind": "story",
+   "blurb": "On a cold Christmas Eve, a hard old man finds a face he knows on his own front door.",
+   "credit": "Words: Charles Dickens (1812-1870), the first part, 1843, shortened. Pictures: Arthur Rackham (1867-1939), 1915. Public domain.",
+   "language": "en",
+   "cover": "cover.webp",
+   "text": "text.txt",
+   "words": 4148,
+   "pictures": [
+    {
+     "file": "two-men.webp",
+     "width": 1000,
+     "height": 918,
+     "alt": "Two old gentlemen in tall hats stand face to face, and one leans on a long cane.",
+     "caption": "Two men of business"
+    },
+    {
+     "file": "snowball.webp",
+     "width": 1000,
+     "height": 505,
+     "alt": "A boy throws a snowball at a woman with a bonnet and an umbrella.",
+     "caption": "A snowball"
+    },
+    {
+     "file": "slide.webp",
+     "width": 873,
+     "height": 1200,
+     "alt": "Boys and grown people crowd a lamplit street, and a man slides along among them with a red scarf.",
+     "caption": "Down the slide on Cornhill"
+    },
+    {
+     "file": "knocker.webp",
+     "width": 1000,
+     "height": 714,
+     "alt": "A man’s frowning face, with spectacles pushed up and a cloth tied under the chin, sits between two doors.",
+     "caption": "Marley’s face"
+    },
+    {
+     "file": "dressing-gown.webp",
+     "width": 830,
+     "height": 1200,
+     "alt": "An old man in a top hat and long coat bends to peer at a dressing-gown hanging on the wall.",
+     "caption": "A suspicious dressing-gown"
+    },
+    {
+     "file": "ghost.webp",
+     "width": 908,
+     "height": 1200,
+     "alt": "A pale see-through ghost wrapped in chains points upward beside an old man sitting in a red gown.",
+     "caption": "Marley’s Ghost"
+    },
+    {
+     "file": "wings.webp",
+     "width": 944,
+     "height": 1100,
+     "alt": "An old man in black flies through the dark sky with arms raised, high above a distant shore.",
+     "caption": "On the wings of the wind"
+    },
+    {
+     "file": "night-sky.webp",
+     "width": 1100,
+     "height": 1024,
+     "alt": "Dark figures stream across the sky above black windblown trees.",
+     "caption": "The wind at night"
+    },
+    {
+     "file": "phantoms.webp",
+     "width": 925,
+     "height": 1182,
+     "alt": "Gray ghosts with chains and boxes swirl outside a brick house while a man watches from a window.",
+     "caption": "The air was filled with phantoms"
+    }
+   ],
+   "order": 110
+  },
+  {
+   "id": "rain-and-snow",
+   "title": "Rain and Snow",
+   "shortTitle": "Rain and Snow",
+   "byline": "Pictures by Hiroshige",
+   "kind": "nature",
+   "blurb": "Mist, sudden showers and deep quiet snow in old Japan.",
+   "credit": "Pictures: Utagawa Hiroshige (1797-1858). Art Institute of Chicago. CC0. Words: Lagom.",
+   "language": "en",
+   "cover": "cover.webp",
+   "text": "text.txt",
+   "words": 679,
+   "pictures": [
+    {
+     "file": "mist.webp",
+     "width": 1100,
+     "height": 699,
+     "alt": "Travelers set out early, one on a horse and one in a carried seat, while trees fade into mist.",
+     "caption": "Morning mist at Mishima"
+    },
+    {
+     "file": "spring-rain.webp",
+     "width": 1142,
+     "height": 732,
+     "alt": "A line of travelers in round hats crosses a bridge over a rushing blue stream in the rain.",
+     "caption": "Spring rain at Tsuchiyama"
+    },
+    {
+     "file": "driving-rain.webp",
+     "width": 1142,
+     "height": 741,
+     "alt": "People hurry up and down a hill path in heavy rain, while tall bamboo bends in the wind.",
+     "caption": "Driving rain at Shono"
+    },
+    {
+     "file": "sudden-shower.webp",
+     "width": 663,
+     "height": 1037,
+     "alt": "People hurry across a wooden bridge under dark clouds and rain, and a man steers a raft below.",
+     "caption": "A sudden shower"
+    },
+    {
+     "file": "night-rain.webp",
+     "width": 1180,
+     "height": 757,
+     "alt": "A huge old pine tree stands beside a dark blue lake in the night rain.",
+     "caption": "Night rain at Karasaki"
+    },
+    {
+     "file": "sparrows.webp",
+     "width": 520,
+     "height": 1180,
+     "alt": "Two sparrows fly past a branch with red flowers while snow falls from a blue sky.",
+     "caption": "Sparrows in the snow"
+    },
+    {
+     "file": "evening-snow.webp",
+     "width": 1152,
+     "height": 735,
+     "alt": "Three people walk through deep snow in a quiet village at night.",
+     "caption": "Evening snow at Kanbara"
+    },
+    {
+     "file": "shrine.webp",
+     "width": 1142,
+     "height": 756,
+     "alt": "Two people with umbrellas walk through the snow past a tall blue-gray gate.",
+     "caption": "A shrine in the snow"
+    },
+    {
+     "file": "drum-bridge.webp",
+     "width": 749,
+     "height": 1152,
+     "alt": "Snow covers an arched bridge and the trees beside a blue river.",
+     "caption": "The Drum Bridge"
+    },
+    {
+     "file": "akabane.webp",
+     "width": 1128,
+     "height": 737,
+     "alt": "Snow falls beside a deep blue canal, on bare trees and a few people in bright coats.",
+     "caption": "Akabane Bridge"
+    },
+    {
+     "file": "clearing.webp",
+     "width": 1126,
+     "height": 732,
+     "alt": "Travelers climb a steep snowy hill with tall pine trees, and the low sky turns pink.",
+     "caption": "The sky clears at Kameyama"
+    },
+    {
+     "file": "nihon-bridge.webp",
+     "width": 712,
+     "height": 1107,
+     "alt": "Boats fill a blue river between snowy roofs and a bridge, with Mount Fuji far away.",
+     "caption": "Clear weather after snow"
+    }
+   ],
+   "order": 120
+  },
+  {
+   "id": "bees-like-jewels",
+   "title": "Bees Like Jewels",
+   "shortTitle": "Bees Like Jewels",
+   "byline": "Photos: USGS Bee Lab",
+   "kind": "nature",
+   "blurb": "Green, blue, purple and gold: wild bees seen very close, shining against black.",
+   "credit": "Photos: USGS Bee Inventory and Monitoring Lab (Sierra Williams, Brooke Alexander, Wayne Boo, Anders Croft, Amber Reese and others). Public domain. Words: Lagom.",
+   "language": "en",
+   "cover": "cover.webp",
+   "text": "text.txt",
+   "words": 717,
+   "pictures": [
+    {
+     "file": "orchid-blue.webp",
+     "width": 882,
+     "height": 1024,
+     "alt": "A shiny blue and green bee seen from above, with clear wings, on black.",
+     "caption": "An orchid bee from Florida"
+    },
+    {
+     "file": "sweat-head.webp",
+     "width": 1024,
+     "height": 768,
+     "alt": "The bright green head of a bee with two bent brown feelers.",
+     "caption": "A green sweat bee"
+    },
+    {
+     "file": "male-stripes.webp",
+     "width": 1024,
+     "height": 909,
+     "alt": "A bee with a green front half and a yellow and black striped back half, seen from above.",
+     "caption": "A male with stripes"
+    },
+    {
+     "file": "orchid-purple.webp",
+     "width": 1024,
+     "height": 603,
+     "alt": "A shiny purple bee with a long, thin yellow tongue, seen from the side.",
+     "caption": "A purple orchid bee"
+    },
+    {
+     "file": "mason.webp",
+     "width": 1024,
+     "height": 891,
+     "alt": "The blue and green face of a mason bee with its long tongue hanging down.",
+     "caption": "A mason bee"
+    },
+    {
+     "file": "pink-pollen.webp",
+     "width": 1024,
+     "height": 647,
+     "alt": "A dark bee seen from the side, dusted with pink pollen on its face and legs.",
+     "caption": "A lover of thistles"
+    },
+    {
+     "file": "tiny.webp",
+     "width": 1024,
+     "height": 442,
+     "alt": "A tiny black bee with light wings and a long tongue, seen from the side.",
+     "caption": "A tiny bee"
+    },
+    {
+     "file": "carpenter-wings.webp",
+     "width": 1024,
+     "height": 916,
+     "alt": "A black carpenter bee seen from the front, with shining purple wings held up.",
+     "caption": "A carpenter bee from Thailand"
+    },
+    {
+     "file": "carpenter-yellow.webp",
+     "width": 1024,
+     "height": 811,
+     "alt": "The fluffy, bright yellow face of a carpenter bee with two large pale eyes.",
+     "caption": "A carpenter bee from India"
+    },
+    {
+     "file": "bumblebee.webp",
+     "width": 1024,
+     "height": 683,
+     "alt": "A furry black and yellow bumblebee seen from the side, wings raised.",
+     "caption": "A northern bumblebee"
+    },
+    {
+     "file": "orange-bumblebee.webp",
+     "width": 1024,
+     "height": 683,
+     "alt": "The black face of a bumblebee surrounded by thick, bright orange fur.",
+     "caption": "A giant bumblebee"
+    },
+    {
+     "file": "honeybee.webp",
+     "width": 701,
+     "height": 1024,
+     "alt": "A golden honey bee seen from above, with its clear wings folded back.",
+     "caption": "A honey bee"
+    }
+   ],
+   "order": 130
+  },
+  {
+   "id": "the-painter-and-the-pond",
+   "title": "The Painter and the Pond",
+   "shortTitle": "Painter and Pond",
+   "byline": "Pictures by Claude Monet",
+   "kind": "art",
+   "blurb": "Claude Monet painted light on sea, snow and hay. Then he made a pond of his own.",
+   "credit": "Pictures: Claude Monet (1840-1926). Art Institute of Chicago. CC0. Words: Lagom.",
+   "language": "en",
+   "cover": "cover.webp",
+   "text": "text.txt",
+   "words": 671,
+   "pictures": [
+    {
+     "file": "beach.webp",
+     "width": 1300,
+     "height": 961,
+     "alt": "Fishing boats lie on a pale beach beside a green sea under a gray, cloudy sky.",
+     "caption": "The beach at Sainte-Adresse"
+    },
+    {
+     "file": "garden-house.webp",
+     "width": 1300,
+     "height": 1061,
+     "alt": "A small child with a hoop stands in a sunny garden, and a woman stands in a doorway among vines.",
+     "caption": "The house at Argenteuil"
+    },
+    {
+     "file": "poppies.webp",
+     "width": 1300,
+     "height": 844,
+     "alt": "Red poppies fill a wide field under a blue sky, with a row of tall green trees.",
+     "caption": "A field of poppies"
+    },
+    {
+     "file": "summer-stacks.webp",
+     "width": 1300,
+     "height": 768,
+     "alt": "Two big stacks of wheat stand in a field in warm, low light.",
+     "caption": "The end of summer"
+    },
+    {
+     "file": "grey-snow.webp",
+     "width": 1300,
+     "height": 912,
+     "alt": "One big stack of wheat stands in a snowy field under a pale sun.",
+     "caption": "A gray day with snow"
+    },
+    {
+     "file": "snow-sunset.webp",
+     "width": 1300,
+     "height": 840,
+     "alt": "Two stacks of wheat stand in pink and blue snow under an orange sky.",
+     "caption": "Snow at sunset"
+    },
+    {
+     "file": "norway.webp",
+     "width": 1300,
+     "height": 1017,
+     "alt": "Snow covers a village with red houses and a dark bridge, with a mountain behind.",
+     "caption": "Sandvika in Norway"
+    },
+    {
+     "file": "mist.webp",
+     "width": 1300,
+     "height": 1261,
+     "alt": "Trees and their reflections fade into blue and violet mist on a still river.",
+     "caption": "Mist on the Seine"
+    },
+    {
+     "file": "bridge.webp",
+     "width": 1300,
+     "height": 1156,
+     "alt": "A green footbridge curves over a pond full of water lilies.",
+     "caption": "The pond and the bridge"
+    },
+    {
+     "file": "water-lilies.webp",
+     "width": 1300,
+     "height": 1248,
+     "alt": "Pink and white water lilies float on blue water that mirrors the trees and the sky.",
+     "caption": "Water lilies"
+    }
+   ],
+   "order": 140
+  },
+  {
+   "id": "the-smiling-fjord",
+   "title": "The Smiling Fjord",
+   "shortTitle": "The Smiling Fjord",
+   "byline": "A. F. Mockler-Ferryman, pictures by A. Heaton Cooper",
+   "kind": "places",
+   "blurb": "A whole day on a small steamer in Norway in 1911, past waterfalls, farms and glaciers, to a late supper.",
+   "credit": "Words: A. F. Mockler-Ferryman (1856-1930), 1911, shortened. Pictures: A. Heaton Cooper (1863-1929) and Nico Jungman (1872-1935). Public domain.",
+   "language": "en",
+   "cover": "cover.webp",
+   "text": "text.txt",
+   "words": 1587,
+   "pictures": [
+    {
+     "file": "waterfall.webp",
+     "width": 494,
+     "height": 708,
+     "alt": "A tall white waterfall pours down dark rocks, with a faint rainbow in the spray and small animals below.",
+     "caption": "Skjæggedalsfos"
+    },
+    {
+     "file": "godosund.webp",
+     "width": 1400,
+     "height": 967,
+     "alt": "White houses with red roofs stand by still water, with a sailing boat at anchor and blue mountains behind.",
+     "caption": "Godösund"
+    },
+    {
+     "file": "saeter.webp",
+     "width": 708,
+     "height": 491,
+     "alt": "A log hut with a grass roof stands on a green slope, with cows and people, high above a fjord.",
+     "caption": "A sæter above the water"
+    },
+    {
+     "file": "glacier.webp",
+     "width": 708,
+     "height": 497,
+     "alt": "A blue-white glacier comes down between dark mountains to the water, where people row a small boat.",
+     "caption": "The Bondhus Glacier"
+    },
+    {
+     "file": "bride.webp",
+     "width": 517,
+     "height": 708,
+     "alt": "A young woman with long brown hair wears a tall golden crown and many gold ornaments on her chest.",
+     "caption": "A Hardanger bride"
+    }
+   ],
+   "order": 150
+  },
+  {
+   "id": "a-summer-with-the-bears",
+   "title": "A Summer with the Bears",
+   "shortTitle": "A Bear Summer",
+   "byline": "Photos: US National Park Service",
+   "kind": "nature",
+   "blurb": "In Alaska, brown bears wait at a waterfall for salmon and grow round before their winter sleep.",
+   "credit": "Photos: US National Park Service (R. Wood, Michael Fitz and others). Public domain. Words: Lagom.",
+   "language": "en",
+   "cover": "cover.webp",
+   "text": "text.txt",
+   "words": 601,
+   "pictures": [
+    {
+     "file": "meadow.webp",
+     "width": 1400,
+     "height": 1050,
+     "alt": "A wide green meadow with a few brown bears far away and trees behind.",
+     "caption": "A meadow in Katmai"
+    },
+    {
+     "file": "mother.webp",
+     "width": 1400,
+     "height": 931,
+     "alt": "A mother bear sits by the water with her two young pressed close beside her.",
+     "caption": "A mother and her two young"
+    },
+    {
+     "file": "three.webp",
+     "width": 1400,
+     "height": 931,
+     "alt": "Three brown bears stand in a row at the top of a waterfall.",
+     "caption": "Three bears on the falls"
+    },
+    {
+     "file": "salmon.webp",
+     "width": 1400,
+     "height": 933,
+     "alt": "A brown bear leans over a waterfall while a silver salmon leaps toward it.",
+     "caption": "A salmon jumps"
+    },
+    {
+     "file": "share.webp",
+     "width": 1400,
+     "height": 933,
+     "alt": "Several brown bears stand and sit in white water around a waterfall.",
+     "caption": "Bears share the river"
+    },
+    {
+     "file": "many.webp",
+     "width": 1400,
+     "height": 1050,
+     "alt": "Many brown bears stand in a wide river near a low waterfall, under a gray sky.",
+     "caption": "Many bears at Brooks Falls"
+    },
+    {
+     "file": "rest.webp",
+     "width": 1400,
+     "height": 931,
+     "alt": "A pale brown bear rests at the edge of the water with a piece of pink salmon.",
+     "caption": "A rest with a salmon"
+    },
+    {
+     "file": "lake.webp",
+     "width": 1400,
+     "height": 932,
+     "alt": "A brown bear lies in the shallow water of a large blue lake with mountains behind.",
+     "caption": "By the lake"
+    },
+    {
+     "file": "bear-410.webp",
+     "width": 1400,
+     "height": 929,
+     "alt": "A large, round brown bear sits by the river and looks toward us.",
+     "caption": "Bear 410, big and round"
+    }
+   ],
+   "order": 160
+  },
+  {
+   "id": "snowflakes-up-close",
+   "title": "Snowflakes Up Close",
+   "shortTitle": "Snowflakes",
+   "byline": "Pictures by Wilson A. Bentley",
+   "kind": "nature",
+   "blurb": "A farm boy who loved snow found a way to keep its shapes. Here are some of them.",
+   "credit": "Pictures: Wilson A. Bentley (1865-1931), Smithsonian Institution Archives. Public domain. Backgrounds cleaned. Words: Lagom.",
+   "language": "en",
+   "cover": "cover.webp",
+   "text": "text.txt",
+   "words": 606,
+   "pictures": [
+    {
+     "file": "frame.webp",
+     "width": 920,
+     "height": 920,
+     "alt": "A snow crystal with six long arms joined by a frame shaped like a star.",
+     "caption": "A star with a frame"
+    },
+    {
+     "file": "thin.webp",
+     "width": 920,
+     "height": 920,
+     "alt": "A snow crystal with six thin arms and small side branches, pale on black.",
+     "caption": "Six thin arms"
+    },
+    {
+     "file": "ferns.webp",
+     "width": 920,
+     "height": 920,
+     "alt": "A snow crystal with six feathery arms, each like a small fern.",
+     "caption": "Arms like ferns"
+    },
+    {
+     "file": "lace.webp",
+     "width": 920,
+     "height": 920,
+     "alt": "A lacy snow crystal with many small branches.",
+     "caption": "Like lace"
+    },
+    {
+     "file": "thick.webp",
+     "width": 920,
+     "height": 920,
+     "alt": "A bright snow crystal with six thick, leafy arms and a crowded middle.",
+     "caption": "Thick, bright arms"
+    },
+    {
+     "file": "inside.webp",
+     "width": 920,
+     "height": 920,
+     "alt": "A wide snow crystal with a six-sided pattern in the middle and six broad arms.",
+     "caption": "Six arms around a six-sided middle"
+    },
+    {
+     "file": "plate.webp",
+     "width": 920,
+     "height": 920,
+     "alt": "A flat snow crystal with six straight sides and a smaller six-sided pattern inside.",
+     "caption": "A flat plate"
+    },
+    {
+     "file": "small-plates.webp",
+     "width": 920,
+     "height": 920,
+     "alt": "A snow crystal with six small flat plates around a patterned middle.",
+     "caption": "Six small plates"
+    },
+    {
+     "file": "wide.webp",
+     "width": 920,
+     "height": 920,
+     "alt": "A flat, smooth snow crystal with six short, rounded arms.",
+     "caption": "Six wide arms"
+    },
+    {
+     "file": "flower.webp",
+     "width": 920,
+     "height": 920,
+     "alt": "A snow crystal shaped like a flower with six smooth petals.",
+     "caption": "Like a flower"
+    }
+   ],
+   "order": 170
+  },
+  {
+   "id": "a-day-on-the-ice",
+   "title": "A Day on the Ice",
+   "shortTitle": "A Day on the Ice",
+   "byline": "Pictures by Hendrick Avercamp",
+   "kind": "art",
+   "blurb": "One old winter painting, looked at piece by piece. There are skaters, a red sleigh, and someone who has just fallen.",
+   "credit": "Pictures: Hendrick Avercamp (1585-1634), Winter Landscape with Ice Skaters, about 1608, shown whole and in details. Rijksmuseum, Amsterdam. Public domain. Words: Lagom.",
+   "language": "en",
+   "cover": "cover.webp",
+   "text": "text.txt",
+   "words": 584,
+   "pictures": [
+    {
+     "file": "whole.webp",
+     "width": 1300,
+     "height": 814,
+     "alt": "Hundreds of people are out on a wide frozen river under a pale winter sky, with a church and a brick house on the left.",
+     "caption": "The whole picture"
+    },
+    {
+     "file": "birds.webp",
+     "width": 1300,
+     "height": 958,
+     "alt": "Dark birds sit in a bare tree above the green point of a church tower.",
+     "caption": "Birds in a bare tree"
+    },
+    {
+     "file": "house.webp",
+     "width": 1180,
+     "height": 1069,
+     "alt": "People stand around a brick house by the ice, and a bucket hangs from a long pole above a hole in the ice.",
+     "caption": "The house by the ice"
+    },
+    {
+     "file": "snow.webp",
+     "width": 1129,
+     "height": 594,
+     "alt": "A man with a bucket, a woman and a small dog cross the snow, and a child stands to the left.",
+     "caption": "Across the snow"
+    },
+    {
+     "file": "kolf.webp",
+     "width": 1109,
+     "height": 673,
+     "alt": "A man swings a long stick at a ball on the ice while other people watch.",
+     "caption": "A game on the ice"
+    },
+    {
+     "file": "skates.webp",
+     "width": 1300,
+     "height": 466,
+     "alt": "People bend down beside a frozen boat to tie on their skates.",
+     "caption": "Tying on skates"
+    },
+    {
+     "file": "fall.webp",
+     "width": 1030,
+     "height": 673,
+     "alt": "A skater has fallen flat on the ice while others glide past.",
+     "caption": "A fall"
+    },
+    {
+     "file": "clothes.webp",
+     "width": 1017,
+     "height": 633,
+     "alt": "A group of people in rich clothes and tall feathered hats stands on the ice.",
+     "caption": "Fine clothes"
+    },
+    {
+     "file": "sleigh.webp",
+     "width": 1015,
+     "height": 614,
+     "alt": "A horse with feathers on its head pulls a red sleigh full of people over the ice.",
+     "caption": "The red sleigh"
+    },
+    {
+     "file": "hands.webp",
+     "width": 1020,
+     "height": 633,
+     "alt": "A man and a woman skate hand in hand.",
+     "caption": "Hand in hand"
+    },
+    {
+     "file": "far.webp",
+     "width": 1300,
+     "height": 650,
+     "alt": "Skaters grow smaller and paler the farther away they are.",
+     "caption": "Far away"
+    }
+   ],
+   "order": 180
+  },
+  {
+   "id": "rivers-of-fire",
+   "title": "Rivers of Fire",
+   "shortTitle": "Rivers of Fire",
+   "byline": "Photos: US Geological Survey",
+   "kind": "places",
+   "blurb": "Red lava on black rock in Hawaii: fountains, rivers, and the place where fire meets the sea.",
+   "credit": "Photos: US Geological Survey (J.D. Griggs, K. Mulliken, D. Downs, M. Zoeller). Public domain. Words: Lagom. Two photos cropped and lightly cleaned by Lagom.",
+   "language": "en",
+   "cover": "cover.webp",
+   "text": "text.txt",
+   "words": 573,
+   "pictures": [
+    {
+     "file": "ropes.webp",
+     "width": 934,
+     "height": 1400,
+     "alt": "Red-hot lava runs downhill and cools into dark folds that look like thick ropes.",
+     "caption": "Lava like ropes, Kilauea, 1989"
+    },
+    {
+     "file": "night.webp",
+     "width": 1050,
+     "height": 1400,
+     "alt": "An orange lava fountain glows at night, with a tiny Moon high above the smoke.",
+     "caption": "A fountain at night, 2018"
+    },
+    {
+     "file": "row.webp",
+     "width": 1336,
+     "height": 891,
+     "alt": "A row of lava fountains under a tall cloud of smoke, with red streams winding away.",
+     "caption": "Mauna Loa, 30 November 2022"
+    },
+    {
+     "file": "close.webp",
+     "width": 1336,
+     "height": 891,
+     "alt": "Orange lava bursts high into the air from inside a steep black hill.",
+     "caption": "Up close, 1 December 2022"
+    },
+    {
+     "file": "smoke.webp",
+     "width": 1336,
+     "height": 891,
+     "alt": "A small lava fountain on black ground, with a huge sunlit cloud rising into a blue sky.",
+     "caption": "Smoke in the sun"
+    },
+    {
+     "file": "river.webp",
+     "width": 1202,
+     "height": 891,
+     "alt": "A red river of lava runs across black ground under drifting smoke.",
+     "caption": "A river of lava"
+    },
+    {
+     "file": "split.webp",
+     "width": 1336,
+     "height": 713,
+     "alt": "Red streams of lava split and join again on a wide black slope.",
+     "caption": "Streams that split"
+    },
+    {
+     "file": "two.webp",
+     "width": 1336,
+     "height": 891,
+     "alt": "Two orange lava fountains side by side on the floor of a wide crater.",
+     "caption": "Two fountains, Kilauea, 2025"
+    },
+    {
+     "file": "sea.webp",
+     "width": 1336,
+     "height": 1002,
+     "alt": "White steam billows where red lava falls from a dark cliff into the sea.",
+     "caption": "Lava meets the sea, 2017"
+    }
+   ],
+   "order": 190
+  },
+  {
+   "id": "quiet-rooms",
+   "title": "Quiet Rooms",
+   "shortTitle": "Quiet Rooms",
+   "byline": "Pictures by Johannes Vermeer",
+   "kind": "art",
+   "blurb": "Milk pouring, a letter, a pearl. A slow look at a few paintings by Vermeer.",
+   "credit": "Pictures: Johannes Vermeer (1632-1675). Rijksmuseum, Amsterdam, and Mauritshuis, The Hague. Public domain; details cut by Lagom. Words: Lagom.",
+   "language": "en",
+   "cover": "cover.webp",
+   "text": "text.txt",
+   "words": 665,
+   "pictures": [
+    {
+     "file": "delft.webp",
+     "width": 1300,
+     "height": 1084,
+     "alt": "A town with towers and red and blue roofs lies across calm water under big clouds.",
+     "caption": "View of Delft"
+    },
+    {
+     "file": "shore.webp",
+     "width": 1026,
+     "height": 615,
+     "alt": "Two women stand on a sandy shore beside dark, still water.",
+     "caption": "On the shore"
+    },
+    {
+     "file": "gate.webp",
+     "width": 1025,
+     "height": 772,
+     "alt": "Boats lie beside an old brick gate with two pointed towers.",
+     "caption": "Boats by the gate"
+    },
+    {
+     "file": "little-street.webp",
+     "width": 1056,
+     "height": 1300,
+     "alt": "An old brick house with green and red shutters stands on a quiet street.",
+     "caption": "The Little Street"
+    },
+    {
+     "file": "doorway.webp",
+     "width": 1073,
+     "height": 710,
+     "alt": "A woman sews in an open doorway while two children kneel by a bench outside.",
+     "caption": "Sewing and playing"
+    },
+    {
+     "file": "milkmaid.webp",
+     "width": 1147,
+     "height": 1287,
+     "alt": "A woman in a yellow top and a blue apron pours milk into a bowl beside a window.",
+     "caption": "The Milkmaid"
+    },
+    {
+     "file": "bread.webp",
+     "width": 1300,
+     "height": 884,
+     "alt": "A thin line of milk runs from a jug into a brown bowl next to a basket of bread.",
+     "caption": "Bread and milk"
+    },
+    {
+     "file": "reading.webp",
+     "width": 1084,
+     "height": 1300,
+     "alt": "A woman in a blue jacket reads a letter in a quiet room with a map on the wall.",
+     "caption": "Woman Reading a Letter"
+    },
+    {
+     "file": "letter.webp",
+     "width": 1137,
+     "height": 1300,
+     "alt": "The woman bends her head and holds the letter in her hands.",
+     "caption": "The letter"
+    },
+    {
+     "file": "arrives.webp",
+     "width": 932,
+     "height": 1300,
+     "alt": "A woman with a stringed instrument and a letter looks up at the maid beside her.",
+     "caption": "A letter arrives"
+    },
+    {
+     "file": "pearl-girl.webp",
+     "width": 1098,
+     "height": 1300,
+     "alt": "A girl in a blue and yellow headscarf looks over her shoulder, with a pearl at her ear.",
+     "caption": "Girl with a Pearl Earring"
+    },
+    {
+     "file": "pearl.webp",
+     "width": 1035,
+     "height": 926,
+     "alt": "Close up, the pearl is only a few touches of white paint below the girl’s ear.",
+     "caption": "The pearl"
+    }
+   ],
+   "order": 200
+  }
+ ]
+}

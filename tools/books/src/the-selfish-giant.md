@@ -5,7 +5,7 @@ short: The Selfish Giant
 byline: Oscar Wilde, pictures by Charles Robinson
 kind: story
 blurb: A giant builds a wall around his garden, and spring will not come in.
-credit: Words: Oscar Wilde (1854-1900), 1888. Pictures: Charles Robinson (1870-1937), 1913. Public domain.
+credit: Words: Oscar Wilde (1854-1900), 1888. Pictures: Charles Robinson (1870-1937), 1913. Public domain. Pictures cropped and lightly cleaned by Lagom.
 language: en
 order: 40
 sources: https://www.gutenberg.org/ebooks/30120 https://archive.org/details/happyprinceother00wild3
@@ -66,11 +66,9 @@ All day long they played, and in the evening they came to the Giant to bid him g
 
 "You must tell him to be sure and come here to-morrow," said the Giant. But the children said that they did not know where he lived, and had never seen him before; and the Giant felt very sad.
 
-## The Giant's garden
+## The Giant grows old
 
 Every afternoon, when school was over, the children came and played with the Giant. But the little boy whom the Giant loved was never seen again. The Giant was very kind to all the children, yet he longed for his first little friend, and often spoke of him. "How I would like to see him!" he used to say.
-
-## The Giant grows old
 
 Years went over, and the Giant grew very old and feeble. He could not play about any more, so he sat in a huge armchair, and watched the children at their games, and admired his garden. "I have many beautiful flowers," he said; "but the children are the most beautiful flowers of all."
 

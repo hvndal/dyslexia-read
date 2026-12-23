@@ -5,7 +5,7 @@ short: Maria's Butterflies
 byline: Pictures by Maria Sibylla Merian
 kind: nature
 blurb: In 1699 Maria Sibylla Merian sailed to South America to find out how butterflies begin, and to paint them.
-credit: Pictures: Maria Sibylla Merian (1647-1717), from her book on the insects of Suriname, 1705. Scans: Smithsonian Libraries. Public domain. Words: Lagom.
+credit: Pictures: Maria Sibylla Merian (1647-1717), from her book on the insects of Suriname, 1705. Engraved by Merian, Joseph Mulder, Pieter Sluyter and Daniel Stoopendael. Scans: Smithsonian Libraries. Public domain. Words: Lagom.
 language: en
 order: 100
 sources: https://archive.org/details/Metamorphosisin00Meri https://www.getty.edu/news/maria-sibylla-merian-trailblazing-artist-scientist-of-the-seventeenth-century/ https://www.uu.nl/en/special-collections/the-treasury/early-and-rare-prints/metamorphosis-by-merian
@@ -36,7 +36,7 @@ Later, in Holland, she saw fine collections of insects from faraway lands. But t
 
 To learn that, she had to go and look for herself. It was a long and costly journey. In June 1699 she sailed to Suriname, in South America. She was 52 years old, and her daughter Dorothea went with her.
 
-Suriname was then a Dutch colony, hot and wet. Many people there were enslaved, and Maria made use of their help. She began to collect caterpillars again, this time among unfamiliar trees.
+Suriname was then a Dutch colony, hot and wet. Many people there were enslaved. Maria sent some of them ahead with axes, to cut a way for her through the thick forest. She found caterpillars and moths that few people in Europe had ever seen.
 
 ![A branch with yellow and red flowers, large brown moths and caterpillars.](palisade.webp "Yellow flowers and brown moths")
 
@@ -68,6 +68,8 @@ One rose in that country had a trick of its own.
 
 Its flowers were white in the morning and red in the afternoon. When evening came, the flower dropped from the plant.
 
+These two moths make less of a show. Fine wavy lines run across their pale wings.
+
 ![Two pale moths with fine wavy lines and a dark striped caterpillar on a branch.](moths.webp "Two pale moths")
 
 ## Silk and a small surprise
@@ -80,7 +82,7 @@ Maria thought it might make good silk, and she sent some to Holland.
 
 ![A big yellow citron fruit with a long-legged black and red beetle on it.](citron.webp "A citron and a beetle")
 
-Other people taught her things as well. One enslaved woman brought her a small orange creature. The woman told her what it would turn into.
+Other people taught her things as well. One enslaved woman brought her a small orange creature. Beautiful grasshoppers came from these, the woman told her. Maria wrote it down, but she never got to see it herself.
 
 ## The pot of water
 

@@ -5,10 +5,10 @@ short: Bees Like Jewels
 byline: Photos: USGS Bee Lab
 kind: nature
 blurb: Green, blue, purple and gold: wild bees seen very close, shining against black.
-credit: Photos: USGS Bee Inventory and Monitoring Lab. Public domain. Words: Lagom.
+credit: Photos: USGS Bee Inventory and Monitoring Lab (Sierra Williams, Brooke Alexander, Wayne Boo, Anders Croft, Amber Reese and others). Public domain. Words: Lagom.
 language: en
 order: 130
-sources: https://www.flickr.com/photos/usgsbiml/18557432470/ https://www.flickr.com/photos/usgsbiml/14432919367/ https://www.flickr.com/photos/usgsbiml/30370911082/ https://www.flickr.com/photos/usgsbiml/14740532544/ https://www.flickr.com/photos/usgsbiml/15174116574/ https://www.flickr.com/photos/usgsbiml/36934849311/ https://www.flickr.com/photos/usgsbiml/48453110651/ https://www.flickr.com/photos/usgsbiml/15166559172/ https://www.flickr.com/photos/usgsbiml/15351446489/ https://www.flickr.com/photos/usgsbiml/38117050596/ https://www.flickr.com/photos/usgsbiml/43161516311/ https://www.flickr.com/photos/usgsbiml/34886290922/ https://www.flickr.com/photos/usgsbiml/20287333703/ https://www.usgs.gov/faqs/how-many-species-native-bees-are-united-states https://www.usgs.gov/news/featured-story/buzz-native-bees
+sources: https://www.flickr.com/photos/usgsbiml/18557432470/ https://www.flickr.com/photos/usgsbiml/14432919367/ https://www.flickr.com/photos/usgsbiml/30370911082/ https://www.flickr.com/photos/usgsbiml/14740532544/ https://www.flickr.com/photos/usgsbiml/15174116574/ https://www.flickr.com/photos/usgsbiml/36934849311/ https://www.flickr.com/photos/usgsbiml/48453110651/ https://www.flickr.com/photos/usgsbiml/15166559172/ https://www.flickr.com/photos/usgsbiml/15351446489/ https://www.flickr.com/photos/usgsbiml/38117050596/ https://www.flickr.com/photos/usgsbiml/43161516311/ https://www.flickr.com/photos/usgsbiml/34886290922/ https://www.flickr.com/photos/usgsbiml/20287333703/ https://www.usgs.gov/faqs/how-many-species-native-bees-are-united-states https://www.usgs.gov/news/featured-story/buzz-native-bees https://en.wikipedia.org/wiki/Bombus_dahlbomii
 ---
 ## A bee of blue metal
 
@@ -24,15 +24,15 @@ Here is a sweat bee. Its whole face is bright green, and covered in tiny dents. 
 
 ![The bright green head of a bee with two bent brown feelers.](sweat-head.webp "A green sweat bee")
 
-It belongs to the largest of the shiny green sweat bees. Four kinds of them live east of the Mississippi River. In some places there are great numbers of them. Some kinds look so alike that it is hard to tell them apart. Yet each kind lives its own sort of life.
+There are many shiny green sweat bees, and this is one of the largest. Four kinds like it live east of the Mississippi River. In some places there are great numbers of them. Some kinds look so alike that it is hard to tell them apart. Yet each kind lives its own sort of life.
 
-Turn one over to see its back, and there may be a surprise. The males are green in front and striped yellow and black behind. The females have no yellow anywhere. Why it should be so is still a good question.
+Look at one from above, and there may be a surprise. The males are green in front and striped yellow and black behind. The females have no yellow anywhere. Why it should be so is still a good question.
 
 ![A bee with a green front half and a yellow and black striped back half, seen from above.](male-stripes.webp "A male with stripes")
 
 ## Purple, blue and green
 
-This purple bee is a male orchid bee from Guyana, in South America. Its long, thin tongue reaches out in front. Male orchid bees gather scents from orchids. Later they use the perfume to win a female. This one did not even have a species name yet.
+This purple bee is a male orchid bee from Guyana, in South America. Its long, thin tongue reaches out in front. Male orchid bees gather scents from orchids. Later they use the perfume to win a female. Nobody had given this one a species name yet.
 
 ![A shiny purple bee with a long, thin yellow tongue, seen from the side.](orchid-purple.webp "A purple orchid bee")
 
@@ -54,7 +54,7 @@ Where do bees live? It depends on the bee. Many dig homes in the ground. Others 
 
 ## Carpenters
 
-Carpenter bees are big and strong. This one comes from Thailand. Its dark wings shine purple when the light falls on them. Carpenter bees also hold a record. They lay the largest insect eggs in the world.
+Carpenter bees are big and strong. This one comes from Thailand. Its dark wings shine purple when the light falls on them. Carpenter bees also lay some of the largest eggs of any insect.
 
 ![A black carpenter bee seen from the front, with shining purple wings held up.](carpenter-wings.webp "A carpenter bee from Thailand")
 
@@ -64,11 +64,11 @@ Its relative from India chose another color. The face is bright yellow and as fl
 
 ## Fur coats
 
-Bumblebees wear thick fur. This one is common in the north. It was collected beside Lake Superior, in Michigan. From above, bright orange would show on its body. From the side, we see its long legs and thin wings.
+Bumblebees wear thick fur. This one is common in the north. It comes from the shore of Lake Superior, in Michigan. There is bright orange on its back. From the side, only a little of it shows.
 
 ![A furry black and yellow bumblebee seen from the side, wings raised.](bumblebee.webp "A northern bumblebee")
 
-This is the giant bumblebee of the southern Andes, in South America. When it flies by, you notice it. Its orange fur is as bright as a marigold. Many people think there are fewer of these bees than before.
+This is the giant bumblebee of the southern Andes, in South America. Its orange fur is as bright as a marigold. When it flies by, you notice it. Some people call it the flying mouse. There are fewer of them now, since bumblebees from Europe moved in.
 
 ![The black face of a bumblebee surrounded by thick, bright orange fur.](orange-bumblebee.webp "A giant bumblebee")
 

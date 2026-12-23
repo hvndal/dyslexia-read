@@ -5,7 +5,7 @@ short: Cats Through Time
 byline: Pictures by many artists
 kind: art
 blurb: Ten cats from Egypt, China, England, Japan and France. They sit, fish, play and, above all, rest.
-credit: Pictures: Cat, Egypt, 664-30 BCE; Cat, Bird and Crabapple, China, 1662-1735; Sleeping Cat, Japan, 1800s (Cleveland Museum of Art). Cat, England, c. 1760; Koryusai; Hokkei; Baxter; Hiroshige; Steinlen (Art Institute of Chicago). CC0. Words: Lagom.
+credit: Pictures: Cat, Egypt, 664-30 BCE; Cat, Bird and Crabapple, China, 1662-1735; Sleeping Cat, Japan, early to mid-1800s (makers unknown, Cleveland Museum of Art). Cat, England, about 1760 (maker unknown); Isoda Koryusai (1735-1790); Totoya Hokkei (1780-1850); George Baxter (1804-1867); Utagawa Hiroshige (1797-1858); Théophile-Alexandre Steinlen (1859-1923) (all Art Institute of Chicago). CC0. Words: Lagom.
 language: en
 order: 70
 sources: https://clevelandart.org/art/1942.776 https://clevelandart.org/art/2025.60 https://www.artic.edu/artworks/216746 https://www.artic.edu/artworks/21177 https://www.artic.edu/artworks/81469 https://clevelandart.org/art/1964.255 https://www.artic.edu/artworks/54313 https://www.artic.edu/artworks/13192 https://www.artic.edu/artworks/51719 https://www.artic.edu/artworks/51724
@@ -44,11 +44,11 @@ A striped cat leans over a wide bowl and puts one paw in the water. The fish swi
 
 ## Japan, with a butterfly
 
-This cat has turned its back on us. It is far too busy to notice us.
+This cat has turned its back. It is far too busy for visitors.
 
-![A grey and white cat with a green bow plays with a toy butterfly on a striped stick.](butterfly.webp "The toy butterfly, 1828")
+![A gray and white cat with a green bow plays with a toy butterfly on a striped stick.](butterfly.webp "The toy butterfly, 1828")
 
-The butterfly is only a toy, fixed to a striped stick. That makes no difference at all. The cat wears a green bow and grips the stick hard. Totoya Hokkei made this print in 1828. Poems are written in the space above the cat.
+The butterfly is only a toy, fixed to a striped stick. The cat does not care. It wears a green bow and holds on hard. Totoya Hokkei made this print in 1828. Poems are written in the space above the cat.
 
 ## Fast asleep
 

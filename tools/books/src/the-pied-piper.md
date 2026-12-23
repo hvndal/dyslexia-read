@@ -5,7 +5,7 @@ short: The Pied Piper
 byline: Robert Browning, pictures by Kate Greenaway
 kind: poem
 blurb: A town full of rats, a man with a pipe, and a promise the Mayor would not keep.
-credit: Words: Robert Browning (1812-1889). Pictures: Kate Greenaway (1846-1901), 1888. Public domain.
+credit: Words: Robert Browning (1812-1889). Pictures: Kate Greenaway (1846-1901), 1888. Public domain. The words are as Browning wrote them in 1842.
 language: en
 order: 10
 sources: https://www.gutenberg.org/ebooks/18343
@@ -29,7 +29,7 @@ From vermin, was a pity.
 Rats!
 They fought the dogs and killed the cats,
 And bit the babies in the cradles,
-And ate the cheeses out of the vats.
+And ate the cheeses out of the vats,
 And licked the soup from the cook's own ladles,
 Split open the kegs of salted sprats,
 Made nests inside men's Sunday hats,
@@ -90,7 +90,7 @@ His queer long coat from heel to head
 Was half of yellow and half of red,
 And he himself was tall and thin,
 With sharp blue eyes, each like a pin,
-And light loose hair, yet swarthy skin
+And light loose hair, yet swarthy skin,
 No tuft on cheek nor beard on chin,
 But lips where smile went out and in;
 There was no guessing his kith and kin:
@@ -191,7 +191,7 @@ Just as methought it said, 'Come, bore me!'
 ## The bells
 
 You should have heard the Hamelin people
-Ringing the bells till they rocked the steeple
+Ringing the bells till they rocked the steeple.
 "Go," cried the Mayor, "and get long poles,
 Poke out the nests and block up the holes!
 

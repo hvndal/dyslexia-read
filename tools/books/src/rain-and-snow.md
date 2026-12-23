@@ -12,9 +12,9 @@ sources: https://www.artic.edu/artworks/10926 https://www.artic.edu/artworks/257
 ---
 ## Morning mist
 
-The travelers have set out early. One rides a horse, and one sits in a seat carried on a pole. Behind them, trees and roofs fade into grey mist. The men who carry the seat lean on their sticks. Farther back, people are only soft grey shapes.
+The travelers have set out early. One rides a horse, and one sits in a seat carried on a pole. The men who carry the seat lean on their sticks. Behind them, trees and roofs fade into the mist. Farther back, people are only soft gray shapes.
 
-The artist is Hiroshige, who lived in Japan from 1797 to 1858. This place is Mishima, a stop on a long road called the Tokaido. The road ran about 500 kilometers from Edo, now Tokyo, to Kyoto.
+The artist is Hiroshige, who lived in Japan from 1797 to 1858. This place is Mishima, a stop on a long road called the Tokaido. The road ran from Edo, now Tokyo, to Kyoto. On foot, the trip took about a week in good weather. In bad weather, it could take a month.
 
 ![Travelers set out early, one on a horse and one in a carried seat, while trees fade into mist.](mist.webp "Morning mist at Mishima")
 
@@ -28,11 +28,11 @@ At Shono, the rain is in a hurry. It slants across the whole sky. Some people ru
 
 ![People hurry up and down a hill path in heavy rain, while tall bamboo bends in the wind.](driving-rain.webp "Driving rain at Shono")
 
-Years later, Hiroshige drew a city shower over a wooden bridge. A black cloud has opened all at once. People run with whatever they have over their heads. Out on the river, one man steers his raft as before. The far shore is just a dark shape. The bridge stands on a forest of wooden legs.
+Years later, Hiroshige drew a sudden shower in the city. A black cloud has opened over a wooden bridge. People run with whatever they have over their heads. Out on the river, one man steers his raft as before. He is wet already.
 
 ![People hurry across a wooden bridge under dark clouds and rain, and a man steers a raft below.](sudden-shower.webp "A sudden shower")
 
-Night rain is quieter. A very old pine spreads its arms beside a lake. No one is about. The only thing to do is listen. The rain falls straight down in long pale lines. A small boat waits on the dark water.
+Night rain is quieter. A very old pine spreads its arms beside a lake. No one is about. The rain falls straight down in long pale lines. A small boat waits on the dark water. The only thing to do is listen.
 
 ![A huge old pine tree stands beside a dark blue lake in the night rain.](night-rain.webp "Night rain at Karasaki")
 
@@ -52,7 +52,7 @@ At Kanbara it is evening, and the village has gone still. Three people walk thro
 
 In Kyoto, two people with umbrellas pass the tall gate of a shrine. Their footprints follow them. Snow sits on each post of the fence. One woman holds her umbrella low against the weather. Stone lanterns stand by the gate, each under a white lid.
 
-![Two people with umbrellas walk through the snow past a tall blue-grey gate.](shrine.webp "A shrine in the snow")
+![Two people with umbrellas walk through the snow past a tall blue-gray gate.](shrine.webp "A shrine in the snow")
 
 At Meguro stands a bridge shaped like half a drum. Today it wears a thick white coat. The river below stays dark and blue. A few small people cross with their hats pulled down. Every branch of every tree carries its share.
 

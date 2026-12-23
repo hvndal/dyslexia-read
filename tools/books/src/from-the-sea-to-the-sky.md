@@ -5,7 +5,7 @@ short: Sea to Sky
 byline: Pictures by Ernst Haeckel and Adolf Giltsch
 kind: nature
 blurb: Old color plates of jellyfish, sea stars, turtles, orchids and hummingbirds, each with something true to know.
-credit: Pictures: Ernst Haeckel, drawn on stone by the printer Adolf Giltsch, Germany, 1899-1904. Scans: Smithsonian Libraries. Public domain. Words: Lagom.
+credit: Pictures: Ernst Haeckel (1834-1919), drawn on stone by the printer Adolf Giltsch, Germany, 1899-1904. Scans: Smithsonian Libraries. Public domain. Words: Lagom.
 language: en
 order: 30
 sources: https://archive.org/details/KunstformenderN00Haec https://id.loc.gov/authorities/names/n50032763 https://wellcomecollection.org/works/asgm5pdy https://oceanservice.noaa.gov/facts/jellyfish.html https://oceanservice.noaa.gov/news/feb26/undersea-creatures-valentines-day.html https://www.nps.gov/cabr/blogs/dancing-with-the-spanish-shawl.htm https://www.nps.gov/boha/learn/nature/marine-invertebrates.htm https://oceanservice.noaa.gov/facts/seaweed.html https://www.nps.gov/caha/learn/nature/seaturtles.htm https://sweetgum.nybg.org/science/the-hand-lens/explore/narratives-details/?irn=7458 https://www.usbg.gov/conserving-north-americas-native-orchids https://www.nps.gov/articles/anna-s-hummingbird.htm
@@ -16,7 +16,7 @@ Long pink threads curl and tangle across the page. Above them float soft bells o
 
 ![Blue, orange and yellow jellyfish with long, tangled pink threads.](threads.webp "Jellyfish with long threads")
 
-All of these drifting shapes are jellyfish. A jellyfish has no brain, no blood and no heart. About ninety-five parts in a hundred are water. A simple net of nerves lets it sense light and touch.
+All of these drifting shapes are jellyfish. A jellyfish has no brain, no blood and no heart. It is about 95 percent water. A simple net of nerves lets it sense light and touch.
 
 ![White jellyfish on a green ground, like umbrellas made of lace.](white.webp "White jellyfish")
 
@@ -28,7 +28,7 @@ Down on the rocks, something looks like a crowded flower bed.
 
 ![Red, yellow, green and purple sea anemones stand close together under water.](anemones.webp "Sea anemones")
 
-These are sea anemones, and every one is an animal. They belong to the same large family group as jellyfish and corals. The soft petals are really parts of a living body. One has a red and yellow striped trunk. Another waves pale threads in the dark water.
+These are sea anemones, and every one is an animal. They belong to the same large family group as jellyfish and corals. The soft petals are really arms that can sting. One has a red and yellow striped trunk. Another waves pale threads in the dark water.
 
 ## Stars and slugs
 
@@ -48,7 +48,7 @@ Against a dark ground sit round shapes like jewels or buttons.
 
 ![Round and oval sea squirts in orange, blue and yellow on a dark ground.](squirts.webp "Sea squirts")
 
-They are sea squirts, and many of them live in groups. A grown one has no backbone. Yet its young have a stiff rod along the back. That puts sea squirts in the same great group as animals with backbones.
+They are sea squirts, and many of them live in groups. A grown one has no backbone. Yet when it is very young, it has a stiff rod along its back. So sea squirts are distant relatives of fish, birds and us.
 
 ![Three squids above and two octopuses below, all with long, curling arms.](octopus.webp "Squids and octopuses")
 
@@ -88,4 +88,4 @@ At last we leave the ground.
 
 ![Many small hummingbirds with green, red and blue feathers fly and sit among leaves.](hummingbirds.webp "Hummingbirds")
 
-Hummingbirds live only in the Americas. There are more than three hundred kinds of them. Depending on the kind, their wings beat 12 to 80 times a second. The wings move in the shape of a figure eight. So a hummingbird can hang still in the air, or even fly backward. Their shining colors come from the way their feathers are built.
+Hummingbirds live only in the Americas. There are more than three hundred kinds of them. Depending on the kind, their wings beat 12 to 80 times a second. The wings move in the shape of a figure eight. So a hummingbird can hang still in the air, or even fly backward. Their shining colors come from the way their feathers are built. A bird called Anna's hummingbird weighs about as much as two pennies.

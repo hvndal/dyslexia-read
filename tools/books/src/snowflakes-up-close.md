@@ -8,7 +8,7 @@ blurb: A farm boy who loved snow found a way to keep its shapes. Here are some o
 credit: Pictures: Wilson A. Bentley (1865-1931), Smithsonian Institution Archives. Public domain. Backgrounds cleaned. Words: Lagom.
 language: en
 order: 170
-sources: https://siarchives.si.edu/collections/siris_arc_403538 https://siarchives.si.edu/collections/siris_arc_403556 https://siarchives.si.edu/collections/siris_arc_403552 https://siarchives.si.edu/collections/siris_arc_308078 https://siarchives.si.edu/collections/siris_arc_308076 https://siarchives.si.edu/collections/siris_arc_403547 https://siarchives.si.edu/collections/siris_arc_403515 https://siarchives.si.edu/collections/siris_arc_403553 https://siarchives.si.edu/collections/siris_arc_403517 https://siarchives.si.edu/collections/siris_arc_403551 https://siarchives.si.edu/collections/siris_arc_403545 https://www.noaa.gov/stories/how-do-snowflakes-form-science-behind-snow
+sources: https://siarchives.si.edu/collections/siris_arc_403538 https://siarchives.si.edu/collections/siris_arc_403556 https://siarchives.si.edu/collections/siris_arc_403552 https://siarchives.si.edu/collections/siris_arc_308078 https://siarchives.si.edu/collections/siris_arc_308076 https://siarchives.si.edu/collections/siris_arc_403547 https://siarchives.si.edu/collections/siris_arc_403515 https://siarchives.si.edu/collections/siris_arc_403553 https://siarchives.si.edu/collections/siris_arc_403517 https://siarchives.si.edu/collections/siris_arc_403551 https://siarchives.si.edu/collections/siris_arc_403545 https://www.noaa.gov/stories/how-do-snowflakes-form-science-behind-snow https://en.wikipedia.org/wiki/Wilson_Bentley
 ---
 ## A boy and the snow
 
@@ -16,11 +16,11 @@ A snowflake lands on your dark sleeve. For a moment you can see six little arms.
 
 ![A snow crystal with six long arms joined by a frame shaped like a star.](frame.webp "A star with a frame")
 
-Wilson Bentley wanted to know. He was born in 1865 and grew up on a farm in Vermont, in the northeast of the United States. Winters there bring plenty of snow. Even as a child he loved snow. For years he tried different ways to look at one snowflake at a time.
+Wilson Bentley wanted to know. He was born in 1865. He grew up on a farm in Vermont, in the northeast of the United States. Winters there bring plenty of snow. Even as a child he loved snow. For years he tried different ways to look at one snowflake at a time.
 
 ## A camera and a microscope
 
-A microscope could make a tiny thing look large. A camera could keep what it saw. Bentley fixed the two together. In 1885 it worked, and he had photographs of snow crystals. Each one showed a shape that had lasted only a short while. Now anyone could study it for as long as they liked.
+A microscope could make a tiny thing look large. A camera could keep what it saw. Bentley fixed the two together. In January 1885 it worked, and he had his first photograph of a snowflake. It showed a shape that had lasted only a short while. Now anyone could study it for as long as they liked.
 
 ![A snow crystal with six thin arms and small side branches, pale on black.](thin.webp "Six thin arms")
 
@@ -42,11 +42,11 @@ As the crystal grows, six arms reach out from it. The arms may branch and branch
 
 ## Each one its own
 
-The air decides the shape. Most of all, it is the temperature where the crystal forms. At about 23 degrees Fahrenheit, snow tends to make long needles. At about 5 degrees, it makes very flat plates. Both are colder than the freezing point of water, which is 32 degrees.
+What gives a crystal its shape? Mostly it is how cold the air is where it forms. At about 23 degrees Fahrenheit, snow tends to make long needles. At about 5 degrees, it makes very flat plates. Both are colder than the freezing point of water, which is 32 degrees.
 
-![A wide snow crystal with a six-sided pattern in the middle and six broad arms.](inside.webp "A star with six sides inside")
+![A wide snow crystal with a six-sided pattern in the middle and six broad arms.](inside.webp "Six arms around a six-sided middle")
 
-A falling crystal may pass through colder air and warmer air on the way down. Each change can leave its mark. People often say that no two snowflakes are alike. Bentley's pictures helped many people believe it.
+A falling crystal may pass through colder air and warmer air on the way down. Each change can leave its mark. Bentley said that no two snow crystals were alike. People loved the idea, and they still say it today.
 
 ## Plates
 
@@ -58,7 +58,7 @@ Here six small plates have grown around the middle. Each one has its own fine li
 
 ![A snow crystal with six small flat plates around a patterned middle.](small-plates.webp "Six small plates")
 
-This one is smooth and simple, with six short, wide arms. It has no ferns and no lace. Its beauty is in its plain, round edges, like a shape cut from paper.
+This one is smooth and simple, with six short, wide arms. It has no ferns and no lace. Its beauty is in its plain edges, like a shape cut from paper.
 
 ![A flat, smooth snow crystal with six short, rounded arms.](wide.webp "Six wide arms")
 

@@ -12,9 +12,9 @@ sources: https://en.wikipedia.org/wiki/Johannes_Vermeer https://www.rijksmuseum.
 ---
 ## A town by the water
 
-Big clouds hang over a town of red and blue roofs. The water in front of it lies almost flat. A church tower catches the sun. A heavy grey cloud hangs across the top of the sky. This is Delft, in the Netherlands.
+Big clouds drift over a town of red and blue roofs. The water in front of it lies almost flat. Far back, a church tower catches the sun. This is Delft, in the Netherlands.
 
-The painter Johannes Vermeer lived here, from 1632 to 1675. He painted the daily life of his home town.
+The painter Johannes Vermeer lived here, from 1632 to 1675. He painted the daily life of his hometown.
 
 ![A town with towers and red and blue roofs lies across calm water under big clouds.](delft.webp "View of Delft")
 
@@ -34,7 +34,7 @@ This is a real place, on a canal street called Vlamingstraat. Vermeer's aunt liv
 
 ![An old brick house with green and red shutters stands on a quiet street.](little-street.webp "The Little Street")
 
-A woman sews in the open doorway. Two children kneel by the bench, busy with a game or something like it. Nobody looks up. A passage leads back beside the house, where another woman is working. It is an ordinary day, and that is the whole story.
+A woman sews in the open doorway. Two children kneel by the bench, busy with something we cannot see. Nobody looks up. A passage leads back beside the house, where another woman is working. It is an ordinary day, and that is the whole story.
 
 ![A woman sews in an open doorway while two children kneel by a bench outside.](doorway.webp "Sewing and playing")
 
@@ -54,17 +54,17 @@ Look at the table. Vermeer set down many small dots of color there. They make th
 
 It is morning. A woman stands by the light, still in her blue night jacket, reading a letter. A large map hangs on the wall behind her. Two chairs with blue seats stand near. A table holds some things in the shadow.
 
-The shadows on that white wall are not grey. Vermeer painted them light blue. For his blue paint he used crushed lapis lazuli, a costly stone from Afghanistan.
+The shadows on that white wall are not gray. Vermeer painted them light blue. For his blue paint he used crushed lapis lazuli, a costly stone from Afghanistan.
 
 ![A woman in a blue jacket reads a letter in a quiet room with a map on the wall.](reading.webp "Woman Reading a Letter")
 
-Her head bends and her hands come close together. The painting does not tell us what the letter says. That stays with her. We can only see that she is reading closely. A second sheet seems to hang just below her hands.
+Her head bends and her hands come close together. The painting does not tell us what the letter says. That stays with her. We can only see how closely she is reading.
 
 ![The woman bends her head and holds the letter in her hands.](letter.webp "The letter")
 
 ## Another letter
 
-In the whole painting, we peep into this room from a dim one. A maid has just handed over a letter. The woman holds it, with her instrument still in her lap, and looks up. The maid stands close behind her, with a hint of a smile. The two faces are turned toward each other.
+In the full painting, we look in through a doorway from a dark room. Here we have moved closer. A maid has just handed over a letter. The woman holds it, with her instrument still in her lap, and looks up. The maid stands close behind her, with a hint of a smile.
 
 Behind them hangs a picture of the sea. In those days, people often compared love to the sea. So we may guess what kind of letter this is.
 

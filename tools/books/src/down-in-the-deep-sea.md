@@ -16,7 +16,7 @@ A red jellyfish hangs in dark blue water. Its thin threads trail below it. It wa
 
 ![A bright red jellyfish with pale threads floats in deep blue water.](red-jellyfish.webp "A red jellyfish")
 
-About 650 feet down, the sunlight fades away. Below that lies the deep sea. It is most of the ocean. On average the sea is more than 12,000 feet deep. People have seen only a tiny part of its floor, less than a thousandth of one percent.
+About 650 feet down, the sunlight begins to fade. Below that lies the deep sea, and it is most of the ocean. On average the sea is more than 12,000 feet deep. People have seen very little of its floor. Put together, it would be about the size of Rhode Island.
 
 ## A color that hides
 
@@ -38,9 +38,9 @@ A basket star holds on to a coral, 4,091 feet down, off Georgia and Florida. It 
 
 ![A pale pink basket star with many curling arms, in green-blue water.](basket-star.webp "A basket star, 4,091 feet down")
 
-Off the coast of Washington, more basket stars rest on bubblegum coral. The coral really is that pink. This one grows 5,289 feet below the waves, where the water behind it looks perfectly black.
+Off the coast of Washington, pale brittle stars wind their thin arms around a bubblegum coral. The coral really is that pink. It grows 5,289 feet below the waves, where the water looks perfectly black.
 
-![Bright pink coral with bumpy branches and a pale basket star with long thin arms on top.](pink-coral.webp "Bubblegum coral, 5,289 feet down")
+![Bright pink coral with bumpy branches and pale brittle stars with long thin arms on top.](pink-coral.webp "Bubblegum coral, 5,289 feet down")
 
 ## Stars on the rocks
 
@@ -64,8 +64,8 @@ Another was swimming about 10,500 feet down, in water that was almost freezing. 
 
 ## The small white one
 
-Near the end of the dive, something pale sits on the brown floor. It is a little octopus, almost white, with two dark eyes. The robot filmed it in 2016. People started calling it Casper, after the friendly ghost.
+Near the end of the dive, something pale sits on the brown floor. It is a little octopus, almost white, with two dark eyes. The robot filmed it in 2016. It sat about 14,000 feet down, deeper than any octopus of its kind seen before. People started calling it Casper, after the friendly ghost.
 
 ![A small white octopus sits on the brown sea floor with its arms spread.](white-octopus.webp "A small white octopus")
 
-Then the lamps move on. The octopus stays behind in the quiet dark. There is a great deal of sea floor that nobody has seen yet. Who knows what is sitting on it now.
+Then the lamps move on. The octopus stays behind in the quiet dark. There is a great deal of sea floor that nobody has seen yet. Who knows what is sitting on it now?
