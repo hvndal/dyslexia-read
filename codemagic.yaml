@@ -65,30 +65,22 @@ workflows:
           mkdir -p "$DEST/objectivec"
           tar -xzf "$TMP/ort-src.tar.gz" -C "$DEST/objectivec" --strip-components=2 "onnxruntime-${ORT_VER}/objectivec"
           test -f "$DEST/objectivec/cxx_api.h"
-          # Fix MinimumOSVersion (Apple ITMS-90208) to match the Mach-O minos in each slice
+          # Inspect xcframework slices (NuGet ships a static ar-archive framework, so vtool only applies to dylibs)
           python3 - <<'PY'
-          import os, plistlib, re, subprocess
+          import os, plistlib, subprocess
           xcf = "Packages/OnnxRuntimeLocal/onnxruntime.xcframework"
           for entry in sorted(os.listdir(xcf)):
               fw = os.path.join(xcf, entry, "onnxruntime.framework")
-              plist_p = os.path.join(fw, "Info.plist")
-              bin_p = os.path.join(fw, "onnxruntime")
-              if not (os.path.isfile(plist_p) and os.path.isfile(bin_p)):
-                  continue
-              out = subprocess.check_output(["xcrun", "vtool", "-show-build", bin_p], text=True, stderr=subprocess.STDOUT)
-              m = re.search(r"\bminos\s+([0-9]+(?:\.[0-9]+)*)", out)
-              minos = m.group(1) if m else None
-              with open(plist_p, "rb") as f:
-                  pl = plistlib.load(f)
-              print(f"== {entry}: plist MinimumOSVersion={pl.get('MinimumOSVersion')}, macho minos={minos}, platform={pl.get('CFBundleSupportedPlatforms')}")
-              if minos:
-                  pl["MinimumOSVersion"] = minos
-              pl.setdefault("CFBundleShortVersionString", "1.24.2")
-              pl.setdefault("CFBundleVersion", "1.24.2")
-              with open(plist_p, "wb") as f:
-                  plistlib.dump(pl, f)
+              for cand in (os.path.join(fw, "Info.plist"), os.path.join(fw, "Versions/A/Resources/Info.plist")):
+                  if os.path.isfile(cand):
+                      with open(cand, "rb") as f:
+                          pl = plistlib.load(f)
+                      print(f"== {entry}: MinimumOSVersion={pl.get('MinimumOSVersion')!r}, pkg={pl.get('CFBundlePackageType')!r}, ver={pl.get('CFBundleShortVersionString')!r}")
+              for cand in (os.path.join(fw, "onnxruntime"), os.path.join(fw, "Versions/A/onnxruntime")):
+                  if os.path.isfile(cand) and not os.path.islink(cand):
+                      ft = subprocess.run(["file", "-b", cand], capture_output=True, text=True).stdout.strip()
+                      print(f"   binary: {ft}")
           PY
-          # Ensure Info.plist + module map check and print xcframework slices
           ls -la "$DEST/onnxruntime.xcframework"
 
       - name: Tools and project
@@ -114,12 +106,28 @@ workflows:
             }
           grep -q "ARCHIVE SUCCEEDED" build/logs/archive.log || { tail -n 60 build/logs/archive.log; exit 1; }
           APP=build/Lagom.xcarchive/Products/Applications/DyslexiaRead.app
+          APP_BIN="$APP/DyslexiaRead"
+          echo "== Main app binary: $(ls -lh "$APP_BIN" | awk '{print $5}')"
+          otool -L "$APP_BIN" | tee build/logs/app-otool.txt
           if [ -d "$APP/Frameworks" ]; then
             for fw in "$APP"/Frameworks/*.framework; do
               [ -d "$fw" ] || continue
-              echo "== Inspecting and preparing embedded framework: $fw"
-              codesign -f -s - "$fw"
+              FW_NAME="$(basename "$fw" .framework)"
+              FW_BIN="$fw/$FW_NAME"
+              FW_TYPE="$(file -b "$FW_BIN" 2>/dev/null || echo missing)"
+              echo "== Embedded framework: $fw ($FW_TYPE)"
+              if echo "$FW_TYPE" | grep -q "ar archive"; then
+                if otool -L "$APP_BIN" | grep -q "${FW_NAME}.framework/${FW_NAME}"; then
+                  echo "error: $FW_NAME is dynamically referenced by app binary yet is an ar archive!" >&2
+                  exit 1
+                fi
+                echo "== Removing statically linked archive framework from bundle: $fw (prevents ITMS-90208/90035)"
+                rm -rf "$fw"
+              else
+                codesign -f -s - "$fw"
+              fi
             done
+            rmdir "$APP/Frameworks" 2>/dev/null || true
           fi
           for x in "$APP"/PlugIns/*.appex; do
             codesign -f -s - --entitlements ShareExtension/ShareExtension.entitlements "$x"
@@ -232,21 +240,33 @@ workflows:
           unzip -q build/out/*.ipa -d build/check
           APP=$(echo build/check/Payload/*.app)
           echo "== Verifying exported app & framework signatures"
+          APP_BIN="$APP/DyslexiaRead"
+          echo "   App binary size: $(ls -lh "$APP_BIN" | awk '{print $5}')"
+          if otool -L "$APP_BIN" | grep -qi onnx; then
+            echo "error: unexpected dynamic onnxruntime reference!" >&2
+            exit 1
+          fi
           codesign -d --verbose=2 "$APP" 2>&1 | grep -E "Authority=|Identifier=|TeamIdentifier=" || true
+          codesign --verify --deep --strict --verbose=2 "$APP"
           if [ -d "$APP/Frameworks" ]; then
             for fw in "$APP"/Frameworks/*.framework; do
               [ -d "$fw" ] || continue
-              echo "-- Framework: $fw"
-              codesign -d --verbose=2 "$fw" 2>&1 | grep -E "Authority=|Identifier=|TeamIdentifier=|not signed" || true
-              # Check MinimumOSVersion vs Mach-O minos inside final IPA
-              PLIST="$fw/Info.plist"
-              BIN="$fw/$(basename "$fw" .framework)"
-              if [ -f "$PLIST" ] && [ -f "$BIN" ]; then
-                echo "   Info.plist MinimumOSVersion: $(/usr/libexec/PlistBuddy -c 'Print :MinimumOSVersion' "$PLIST" 2>/dev/null || echo MISSING)"
-                xcrun vtool -show-build "$BIN" 2>/dev/null | grep -E "platform|minos|sdk" || true
+              FW_NAME="$(basename "$fw" .framework)"
+              FW_BIN="$fw/$FW_NAME"
+              FW_TYPE="$(file -b "$FW_BIN" 2>/dev/null || echo missing)"
+              echo "-- Framework: $fw ($FW_TYPE)"
+              if printf '%s\n' "$FW_TYPE" | grep -q "ar archive"; then
+                echo "error: static archive framework still embedded in IPA: $fw" >&2
+                exit 1
               fi
+              CS_INFO="$(codesign -d --verbose=2 "$fw" 2>&1 || true)"
+              printf '%s\n' "$CS_INFO" | grep -E "Authority=|Identifier=|TeamIdentifier=|not signed" || true
+              printf '%s\n' "$CS_INFO" | grep -q "Authority=Apple Distribution" \
+                || { echo "error: $fw not signed with Apple Distribution cert!" >&2; exit 1; }
               codesign --verify --strict --verbose=2 "$fw"
             done
+          else
+            echo "-- No embedded Frameworks/ directory (ONNX Runtime statically linked into main binary)"
           fi
           for b in "$APP" "$APP"/PlugIns/*.appex; do
             codesign -d --entitlements - --xml "$b" 2>/dev/null | grep -q "group.com.lagomreader.app" \
