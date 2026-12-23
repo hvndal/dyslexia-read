@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>dyslexia-read.samplesSeeded.v1</key>
+	<true/>
+	<key>dyslexia-read.settings.v1</key>
+	<data>
+	eyJnbGFzc0Nocm9tZSI6ZmFsc2UsInRpcmVkTnVkZ2VNaW51dGVzIjoyMCwibGV0dGVy
+	RW0iOjAuMDksImxhYk9uZVdvcmQiOnRydWUsImNvbWZvcnQiOnsiZ3JhaW4iOmZhbHNl
+	LCJ0aW50IjoiYW1iZXIiLCJkaW0iOjAuMDMsImV4dHJhTGluZUhlaWdodCI6MC4xLCJ0
+	aW50U3RyZW5ndGgiOjAuMjIsImdlbnRsZUZvY3VzIjpmYWxzZSwiZ3JhaW5PcGFjaXR5
+	IjowLjAzNX0sInJlY2FwRW5hYmxlZCI6ZmFsc2UsImxhYkJvbGRTdGFydHMiOnRydWUs
+	ImRpbW1lciI6MC4yNSwidGhlbWVJZCI6Im9hdCIsImNvbWZvcnRPbiI6ZmFsc2UsImNw
+	bCI6MzYsImxpZ2h0Ym94RGltIjowLjI1LCJyZXN0UmVtaW5kZXIiOnRydWUsImdyYWlu
+	T3BhY2l0eSI6MC4wNCwidm9pY2VJZCI6ImNvbS5hcHBsZS52b2ljZS5jb21wYWN0LmVu
+	LVVTLlNhbWFudGhhIiwic2xlZXBUaW1lck1pbnV0ZXMiOjMwLCJydWxlciI6InVuZGVy
+	bGluZSIsIm1hcmdpbkd1aWRlIjp0cnVlLCJncmFpbiI6dHJ1ZSwiaGlnaGxpZ2h0TW9k
+	ZSI6InNlbnRlbmNlIiwibGluZUhlaWdodCI6MS43NSwidHRzUmF0ZSI6MS4yLCJwYXJh
+	Z3JhcGhTcGFjaW5nIjoxLjYsIm9uYm9hcmRlZCI6dHJ1ZSwic2l6ZVB0IjoyNiwib25l
+	V29yZFdQTSI6MjUwLCJmb250SWQiOiJsaXRlcmF0YSJ9
+	</data>
+	<key>dyslexia-read.wordHintShown.v1</key>
+	<true/>
+	<key>lagom.plus.unlocked.v1</key>
+	<false/>
+	<key>lagom.reader.lastLeft.v1</key>
+	<dict>
+		<key>0A11CE00-0000-4000-8000-000000000001</key>
+		<real>1796690460</real>
+		<key>0A11CE00-0000-4000-8000-000000000003</key>
+		<real>1796690580</real>
+		<key>0A11CE00-0000-4000-8000-000000000004</key>
+		<real>1796690640</real>
+		<key>0A11CE00-0000-4000-8000-000000000005</key>
+		<real>1796690700</real>
+		<key>0A11CE00-0000-4000-8000-000000000006</key>
+		<real>1796690760</real>
+		<key>0A11CE00-0000-4000-8000-000000000007</key>
+		<real>1796690820</real>
+		<key>0A11CE00-0000-4000-8000-000000000008</key>
+		<real>1796690880</real>
+		<key>0A11CE00-0000-4000-8000-000000000009</key>
+		<real>1796690940</real>
+		<key>0A11CE00-0000-4000-8000-000000000010</key>
+		<real>1796691000</real>
+		<key>0A11CE00-0000-4000-8000-000000000011</key>
+		<real>1796691060</real>
+		<key>0A11CE00-0000-4000-8000-000000000012</key>
+		<real>1796691120</real>
+		<key>0A11CE00-0000-4000-8000-000000000013</key>
+		<real>1796691180</real>
+		<key>0A11CE00-0000-4000-8000-000000000014</key>
+		<real>1796691240</real>
+	</dict>
+	<key>lagom.shared.freeUsed.v1</key>
+	<integer>3</integer>
+	<key>lagom.shared.waitingForPlus.v1</key>
+	<array>
+		<string>0A11CE00-0000-4000-8000-000000000016</string>
+	</array>
+</dict>
+</plist>

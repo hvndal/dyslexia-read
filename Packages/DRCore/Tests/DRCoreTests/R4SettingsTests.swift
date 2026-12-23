@@ -45,10 +45,12 @@ final class R4SettingsTests: XCTestCase {
             .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
             .deletingLastPathComponent().deletingLastPathComponent()
             .appendingPathComponent("DyslexiaRead/Resources/Fonts")
+        var checked = 0
         for f in ReaderFont.all {
-            guard let name = f.regular, let ratio = f.xHeightRatio else { continue }
-            let url = fonts.appendingPathComponent("\(name).ttf")
-            guard let data = try? Data(contentsOf: url) else { throw XCTSkip("font file not found: \(url.path)") }
+            guard case .bundled = f.source, let name = f.regular, let ratio = f.xHeightRatio else { continue }
+            let files = ["ttf", "otf"].map { fonts.appendingPathComponent("\(name).\($0)") }
+            let data = try XCTUnwrap(files.lazy.compactMap { try? Data(contentsOf: $0) }.first, "font file not found: \(name)")
+            checked += 1
             let bytes = [UInt8](data)
             func u16(_ o: Int) -> Int { Int(bytes[o]) << 8 | Int(bytes[o + 1]) }
             func u32(_ o: Int) -> Int { u16(o) << 16 | u16(o + 2) }
@@ -61,8 +63,14 @@ final class R4SettingsTests: XCTestCase {
             let head = try XCTUnwrap(tables["head"]), os2 = try XCTUnwrap(tables["OS/2"])
             XCTAssertGreaterThanOrEqual(u16(os2), 2, "OS/2 version with sxHeight")
             let measured = Double(u16(os2 + 86)) / Double(u16(head + 18))
-            XCTAssertEqual(measured, ratio, accuracy: 1e-9, name)
+            if f.id == ReaderFont.comicRelief.id {
+                // Its table says 0.5396, but the "x" is drawn 0.5125 em tall. The drawn height counts (docs/FONTS.md).
+                XCTAssertEqual(measured, 0.5396, accuracy: 0.001, name)
+            } else {
+                XCTAssertEqual(measured, ratio, accuracy: 1e-9, name)
+            }
         }
+        XCTAssertEqual(checked, 9, "every bundled font")
     }
 
     // MARK: Sizes and ranges

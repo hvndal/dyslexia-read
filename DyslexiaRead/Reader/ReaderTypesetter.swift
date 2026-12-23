@@ -197,33 +197,25 @@ enum ReaderTypesetter {
 
     // MARK: Fonts
 
-    /// x-height / point size of the system font, measured once.
-    private static let systemXHeightRatio: Double = {
-        let probe = UIFont.systemFont(ofSize: 100, weight: .regular)
-        return Double(probe.xHeight / probe.pointSize)
-    }()
-
     /// The point size to draw `fontId` at for the reader size `sizePt`, so its x-height equals the reference font's
-    /// at `sizePt` (CONTRACT-R4 section 1). A bundled font that is installed uses its measured ratio from DRCore; the
-    /// system font, or a bundled font whose file is missing (it is drawn in the system font), uses the system font's
-    /// ratio measured at runtime.
+    /// at `sizePt` (CONTRACT-R4 section 1).
     static func matchedSize(fontId: String, sizePt: Int) -> CGFloat {
-        let face = ReaderFont.byId(fontId)
-        let size = Double(sizePt)
-        if let name = face.regular, UIFont(name: name, size: CGFloat(max(1, sizePt))) != nil {
-            return CGFloat(face.matchedPointSize(sizePt: size, measuredXHeightRatio: systemXHeightRatio))
-        }
-        return CGFloat(ReaderFont.matchedPointSize(sizePt: size, xHeightRatio: systemXHeightRatio))
+        ReaderFace.matchedSize(ReaderFont.byId(fontId), sizePt: sizePt)
     }
 
-    /// The bundled face for `fontId` (UIFont(name:) for TextKit), or the system font when it is "system" or
-    /// the file is not installed.
+    /// The face for `fontId`, or the device's own font when it is missing.
     static func font(fontId: String, size: CGFloat, bold: Bool) -> UIFont {
-        let face = ReaderFont.byId(fontId)
-        if let name = bold ? face.bold : face.regular, let custom = UIFont(name: name, size: size) {
-            return custom
+        ReaderFace.uiFont(ReaderFont.byId(fontId), size: size, bold: bold)
+    }
+
+    /// Space above and below the baseline for the spoken-word marker and the ruler, and the distance between lines.
+    /// The four fonts of version 1.1 use their own measures. Every later font uses Atkinson's, so nothing jumps.
+    static func lineBox(style: ReaderStyle, body: UIFont) -> (ascent: CGFloat, descent: CGFloat, pitch: Double) {
+        let size = Double(style.sizePt)
+        guard let pitch = ReaderFont.byId(style.fontId).linePitch(sizePt: size, lineHeight: style.lineHeight) else {
+            return (body.ascender, abs(body.descender), Double(body.lineHeight) * style.lineHeight)
         }
-        return UIFont.systemFont(ofSize: size, weight: bold ? .bold : .regular)
+        return (CGFloat(ReaderFont.referenceAscentEm * size), CGFloat(ReaderFont.referenceDescentEm * size), pitch)
     }
 
     // MARK: Attributes
@@ -240,17 +232,24 @@ enum ReaderTypesetter {
     static func baseAttributed(_ string: String, style: ReaderStyle) -> NSMutableAttributedString {
         let size = style.pointSize
         let body = font(fontId: style.fontId, size: size, bold: false)
-        let letterKern = CGFloat(style.letterEm) * size
-        let spaceKern = CGFloat(style.letterEm + Typo.wordSpacingEm(letterEm: style.letterEm)) * size
+        let face = ReaderFont.byId(style.fontId)
+        let letterKern = CGFloat(face.addedLetterEm(style.letterEm)) * size
+        let spaceKern = CGFloat(face.addedLetterEm(style.letterEm) + face.addedWordEm(style.letterEm)) * size
 
         let paragraph = NSMutableParagraphStyle()
         paragraph.alignment = .left
         paragraph.lineBreakMode = .byWordWrapping
         paragraph.lineBreakStrategy = []
         paragraph.hyphenationFactor = 0
-        paragraph.lineHeightMultiple = CGFloat(style.lineHeight)
         let gap = style.paragraphSpacing.isFinite ? max(0, style.paragraphSpacing) : ReaderSettings.legacyParagraphSpacing
-        paragraph.paragraphSpacing = CGFloat(gap) * body.lineHeight * CGFloat(style.lineHeight)
+        if let pitch = face.linePitch(sizePt: Double(style.sizePt), lineHeight: style.lineHeight) {
+            paragraph.minimumLineHeight = CGFloat(pitch)
+            paragraph.maximumLineHeight = CGFloat(pitch)
+            paragraph.paragraphSpacing = CGFloat(gap * pitch)
+        } else {
+            paragraph.lineHeightMultiple = CGFloat(style.lineHeight)
+            paragraph.paragraphSpacing = CGFloat(gap) * body.lineHeight * CGFloat(style.lineHeight)
+        }
 
         let out = NSMutableAttributedString(string: string, attributes: [
             .font: body,
@@ -275,18 +274,17 @@ enum ReaderTypesetter {
     static func attributedString(for rendered: RenderedText, style: ReaderStyle, textColor: UIColor) -> NSAttributedString {
         let out = baseAttributed(rendered.string, style: style)
         out.addAttribute(.foregroundColor, value: textColor, range: NSRange(location: 0, length: out.length))
-        let bold = font(fontId: style.fontId, size: style.pointSize, bold: true)
+        let face = ReaderFont.byId(style.fontId)
+        let bold = ReaderFace.boldAttributes(face, size: style.pointSize)
         let ranges = rendered.wordRanges
         if style.boldStarts {
             // Labs: the start of each longer word in the bold face (DRCore `BoldStart`). Headings are bold already
             // (set below, over this).
-            // Semibold where the font has it (the system font); the bundled families ship Regular and Bold only.
-            let face = ReaderFont.byId(style.fontId)
-            let start: UIFont = (face.regular.flatMap { UIFont(name: $0, size: style.pointSize) } != nil)
-                ? bold : UIFont.systemFont(ofSize: style.pointSize, weight: .semibold)
+            // Semibold where the font has it (the device's own fonts); the other families have Regular and Bold only.
+            let start = ReaderFace.boldStartAttributes(face, size: style.pointSize)
             let length = out.length
             for r in BoldStart.ranges(in: rendered) where r.lowerBound >= 0 && r.upperBound <= length && !r.isEmpty {
-                out.addAttribute(.font, value: start, range: NSRange(location: r.lowerBound, length: r.count))
+                out.addAttributes(start, range: NSRange(location: r.lowerBound, length: r.count))
             }
         }
         for run in PageMath.headingRuns(rendered.headingWords) {
@@ -296,7 +294,7 @@ enum ReaderTypesetter {
             let from = ranges[a].lowerBound
             let to = ranges[b].upperBound
             guard to > from else { continue }
-            out.addAttribute(.font, value: bold, range: NSRange(location: from, length: to - from))
+            out.addAttributes(bold, range: NSRange(location: from, length: to - from))
         }
         return out
     }
@@ -361,7 +359,8 @@ enum ReaderTypesetter {
     /// A page is never shorter than three lines, so one line (plus paragraph spacing) always fits.
     static func minimumPageHeight(style: ReaderStyle) -> CGFloat {
         let body = font(fontId: style.fontId, size: style.pointSize, bold: false)
-        return ceil(3 * body.lineHeight * CGFloat(style.lineHeight))
+        guard ReaderFont.byId(style.fontId).evensLines else { return ceil(3 * body.lineHeight * CGFloat(style.lineHeight)) }
+        return ceil(3 * CGFloat(lineBox(style: style, body: body).pitch))
     }
 
     // MARK: Typesetting
@@ -382,14 +381,14 @@ enum ReaderTypesetter {
         storage.addLayoutManager(manager)
         let chain = layoutPages(storage: storage, manager: manager, width: columnWidth, height: pageHeight)
 
+        let box = lineBox(style: style, body: body)
         let built = ReaderPaging.build(
             rawPages: chain.raw, rendered: rendered, total: total, exactEnd: exactEnd,
-            ascent: Double(body.ascender), descent: Double(abs(body.descender)),
-            fallbackPitch: Double(body.lineHeight) * style.lineHeight)
+            ascent: Double(box.ascent), descent: Double(box.descent), fallbackPitch: box.pitch)
         return TypesetWindow(rendered: rendered, storage: storage, manager: manager, containers: chain.containers,
                              pages: built.pages, firstWord: rendered.firstWord, endWord: built.endWord,
                              columnWidth: columnWidth, pageHeight: pageHeight,
-                             ascent: body.ascender, descent: abs(body.descender))
+                             ascent: box.ascent, descent: box.descent)
     }
 
     /// One `NSTextContainer` per page, chained on one layout manager, until the glyph range is exhausted.

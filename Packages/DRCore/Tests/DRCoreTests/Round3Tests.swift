@@ -22,9 +22,10 @@ final class Round3Tests: XCTestCase {
 
     func testAvailableFontsForLanguage() {
         XCTAssertEqual(ReaderFont.available(for: "en"), ReaderFont.all)
-        XCTAssertEqual(ReaderFont.available(for: "tr").map(\.id), ["atkinson", "lexend", "literata", "system"])
-        XCTAssertEqual(ReaderFont.available(for: "vi").map(\.id), ["lexend", "literata", "system"])
-        XCTAssertEqual(ReaderFont.available(for: "vi-VN").map(\.id), ["lexend", "literata", "system"])
+        XCTAssertEqual(ReaderFont.available(for: "tr"), ReaderFont.all)
+        let vietnamese = ["inclusivesans", "system", "lexend", "verdana", "literata", "newyork", "aleo", "opendyslexic", "rounded"]
+        XCTAssertEqual(ReaderFont.available(for: "vi").map(\.id), vietnamese)
+        XCTAssertEqual(ReaderFont.available(for: "vi-VN").map(\.id), vietnamese)
         XCTAssertFalse(ReaderFont.available(for: "").isEmpty)
     }
 

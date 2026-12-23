@@ -26,11 +26,17 @@ public enum Typo {
     /// Widening letters without widening word gaps slows reading, so the visible word gap stays at
     /// least 3.5 times the letter gap, and never drops below the WCAG floor of 0.16 em.
     /// Works for any positive `letterEm`, inside the slider range or not.
-    public static func wordSpacingEm(letterEm: Double) -> Double {
+    ///
+    /// `spaceGlyphEm` is the width of the font's own space, `ownLetterGapEm` the letter spacing drawn into the font.
+    /// A font whose space is already as wide as an ordinary space plus the WCAG gap (OpenDyslexic 0.847,
+    /// Courier Prime 0.600) gets no forced extra. The defaults give the version 1.1 result for every value.
+    public static func wordSpacingEm(letterEm: Double, spaceGlyphEm: Double = Typo.spaceGlyphEm,
+                                     ownLetterGapEm: Double = 0) -> Double {
         let l = safe(letterEm)
-        let needGap = minWordToLetterRatio * l             // visible gap between words, in em
-        let extra = needGap - spaceGlyphEm - l             // what must be added on top of a plain space
-        return max(wcagWordSpacingEm, roundedUp(extra + 0.04))
+        let needGap = minWordToLetterRatio * (ownLetterGapEm + l)   // visible gap between words, in em
+        let extra = needGap - spaceGlyphEm - l             // what must be added on top of the space
+        let floor = spaceGlyphEm >= Typo.spaceGlyphEm + wcagWordSpacingEm ? 0 : wcagWordSpacingEm
+        return max(floor, roundedUp(extra + 0.04))
     }
 
     /// Visible gap between words divided by the gap between letters.

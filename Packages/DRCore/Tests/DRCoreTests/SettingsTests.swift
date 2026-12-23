@@ -461,7 +461,12 @@ final class SettingsTests: XCTestCase {
     }
 
     func testFontsAndFallback() {
-        XCTAssertEqual(ReaderFont.all.map(\.id), ["atkinson", "lexend", "literata", "system"])
+        XCTAssertEqual(ReaderFont.all.map(\.id), [
+            "atkinson", "inclusivesans", "luciole", "system", "lexend", "verdana", "literata", "newyork", "georgia", "aleo",
+            "opendyslexic", "rounded", "comicrelief", "courierprime",
+        ])
+        // The ids of 1.0 and 1.1 are in people's settings. They must never go away.
+        for id in ["atkinson", "lexend", "literata", "system"] { XCTAssertEqual(ReaderFont.byId(id).id, id) }
         XCTAssertEqual(ReaderFont.byId("lexend").regular, "Lexend-Regular")
         XCTAssertEqual(ReaderFont.byId("lexend").bold, "Lexend-Bold")
         XCTAssertEqual(ReaderFont.byId("atkinson").regular, "AtkinsonHyperlegible-Regular")
@@ -471,7 +476,7 @@ final class SettingsTests: XCTestCase {
         XCTAssertNil(ReaderFont.byId("system").regular)
         XCTAssertNil(ReaderFont.byId("system").bold)
         XCTAssertEqual(ReaderFont.byId("comic-sans").id, "atkinson")
-        XCTAssertEqual(Set(ReaderFont.all.map(\.id)).count, 4)
+        XCTAssertEqual(Set(ReaderFont.all.map(\.id)).count, ReaderFont.all.count)
     }
 
     func testBrand() {
