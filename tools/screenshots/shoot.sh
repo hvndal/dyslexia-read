@@ -52,12 +52,14 @@ for entry in $LANGUAGES; do
     fi
     # Nothing in the app moves by itself, so a finished screen looks the same twice. A slow machine gets more time.
     if [ "$scene" != listening ]; then
-      for _ in 1 2 3 4 5 6; do
+      for _ in $(seq 40); do
         sleep 2; xcrun simctl io "$UDID" screenshot --type=png "$FILE.next" 2>/dev/null
-        if cmp -s "$FILE" "$FILE.next"; then break; fi
+        # Twice the same, and not twice empty.
+        if cmp -s "$FILE" "$FILE.next" && [ "$(stat -f%z "$FILE")" -ge "$EMPTY" ]; then break; fi
         mv "$FILE.next" "$FILE"
       done
       rm -f "$FILE.next"
+      if [ "$(stat -f%z "$FILE")" -lt "$EMPTY" ]; then echo "$FILE is empty"; exit 1; fi
     fi
     GOT=$(sips -g pixelWidth -g pixelHeight "$FILE" | awk '/pixel/{printf "%s ", $2}')
     [ "$GOT" = "$SIZE " ] || { echo "$FILE is $GOT, the App Store wants $SIZE: wrong simulator"; exit 1; }
