@@ -911,6 +911,378 @@
    "order": 100
   },
   {
+   "id": "the-tale-of-tsar-saltan",
+   "title": "The Tale of Tsar Saltan",
+   "shortTitle": "Tsar Saltan",
+   "byline": "After Alexander Pushkin, pictures by Ivan Bilibin",
+   "kind": "story",
+   "blurb": "A barrel at sea, a city with golden domes and a white swan who helps a prince find his father.",
+   "credit": "Words: Lagom, after Alexander Pushkin (1799-1837). Pictures: Ivan Bilibin (1876-1942), 1905. Public domain.",
+   "language": "en",
+   "cover": "cover.webp",
+   "text": "text.txt",
+   "words": 1066,
+   "pictures": [
+    {
+     "file": "swan.webp",
+     "width": 1040,
+     "height": 1040,
+     "alt": "A white swan with a small crown spreads its wings above foaming waves, inside a dark blue circle.",
+     "caption": "The white swan"
+    },
+    {
+     "file": "window.webp",
+     "width": 1300,
+     "height": 1012,
+     "alt": "On a winter evening a tsar in a long flowered robe bends to listen by a wooden house with lit windows.",
+     "caption": "The tsar listens"
+    },
+    {
+     "file": "farewell.webp",
+     "width": 1300,
+     "height": 1012,
+     "alt": "A tsar with a long red beard stands among women who weep into their sleeves, and a small dog looks up.",
+     "caption": "Saying goodbye"
+    },
+    {
+     "file": "barrel.webp",
+     "width": 1300,
+     "height": 1010,
+     "alt": "A barrel rides on huge green waves under a sky full of stars.",
+     "caption": "The barrel at sea"
+    },
+    {
+     "file": "city.webp",
+     "width": 835,
+     "height": 1300,
+     "alt": "A man in a patterned coat and a woman in a shawl look from a flowery hill at a white city with golden domes.",
+     "caption": "The new city"
+    },
+    {
+     "file": "ship.webp",
+     "width": 1300,
+     "height": 1011,
+     "alt": "A red ship climbs over green waves, and far away a small white city stands on an island.",
+     "caption": "Over the sea"
+    },
+    {
+     "file": "throne.webp",
+     "width": 1300,
+     "height": 604,
+     "alt": "A tsar sits on his throne, and men in richly patterned coats bow before him.",
+     "caption": "The merchants bring news"
+    },
+    {
+     "file": "knights.webp",
+     "width": 1300,
+     "height": 468,
+     "alt": "A long row of knights with tall red spears marches out of the dark sea at night.",
+     "caption": "The thirty-three knights"
+    },
+    {
+     "file": "shore.webp",
+     "width": 524,
+     "height": 1300,
+     "alt": "A prince in a long green coat stands by the sea, and a white swan swims near the shore.",
+     "caption": "The prince and the swan"
+    },
+    {
+     "file": "feast.webp",
+     "width": 1300,
+     "height": 1012,
+     "alt": "Guests feast at a long white table, while a person in a blue robe sits on the floor near a cat.",
+     "caption": "The feast"
+    }
+   ],
+   "order": 102
+  },
+  {
+   "id": "a-childs-garden-of-verses",
+   "title": "A Child’s Garden of Verses",
+   "shortTitle": "A Garden of Verses",
+   "byline": "Robert Louis Stevenson, pictures by Jessie Willcox Smith",
+   "kind": "poem",
+   "blurb": "Poems about bedtime, boats, shadows and swings, as a child sees them.",
+   "credit": "Words: Robert Louis Stevenson (1850-1894), 1885, shortened. Pictures: Jessie Willcox Smith (1863-1935), 1905. Public domain.",
+   "language": "en",
+   "cover": "cover.webp",
+   "text": "text.txt",
+   "words": 3664,
+   "pictures": [
+    {
+     "file": "bed.webp",
+     "width": 771,
+     "height": 1200,
+     "alt": "A small child in white stands in the evening light beside a tall dark bed.",
+     "caption": "To go to bed by day"
+    },
+    {
+     "file": "lands.webp",
+     "width": 762,
+     "height": 1200,
+     "alt": "A child has climbed high into a big old tree and looks out over gardens and fields.",
+     "caption": "Up in the cherry tree"
+    },
+    {
+     "file": "counterpane.webp",
+     "width": 772,
+     "height": 1200,
+     "alt": "A child reads in bed, and rows of toy soldiers march over the white hills of the blanket.",
+     "caption": "The pleasant land of counterpane"
+    },
+    {
+     "file": "shadow.webp",
+     "width": 766,
+     "height": 1200,
+     "alt": "A child in white stands on a big rock by the sea and looks down at a long shadow.",
+     "caption": "My shadow"
+    },
+    {
+     "file": "river.webp",
+     "width": 933,
+     "height": 1400,
+     "alt": "Two children kneel on a flat rock and look at their faces in a rippling pool.",
+     "caption": "Faces on the shaken pool"
+    },
+    {
+     "file": "hayloft.webp",
+     "width": 791,
+     "height": 1200,
+     "alt": "A child lies in golden hay, and a hat with a big blue bow lies close by.",
+     "caption": "The happy hills of hay"
+    },
+    {
+     "file": "passage.webp",
+     "width": 799,
+     "height": 1200,
+     "alt": "A child with a candle walks in a dark hall, and a big black shadow falls on the wall.",
+     "caption": "The long black passage"
+    },
+    {
+     "file": "books.webp",
+     "width": 806,
+     "height": 1200,
+     "alt": "A child sits by a sunny window on a flowered cushion and reads a book.",
+     "caption": "Picture story-books"
+    },
+    {
+     "file": "littleland.webp",
+     "width": 780,
+     "height": 1200,
+     "alt": "A child in a checked smock sits cross-legged with closed eyes, below people who sew white cloth.",
+     "caption": "Just shut my eyes"
+    },
+    {
+     "file": "flowers.webp",
+     "width": 802,
+     "height": 1200,
+     "alt": "A child looks up among tall garden flowers in pink, blue, yellow and white.",
+     "caption": "Among the flowers"
+    },
+    {
+     "file": "auntie.webp",
+     "width": 839,
+     "height": 1200,
+     "alt": "A woman in a wide hat sits on a garden bench with many children crowding around her.",
+     "caption": "Chief of our aunts"
+    }
+   ],
+   "order": 104
+  },
+  {
+   "id": "the-seashore-book",
+   "title": "The Seashore Book",
+   "shortTitle": "The Seashore Book",
+   "byline": "By E. Boyd Smith",
+   "kind": "places",
+   "blurb": "Bob and Betty spend a summer with an old sailor and watch a great wooden ship built and sent to sea.",
+   "credit": "Words: E. Boyd Smith (1860-1943), 1912, shortened. Pictures: E. Boyd Smith (1860-1943), 1912. Public domain.",
+   "language": "en",
+   "cover": "cover.webp",
+   "text": "text.txt",
+   "words": 3831,
+   "pictures": [
+    {
+     "file": "row.webp",
+     "width": 1160,
+     "height": 868,
+     "alt": "An old man with a pipe rows a boy, a girl and a dog in a green boat across a calm harbor.",
+     "caption": "The first row"
+    },
+    {
+     "file": "shipyard.webp",
+     "width": 1160,
+     "height": 864,
+     "alt": "Men with tools build a great wooden ship, while an old sailor and two children look on.",
+     "caption": "The shipyard"
+    },
+    {
+     "file": "clams.webp",
+     "width": 1160,
+     "height": 856,
+     "alt": "An old man and three children hunt for clams at low tide, while a dog sniffs at a crab.",
+     "caption": "Digging clams"
+    },
+    {
+     "file": "sails.webp",
+     "width": 1160,
+     "height": 861,
+     "alt": "Men sew big white sails while an old captain and two children look on.",
+     "caption": "The sail loft"
+    },
+    {
+     "file": "logs.webp",
+     "width": 1159,
+     "height": 859,
+     "alt": "From a boat named Mary Ann, people watch men standing on floating logs with long poles.",
+     "caption": "The log boom"
+    },
+    {
+     "file": "launch.webp",
+     "width": 1097,
+     "height": 809,
+     "alt": "A crowd waves as a ship decked with flags slides down to the water. Two children watch from a high wooden stand.",
+     "caption": "The launching"
+    },
+    {
+     "file": "wreck.webp",
+     "width": 1160,
+     "height": 867,
+     "alt": "An old man with a pipe sits in a rowboat while children explore a broken ship that lies on the rocks.",
+     "caption": "The wreck"
+    },
+    {
+     "file": "riggers.webp",
+     "width": 1160,
+     "height": 861,
+     "alt": "Sailors climb high among the masts, ropes and sails of a ship.",
+     "caption": "The riggers"
+    },
+    {
+     "file": "loading.webp",
+     "width": 1160,
+     "height": 859,
+     "alt": "Men roll barrels up a plank into a big dark ship, while children watch from a pile of boxes.",
+     "caption": "Loading the ship"
+    },
+    {
+     "file": "away.webp",
+     "width": 1160,
+     "height": 867,
+     "alt": "People on a green hill wave as a ship with many white sails leaves the harbor.",
+     "caption": "The ship sails away"
+    }
+   ],
+   "order": 106
+  },
+  {
+   "id": "the-dance-of-the-flamingo",
+   "title": "The Dance of the Flamingo",
+   "shortTitle": "Flamingos",
+   "byline": "By Anita Mani",
+   "kind": "nature",
+   "blurb": "Why flamingos are pink, how they eat upside down and where they build their nests, with photos.",
+   "credit": "The Dance of the Flamingo (English), written by Anita Mani, photographs by Anita Mani and Vijay Kumar Sethi, supported by HDFC Asset Management Company Limited, published by Pratham Books (© Pratham Books, 2015) under a CC BY 4.0 license on StoryWeaver. CC BY 4.0, creativecommons.org/licenses/by/4.0. Changes: photos cropped, some drawings left out, chapter titles added, small typing errors fixed and two facts corrected.",
+   "language": "en",
+   "cover": "cover.webp",
+   "text": "text.txt",
+   "words": 1806,
+   "pictures": [
+    {
+     "file": "wading.webp",
+     "width": 1073,
+     "height": 579,
+     "alt": "A flamingo with open wings skims over the water while others wade behind it.",
+     "caption": "Ready to fly"
+    },
+    {
+     "file": "heads.webp",
+     "width": 1073,
+     "height": 772,
+     "alt": "Many flamingos crowd together, showing curved necks and pink beaks with black tips.",
+     "caption": "Pink from their food"
+    },
+    {
+     "file": "legs.webp",
+     "width": 1073,
+     "height": 514,
+     "alt": "Pale flamingos stand on long thin red legs in shallow water by green grass.",
+     "caption": "Very long legs"
+    },
+    {
+     "file": "flying.webp",
+     "width": 1073,
+     "height": 430,
+     "alt": "Flamingos fly across a blue sky with their necks and legs stretched out.",
+     "caption": "Flying together"
+    },
+    {
+     "file": "running.webp",
+     "width": 1073,
+     "height": 514,
+     "alt": "Flamingos run across the water with open wings and make small splashes.",
+     "caption": "Running to lift off"
+    },
+    {
+     "file": "takeoff.webp",
+     "width": 1073,
+     "height": 514,
+     "alt": "A great flock of flamingos lifts off from a lake, with wings up and down.",
+     "caption": "A flock takes off"
+    },
+    {
+     "file": "wings.webp",
+     "width": 1073,
+     "height": 514,
+     "alt": "One tall flamingo spreads red and black wings above the rest of the flock.",
+     "caption": "Wings open wide"
+    },
+    {
+     "file": "walking.webp",
+     "width": 1073,
+     "height": 772,
+     "alt": "Four flamingos walk through wet green grass, one with its head down to feed.",
+     "caption": "Feeding in the grass"
+    },
+    {
+     "file": "mirror.webp",
+     "width": 1073,
+     "height": 772,
+     "alt": "A line of pink flamingos stands in dark still water that mirrors them.",
+     "caption": "Pink on dark water"
+    },
+    {
+     "file": "flock.webp",
+     "width": 1073,
+     "height": 514,
+     "alt": "Thousands of pink flamingos stand so close that they cover the water.",
+     "caption": "Lesser flamingos at Lake Bogoria"
+    },
+    {
+     "file": "feeding.webp",
+     "width": 1073,
+     "height": 472,
+     "alt": "Flamingos walk over wet mud with their heads bent down to feed.",
+     "caption": "Heads down to eat"
+    },
+    {
+     "file": "shallows.webp",
+     "width": 1073,
+     "height": 514,
+     "alt": "Hundreds of flamingos are spread across wide shallow water with trees behind.",
+     "caption": "Calling to each other"
+    },
+    {
+     "file": "above.webp",
+     "width": 1073,
+     "height": 772,
+     "alt": "Seen from above, pink lines of flamingos curve around green patches in a lake.",
+     "caption": "Seen from above"
+    }
+   ],
+   "order": 108
+  },
+  {
    "id": "a-christmas-carol",
    "title": "A Christmas Carol: Marley’s Ghost",
    "shortTitle": "A Christmas Carol",
@@ -988,6 +1360,229 @@
     }
    ],
    "order": 110
+  },
+  {
+   "id": "ivan-the-firebird-and-the-grey-wolf",
+   "title": "Ivan, the Firebird and the Grey Wolf",
+   "shortTitle": "Ivan and the Wolf",
+   "byline": "A Russian folk tale, pictures by Ivan Bilibin",
+   "kind": "story",
+   "blurb": "A bird like fire steals golden apples, and the youngest son sets out to find it with a wolf as his friend.",
+   "credit": "Words: Lagom. Pictures: Ivan Bilibin (1876-1942), 1901. Public domain.",
+   "language": "en",
+   "cover": "cover.webp",
+   "text": "text.txt",
+   "words": 1104,
+   "pictures": [
+    {
+     "file": "wolf-hill.webp",
+     "width": 1300,
+     "height": 358,
+     "alt": "A dark wolf walks toward a far town at sunset. A golden bird is painted on each side.",
+     "caption": "The grey wolf"
+    },
+    {
+     "file": "firebird.webp",
+     "width": 1029,
+     "height": 1300,
+     "alt": "At night Ivan sits on the grass and reaches up for the long, pale tail of the Firebird.",
+     "caption": "The Firebird"
+    },
+    {
+     "file": "stone.webp",
+     "width": 1029,
+     "height": 1300,
+     "alt": "A knight on a white horse reads a stone with writing on it, and old bones lie in the grass.",
+     "caption": "The great stone"
+    },
+    {
+     "file": "sons.webp",
+     "width": 1300,
+     "height": 851,
+     "alt": "Ivan, in grey armor, hangs his head among guards with big axes, before an old tsar with a white beard.",
+     "caption": "Ivan is caught"
+    },
+    {
+     "file": "princess.webp",
+     "width": 1023,
+     "height": 1300,
+     "alt": "A man in armor and a princess with a long black braid stand before the throne of an old tsar.",
+     "caption": "Before the tsar"
+    },
+    {
+     "file": "ride.webp",
+     "width": 808,
+     "height": 1300,
+     "alt": "Ivan rides the grey wolf between birch trees, and a princess leaps behind him on a horse with a pale mane.",
+     "caption": "Through the forest"
+    }
+   ],
+   "order": 112
+  },
+  {
+   "id": "flowers-from-shakespeares-garden",
+   "title": "Flowers from Shakespeare’s Garden",
+   "shortTitle": "Shakespeare’s Garden",
+   "byline": "Pictures by Walter Crane",
+   "kind": "nature",
+   "blurb": "Each flower is dressed as a person, with a line from Shakespeare and a few plain words about the plant.",
+   "credit": "Words: Lagom, with lines by William Shakespeare (1564-1616). Pictures: Walter Crane (1845-1915), 1909. Public domain.",
+   "language": "en",
+   "cover": "cover.webp",
+   "text": "text.txt",
+   "words": 470,
+   "pictures": [
+    {
+     "file": "daffodil.webp",
+     "width": 924,
+     "height": 1400,
+     "alt": "Three women in daffodil hats bend in the wind near a winged piper. The lettering reads: daffodils, that come before the swallow dares.",
+     "caption": "The daffodil"
+    },
+    {
+     "file": "oxlip.webp",
+     "width": 1018,
+     "height": 1400,
+     "alt": "An ox with a flower crown stands behind a tall yellow oxlip. The lettering reads: bold oxlips, and.",
+     "caption": "The oxlip"
+    },
+    {
+     "file": "crown.webp",
+     "width": 912,
+     "height": 1400,
+     "alt": "A queen sits in a white dress under hanging yellow bells. The lettering reads: The crown imperial.",
+     "caption": "The crown imperial"
+    },
+    {
+     "file": "lily.webp",
+     "width": 971,
+     "height": 1400,
+     "alt": "Three women wear dresses of orange and white lilies. The lettering reads: lilies of all kinds.",
+     "caption": "The lilies"
+    },
+    {
+     "file": "iris.webp",
+     "width": 871,
+     "height": 1400,
+     "alt": "A woman dressed as an iris holds up a flower and a long leaf. The lettering reads: The flower-de-luce being one!",
+     "caption": "The iris"
+    },
+    {
+     "file": "marigold.webp",
+     "width": 994,
+     "height": 1400,
+     "alt": "A woman dressed in marigolds stands before a low sun. The lettering reads: The marigold that goes to bed with the sun.",
+     "caption": "The marigold"
+    },
+    {
+     "file": "carnation.webp",
+     "width": 881,
+     "height": 1400,
+     "alt": "Two women wear frilled pink and white carnation dresses. The lettering reads: The fairest flowers o’ the season are our carnations.",
+     "caption": "The carnations"
+    },
+    {
+     "file": "pansy.webp",
+     "width": 939,
+     "height": 1400,
+     "alt": "A woman in a dress of pansies rests her head on her hand. The lettering reads: and there is pansies, that’s for thoughts.",
+     "caption": "The pansy"
+    },
+    {
+     "file": "wheat.webp",
+     "width": 989,
+     "height": 1400,
+     "alt": "A golden woman holds sheaves of grain. The lettering reads: Ceres, most bounteous lady, thy rich lees of wheat, rye, barley.",
+     "caption": "Wheat, rye and barley"
+    },
+    {
+     "file": "harebell.webp",
+     "width": 975,
+     "height": 1400,
+     "alt": "A dancer covered in pale blue bells leaps beside a hare. The lettering reads: The azured harebell, like thy veins.",
+     "caption": "The harebell"
+    },
+    {
+     "file": "strawberry.webp",
+     "width": 865,
+     "height": 1400,
+     "alt": "A girl in strawberry leaves sits below a tall nettle man. The lettering reads: The strawberry grows underneath the nettle.",
+     "caption": "The wild strawberry"
+    },
+    {
+     "file": "blackberry.webp",
+     "width": 878,
+     "height": 1400,
+     "alt": "A woman in a yellow scarf picks blackberries. The lettering reads: If reasons were as plentiful as blackberries.",
+     "caption": "The blackberries"
+    },
+    {
+     "file": "holly.webp",
+     "width": 905,
+     "height": 1400,
+     "alt": "A merry man in holly leaves holds up a drinking horn. The lettering reads: Heigh-ho! sing, heigh-ho! unto the green holly.",
+     "caption": "The holly"
+    },
+    {
+     "file": "laurel.webp",
+     "width": 923,
+     "height": 1400,
+     "alt": "A woman holds laurel wreaths beside the word Finis. The lettering reads: Prerogative of age, crowns, sceptres, laurels.",
+     "caption": "The laurel"
+    }
+   ],
+   "order": 114
+  },
+  {
+   "id": "beauty-and-the-beast",
+   "title": "Beauty and the Beast",
+   "shortTitle": "Beauty and the Beast",
+   "byline": "Pictures by Walter Crane",
+   "kind": "story",
+   "blurb": "A father picks one rose, and his youngest daughter goes to live in the palace of a Beast.",
+   "credit": "Words: Lagom. Pictures: Walter Crane (1845-1915), 1874. Colour printing: Edmund Evans (1826-1905). Public domain.",
+   "language": "en",
+   "cover": "cover.webp",
+   "text": "text.txt",
+   "words": 751,
+   "pictures": [
+    {
+     "file": "rose-beast.webp",
+     "width": 1039,
+     "height": 1200,
+     "alt": "The Beast, with the head of a boar and a red coat, stops the merchant among the roses near a palace.",
+     "caption": "The Beast finds the merchant"
+    },
+    {
+     "file": "rose.webp",
+     "width": 1039,
+     "height": 1200,
+     "alt": "The merchant stands at his door and gives the rose to Beauty while the family looks on.",
+     "caption": "Beauty gets her rose"
+    },
+    {
+     "file": "sofa-beauty.webp",
+     "width": 1086,
+     "height": 1200,
+     "alt": "Beauty sits on a sofa in a pink dress and holds a fan, with a lute leaning nearby.",
+     "caption": "Beauty in the evening"
+    },
+    {
+     "file": "sofa-beast.webp",
+     "width": 1062,
+     "height": 1200,
+     "alt": "The Beast sits on a sofa in his red coat, with his hat on his knee.",
+     "caption": "The Beast asks"
+    },
+    {
+     "file": "garden.webp",
+     "width": 759,
+     "height": 1300,
+     "alt": "Beauty bends over the Beast, who lies on the grass under flowering bushes.",
+     "caption": "Beauty finds the Beast"
+    }
+   ],
+   "order": 116
   },
   {
    "id": "rain-and-snow",
@@ -1090,6 +1685,299 @@
    "order": 120
   },
   {
+   "id": "the-jumblies-and-other-nonsense-verses",
+   "title": "The Jumblies and Other Nonsense Verses",
+   "shortTitle": "The Jumblies",
+   "byline": "Edward Lear, pictures by L. Leslie Brooke",
+   "kind": "poem",
+   "blurb": "Nonsense poems to read aloud: a sieve goes to sea, an owl marries a cat and a duck rides a kangaroo.",
+   "credit": "Words: Edward Lear (1812-1888), shortened. Pictures: L. Leslie Brooke (1862-1940), about 1910. Public domain.",
+   "language": "en",
+   "cover": "cover.webp",
+   "text": "text.txt",
+   "words": 3526,
+   "pictures": [
+    {
+     "file": "jumblies.webp",
+     "width": 1195,
+     "height": 1300,
+     "alt": "Small people with green hair and blue hands crowd into a round boat with a pale green sail, on a rolling sea.",
+     "caption": "To sea in a sieve"
+    },
+    {
+     "file": "owl.webp",
+     "width": 935,
+     "height": 1300,
+     "alt": "The Owl and the Pussy-Cat dance hand in hand on the sand by the water.",
+     "caption": "By the light of the moon"
+    },
+    {
+     "file": "duck.webp",
+     "width": 737,
+     "height": 1000,
+     "alt": "The Kangaroo leaps through the air with the Duck on the tip of its tail.",
+     "caption": "Away they went"
+    },
+    {
+     "file": "dong.webp",
+     "width": 722,
+     "height": 1000,
+     "alt": "The Dong walks through a wood, plays a pipe, and wears a very long nose with a glowing lamp.",
+     "caption": "The Dong"
+    },
+    {
+     "file": "mice.webp",
+     "width": 738,
+     "height": 1000,
+     "alt": "Mice wash and dress and dance for tea around a very big cup.",
+     "caption": "Ready in time for tea"
+    },
+    {
+     "file": "lady.webp",
+     "width": 734,
+     "height": 1000,
+     "alt": "A lady in a long blue dress stands among white hens, beside a small man with a big round head.",
+     "caption": "Lady Jingly Jones"
+    },
+    {
+     "file": "arly.webp",
+     "width": 949,
+     "height": 1300,
+     "alt": "An old man in a blue coat bends over the brambles, with a cricket on his nose.",
+     "caption": "Uncle Arly and the Cricket"
+    }
+   ],
+   "order": 122
+  },
+  {
+   "id": "old-games-to-play",
+   "title": "Old Games to Play",
+   "shortTitle": "Old Games to Play",
+   "byline": "Pictures by Kate Greenaway",
+   "kind": "art",
+   "blurb": "Old games for gardens and streets, each with a soft picture and simple rules.",
+   "credit": "Words: Lagom. Pictures: Kate Greenaway (1846-1901), 1889. Color printing by Edmund Evans (1826-1905). Public domain.",
+   "language": "en",
+   "cover": "cover.webp",
+   "text": "text.txt",
+   "words": 732,
+   "pictures": [
+    {
+     "file": "puss.webp",
+     "width": 1050,
+     "height": 733,
+     "alt": "Five girls in long dresses play among the trees of an orchard.",
+     "caption": "Puss in the Corner"
+    },
+    {
+     "file": "marbles.webp",
+     "width": 1050,
+     "height": 767,
+     "alt": "Children play marbles under a tree by an old wall.",
+     "caption": "Playing marbles"
+    },
+    {
+     "file": "battledore.webp",
+     "width": 1050,
+     "height": 821,
+     "alt": "Three girls with rackets play with shuttlecocks in front of a tall hedge.",
+     "caption": "Battledore and Shuttlecock"
+    },
+    {
+     "file": "mulberry.webp",
+     "width": 1050,
+     "height": 645,
+     "alt": "Children hold hands and dance in a ring near a bare tree.",
+     "caption": "Mulberry Bush"
+    },
+    {
+     "file": "hopscotch.webp",
+     "width": 1050,
+     "height": 690,
+     "alt": "A girl hops on one foot over squares marked on the ground while others watch in a street.",
+     "caption": "Playing hopscotch"
+    },
+    {
+     "file": "oranges.webp",
+     "width": 1050,
+     "height": 643,
+     "alt": "Two girls make an arch with their arms, and a line of children passes under it.",
+     "caption": "Oranges and Lemons"
+    },
+    {
+     "file": "hoops.webp",
+     "width": 1050,
+     "height": 825,
+     "alt": "Children roll hoops along a village street.",
+     "caption": "Rolling hoops"
+    },
+    {
+     "file": "swings.webp",
+     "width": 1050,
+     "height": 712,
+     "alt": "A girl sits on a garden swing, and another girl stands beside her.",
+     "caption": "On the swings"
+    },
+    {
+     "file": "hide.webp",
+     "width": 1050,
+     "height": 555,
+     "alt": "Two children hide behind a big sack while a girl in a yellow hat hides her eyes at a door.",
+     "caption": "Hide-and-Seek"
+    },
+    {
+     "file": "bubbles.webp",
+     "width": 1050,
+     "height": 725,
+     "alt": "Two girls dip their pipes into a bowl of soapy water on a garden bench.",
+     "caption": "Soap bubbles"
+    },
+    {
+     "file": "leader.webp",
+     "width": 1050,
+     "height": 605,
+     "alt": "Five children walk in a line along a low stone wall behind a water pump.",
+     "caption": "Follow My Leader"
+    },
+    {
+     "file": "kites.webp",
+     "width": 1050,
+     "height": 755,
+     "alt": "A child in red flies a kite while two girls watch from the grass.",
+     "caption": "Flying kites"
+    },
+    {
+     "file": "ball.webp",
+     "width": 1050,
+     "height": 783,
+     "alt": "Two girls throw a ball to each other on the grass.",
+     "caption": "Throwing a ball"
+    },
+    {
+     "file": "skipping.webp",
+     "width": 1050,
+     "height": 692,
+     "alt": "One girl jumps over a long rope that two others turn by a garden door.",
+     "caption": "Skipping rope"
+    }
+   ],
+   "order": 124
+  },
+  {
+   "id": "the-grass-seeker",
+   "title": "The Grass Seeker",
+   "shortTitle": "The Grass Seeker",
+   "byline": "By Uddalak Gupta",
+   "kind": "places",
+   "blurb": "A shepherd of 67 walks his goats and sheep high into the Himalayas to find fresh summer grass.",
+   "credit": "The Grass Seeker (English), written by Uddalak Gupta, photographs by Ruhani Kaur, supported by Parag, an initiative of Tata Trusts, published by Pratham Books (© Pratham Books, 2020) under a CC BY 4.0 license on StoryWeaver. Read, create and translate stories for free on www.storyweaver.org.in. CC BY 4.0, creativecommons.org/licenses/by/4.0. Changes: photos cropped, map left out, chapter titles added.",
+   "language": "en",
+   "cover": "cover.webp",
+   "text": "text.txt",
+   "words": 659,
+   "pictures": [
+    {
+     "file": "rock.webp",
+     "width": 1073,
+     "height": 513,
+     "alt": "A man with a stick stands on a flat rock in a mountain valley under white clouds.",
+     "caption": "Room Singh"
+    },
+    {
+     "file": "sky.webp",
+     "width": 1073,
+     "height": 769,
+     "alt": "A man stands, very small, on a steep green slope under a big blue sky, with snowy peaks behind.",
+     "caption": "Setting off"
+    },
+    {
+     "file": "slope.webp",
+     "width": 1073,
+     "height": 769,
+     "alt": "A large flock of sheep and goats grazes on a green slope below a snowy peak.",
+     "caption": "The flock grazes"
+    },
+    {
+     "file": "stones.webp",
+     "width": 1073,
+     "height": 540,
+     "alt": "Goats and sheep feed among large grey rocks in a green valley.",
+     "caption": "Among the rocks"
+    },
+    {
+     "file": "boulder.webp",
+     "width": 1073,
+     "height": 769,
+     "alt": "White goats rest around a huge leaning rock under a deep blue sky.",
+     "caption": "A giant rock"
+    },
+    {
+     "file": "flock.webp",
+     "width": 1073,
+     "height": 527,
+     "alt": "A flock of long-haired goats stands in green grass with a man behind them.",
+     "caption": "The climb begins"
+    },
+    {
+     "file": "ice.webp",
+     "width": 1073,
+     "height": 769,
+     "alt": "A muddy river winds under thick banks of old snow in a rocky valley.",
+     "caption": "Snow bridges"
+    },
+    {
+     "file": "mist.webp",
+     "width": 1073,
+     "height": 769,
+     "alt": "A man in a long coat carries a bundle of sticks along a grassy path towards low white clouds.",
+     "caption": "Walking in the clouds"
+    },
+    {
+     "file": "goat.webp",
+     "width": 1073,
+     "height": 769,
+     "alt": "One small goat stands on top of a great brown rock, with mist all around.",
+     "caption": "A goat on a rock"
+    },
+    {
+     "file": "snow.webp",
+     "width": 1073,
+     "height": 769,
+     "alt": "A rocky slope has only a thin patch of snow left beside a small stream.",
+     "caption": "Little snow is left"
+    },
+    {
+     "file": "stream.webp",
+     "width": 1073,
+     "height": 769,
+     "alt": "Two people pick their way over rocks in a rushing white stream.",
+     "caption": "Crossing the water"
+    },
+    {
+     "file": "flowers.webp",
+     "width": 1073,
+     "height": 537,
+     "alt": "An older man in a green cap sits among yellow flowers, with snowy peaks behind.",
+     "caption": "At home"
+    },
+    {
+     "file": "light.webp",
+     "width": 1073,
+     "height": 769,
+     "alt": "Goats stand among tall dark rocks while a pale sun shines through the mist.",
+     "caption": "Morning light"
+    },
+    {
+     "file": "walk.webp",
+     "width": 1073,
+     "height": 769,
+     "alt": "A man walks alone over a field of boulders under a cloudy sky.",
+     "caption": "Walking on"
+    }
+   ],
+   "order": 126
+  },
+  {
    "id": "bees-like-jewels",
    "title": "Bees Like Jewels",
    "shortTitle": "Bees Like Jewels",
@@ -1190,6 +2078,78 @@
    "order": 130
   },
   {
+   "id": "cinderella-and-other-fairy-tales",
+   "title": "Cinderella and Other Fairy Tales",
+   "shortTitle": "Cinderella",
+   "byline": "Dinah Maria Mulock Craik, pictures by Warwick Goble",
+   "kind": "story",
+   "blurb": "Eight old tales told again, from Cinderella to Beauty and the Beast, one for each sitting.",
+   "credit": "Words: Dinah Maria Mulock Craik (1826-1887), 1863, shortened. Pictures: Warwick Goble (1862-1943), 1913. Public domain.",
+   "language": "en",
+   "cover": "cover.webp",
+   "text": "text.txt",
+   "words": 18778,
+   "pictures": [
+    {
+     "file": "cinderella.webp",
+     "width": 836,
+     "height": 1184,
+     "alt": "Cinderella sits by the kitchen fire with one white slipper on, and a rat and a pumpkin lie near her feet.",
+     "caption": "Cinderella by the fire"
+    },
+    {
+     "file": "frog.webp",
+     "width": 1184,
+     "height": 824,
+     "alt": "A princess with long fair hair and a green gown holds a golden ball in the wood, and a frog sits behind her.",
+     "caption": "The princess and the frog"
+    },
+    {
+     "file": "sleeping.webp",
+     "width": 1184,
+     "height": 823,
+     "alt": "A young prince in a red cap bends over the princess on a bed with green curtains, and a small dog sits below.",
+     "caption": "The princess wakes"
+    },
+    {
+     "file": "rumpel.webp",
+     "width": 1184,
+     "height": 827,
+     "alt": "A little man in red and green stands before the queen, who wears a tall pointed hat and kneels by her baby.",
+     "caption": "The queen says his name"
+    },
+    {
+     "file": "puss.webp",
+     "width": 835,
+     "height": 1184,
+     "alt": "The miller’s son stands on a path below a windmill, and his striped cat walks up to him.",
+     "caption": "The miller’s son and his cat"
+    },
+    {
+     "file": "swans.webp",
+     "width": 820,
+     "height": 1184,
+     "alt": "A queen in a blue gown lifts her arm, and white swans fly up around her.",
+     "caption": "The swans fly away"
+    },
+    {
+     "file": "snowdrop.webp",
+     "width": 1184,
+     "height": 822,
+     "alt": "Snowdrop, with long black hair, sits on a bed, and little men look at her in surprise.",
+     "caption": "Snowdrop and the dwarfs"
+    },
+    {
+     "file": "beauty.webp",
+     "width": 1184,
+     "height": 827,
+     "alt": "Beauty, in a tall pointed hat and a flowered gown, holds out her arms as the Beast lies on the grass.",
+     "caption": "Beauty finds the Beast"
+    }
+   ],
+   "order": 132
+  },
+  {
    "id": "the-painter-and-the-pond",
    "title": "The Painter and the Pond",
    "shortTitle": "Painter and Pond",
@@ -1274,6 +2234,113 @@
     }
    ],
    "order": 140
+  },
+  {
+   "id": "john-gilpin",
+   "title": "The Diverting History of John Gilpin",
+   "shortTitle": "John Gilpin",
+   "byline": "By William Cowper",
+   "kind": "poem",
+   "blurb": "A shopkeeper borrows a horse for his wedding anniversary, and the horse will not stop. A funny poem.",
+   "credit": "Words: William Cowper (1731-1800), 1782. Pictures: Randolph Caldecott (1846-1886), 1878. Color printing by Edmund Evans (1826-1905). Public domain.",
+   "language": "en",
+   "cover": "cover.webp",
+   "text": "text.txt",
+   "words": 1493,
+   "pictures": [
+    {
+     "file": "home.webp",
+     "width": 988,
+     "height": 1144,
+     "alt": "John Gilpin sits in his chair while his wife holds his chin and talks to him. A cat sleeps on the rug.",
+     "caption": "The wedding day"
+    },
+    {
+     "file": "carriage.webp",
+     "width": 980,
+     "height": 1150,
+     "alt": "In a busy street, women and children climb into a carriage with a tall driver.",
+     "caption": "All in a chaise"
+    },
+    {
+     "file": "cloak.webp",
+     "width": 1150,
+     "height": 807,
+     "alt": "Gilpin stands with a bottle at each side, and a woman holds up his cloak beside a tall clock.",
+     "caption": "Ready to ride"
+    },
+    {
+     "file": "wig.webp",
+     "width": 1150,
+     "height": 730,
+     "alt": "Gilpin clings to his galloping horse as his cloak billows and his hat and wig fly off.",
+     "caption": "Away went hat and wig"
+    },
+    {
+     "file": "geese.webp",
+     "width": 1150,
+     "height": 638,
+     "alt": "Gilpin races past houses on his horse, while geese, dogs and people scatter.",
+     "caption": "Through the village"
+    },
+    {
+     "file": "bottles.webp",
+     "width": 1128,
+     "height": 1150,
+     "alt": "Seen from behind, the horse gallops down a road as the bottles burst on Gilpin’s back.",
+     "caption": "The bottles break"
+    },
+    {
+     "file": "dogs.webp",
+     "width": 1150,
+     "height": 741,
+     "alt": "The horse rears and leaps while two dogs jump and bark around it.",
+     "caption": "Merry Islington"
+    },
+    {
+     "file": "balcony.webp",
+     "width": 987,
+     "height": 1150,
+     "alt": "His wife and children wave and point from a balcony as Gilpin gallops past below.",
+     "caption": "The balcony"
+    },
+    {
+     "file": "calender.webp",
+     "width": 1005,
+     "height": 1150,
+     "alt": "A round, smiling man steps forward, holding a hat in one hand and a wig in the other.",
+     "caption": "A hat and a wig"
+    },
+    {
+     "file": "lane.webp",
+     "width": 985,
+     "height": 1144,
+     "alt": "Gilpin’s horse prances away down a lane past his laughing friend, while a donkey brays.",
+     "caption": "Off again"
+    },
+    {
+     "file": "riders.webp",
+     "width": 1150,
+     "height": 725,
+     "alt": "A man and a woman watch riders chase far across the fields.",
+     "caption": "The chase"
+    },
+    {
+     "file": "chase.webp",
+     "width": 1150,
+     "height": 624,
+     "alt": "Riders with whips gallop past a signpost, while a man on foot shakes his fist beside a red cloth and a hat.",
+     "caption": "Stop thief!"
+    },
+    {
+     "file": "end.webp",
+     "width": 777,
+     "height": 1105,
+     "alt": "Back at home, Gilpin’s family crowds around to hug him beside a tall clock.",
+     "caption": "Home again"
+    }
+   ],
+   "order": 142
   },
   {
    "id": "the-smiling-fjord",
