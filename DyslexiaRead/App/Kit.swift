@@ -882,9 +882,24 @@ struct WrapRow: Layout {
         let width = proposal.width.flatMap { $0.isFinite ? $0 : nil } ?? 10_000
         let sizes = subviews.map { $0.sizeThatFits(ProposedViewSize(width: width, height: nil)) }
         let rows = lines(sizes, width: width)
-        let height = rows.map { row in row.map { sizes[$0].height }.max() ?? 0 }.reduce(0, +)
-        let widest = rows.map { row in row.map { sizes[$0].width }.reduce(0, +) + spacing * CGFloat(row.count - 1) }.max() ?? 0
-        return CGSize(width: min(width, widest), height: height + lineSpacing * CGFloat(max(0, rows.count - 1)))
+        var height: CGFloat = 0
+        var widest: CGFloat = 0
+        for row in rows {
+            var rowHeight: CGFloat = 0
+            var rowWidth: CGFloat = 0
+            for index in row {
+                let item = sizes[index]
+                rowHeight = max(rowHeight, item.height)
+                rowWidth += item.width
+            }
+            if row.count > 1 {
+                rowWidth += spacing * CGFloat(row.count - 1)
+            }
+            height += rowHeight
+            widest = max(widest, rowWidth)
+        }
+        let totalLineSpacing = lineSpacing * CGFloat(max(0, rows.count - 1))
+        return CGSize(width: min(width, widest), height: height + totalLineSpacing)
     }
 
     func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {

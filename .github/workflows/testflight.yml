@@ -34,6 +34,27 @@ jobs:
       - name: Stamp entitlements (extension first, then app)
         run: |
           APP=build/Lagom.xcarchive/Products/Applications/DyslexiaRead.app
+          APP_BIN="$APP/DyslexiaRead"
+          : > build/all-otool.txt
+          otool -L "$APP_BIN" >> build/all-otool.txt
+          for x in "$APP"/PlugIns/*.appex; do
+            [ -d "$x" ] || continue
+            XBIN="$x/$(basename "$x" .appex)"
+            if [ -f "$XBIN" ]; then otool -L "$XBIN" >> build/all-otool.txt; fi
+          done
+          if [ -d "$APP/Frameworks" ]; then
+            for fw in "$APP"/Frameworks/*.framework; do
+              [ -d "$fw" ] || continue
+              FW_NAME="$(basename "$fw" .framework)"
+              if ! grep -q "${FW_NAME}\.framework/${FW_NAME}" build/all-otool.txt; then
+                echo "Removing unreferenced framework: $fw"
+                rm -rf "$fw"
+              else
+                codesign -f -s - "$fw"
+              fi
+            done
+            rmdir "$APP/Frameworks" 2>/dev/null || true
+          fi
           for x in "$APP"/PlugIns/*.appex; do
             codesign -f -s - --entitlements ShareExtension/ShareExtension.entitlements "$x"
           done
