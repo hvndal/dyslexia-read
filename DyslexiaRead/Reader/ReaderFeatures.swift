@@ -10,11 +10,9 @@
 //   the app goes to the background.
 // - sleep timer: without Plus there is none (the button is hidden and the Settings default is not used).
 // - Personal Voice: a personal voice chosen earlier is not used without Plus (the best ordinary voice speaks instead).
-// - Comfort filter: without Plus the reader's Comfort button opens the Plus screen. A filter that is already on can
-//   always be switched off, and is still drawn (the reader never changes the stored setting by itself).
-// - Labs (One word at a time, Bold word starts) and the rest reminder: Plus only. Labs are also off while the Comfort
-//   filter is on (`ReaderSettings.effective()` already turns them off).
-// Free: the reader, rulers, page colours, the dimmer, spacing, read aloud at 0.7x-1.25x with highlight, hear a word,
+// - Labs (One word at a time, Bold word starts): off while the Comfort filter is on (`ReaderSettings.effective()` already
+//   turns them off).
+// Free: the reader, rulers, page colours, the Comfort filter, the rest reminder, the dimmer, spacing, read aloud at 0.7x-1.25x with highlight, hear a word,
 // Look up, "Where was I?". Reading text that is already in the library is never blocked.
 //
 // Foundation and DRCore only (the Personal Voice check is handed in), so it is tested on Linux.
@@ -34,11 +32,14 @@ struct ReaderFeatures: Equatable {
     var tiredNudgeMinutes: Int
     var lockScreenAllowed: Bool
     var highlight: HighlightMode
+    /// The voice says what a picture shows.
+    var describesPictures: Bool
     var recapEnabled: Bool
     var restReminder: Bool
     var oneWordAvailable: Bool
     var oneWordWPM: Int
     var boldStarts: Bool
+    var keepsScreenOn: Bool
     /// 0...0.6, the opacity of the on-screen dimmer. Free.
     var dimmer: Double
 
@@ -57,12 +58,14 @@ struct ReaderFeatures: Equatable {
         tiredNudgeMinutes = settings.tiredNudgeMinutes
         lockScreenAllowed = Entitlement.isAllowed(.lockScreenListening, isPlus: isPlus)
         highlight = settings.highlightMode
+        describesPictures = settings.listenPictures
         recapEnabled = settings.recapEnabled && Entitlement.isAllowed(.recap, isPlus: isPlus)
         restReminder = settings.restReminder && Entitlement.isAllowed(.restReminder, isPlus: isPlus)
         let labs = Entitlement.isAllowed(.labs, isPlus: isPlus)
         oneWordAvailable = labs && drawn.labOneWord
         oneWordWPM = settings.oneWordWPM
         boldStarts = labs && drawn.labBoldStarts
+        keepsScreenOn = settings.keepAwake
         dimmer = min(max(settings.dimmer.isFinite ? settings.dimmer : 0, ReaderSettings.dimmerRange.lowerBound),
                      ReaderSettings.dimmerRange.upperBound)
     }

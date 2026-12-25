@@ -117,6 +117,7 @@ struct SectionTitle: View {
     var link: Text?
     var action: (() -> Void)?
     @Environment(\.drTheme) private var theme
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     init(_ title: LocalizedStringKey, link: Text? = nil, action: (() -> Void)? = nil) {
         self.title = title
@@ -125,7 +126,9 @@ struct SectionTitle: View {
     }
 
     var body: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 12) {
+        let row = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 6))
+            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 12))
+        row {
             Text(title)
                 .font(ChromeFont.serifTitle(.title2))
                 .foregroundStyle(theme.textColor)

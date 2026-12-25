@@ -3,9 +3,8 @@
 // It owns its own AVSpeechSynthesizer, apart from the page `Speaker`, so saying a word never touches the page
 // utterance, its highlight or the lock screen. The view model stops page listening first (and keeps its place).
 //
-// Audio session: .playback with mode .spokenAudio, activated here when a word starts (the page Speaker gives the
-// session back when it shuts down, so this one cannot rely on it being active). `shutdown()` gives it back so
-// other apps' audio can carry on.
+// Audio session: through `AudioSessionOwner`. `shutdown()` gives it back, so other apps' audio can carry on when nothing
+// else in this app is heard.
 //
 // Callbacks from a word that was stopped or replaced are ignored (compared by identity).
 //
@@ -40,9 +39,7 @@ final class WordSpeaker {
     func speak(_ word: String, rate: Double, voiceId: String?, languageCode: String?) {
         stop()
         guard !word.isEmpty else { return }
-        let session = AVAudioSession.sharedInstance()
-        try? session.setCategory(.playback, mode: .spokenAudio, options: [])
-        try? session.setActive(true)
+        AudioSessionOwner.shared.claim(.wordVoice)
         let utterance = AVSpeechUtterance(string: word)
         utterance.rate = SpeechPlan.avRate(for: rate)
         utterance.voice = VoiceCatalog.voice(languageCode: languageCode, preferredId: voiceId)
@@ -62,7 +59,7 @@ final class WordSpeaker {
     /// Stop, and give the audio session back so other apps' audio can resume.
     func shutdown() {
         stop()
-        try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+        AudioSessionOwner.shared.release(.wordVoice)
     }
 
     // MARK: Events (called by the bridge on the main thread)
@@ -70,6 +67,7 @@ final class WordSpeaker {
     fileprivate func didFinish(_ id: ObjectIdentifier) {
         guard let current, ObjectIdentifier(current) == id else { return }
         self.current = nil
+        AudioSessionOwner.shared.release(.wordVoice)
         onFinish?()
     }
 

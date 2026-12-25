@@ -1,16 +1,18 @@
 // Speaker.swift
-// A small wrapper around AVSpeechSynthesizer for the reader. One utterance per page.
+// A small wrapper around AVSpeechSynthesizer for the reader. One utterance is a few whole sentences (see VoicePlan.swift).
 //
-// - Audio session: .playback with mode .spokenAudio.
+// - Audio session: through `AudioSessionOwner`, so a study sound goes on when the voice stops.
 // - Voice: chosen by VoiceCatalog (VoiceCatalog.swift): the one chosen in Settings when it speaks the document's
 //   language (or the language is unknown), otherwise the best installed voice for the document language
 //   (premium, then enhanced, then default), otherwise the best for the device language, otherwise English.
 // - Rate: SpeechPlan.avRate(for:) from the Settings speed.
 // - The word being spoken comes from willSpeakRangeOfSpeechString (an NSRange in UTF-16 units of the
 //   utterance text). If no word callback arrives within SpeechPlan.fallbackDelay of the speech starting, the
-//   highlight is driven by SpeechPlan.estimatedDurations with a timer, until a real callback shows up.
+//   highlight is driven by SpeechPlan.estimatedDurations with a timer, until a real callback shows up. `onNoWords` tells
+//   the reader, which then hands over only what is on show, so the text never moves on a guess.
+// - `finish(after:)` ends the speech early at a word, for a break at the end of a sentence.
 // - Callbacks from an utterance that was stopped or replaced are ignored (compared by identity), and only
-//   didFinish moves on to the next page, so a stale event can never turn the page twice.
+//   the end of the speech moves on, so a stale event can never move the text twice.
 //
 // App-target code (AVFoundation): written for the iOS 17 SDK, unverified until macOS CI.
 
@@ -41,6 +43,8 @@ final class Speaker {
     var onFinish: (@MainActor () -> Void)?
     /// The system paused or cancelled the utterance (a call, Siri, another app).
     var onInterrupted: (@MainActor () -> Void)?
+    /// This voice does not say which word it speaks. `onWord` is an estimate from now on.
+    var onNoWords: (@MainActor () -> Void)?
 
     private let synthesizer = AVSpeechSynthesizer()
     private let bridge = SpeakerBridge()
@@ -49,12 +53,19 @@ final class Speaker {
     private var current: AVSpeechUtterance?
     private var request: Request?
     private var heardWord = false
+    /// The last word that was reported.
+    private var word = 0
+    /// The speech ends after this word.
+    private var lastWord: Int?
+    /// The synthesizer was told to stop after the word it is saying.
+    private var stopSent = false
     private var timer: Task<Void, Never>?
+    private var estimating = false
 
     init() {
         bridge.owner = self
         synthesizer.delegate = bridge
-        natural.onWord = { [weak self] in self?.onWord?($0) }
+        natural.onWord = { [weak self] in self?.naturalWord($0) }
         natural.onFinish = { [weak self] in self?.onFinish?() }
         natural.onInterrupted = { [weak self] in self?.onInterrupted?() }
     }
@@ -64,20 +75,42 @@ final class Speaker {
     /// Speaks `r`, replacing anything that is being spoken.
     func start(_ r: Request) {
         stop()
-        activateAudioSession()
-        // The natural voice when it was chosen, is downloaded and speaks this language; otherwise the system voice.
-        if let style = NaturalVoice.style(fromVoiceId: r.voiceId), NaturalVoiceStore.shared.isInstalled,
-           let language = NaturalVoice.language(for: r.languageCode) {
-            natural.start(words: r.words, language: language, style: style, rate: r.rate)
+        AudioSessionOwner.shared.claim(.pageVoice)
+        request = r
+        if let voice = Self.naturalVoice(voiceId: r.voiceId, languageCode: r.languageCode) {
+            natural.start(words: r.words, language: voice.language, style: voice.style, rate: r.rate)
             return
         }
         let utterance = AVSpeechUtterance(string: r.text)
         utterance.rate = SpeechPlan.avRate(for: r.rate)
         utterance.voice = Self.voice(languageCode: r.languageCode, preferredId: r.voiceId)
         current = utterance
-        request = r
-        heardWord = false
         synthesizer.speak(utterance)
+    }
+
+    /// The natural voice when it was chosen, is downloaded and speaks this language; nil for the system voice.
+    static func naturalVoice(voiceId: String?, languageCode: String?) -> (style: String, language: String)? {
+        guard let style = NaturalVoice.style(fromVoiceId: voiceId), NaturalVoiceStore.shared.isInstalled,
+              let language = NaturalVoice.language(for: languageCode) else { return nil }
+        return (style, language)
+    }
+
+    /// Ends the speech after the word at `index` instead of at the end of the request; `onFinish` follows as usual. Returns
+    /// the last word that will be said. nil: the voice does not tell its words, so it speaks to the end of the request.
+    ///
+    /// The natural voice speaks in pieces of up to 300 characters and only knows when a piece ends, so it ends with the piece.
+    func finish(after index: Int) -> Int? {
+        guard let r = request, !r.words.isEmpty else { return nil }
+        let index = min(max(index, word), r.words.count - 1)
+        if current == nil {
+            guard let piece = NaturalVoiceText.pieces(of: r.words).first(where: { $0.contains(index) }) else { return nil }
+            lastWord = piece.upperBound - 1
+        } else {
+            guard !estimating || heardWord else { return nil }
+            lastWord = index
+            if heardWord, word == index { stopAfterThisWord(r) }
+        }
+        return lastWord
     }
 
     /// Stops at once. Late callbacks from the stopped utterance are ignored.
@@ -91,6 +124,10 @@ final class Speaker {
         current = nil
         request = nil
         heardWord = false
+        estimating = false
+        word = 0
+        lastWord = nil
+        stopSent = false
         if (hadUtterance || synthesizer.isPaused), synthesizer.isSpeaking || synthesizer.isPaused {
             synthesizer.stopSpeaking(at: .immediate)
         }
@@ -99,13 +136,29 @@ final class Speaker {
     /// Stop, and give the audio session back so other apps' audio can resume.
     func shutdown() {
         stop()
-        try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+        AudioSessionOwner.shared.release(.pageVoice)
     }
 
-    private func activateAudioSession() {
-        let session = AVAudioSession.sharedInstance()
-        try? session.setCategory(.playback, mode: .spokenAudio, options: [])
-        try? session.setActive(true)
+    private func naturalWord(_ index: Int) {
+        if let lastWord, index > lastWord {
+            endEarly()
+            return
+        }
+        word = index
+        onWord?(index)
+    }
+
+    /// At the end of the text the utterance ends by itself.
+    private func stopAfterThisWord(_ r: Request) {
+        guard !stopSent, word < r.words.count - 1 else { return }
+        stopSent = true
+        synthesizer.stopSpeaking(at: .word)
+    }
+
+    /// The word asked for in `finish(after:)` was said.
+    private func endEarly() {
+        stop()
+        onFinish?()
     }
 
     // MARK: Events (called by the bridge on the main thread)
@@ -120,7 +173,14 @@ final class Speaker {
         heardWord = true
         timer?.cancel()
         timer = nil
-        onWord?(SpeechPlan.wordIndex(atUTF16: range.location, offsets: r.wordOffsets))
+        let index = SpeechPlan.wordIndex(atUTF16: range.location, offsets: r.wordOffsets)
+        if let lastWord, index > lastWord {
+            endEarly()
+            return
+        }
+        word = index
+        onWord?(index)
+        if index == lastWord, isCurrent(id) { stopAfterThisWord(r) }
     }
 
     fileprivate func didFinish(_ id: ObjectIdentifier) {
@@ -134,6 +194,11 @@ final class Speaker {
 
     fileprivate func didPauseOrCancel(_ id: ObjectIdentifier) {
         guard isCurrent(id) else { return }
+        if let lastWord, word >= lastWord {
+            // Cancelled by `finish(after:)`, not by the system.
+            endEarly()
+            return
+        }
         timer?.cancel()
         timer = nil
         current = nil
@@ -157,7 +222,9 @@ final class Speaker {
         timer = Task { @MainActor [weak self] in
             try? await Task.sleep(nanoseconds: UInt64(SpeechPlan.fallbackDelay * 1_000_000_000))
             guard let self, !Task.isCancelled, !self.heardWord, self.request != nil else { return }
+            self.estimating = true
             self.estimate(r, elapsed: Date().timeIntervalSince(started))
+            self.onNoWords?()
         }
     }
 

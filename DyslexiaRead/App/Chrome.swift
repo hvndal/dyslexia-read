@@ -320,7 +320,7 @@ struct ChromeSessionChip: View {
                 .chromeGlass(theme, enabled: true, in: Capsule(), over: backdrop, area: .study)
                 .fixedSize(horizontal: true, vertical: false)
                 .accessibilityLabel(Text("Study session"))
-                .accessibilityValue(Text("\(minutesLeft) minutes left"))
+                .accessibilityValue(Text(StudyWords.timeLeft(minutesLeft)))
                 .accessibilityHint(Text("Opens the session"))
         } else {
             label(longestMinutes)

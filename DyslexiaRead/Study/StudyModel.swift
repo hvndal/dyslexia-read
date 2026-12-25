@@ -295,7 +295,7 @@ final class StudyModel {
     }
 
     private func keepAwake() {
-        ScreenAwake.shared.keep(.session, isFront && isRunning && !isPaused && settings.keepAwake)
+        ScreenAwake.shared.keep(.session, isFront && isRunning && !isPaused && session?.phase != .restOver && settings.keepAwake)
     }
 }
 

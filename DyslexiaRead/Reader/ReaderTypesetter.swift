@@ -1,7 +1,8 @@
 // ReaderTypesetter.swift
-// TextKit 1 typesetting for the paged reader: one attribute recipe, the measured column, and the chain of
-// page-sized text containers that cuts a window of words into pages. Pure arithmetic (which words a page owns,
-// ruler bands, retention of the unfinished last page) lives in PageMath.swift and ReaderLogic.swift.
+// TextKit 1 typesetting for the reader: one attribute recipe, the measured column, and the chain of
+// page-sized text containers that cuts a window of words into pages. Scroll uses the same code with one very tall page.
+// Pure arithmetic (which words a page owns, ruler bands, retention of the unfinished last page) lives in PageMath.swift
+// and ReaderLogic.swift.
 //
 // This is a plain, non-isolated enum. Settings can call it from any screen:
 //   ReaderTypesetter.measuredCharactersPerLine(settings:availableWidth:)
@@ -20,9 +21,13 @@
 // - Labs "Bold word starts": the first ~40% of the letters of words longer than 3 letters in the bold face
 //   (DRCore `BoldStart`). Part of the style, because it changes glyph widths.
 //
+// Pictures: the mark of a picture is one word in a paragraph of its own. Its line keeps the room of the picture and its
+// caption, and nothing is drawn there; the picture itself is laid over the room by whoever shows the page. So a picture
+// can arrive late, and the page colour can change under it, without moving a line.
+//
 // Pages are shown by text views built on the chain's own containers, so the lines on screen are the lines
 // that were measured. The text storage is therefore never edited once it is laid out (colours are baked in
-// at typesetting; the spoken-word marker is drawn by SwiftUI behind the text).
+// at typesetting; the spoken-word marker is drawn behind the text).
 //
 // App-target code: written for the iOS 17 SDK, unverified until macOS CI.
 
@@ -31,8 +36,7 @@ import DRCore
 
 // MARK: - Style
 
-/// Everything about the look of a page that changes glyph widths or line breaks. Colours are not part of it:
-/// they are applied when a page is shown, so a theme change never re-flows the text.
+/// Everything about the look of a page that changes glyph widths or line breaks. Colours are not part of it.
 ///
 /// `lineHeight` is the multiple the page is set with. `ReaderStyle(settings)` takes it from the settings as they are
 /// (what Settings measures with). The reader itself builds the style with `ReaderLineHeight.drawn`, which adds the
@@ -128,13 +132,12 @@ final class TypesetWindow {
         containers.indices.contains(index) && pages.indices.contains(index) ? containers[index] : nil
     }
 
-    /// The page's text for VoiceOver: no trailing space or newline, paragraphs separated by a newline.
-    func plainText(page index: Int) -> String {
-        guard pages.indices.contains(index) else { return "" }
-        let r = pages[index].chars
-        let ns = rendered.string as NSString
-        guard r.location >= 0, r.location + r.length <= ns.length else { return "" }
-        return ReaderSpeech.trimmed(ns.substring(with: r))
+    /// The gap TextKit leaves after the last paragraph, read back from the laid-out text: its formula differs from font to
+    /// font, and a hidden picture has none.
+    var lastParagraphGap: CGFloat {
+        guard storage.length > 0 else { return 0 }
+        let style = storage.attribute(.paragraphStyle, at: storage.length - 1, effectiveRange: nil) as? NSParagraphStyle
+        return style?.paragraphSpacing ?? 0
     }
 
     /// Boxes (page coordinates, one per line the word touches) for the marker behind the spoken word.
@@ -271,7 +274,7 @@ enum ReaderTypesetter {
     }
 
     /// The window as styled text: body font everywhere, bold on whole headings, one text colour.
-    static func attributedString(for rendered: RenderedText, style: ReaderStyle, textColor: UIColor) -> NSAttributedString {
+    static func attributedString(for rendered: RenderedText, style: ReaderStyle, textColor: UIColor) -> NSMutableAttributedString {
         let out = baseAttributed(rendered.string, style: style)
         out.addAttribute(.foregroundColor, value: textColor, range: NSRange(location: 0, length: out.length))
         let face = ReaderFont.byId(style.fontId)
@@ -356,11 +359,61 @@ enum ReaderTypesetter {
         return Int((Double(full.reduce(0, +)) / Double(full.count)).rounded())
     }
 
-    /// A page is never shorter than three lines, so one line (plus paragraph spacing) always fits.
+    /// A page is never shorter than one line, or nothing would fit on it. (Up to version 1.1 this was three lines, and on a
+    /// phone on its side large text ran under the bar.)
     static func minimumPageHeight(style: ReaderStyle) -> CGFloat {
         let body = font(fontId: style.fontId, size: style.pointSize, bold: false)
-        guard ReaderFont.byId(style.fontId).evensLines else { return ceil(3 * body.lineHeight * CGFloat(style.lineHeight)) }
-        return ceil(3 * CGFloat(lineBox(style: style, body: body).pitch))
+        guard ReaderFont.byId(style.fontId).evensLines else { return ceil(body.lineHeight * CGFloat(style.lineHeight)) }
+        return ceil(CGFloat(lineBox(style: style, body: body).pitch))
+    }
+
+    // MARK: Pictures
+
+    /// The line of a picture's mark: the room it keeps, or next to nothing when the picture is not shown.
+    private struct PictureLine {
+        var height: CGFloat
+        var isShown: Bool
+    }
+
+    /// The lines of the pictures in the window, by the UTF-16 offset of their marks. A mark inside an ordinary paragraph is no
+    /// picture and gets no line of its own.
+    private static func pictureLines(in rendered: RenderedText, room: (Int) -> CGFloat?) -> [Int: PictureLine] {
+        var out: [Int: PictureLine] = [:]
+        let text = rendered.string as NSString
+        guard text.range(of: TextModel.pictureWord, options: .literal).location != NSNotFound else { return out }
+        for (i, r) in rendered.wordRanges.enumerated() where r.count == 1 {
+            guard text.character(at: r.lowerBound) == 0xFFFC else { continue }
+            let alone = (r.lowerBound == 0 || text.character(at: r.lowerBound - 1) == 0x0A)
+                && (r.upperBound == text.length || text.character(at: r.upperBound) == 0x0A)
+            guard alone else { continue }
+            let height = room(rendered.firstWord + i)
+            out[r.lowerBound] = PictureLine(height: height ?? 1, isShown: height != nil)
+        }
+        return out
+    }
+
+    /// Gives the lines of the pictures their height. All three heights are set: some fonts set lines with a multiple, which
+    /// would stretch the room, others with a fixed height, which would squash it. Nothing is drawn in any mark's place.
+    private static func keepRoom(for lines: [Int: PictureLine], in text: NSMutableAttributedString) {
+        let string = text.string as NSString
+        var from = 0
+        while from < string.length {
+            let mark = string.range(of: TextModel.pictureWord, options: .literal,
+                                    range: NSRange(location: from, length: string.length - from))
+            guard mark.location != NSNotFound else { return }
+            from = NSMaxRange(mark)
+            text.addAttributes([.foregroundColor: UIColor.clear, .kern: CGFloat(0)], range: mark)
+            guard let line = lines[mark.location] else { continue }
+            let paragraph = NSMutableParagraphStyle()
+            if let body = text.attribute(.paragraphStyle, at: mark.location, effectiveRange: nil) as? NSParagraphStyle {
+                paragraph.setParagraphStyle(body)
+            }
+            paragraph.lineHeightMultiple = 1
+            paragraph.minimumLineHeight = line.height
+            paragraph.maximumLineHeight = line.height
+            if !line.isShown { paragraph.paragraphSpacing = 0 }
+            text.addAttribute(.paragraphStyle, value: paragraph, range: string.paragraphRange(for: mark))
+        }
     }
 
     // MARK: Typesetting
@@ -369,17 +422,22 @@ enum ReaderTypesetter {
     /// `total` is the word count of the whole document; `exactEnd` is true for a window rendered to end exactly
     /// where the window on screen begins (so every page is kept). `textColor` is baked into the text: the
     /// storage is shared with the page text views, so it is never edited once it is laid out.
+    /// `pictureRoom` is the height the picture at a global word gets, nil when it is not shown. It has to lie below
+    /// `pageHeight` (see `PictureRoom`).
     static func typeset(blocks: [Block], words: Range<Int>, total: Int, exactEnd: Bool,
                         style: ReaderStyle, textColor: UIColor,
-                        columnWidth: CGFloat, pageHeight: CGFloat) -> TypesetWindow {
+                        columnWidth: CGFloat, pageHeight: CGFloat,
+                        pictureRoom: (Int) -> CGFloat? = { _ in nil }) -> TypesetWindow {
         let rendered = TextModel.render(blocks, words: words)
         let attributed = attributedString(for: rendered, style: style, textColor: textColor)
+        let pictures = pictureLines(in: rendered, room: pictureRoom)
+        keepRoom(for: pictures, in: attributed)
         let body = font(fontId: style.fontId, size: style.pointSize, bold: false)
 
         let storage = NSTextStorage(attributedString: attributed)
         let manager = NSLayoutManager()
         storage.addLayoutManager(manager)
-        let chain = layoutPages(storage: storage, manager: manager, width: columnWidth, height: pageHeight)
+        let chain = layoutPages(storage: storage, manager: manager, width: columnWidth, height: pageHeight, pictures: pictures)
 
         let box = lineBox(style: style, body: body)
         let built = ReaderPaging.build(
@@ -392,9 +450,10 @@ enum ReaderTypesetter {
     }
 
     /// One `NSTextContainer` per page, chained on one layout manager, until the glyph range is exhausted.
-    /// Returns the containers and each page's character range and line fragments (baseline, first character).
-    private static func layoutPages(storage: NSTextStorage, manager: NSLayoutManager,
-                                    width: CGFloat, height: CGFloat) -> (raw: [ReaderPaging.RawPage], containers: [NSTextContainer]) {
+    /// Returns the containers and each page's character range and line fragments (baseline, first character). `pictures` are
+    /// the lines that only keep room (`pictureLines`).
+    private static func layoutPages(storage: NSTextStorage, manager: NSLayoutManager, width: CGFloat, height: CGFloat,
+                                    pictures: [Int: PictureLine]) -> (raw: [ReaderPaging.RawPage], containers: [NSTextContainer]) {
         let length = storage.length
         guard length > 0, width > 1, height > 1 else { return ([], []) }
 
@@ -417,8 +476,8 @@ enum ReaderTypesetter {
             var container = makeContainer(height: height)
             var glyphs = manager.glyphRange(for: container)
             if glyphs.length == 0 {
-                // A line taller than the page (should not happen: pages are at least three lines). Put the
-                // rest on one tall page rather than loop or lose words.
+                // A line taller than the page (should not happen: a page has room for a line, and pictures stay below
+                // its height). Put the rest on one tall page rather than loop or lose words.
                 manager.removeTextContainer(at: containers.count)
                 container = makeContainer(height: max(height, 100_000))
                 glyphs = manager.glyphRange(for: container)
@@ -430,8 +489,15 @@ enum ReaderTypesetter {
             var lines: [PageMath.RawLine] = []
             manager.enumerateLineFragments(forGlyphRange: glyphs) { rect, _, _, lineGlyphs, _ in
                 let chars = manager.characterRange(forGlyphRange: lineGlyphs, actualGlyphRange: nil)
+                if let picture = pictures[chars.location] {
+                    // `rect` may hold the gap after the paragraph as well, so the height is the one that was asked for.
+                    lines.append(PageMath.RawLine(baseline: Double(rect.minY + picture.height), firstChar: chars.location,
+                                                  top: Double(rect.minY), pictureHeight: Double(picture.height),
+                                                  isShown: picture.isShown))
+                    return
+                }
                 let baseline = rect.minY + manager.location(forGlyphAt: lineGlyphs.location).y
-                lines.append(PageMath.RawLine(baseline: Double(baseline), firstChar: chars.location))
+                lines.append(PageMath.RawLine(baseline: Double(baseline), firstChar: chars.location, top: Double(rect.minY)))
             }
             raw.append(ReaderPaging.RawPage(chars: NSRange(location: covered, length: end - covered), lines: lines))
             containers.append(container)

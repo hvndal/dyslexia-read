@@ -34,6 +34,8 @@ struct RootView: View {
                 .safeAreaInset(edge: .bottom, spacing: 0) {
                     if model.showsTabBar { tabBar(theme, floating: settings.glassChrome) }
                 }
+                // Under a break or an offer nothing answers, not even to the Escape key.
+                .disabled(study.overlay != nil || (model.plusPrompt != nil && !purchases.isPlus))
             if settings.grain && !(isReader && Self.readerDrawsOwnGrain) {
                 GrainOverlay(settings: settings)
             }

@@ -46,7 +46,7 @@ struct PageTextView: UIViewRepresentable {
         container.heightTracksTextView = false
         // The container was measured at this size. If UIKit changed it, put it back so the page stays the same.
         if container.size != expected { container.size = expected }
-        // The SwiftUI wrapper is the one accessibility element (page text, custom actions).
+        // The touch surface above it speaks for the page.
         view.isAccessibilityElement = false
         return view
     }

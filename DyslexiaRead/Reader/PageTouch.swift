@@ -5,7 +5,7 @@
 // page text. It replaces the two SwiftUI tap zones, because a SwiftUI view above a text view takes every touch and
 // the long press could never reach the text. It reads two gestures:
 //   - a tap: the right 70% turns the page forward, the left 30% turns it back (`PageTapZone`);
-//   - a press and hold of 0.35 s (`UILongPressGestureRecognizer`): "hear this word". The press is reported once, at
+//   - a press and hold of 0.35 s (`UILongPressGestureRecognizer`): "hear this word", or what a picture shows. The press is reported once, at
 //     the moment it begins. Nothing follows the finger afterwards: no drag, no pan, no continuous tracking.
 // The tap waits for the long press to fail (`require(toFail:)`). A long press fails the moment the finger lifts
 // before 0.35 s, so a tap is turned into a page turn at touch-up.
@@ -29,6 +29,9 @@
 // from TextKit's line fragments, because the extra line height sits above the glyphs and a finger that lands a little
 // low on a word would otherwise be matched to the line below.
 //
+// The same view is the page for VoiceOver: one element with the text of the page, its headings and its pictures. When
+// VoiceOver has read it to the end it asks for the next page (`.causesPageTurn`), so a text can be heard without a touch.
+//
 // App-target code: written for the iOS 17 SDK, unverified until macOS CI.
 
 import SwiftUI
@@ -49,6 +52,7 @@ struct PageTouchSurface: UIViewRepresentable {
     var isOnWord: (CGPoint, CGSize) -> Bool = { _, _ in false }
     /// A double-tap at this point (the first tap's) of the surface, which has this size.
     var onDoubleTap: (CGPoint, CGSize) -> Void = { _, _ in }
+    let spoken: PageSpeech
 
     func makeCoordinator() -> Coordinator { Coordinator() }
 
@@ -58,8 +62,8 @@ struct PageTouchSurface: UIViewRepresentable {
         view.backgroundColor = UIColor.clear
         view.isOpaque = false
         view.isMultipleTouchEnabled = false
-        // The SwiftUI page view is the one accessibility element (page text, custom actions).
-        view.isAccessibilityElement = false
+        view.isAccessibilityElement = true
+        view.speech = spoken
 
         let press = UILongPressGestureRecognizer(target: context.coordinator, action: #selector(Coordinator.pressed(_:)))
         press.minimumPressDuration = Self.pressDuration
@@ -81,6 +85,7 @@ struct PageTouchSurface: UIViewRepresentable {
         context.coordinator.onPress = onPress
         context.coordinator.isOnWord = isOnWord
         context.coordinator.onDoubleTap = onDoubleTap
+        view.speech = spoken
     }
 
     static func dismantleUIView(_ view: PageTouchView, coordinator: Coordinator) {
@@ -196,6 +201,39 @@ extension TypesetWindow {
         return text.substring(with: NSRange(location: range.lowerBound, length: range.upperBound - range.lowerBound))
     }
 
+    /// What lies under `pressed` on page `index`: a picture's whole room counts, a word only when the finger is on it.
+    func hit(atColumnPoint pressed: CGPoint, page index: Int, in text: ReadingText) -> SurfaceHit? {
+        guard pages.indices.contains(index) else { return nil }
+        let lines = pages[index].lines
+        if let i = WordHit.lineIndex(atY: Double(pressed.y), lines: lines), text.isPicture(lines[i].firstWord) {
+            return pressed.x >= 0 && pressed.x <= columnWidth ? .picture(lines[i].firstWord) : nil
+        }
+        return word(atColumnPoint: pressed, page: index).flatMap { word in
+            token(forWord: word) == TextModel.pictureWord ? nil : .word(word)
+        }
+    }
+
+    /// `words` as VoiceOver says them: paragraphs on lines of their own, headings marked with their level, and what a picture
+    /// shows in the picture's place.
+    func spoken(_ words: Range<Int>, in text: ReadingText) -> NSAttributedString {
+        let out = NSMutableAttributedString()
+        var at = words.lowerBound
+        while at < words.upperBound, let b = text.blockIndex(of: at) {
+            let block = text.blocks[b]
+            let end = min(words.upperBound, block.start + block.words.count)
+            var line = PictureText.run(at..<end, in: text)?.text ?? ""
+            if let picture = text.picture(at) { line = PictureSpeech.label(picture) }
+            if !line.isEmpty {
+                if out.length > 0 { out.append(NSAttributedString(string: "\n")) }
+                var look: [NSAttributedString.Key: Any] = [:]
+                if block.heading { look[.accessibilityTextHeadingLevel] = NSNumber(value: min(max(1, block.level), 6)) }
+                out.append(NSAttributedString(string: line, attributes: look))
+            }
+            at = end
+        }
+        return out
+    }
+
     /// Global index of the word under `pressed` on page `index`, or nil when the press is not on a word.
     /// `pressed` is in the text column's coordinates: the top left of the page's text is (0, 0), which is also the
     /// coordinate space of the line boxes and `markerRects`.
@@ -237,15 +275,63 @@ extension TypesetWindow {
 
 // MARK: - The view
 
+/// What VoiceOver needs from the page.
+struct PageSpeech {
+    let label: NSAttributedString
+    /// Empty when the actions are not offered.
+    var actions: [(name: String, run: @MainActor () -> Void)] = []
+    var hint = ""
+    /// The next or the previous page. False when there is none.
+    let turn: @MainActor (Bool) -> Bool
+}
+
+enum PictureSpeech {
+    /// What a picture shows, or just that it is one.
+    static func label(_ picture: DocumentPicture) -> String {
+        let words = PictureText.description(picture)
+        return words.isEmpty ? String(localized: "Picture") : words
+    }
+}
+
 /// The touch surface's view. It reports every finger that comes down (before the gesture recognisers decide), so the
 /// double-tap window can be measured from the first lift to the second touch-down, as iOS measures its own.
 final class PageTouchView: UIView {
     var onTouchDown: (@MainActor (CGPoint) -> Void)?
+
+    var speech: PageSpeech? {
+        didSet {
+            guard let speech else { return }
+            if oldValue?.label != speech.label { accessibilityAttributedLabel = speech.label }
+            accessibilityHint = speech.hint
+            accessibilityTraits = [.staticText, .causesPageTurn]
+            accessibilityCustomActions = speech.actions.map { action in
+                UIAccessibilityCustomAction(name: action.name) { _ in
+                    MainActor.assumeIsolated { action.run() }
+                    return true
+                }
+            }
+        }
+    }
 
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
         if let touch = touches.first {
             onTouchDown?(touch.location(in: self))
         }
         super.touchesBegan(touches, with: event)
+    }
+
+    /// A double tap with VoiceOver would otherwise become a tap in the middle of the page.
+    override func accessibilityActivate() -> Bool {
+        speech?.turn(true) ?? false
+    }
+
+    override func accessibilityScroll(_ direction: UIAccessibilityScrollDirection) -> Bool {
+        guard let speech else { return false }
+        switch direction {
+        // Left and right name the way the fingers go, as on a paper page.
+        case .next, .left, .down: return speech.turn(true)
+        case .previous, .right, .up: return speech.turn(false)
+        @unknown default: return false
+        }
     }
 }

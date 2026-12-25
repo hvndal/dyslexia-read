@@ -1,32 +1,15 @@
 // ReaderView.swift
-// The paged, zero-motion reader screen. One page is on show at a time. A tap on the right 70% of the page
-// turns forward, a tap on the left 30% turns back, and so do the buttons, the keyboard and VoiceOver's
-// custom actions. The page swaps instantly: no scrolling, no dragging, no animation.
+// The reader: the text as pages or as one long scroll, with a row above it, a strip and a bar below it. Nothing moves by
+// itself: a page turn, a jump and every panel are there at once.
 //
-// Listening: the voice keeps going when the screen locks or the app goes to the background (lock screen controls
-// in NowPlaying.swift, sleep timer and tired nudge in the view model, strip above the bottom bar in ReaderControls.swift).
+// Layers, bottom to top: page colour, the text with its guides (`PagedReader` or `ScrollReader`), grain, the bars, the panel
+// behind "Settings". The on-screen dimmer, the breaks of a session and the Plus offer lie over the reader in RootView.
 //
-// Layers, bottom to top: theme background, [grey ruler bar, spoken-word marker, page text, shade/underline/dim], the
-// touch surface (taps turn the page, press and hold hears a word), optional grain (static: the Comfort filter's, or
-// the lab setting), then the bars (top line with the Comfort switch, and bottom controls).
-// The text column is `cpl` times the measured average character width, centred, with 24 pt side margins on
-// iPhone and 56 pt on iPad. The reading position (the first word of the page) is saved on every page change,
-// when the app goes inactive or to the background, and when the reader is left.
+// Everything is drawn from `settings.effective()` and `effectiveTheme`, so the Comfort filter never changes a stored setting.
+// What the settings and Lagom Plus allow is worked out once per change as a `ReaderFeatures` value.
 //
-// Comfort filter (CONTRACT-R3 section 2): everything is drawn from `model.settings.effective()` (ruler, grain, line
-// height) and `model.settings.effectiveTheme` (page, chrome, ruler and marker colours). The stored settings are never
-// touched, so switching the filter off brings back the exact setup. A switch re-typesets the page only when it
-// changes the line height.
-//
-// Hear a word (CONTRACT-R3 section 4): press and hold a word for 0.35 s, or use VoiceOver's "Hear word at line".
-// "Listen now" (`AppModel.listenOnOpen`): the reader starts listening from the page on show as soon as it is laid out.
-//
-// Round 4 (CONTRACT-R4): what the settings and Lagom Plus allow is worked out once per change as a `ReaderFeatures`
-// value (ReaderFeatures.swift; Plus from the app's `PurchaseManager`) and handed to the view model. New here:
-// - double-tap a paragraph to listen from the start of the tapped sentence (PageTouch.swift explains the 0.25 s window);
-// - the on-screen dimmer: one static scrim over the whole reader, bars included (`DimmerScrim`), drawn last;
-// - Labs' One word at a time replaces the whole screen instantly while it is open (OneWordView.swift);
-// - without Plus, listening pauses when the app goes to the background (no lock-screen listening).
+// The strip and the bars keep their height, whatever they show, so nothing but the settings and the size of the window ever
+// lays the text out again.
 //
 // App-target code: written for the iOS 17 SDK, unverified until macOS CI.
 
@@ -39,56 +22,53 @@ struct ReaderView: View {
     let documentID: UUID
     let model: AppModel
     let library: LibraryModel
+    let study: StudyModel
 
     @State private var vm: ReaderViewModel
+    /// The panel behind "Settings" is open. The settings from before.
+    @State private var beforePanel: ReaderSettings?
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.dynamicTypeSize) private var typeSize
     /// Lagom Plus. RootView puts the shared manager in the environment; the shared one is used if it is missing.
     @Environment(PurchaseManager.self) private var injectedPurchases: PurchaseManager?
 
-    /// The reader draws the on-screen dimmer itself, over its own bars. RootView should not draw a second one over the
-    /// reader (same idea as `RootView.readerDrawsOwnGrain`).
-    static let drawsOwnDimmer = true
-
-    /// Space above and below the page inside the page area.
+    /// Space above and below the text inside its area.
     private static let verticalInset: CGFloat = 16
-    /// Distance of the margin guide from the left edge of the column.
-    private static let guideGap: CGFloat = 12
 
-    /// What a layout depends on. A change asks the view model to lay out again; it re-typesets only when the line height
-    /// really drawn (comfort extra and language floor included), the font, the width or the ink colour changed.
+    /// What a layout depends on. The view model lays out again only when a line would really move.
     private struct LayoutKey: Equatable {
         var style: ReaderStyle
-        /// Labs' bold word starts change glyph widths, so they are part of the layout.
+        /// Labs' bold word starts change the widths of letters.
         var boldStarts: Bool
+        var layout: ReadingLayout
+        var showPictures: Bool
+        var captionRoom: CGFloat
         var textColor: UInt32
         var cpl: Int
-        var width: CGFloat
-        var height: CGFloat
+        var available: CGSize
     }
 
-
-    init(documentID: UUID, model: AppModel, library: LibraryModel) {
+    init(documentID: UUID, model: AppModel, library: LibraryModel, study: StudyModel) {
         self.documentID = documentID
         self.model = model
         self.library = library
-        _vm = State(initialValue: ReaderViewModel(documentID: documentID, library: library))
+        self.study = study
+        _vm = State(initialValue: ReaderViewModel(documentID: documentID, library: library, study: study,
+                                                  recordPace: { words, seconds in model.pace.record(words: words, seconds: seconds) }))
     }
 
     private var isPlus: Bool { (injectedPurchases ?? PurchaseManager.shared).isPlus }
 
-    /// What the settings and Plus allow, worked out from the stored settings.
-    private var features: ReaderFeatures {
+    private func features(isPlus: Bool) -> ReaderFeatures {
         ReaderFeatures(settings: model.settings, isPlus: isPlus, isPersonalVoice: { VoiceCatalog.isPersonalVoice(id: $0) })
     }
 
     var body: some View {
-        // The settings as the reader should draw them. With the Comfort filter on, that is the filter's ruler, grain and
-        // line height and the tinted, dimmed page. The stored settings are never changed.
         let settings = model.settings.effective()
         let theme = model.settings.effectiveTheme
         let margin = sizeClass == .regular ? Metrics.marginPad : Metrics.marginPhone
-        let features = self.features
+        let features = features(isPlus: isPlus)
 
         Group {
             if let player = vm.oneWord {
@@ -99,213 +79,311 @@ struct ReaderView: View {
                 reader(settings: settings, theme: theme, margin: margin, features: features)
             }
         }
-        // The on-screen dimmer: over everything the reader draws, bars and cards included. Static.
-        .overlay {
-            DimmerScrim(theme: theme, opacity: features.dimmer)
-        }
+        .environment(\.drArea, .read)
         .onAppear {
             // Features first: "Where was I?" is decided when the document loads.
             vm.apply(features)
             vm.load()
-            // "Listen now" from the Paste screen: take the request once and clear it at once, so it can never carry
-            // over to a later visit. The page may not be laid out yet, so the view model starts listening when it is.
+            // Take the wish to listen once and clear it at once, so it can never carry over to a later visit.
             if model.listenOnOpen {
                 model.listenOnOpen = false
                 vm.listenWhenPageIsReady()
             }
         }
-        .onDisappear { vm.teardown() }
+        .onDisappear { vm.leave(returning: model.history.contains(.reader(documentID))) }
         .onChange(of: features) { _, next in vm.apply(next) }
+        .onChange(of: study.isFinishing) { _, _ in vm.studyChanged() }
+        .onChange(of: study.overlay) { _, _ in vm.studyChanged() }
+        .onChange(of: study.isRunning) { _, _ in vm.studyChanged() }
         .onChange(of: scenePhase) { _, phase in
-            // Save the place whenever the app is not active, and tell the view model whether anyone is looking
-            // (a reading stretch only counts on screen). With Lagom Plus speech is NOT stopped on background or lock:
-            // the voice keeps going with the screen off, and the lock screen controls work. Without Plus it pauses.
-            if phase != .active { vm.persist() }
+            // First the place, then the disk: the app may be ended at any time from here on.
+            if phase != .active { vm.save() }
             if phase == .background { vm.didEnterBackground() }
             vm.setForeground(phase == .active)
-            if phase == .active, vm.takeBackgroundPausePrompt() {
-                model.showPlus(.lockScreenListening)
-            }
+            if phase == .active, vm.takeBackgroundPausePrompt() { offerLockScreen() }
         }
     }
 
     private func reader(settings: ReaderSettings, theme: Theme, margin: CGFloat, features: ReaderFeatures) -> some View {
-        let actions = makeActions(settings)
+        let actions = makeActions(features)
+        let guide = settings.ruler != .off && vm.hasPage && !vm.isFinished
+        let panelOpen = beforePanel != nil
         return ZStack {
             theme.bgColor.ignoresSafeArea()
-            pageArea(settings: settings, theme: theme, margin: margin)
+            textArea(settings: settings, theme: theme, margin: margin, features: features)
             GrainOverlay(settings: settings)
-            ReaderKeyAliases(actions: actions, rulerOn: settings.ruler != .off && vm.display != nil)
+            if !panelOpen {
+                ReaderKeyAliases(actions: actions, rulerOn: guide, lineArrows: true,
+                                 onOneWord: features.oneWordAvailable && vm.hasPage ? actions.openOneWord : nil)
+            }
         }
         .safeAreaInset(edge: .top, spacing: 0) {
-            ReaderTopBar(theme: theme, glass: settings.glassChrome, title: vm.title, percent: vm.percent,
-                         margin: margin, comfortOn: model.settings.comfortOn,
-                         oneWordAvailable: features.oneWordAvailable, hasPage: vm.display != nil,
-                         onBack: actions.back, onToggleComfort: actions.toggleComfort,
-                         onOneWord: actions.openOneWord)
+            ReaderTopRow(theme: theme, margin: margin, backTitle: model.backTitle, place: place, placeSpoken: placeSpoken,
+                         placeHint: study.isRunning ? Text("Shows the buttons of the study session")
+                                                    : Text("Shows chapters, saved places and search"),
+                         comfortOn: model.settings.comfortOn, onBack: actions.back, onPlace: openPlace,
+                         onComfort: actions.toggleComfort)
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
-            // The strip always keeps its height, so notes, the sleep button and the Word card never move the text.
             VStack(spacing: 0) {
-                ListenStripView(theme: theme, margin: margin, content: vm.stripContent,
-                                sleepMinutes: vm.sleepMinutes,
-                                recapText: vm.recapText, restPrompt: vm.restPrompt,
-                                minutesLeft: vm.sleepMinutesLeft,
-                                card: vm.wordCard,
-                                cardLook: WordCardLook(fontId: settings.fontId, sizePt: settings.sizePt, letterEm: settings.letterEm),
-                                onSleepTimer: {
-                                    if features.sleepTimerAllowed {
-                                        vm.cycleSleepTimer()
-                                    } else {
-                                        model.showPlus(.sleepTimer) {
-                                            vm.apply(ReaderFeatures(settings: model.settings, isPlus: true,
-                                                                    isPersonalVoice: { VoiceCatalog.isPersonalVoice(id: $0) }))
-                                            vm.cycleSleepTimer()
-                                        }
-                                    }
-                                },
-                                onListen: { vm.startListening(settings: settings) },
-                                onDismissNudge: { vm.dismissTiredNudge() },
-                                onDismissSleepNote: { vm.dismissSleepNote() },
-                                onSayAgain: { vm.sayWordAgain() },
-                                onCloseCard: { vm.closeWordCard() },
-                                onDismissHint: { vm.dismissWordHint() },
-                                onLookUp: { vm.lookUpWord() },
-                                onBackFive: { vm.backFiveSeconds() },
-                                onContinueRecap: { vm.dismissRecap() },
-                                onRestDone: { vm.restDone() })
-                ReaderBottomBar(theme: theme, glass: settings.glassChrome, margin: margin,
-                                isListening: vm.isListening, rulerOn: settings.ruler != .off,
-                                hasPage: vm.display != nil, actions: actions)
+                ReaderStrip(theme: theme, margin: margin, content: stripContent(settings: settings, features: features, guide: guide),
+                            actions: stripActions(features))
+                ReaderBar(theme: theme, glass: settings.glassChrome, margin: margin, isListening: vm.isListening,
+                          hasPage: vm.hasPage, onPrevious: actions.previousPage, onNext: actions.nextPage,
+                          onListen: actions.toggleListening, onSettings: actions.openSettings)
             }
+        }
+        // Escape and VoiceOver belong to the panel while it is open.
+        .disabled(panelOpen)
+        .accessibilityHidden(panelOpen)
+        .accessibilityAction(.magicTap) { actions.toggleListening() }
+        .overlay {
+            if panelOpen {
+                QuickSettings(theme: theme, settings: model.settings,
+                              onChange: { next in
+                                  vm.touched()
+                                  model.settings = next
+                              },
+                              onFont: { openSettings(.fonts) },
+                              onAllSettings: { openSettings(.menu) },
+                              onOneWord: features.oneWordAvailable && vm.hasPage ? {
+                                  closePanel()
+                                  vm.openOneWord()
+                              } : nil,
+                              onDone: closePanel)
+            }
+        }
+    }
+
+    // MARK: The top row
+
+    private var place: String {
+        study.isRunning ? ReaderWords.sessionPlace(percent: vm.percent, minutesLeft: study.minutesLeft)
+                        : ReaderWords.place(chapter: vm.chapterNumber, percent: vm.percent)
+    }
+
+    private var placeSpoken: String {
+        var parts = [ReaderWords.percentRead(vm.percent)]
+        if study.isRunning {
+            if let minutes = study.minutesLeft { parts.append(ReaderWords.minutesLeft(minutes)) }
+        } else if let chapter = vm.chapterNumber {
+            parts.insert(ReaderWords.chapterName(chapter), at: 0)
+        }
+        return parts.joined(separator: ", ")
+    }
+
+    private func openPlace() {
+        if study.isRunning {
+            vm.toggleSessionTools()
+        } else {
+            vm.save()
+            model.go(.findPlace(documentID))
         }
     }
 
     // MARK: Actions
 
-    private func makeActions(_ settings: ReaderSettings) -> ReaderActions {
+    private func makeActions(_ features: ReaderFeatures) -> ReaderActions {
         ReaderActions(
             back: {
-                vm.teardown()
-                model.go(.library)
+                vm.save()
+                model.back()
             },
             previousPage: { vm.previousPage() },
             nextPage: { vm.nextPage() },
             lineUp: { vm.stepLine(-1) },
             lineDown: { vm.stepLine(1) },
-            toggleListening: { vm.toggleListening(settings: settings) },
+            toggleListening: { vm.toggleListening(fromGuide: model.settings.effective().ruler != .off) },
             openSettings: {
-                vm.teardown()
-                model.go(.settings)
+                vm.panelOpened()
+                beforePanel = model.settings
             },
-            toggleComfort: { model.settings.comfortOn.toggle() },
+            toggleComfort: {
+                vm.touched()
+                let before = model.settings
+                model.settings.comfortOn.toggle()
+                vm.offerPutBack(before, message: model.settings.comfortOn ? String(localized: "Comfort on")
+                                                                          : String(localized: "Comfort off"))
+            },
             openOneWord: { vm.openOneWord() }
         )
     }
 
-    // MARK: Page area
+    private func closePanel() {
+        guard let before = beforePanel else { return }
+        beforePanel = nil
+        vm.touched()
+        guard LookChangeRule.differs(before, model.settings) else { return }
+        let drawn = model.settings.effective()
+        vm.offerPutBack(before, message: ReaderWords.changedLook(font: SettingsNames.font(drawn.fontId),
+                                                                 points: drawn.sizePt))
+    }
 
-    private func pageArea(settings: ReaderSettings, theme: Theme, margin: CGFloat) -> some View {
+    private func openSettings(_ page: SettingsPage) {
+        beforePanel = nil
+        vm.save()
+        model.openSettings(page)
+    }
+
+    /// The voice stopped because the screen went off. With Plus it goes on where it stopped, also when Plus was bought on its
+    /// own screen: then another reader is on the way, and it begins there.
+    private func offerLockScreen() {
+        model.showPlus(.lockScreenListening) {
+            if vm.hasLeft {
+                model.listenOnOpen = true
+            } else {
+                vm.apply(self.features(isPlus: true))
+                vm.startListening()
+            }
+        }
+    }
+
+    // MARK: The strip
+
+    private func stripContent(settings: ReaderSettings, features: ReaderFeatures, guide: Bool) -> ReaderStripContent {
+        switch vm.strip(guide: guide) {
+        case .wordCard:
+            guard let card = vm.wordCard else { return .empty }
+            return .word(card, WordCardLook(fontId: settings.fontId, sizePt: settings.sizePt, letterEm: settings.letterEm))
+        case .timeForBreak: return .note(.timeForBreak)
+        case .sessionTools:
+            return .session(ReaderSessionTools(soundName: study.chosenSound.map { SettingsNames.soundString($0) },
+                                               paused: study.isPaused))
+        case .backToVoice: return .note(.backToVoice)
+        case .listening:
+            return .listening(ReaderListeningTools(speed: features.speechRate, sleepMinutes: vm.sleepMinutes,
+                                                   sleepMinutesLeft: vm.sleepMinutesLeft,
+                                                   sleepNeedsPlus: !features.sleepTimerAllowed))
+        case .putBack: return .note(.putBack(message: vm.lookChange?.message ?? ""))
+        case .recap: return .recap(vm.recapText ?? "")
+        case .rest:
+            guard let prompt = vm.restPrompt else { return .empty }
+            return .note(.rest(prompt))
+        case .sleepEnded: return .note(.sleepEnded)
+        case .tiredEyes: return .note(.tiredEyes)
+        case .wordHint: return .note(.wordHint)
+        case .lines: return .lines(enabled: vm.hasPage)
+        case .nothing: return .empty
+        }
+    }
+
+    private func stripActions(_ features: ReaderFeatures) -> ReaderStripActions {
+        var actions = ReaderStripActions()
+        actions.lineUp = { vm.stepLine(-1) }
+        actions.lineDown = { vm.stepLine(1) }
+        actions.backFive = { vm.backFiveSeconds() }
+        actions.speed = {
+            vm.touched()
+            model.settings.ttsRate = ReaderSteps.speed(after: features.speechRate, isPlus: features.isPlus)
+        }
+        actions.sleep = {
+            guard !features.sleepTimerAllowed else { return vm.cycleSleepTimer() }
+            model.showPlus(.sleepTimer) {
+                vm.apply(self.features(isPlus: true))
+                vm.cycleSleepTimer()
+            }
+        }
+        actions.sound = {
+            vm.touched()
+            study.choose(ReaderSteps.sound(after: study.chosenSound, isPlus: features.isPlus))
+        }
+        actions.pauseSession = {
+            vm.touched()
+            if study.isPaused { study.resume() } else { study.pause() }
+        }
+        actions.endSession = {
+            vm.touched()
+            study.stop()
+        }
+        actions.note = { kind in
+            switch kind {
+            case .putBack:
+                if let before = vm.lookChange?.before { model.settings = LookChangeRule.putBack(before, in: model.settings) }
+                vm.forgetLookChange()
+            case .backToVoice: vm.backToVoice()
+            case .timeForBreak: vm.takeBreak()
+            case .tiredEyes, .sleepEnded: vm.startListening(fromGuide: model.settings.effective().ruler != .off)
+            case .wordHint: vm.dismissWordHint()
+            case .rest: vm.restDone()
+            }
+        }
+        actions.dismissNote = { kind in
+            switch kind {
+            case .tiredEyes: vm.dismissTiredNudge()
+            case .sleepEnded: vm.dismissSleepNote()
+            default: break
+            }
+        }
+        actions.continueRecap = { vm.dismissRecap() }
+        actions.sayAgain = { vm.sayWordAgain() }
+        actions.lookUp = { vm.lookUpWord() }
+        actions.listenFromLine = { vm.listenFromCardLine() }
+        actions.closeCard = { vm.closeWordCard() }
+        return actions
+    }
+
+    // MARK: The text
+
+    private func textArea(settings: ReaderSettings, theme: Theme, margin: CGFloat, features: ReaderFeatures) -> some View {
         GeometryReader { geo in
-            // Whole points, so a sub-point change in the bars never re-typesets the window.
+            // Whole points, so a change by a fraction never lays the text out again.
             let available = CGSize(width: max(1, (geo.size.width - 2 * margin).rounded(.down)),
                                    height: max(1, (geo.size.height - 2 * Self.verticalInset).rounded(.down)))
-            let key = LayoutKey(style: ReaderStyle(settings), boldStarts: features.boldStarts, textColor: theme.text,
-                                cpl: settings.cpl, width: available.width, height: available.height)
-            ZStack(alignment: .top) {
-                // Always present, so the layout trigger below has a view to hang on even before a page exists.
-                Color.clear.accessibilityHidden(true)
-                if vm.isMissing {
-                    notice("This text could not be found.", theme: theme, margin: margin)
-                } else if let display = vm.display {
-                    page(display, settings: settings, theme: theme)
-                    touchSurface(size: geo.size)
-                } else if vm.isEmpty {
-                    notice("There is nothing to read here.", theme: theme, margin: margin)
+            let captionRoom = PictureView.captionRoom(for: typeSize)
+            let key = LayoutKey(style: ReaderStyle(settings), boldStarts: features.boldStarts, layout: settings.layout,
+                                showPictures: settings.showPictures, captionRoom: captionRoom, textColor: theme.text,
+                                cpl: settings.cpl, available: available)
+            // The stack is always there, so the layout trigger has a view to hang on before the first page exists.
+            ZStack(alignment: .top) { text(settings: settings, theme: theme, margin: margin, viewport: available.height) }
+                .frame(width: geo.size.width, height: geo.size.height, alignment: .top)
+                .onChange(of: key, initial: true) { _, _ in
+                    vm.configure(settings: settings, textColor: theme.text, available: available, captionRoom: captionRoom)
+                    #if DEBUG
+                    if ShotMode.scene == "listening" { vm.applyShotListening() }
+                    else if ShotMode.scene == "word" { vm.applyShotWordCard() }
+                    #endif
                 }
-            }
-            .frame(width: geo.size.width, height: geo.size.height, alignment: .top)
-            .onChange(of: key, initial: true) { _, _ in
-                #if DEBUG
-                if ShotMode.scene == "listening" { vm.resetShotListeningBeforeLayout() }
-                #endif
-                vm.configure(settings: settings, textColor: theme.text, available: available, boldStarts: key.boldStarts)
-                #if DEBUG
-                if ShotMode.scene == "listening" { vm.applyShotListening() }
-                else if ShotMode.scene == "word" { vm.applyShotWordCard() }
-                #endif
-            }
         }
     }
 
-    /// The page: ruler bar behind, text, then the ruler marks that sit over the text. All three share one
-    /// coordinate space (the top left of the column).
-    private func page(_ display: PageDisplay, settings: ReaderSettings, theme: Theme) -> some View {
-        let width = vm.columnWidth
-        let height = vm.pageHeight
-        // The lightbox dim is capped again here, whatever the setting holds, so dimmed text stays readable.
-        let boxes = Ruler.boxes(mode: settings.ruler, theme: theme, lines: vm.lines, active: vm.activeLine,
-                                pageHeight: Double(height), dim: min(settings.lightboxDim, theme.maxDimAlpha))
-        return ZStack(alignment: .topLeading) {
-            RulerLayer(boxes: boxes, side: .behindText, columnWidth: width, pageHeight: height)
-            SpeechMarkerLayer(rects: vm.markerRects, bandRects: vm.bandRects, theme: theme,
-                              columnWidth: width, pageHeight: height)
-            PageTextView(window: display.window, pageIndex: display.pageIndex)
-                .id(display.id)
-                .frame(width: width, height: height, alignment: .topLeading)
-            RulerLayer(boxes: boxes, side: .aboveText, columnWidth: width, pageHeight: height)
-        }
-        .frame(width: width, height: height, alignment: .topLeading)
-        .overlay(alignment: .topLeading) {
-            marginGuide(settings: settings, theme: theme, height: height)
-        }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text(verbatim: display.accessibilityText))
-        .accessibilityHint("Use the actions menu to turn the page or move the line.")
-        .accessibilityAction(named: Text("Next page")) { vm.nextPage() }
-        .accessibilityAction(named: Text("Previous page")) { vm.previousPage() }
-        .accessibilityAction(named: Text("Next line")) { vm.stepLine(1) }
-        .accessibilityAction(named: Text("Previous line")) { vm.stepLine(-1) }
-        .accessibilityAction(named: Text("Hear word at line")) { vm.hearWordAtLine() }
-        .accessibilityAction(named: Text("Listen from this line")) { vm.listenFromRulerLine() }
-        .padding(.top, Self.verticalInset)
-    }
-
-    /// A faint vertical rule to the left of the column, a place for the eye to return to.
     @ViewBuilder
-    private func marginGuide(settings: ReaderSettings, theme: Theme, height: CGFloat) -> some View {
-        if settings.marginGuide {
-            Rectangle()
-                .fill(Color(hex: Contrast.mix(theme.text, theme.bg, alpha: 0.18)))
-                .frame(width: 1, height: height)
-                .offset(x: -Self.guideGap)
-                .allowsHitTesting(false)
-                .accessibilityHidden(true)
+    private func text(settings: ReaderSettings, theme: Theme, margin: CGFloat, viewport: CGFloat) -> some View {
+        if vm.isMissing {
+            notice("This text could not be found.", theme: theme, margin: margin)
+        } else if vm.isEmpty {
+            notice("There is nothing to read here.", theme: theme, margin: margin)
+        } else if vm.isFinished {
+            endCard(theme)
+        } else if vm.hasPage {
+            surface(look: look(settings, theme), viewport: viewport)
+        } else {
+            Color.clear.accessibilityHidden(true)
         }
     }
 
-    /// One UIKit surface over the whole page area. A tap on the right 70% turns forward, on the left 30% turns back; a
-    /// press and hold of 0.35 s on a word opens the Word card; a double-tap on a word listens from its sentence. Hidden from VoiceOver, which has the custom actions
-    /// and the buttons.
-    private func touchSurface(size: CGSize) -> some View {
-        PageTouchSurface(
-            onTurn: { zone in
-                switch zone {
-                case .previous: vm.previousPage()
-                case .next: vm.nextPage()
-                }
-            },
-            onPress: { point, areaSize in
-                vm.pressWord(atAreaPoint: point, areaSize: areaSize, topInset: Self.verticalInset)
-            },
-            isOnWord: { point, areaSize in
-                vm.isWord(atAreaPoint: point, areaSize: areaSize, topInset: Self.verticalInset)
-            },
-            onDoubleTap: { point, areaSize in
-                vm.listenFromSentence(atAreaPoint: point, areaSize: areaSize, topInset: Self.verticalInset)
-            })
-            .frame(width: size.width, height: size.height)
-            .accessibilityHidden(true)
+    private func endCard(_ theme: Theme) -> some View {
+        EndCard(theme: theme, title: vm.title, onReadAgain: { vm.readAgain() }, onBackToLibrary: {
+            vm.save()
+            model.openTab(.library)
+        })
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+
+    @ViewBuilder
+    private func surface(look: ScrollLook, viewport: CGFloat) -> some View {
+        switch vm.shown {
+        case .pages(let pages):
+            PagedReader(vm: vm, pages: pages, look: look, inset: Self.verticalInset)
+        case .scroll(let scroll):
+            ScrollReader(surface: scroll, look: look, inset: Self.verticalInset, viewport: viewport)
+        }
+    }
+
+    private func look(_ settings: ReaderSettings, _ theme: Theme) -> ScrollLook {
+        // The dim is capped again here, whatever the setting holds, so dimmed text stays readable.
+        ScrollLook(theme: theme, ruler: settings.ruler, dim: min(settings.lightboxDim, theme.maxDimAlpha),
+                   veiled: PictureView.softens(setting: settings.softPictures, darkPage: theme.dark, comfortOn: settings.comfortOn),
+                   marginGuide: settings.marginGuide)
     }
 
     private func notice(_ text: LocalizedStringKey, theme: Theme, margin: CGFloat) -> some View {

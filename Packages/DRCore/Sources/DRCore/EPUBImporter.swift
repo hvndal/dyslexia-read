@@ -18,32 +18,13 @@ public enum EPUBError: Error, Equatable, Sendable {
     case noReadableText
 }
 
-/// Turns an EPUB into plain text for the reader: `## ` headings, blank lines between paragraphs.
+/// Turns an EPUB into plain text for the reader: `## ` headings, blank lines between paragraphs. `book(from:)` (in
+/// ImportEPUBBook.swift) also tells apart what is not part of the text, and finds the pictures.
 /// Foundation only. Uses a small forgiving tag scanner instead of `XMLParser`, so sloppy XHTML (undefined entities
 /// such as `&nbsp;`, unclosed tags) still yields text.
 public enum EPUBImporter {
     public static func extract(from zip: ZipEntryReader) throws -> (title: String, text: String) {
-        let names: [String]
-        do { names = try zip.entryNames() } catch { throw EPUBError.notEPUB }
-        let index = EntryIndex(names)
-
-        var mimeOK = false
-        if let m = index.find("mimetype"), let d = try? zip.data(for: m) {
-            let s = (String(data: d, encoding: .utf8) ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
-            if s != "application/epub+zip" { throw EPUBError.notEPUB }
-            mimeOK = true
-        }
-
-        guard let containerName = index.find("META-INF/container.xml") else {
-            throw mimeOK ? EPUBError.missingContainer : EPUBError.notEPUB
-        }
-        guard let containerData = try? zip.data(for: containerName) else { throw EPUBError.missingContainer }
-        guard let opfPathRaw = rootFilePath(in: decode(containerData)) else { throw EPUBError.missingContainer }
-        let opfPath = normalizePath(percentDecoded(opfPathRaw))
-        guard let opfName = index.find(opfPath), let opfData = try? zip.data(for: opfName) else {
-            throw EPUBError.missingPackage
-        }
-        let package = parsePackage(decode(opfData))
+        let (index, package, opfPath) = try open(zip)
         let baseDir = directory(of: opfPath)
 
         // Spine order, falling back to the manifest order when the spine is empty or unusable.
@@ -77,6 +58,32 @@ public enum EPUBImporter {
         }
         if title.isEmpty { title = "Untitled" }
         return (title, text)
+    }
+
+    /// Finds the package file, which names the parts of the book and their order.
+    static func open(_ zip: ZipEntryReader) throws -> (index: EntryIndex, package: Package, path: String) {
+        let names: [String]
+        do { names = try zip.entryNames() } catch { throw EPUBError.notEPUB }
+        let index = EntryIndex(names)
+
+        var mimeOK = false
+        if let m = index.find("mimetype"), let d = try? zip.data(for: m) {
+            let s = (String(data: d, encoding: .utf8) ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+            if s != "application/epub+zip" { throw EPUBError.notEPUB }
+            mimeOK = true
+        }
+
+        guard let containerName = index.find("META-INF/container.xml") else {
+            throw mimeOK ? EPUBError.missingContainer : EPUBError.notEPUB
+        }
+        guard let containerData = try? zip.data(for: containerName) else { throw EPUBError.missingContainer }
+        guard let opfPathRaw = rootFilePath(in: decode(containerData)) else { throw EPUBError.missingContainer }
+        let opfPath = normalizePath(percentDecoded(opfPathRaw))
+        guard let opfName = index.find(opfPath), let opfData = try? zip.data(for: opfName) else {
+            throw EPUBError.missingPackage
+        }
+        let package = parsePackage(decode(opfData))
+        return (index, package, opfPath)
     }
 
     // MARK: Cover
@@ -114,7 +121,7 @@ public enum EPUBImporter {
 
     // MARK: Entry lookup
 
-    private struct EntryIndex {
+    struct EntryIndex {
         let exact: Set<String>
         let lower: [String: String]
         init(_ names: [String]) {
@@ -134,7 +141,7 @@ public enum EPUBImporter {
 
     // MARK: Package (OPF)
 
-    private struct ManifestItem {
+    struct ManifestItem {
         var href: String
         var mediaType: String
         var properties: String
@@ -148,13 +155,16 @@ public enum EPUBImporter {
         }
     }
 
-    private struct Package {
+    struct Package {
         var title = ""
         var manifest: [String: ManifestItem] = [:]
         var manifestOrder: [String] = []
         var spine: [String] = []
         /// EPUB 2: the manifest id named by `<meta name="cover" content="...">`.
         var coverId: String?
+        var creators: [String] = []
+        /// EPUB 2: what the book says about its pages, `("copyright-page", "copyright.html")`.
+        var guide: [(type: String, href: String)] = []
     }
 
     private static func rootFilePath(in xml: String) -> String? {
@@ -169,6 +179,7 @@ public enum EPUBImporter {
         var inTitle = false
         var titleText = ""
         var gotTitle = false
+        var creator: String?
         for t in tokenize(xml) {
             switch t {
             case let .start(name, attrs, selfClosing):
@@ -185,6 +196,10 @@ public enum EPUBImporter {
                     if attrs["name"]?.lowercased() == "cover", let id = attrs["content"], !id.isEmpty { pkg.coverId = id }
                 case "itemref":
                     if let ref = attrs["idref"] { pkg.spine.append(ref) }
+                case "creator":
+                    if !selfClosing { creator = "" }
+                case "reference":
+                    if let type = attrs["type"], let href = attrs["href"] { pkg.guide.append((type.lowercased(), href)) }
                 default: break
                 }
             case let .end(name):
@@ -192,8 +207,13 @@ public enum EPUBImporter {
                     inTitle = false
                     if !collapse(titleText).isEmpty { pkg.title = titleText; gotTitle = true }
                 }
+                if name == "creator", let c = creator {
+                    if !collapse(c).isEmpty { pkg.creators.append(collapse(c)) }
+                    creator = nil
+                }
             case let .text(raw):
                 if inTitle { titleText += decodeEntities(raw) }
+                if creator != nil { creator! += decodeEntities(raw) }
             }
         }
         return pkg
@@ -202,13 +222,13 @@ public enum EPUBImporter {
     // MARK: XHTML to text
 
     private static let skipElements: Set<String> = ["head", "script", "style", "nav", "svg", "math", "noscript", "template"]
-    private static let blockElements: Set<String> = [
+    static let blockElements: Set<String> = [
         "p", "div", "section", "article", "aside", "header", "footer", "main", "blockquote", "pre", "ul", "ol", "li",
         "dl", "dt", "dd", "table", "tr", "caption", "figure", "figcaption", "hr", "address", "fieldset", "details",
         "summary", "body", "html", "h1", "h2", "h3", "h4", "h5", "h6", "title"
     ]
-    private static let headingElements: Set<String> = ["h1", "h2", "h3", "h4", "h5", "h6"]
-    private static let voidElements: Set<String> = ["br", "hr", "img", "meta", "link", "input", "col", "area", "base", "wbr"]
+    static let headingElements: Set<String> = ["h1", "h2", "h3", "h4", "h5", "h6"]
+    static let voidElements: Set<String> = ["br", "hr", "img", "meta", "link", "input", "col", "area", "base", "wbr"]
 
     static func plainText(fromXHTML xhtml: String) -> String {
         var out: [String] = []
@@ -439,14 +459,14 @@ public enum EPUBImporter {
     // MARK: Small helpers
 
     /// Whitespace (including no-break and zero-width spaces) collapsed to single spaces, trimmed.
-    private static func collapse(_ s: String) -> String {
+    static func collapse(_ s: String) -> String {
         var parts: [Substring] = []
         let cleaned = String(String.UnicodeScalarView(s.unicodeScalars.filter { $0.value != 0x200B && $0.value != 0xFEFF && $0.value != 0x00AD }))
         for w in cleaned.split(whereSeparator: { $0.isWhitespace }) { parts.append(w) }
         return parts.joined(separator: " ")
     }
 
-    private static func decode(_ data: Data) -> String {
+    static func decode(_ data: Data) -> String {
         var d = data
         if d.starts(with: [0xEF, 0xBB, 0xBF]) { d = d.dropFirst(3) }
         if d.starts(with: [0xFF, 0xFE]) || d.starts(with: [0xFE, 0xFF]), let s = String(data: d, encoding: .utf16) { return s }
@@ -454,20 +474,20 @@ public enum EPUBImporter {
         return String(data: d, encoding: .isoLatin1) ?? ""
     }
 
-    private static func percentDecoded(_ s: String) -> String { s.removingPercentEncoding ?? s }
+    static func percentDecoded(_ s: String) -> String { s.removingPercentEncoding ?? s }
 
-    private static func stripFragment(_ s: String) -> String {
+    static func stripFragment(_ s: String) -> String {
         if let h = s.firstIndex(of: "#") { return String(s[..<h]) }
         return s
     }
 
-    private static func directory(of path: String) -> String {
+    static func directory(of path: String) -> String {
         guard let slash = path.lastIndex(of: "/") else { return "" }
         return String(path[...slash])
     }
 
     /// Resolves `.` and `..` segments and drops a leading slash.
-    private static func normalizePath(_ p: String) -> String {
+    static func normalizePath(_ p: String) -> String {
         var parts: [Substring] = []
         for seg in p.split(separator: "/", omittingEmptySubsequences: true) {
             if seg == "." { continue }

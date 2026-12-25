@@ -84,6 +84,12 @@ enum PageMath {
         var baseline: Double
         /// UTF-16 offset of the line's first character inside the window string.
         var firstChar: Int
+        /// Where the line's slot begins. The extra room of a tall line lies between this and the letters.
+        var top: Double = 0
+        /// The line only keeps room for a picture this high. It has no letters, so its baseline says nothing.
+        var pictureHeight: Double?
+        /// False for a picture that is not shown: no line for the ruler, but its slot is there.
+        var isShown = true
     }
 
     /// Distance between lines. The smallest positive baseline gap is a line inside a paragraph (gaps across
@@ -107,13 +113,26 @@ enum PageMath {
     static func lineBoxes(raw: [RawLine], wordRanges: [Range<Int>], firstWord: Int,
                           ascent: Double, descent: Double, fallbackPitch: Double) -> [LineBox] {
         guard !raw.isEmpty else { return [] }
-        let pitch = measuredPitch(baselines: raw.map { $0.baseline }, fallback: fallbackPitch)
+        let pitch = linePitch(of: raw, fallback: fallbackPitch)
         let pad = max(0, (pitch - ascent - descent) / 2)
         let lastWord = max(0, wordRanges.count - 1)
-        return raw.map { line in
+        return raw.filter { $0.isShown }.map { line in
             let w = wordContainingOrAfter(offset: line.firstChar, in: wordRanges) ?? lastWord
+            // A picture is a line of its own for the ruler, exactly as high as the room it keeps.
+            if let height = line.pictureHeight { return LineBox(top: line.top, height: height, firstWord: firstWord + w) }
             return LineBox(top: line.baseline - ascent - pad, height: pitch, firstWord: firstWord + w)
         }
+    }
+
+    /// The distance between two lines of text. Pictures are left out: their room says nothing about it.
+    static func linePitch(of raw: [RawLine], fallback: Double) -> Double {
+        measuredPitch(baselines: raw.filter { $0.pictureHeight == nil }.map { $0.baseline }, fallback: fallback)
+    }
+
+    /// Where the last line's slot ends, without the gap after a paragraph. The next paragraph's slot begins below it.
+    static func bottom(of raw: [RawLine], fallbackPitch: Double) -> Double {
+        guard let last = raw.last else { return 0 }
+        return last.top + (last.pictureHeight ?? linePitch(of: raw, fallback: fallbackPitch))
     }
 
     // MARK: Ruler stepping

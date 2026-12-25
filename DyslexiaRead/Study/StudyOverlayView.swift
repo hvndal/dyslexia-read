@@ -28,6 +28,8 @@ struct StudyOverlayView: View {
         .id(overlay)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(theme.bgColor.ignoresSafeArea())
+        // The grain of the page underneath is covered by this screen.
+        .overlay { GrainOverlay(settings: model.settings.effective()) }
         .contentShape(Rectangle())
         .environment(\.drArea, .study)
         .accessibilityElement(children: .contain)
@@ -163,7 +165,7 @@ private struct DoneCard: View {
             }
         }
         .accessibilityElement(children: .combine)
-        .task(id: document.wordCount) { await ChapterShelf.shared.load(document) }
+        .task(id: "\(document.id) \(document.wordCount)") { await ChapterShelf.shared.load(document) }
     }
 
     /// The chapter the person is in, or how far the text is read when it has none.

@@ -3,7 +3,52 @@ import Foundation
 /// Cleans text pulled out of a PDF page by page (the app extracts each page with PDFKit; this is the pure part).
 /// Rejoins hard-wrapped lines into paragraphs, removes line-end hyphenation, drops running headers and footers and
 /// bare page numbers, and keeps blank-line paragraph breaks. Foundation only.
+/// The text of one PDF page as PDFKit gives it (`PDFPage.string`).
+public struct PDFPageText: Equatable, Sendable {
+    public var text: String
+    /// The letter size of each line of `text` (split at line breaks), when it is known. A list of another length is ignored.
+    public var lineSizes: [Double]?
+
+    public init(text: String, lineSizes: [Double]? = nil) {
+        self.text = text
+        self.lineSizes = lineSizes
+    }
+}
+
+/// An entry of the outline inside a PDF.
+public struct PDFOutlineItem: Equatable, Sendable {
+    public var title: String
+    /// Which of the pages it points to, counted from 0.
+    public var page: Int
+    /// 0 for the top level.
+    public var level: Int
+
+    public init(title: String, page: Int, level: Int) {
+        self.title = title
+        self.page = page
+        self.level = level
+    }
+}
+
 public enum PDFTextCleaner {
+    /// Turns the pages of a PDF into a text that can be read: running heads, page numbers, title and copyright pages, contents, notes
+    /// and references are marked as left out, headings get their marks, and lines become paragraphs again, also across pages.
+    /// Nothing is thrown away: every line is in one of the parts. `language` is only a hint.
+    public static func cleanup(pages: [PDFPageText], outline: [PDFOutlineItem] = [], language: String? = nil) -> ImportCleanup {
+        var book = ImportPDFBook(pages: pages, outline: outline, language: language)
+        book.markFurniture()
+        book.markBlankPages()
+        book.markLicence()
+        book.measure()
+        book.markHeadings()
+        book.markFrontMatter()
+        book.markBackMatter()
+        book.markPageNotes()
+        book.findCitationStyle()
+        book.setLevels()
+        return book.finished()
+    }
+
     /// Pages, one string each (in order). Returns paragraphs separated by one blank line.
     public static func clean(pages: [String]) -> String {
         var pageLines: [[String]] = pages.map { page in

@@ -124,7 +124,10 @@ struct StudyView: View {
     }
 
     private var runningTime: Text {
-        if study.isFinishing { return Text("Time for a break") }
+        // After the last round there is no break.
+        if study.isFinishing, let session = study.session, session.round < session.plan.rounds {
+            return Text("Time for a break")
+        }
         if let minutes = study.minutesLeft { return Text(StudyWords.timeLeft(minutes)) }
         return Text("To the end of the chapter")
     }
@@ -237,7 +240,8 @@ struct StudyTextRow: View {
                             Text(verbatim: chapter.title)
                         }
                     }
-                    if document.finished == true {
+                    // Read to the last word is finished too: version 1.1 kept no mark for it.
+                    if document.finished == true || document.progress >= 1 {
                         Text("Finished")
                     } else if document.position > 0 {
                         Text("From where you stopped")
@@ -320,7 +324,7 @@ private struct SoundSection: View {
                         .multilineTextAlignment(.center)
                         .fixedSize(horizontal: false, vertical: true)
                 }
-                .padding(.horizontal, 6)
+                .padding(.horizontal, 4)
                 .padding(.vertical, 12)
                 .frame(maxWidth: .infinity, minHeight: 72, maxHeight: .infinity)
                 .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(paint.tint))

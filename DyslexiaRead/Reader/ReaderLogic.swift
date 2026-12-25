@@ -1,6 +1,6 @@
 // ReaderLogic.swift
 // The reader's decisions as plain values: which page is next, where the ruler goes, which words a page owns,
-// how speech offsets map back to words, which voice is best. Foundation and DRCore only (no UIKit, no
+// which words a line holds, which voice is best. Foundation and DRCore only (no UIKit, no
 // SwiftUI, no AVFoundation), so it type-checks and is tested on Linux. TextKit, SwiftUI and AVFoundation
 // code elsewhere in this folder only feeds numbers in and draws what comes out.
 
@@ -16,8 +16,10 @@ struct TypesetPage: Equatable {
     /// Global indices of the words whose first character is on this page. Pages tile the words exactly.
     /// Empty only for a page that holds nothing but the tail of an overlong word.
     var words: Range<Int>
-    /// Ruler bands in page coordinates (y grows downward from the top of the page).
+    /// Ruler bands in page coordinates (y grows downward from the top of the page). A picture is a line of its own.
     var lines: [LineBox]
+    /// Where the slot of the last line ends, without the gap after a paragraph.
+    var bottom: Double = 0
 }
 
 enum ReaderPaging {
@@ -42,7 +44,8 @@ enum ReaderPaging {
             let words = PageMath.words(onPageChars: range, wordRanges: rendered.wordRanges, firstWord: first)
             let lines = PageMath.lineBoxes(raw: raw.lines, wordRanges: rendered.wordRanges, firstWord: first,
                                            ascent: ascent, descent: descent, fallbackPitch: fallbackPitch)
-            pages.append(TypesetPage(chars: raw.chars, words: words, lines: lines))
+            pages.append(TypesetPage(chars: raw.chars, words: words, lines: lines,
+                                     bottom: PageMath.bottom(of: raw.lines, fallbackPitch: fallbackPitch)))
         }
         let keep = PageMath.retainedPageCount(pageCount: pages.count, windowEnd: requestedEnd, total: total, exactEnd: exactEnd)
         let reachedEnd = exactEnd || requestedEnd >= total
@@ -145,45 +148,7 @@ struct ReaderCursor: Equatable {
 
 // MARK: - Speech
 
-/// The words of one utterance and where each one starts in its text.
-struct SpokenRun: Equatable {
-    var text: String
-    var words: [String]
-    /// UTF-16 start of each word inside `text`.
-    var wordOffsets: [Int]
-    /// Global index of `words[0]`.
-    var firstWord: Int
-}
-
 enum ReaderSpeech {
-    /// The text to speak for the global words `words` (all of them inside `rendered`). Blocks stay separated
-    /// by a newline, so the voice pauses at paragraphs. nil when the range holds no word.
-    static func run(rendered: RenderedText, words: Range<Int>) -> SpokenRun? {
-        let ranges = rendered.wordRanges
-        let a = words.lowerBound - rendered.firstWord
-        let b = words.upperBound - rendered.firstWord
-        guard a >= 0, b <= ranges.count, a < b else { return nil }
-        let units = Array(rendered.string.utf16)
-        let start = ranges[a].lowerBound
-        let end = ranges[b - 1].upperBound
-        guard start >= 0, end <= units.count, start < end else { return nil }
-        func slice(_ r: Range<Int>) -> String { String(decoding: units[r], as: UTF16.self) }
-        var parts: [String] = []
-        var offsets: [Int] = []
-        parts.reserveCapacity(b - a)
-        offsets.reserveCapacity(b - a)
-        for i in a..<b {
-            parts.append(slice(ranges[i]))
-            offsets.append(ranges[i].lowerBound - start)
-        }
-        return SpokenRun(text: slice(start..<end), words: parts, wordOffsets: offsets, firstWord: rendered.firstWord + a)
-    }
-
-    /// Global index of the word being spoken at `offset` (UTF-16, from `willSpeakRangeOfSpeechString`).
-    static func globalWord(atUtteranceOffset offset: Int, run: SpokenRun) -> Int {
-        run.firstWord + SpeechPlan.wordIndex(atUTF16: offset, offsets: run.wordOffsets)
-    }
-
     /// `s` without leading and trailing whitespace and newlines.
     static func trimmed(_ s: String) -> String {
         var sub = Substring(s)

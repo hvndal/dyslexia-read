@@ -9,36 +9,78 @@ enum LibraryWords {
 
     // MARK: A text
 
-    /// The line under a title in "Your texts".
+    /// The line under a title in "Your texts". A text that was read to its last word is finished, also when an earlier
+    /// version of the app read it: that one kept no mark for it.
     static func readLine(position: Int, finished: Bool, progress: Double) -> String {
-        if finished { return String(localized: "Finished") }
+        if finished || progress >= 1 { return String(localized: "Finished") }
         if position <= 0 { return String(localized: "Not started") }
         return String(localized: "\(Int(percent(progress)))% read")
     }
 
-    /// Whole percent, never 100 before the text is finished.
-    static func percent(_ progress: Double) -> Int {
-        min(99, max(0, Int(progress * 100)))
+    static func readLine(_ document: Document) -> String {
+        readLine(position: document.position, finished: document.finished == true, progress: document.progress)
     }
 
-    static func isUnderWay(position: Int, finished: Bool) -> Bool {
-        position > 0 && !finished
+    /// Whole percent of a text that is being read: never 0 after its first page, never 100 before its end.
+    static func percent(_ progress: Double) -> Int {
+        min(99, max(1, Int((progress * 100).rounded())))
+    }
+
+    static func isFinished(_ document: Document) -> Bool {
+        document.progress >= 1
+    }
+
+    static func isUnderWay(_ document: Document) -> Bool {
+        document.position > 0 && !isFinished(document)
     }
 
     /// The text for the card at the top: of those started and not finished, the one read last. `newestFirst` is the order
     /// the library keeps.
     static func current(_ newestFirst: [Document]) -> Document? {
-        newestFirst.first { isUnderWay(position: $0.position, finished: $0.finished == true) }
+        newestFirst.first(where: isUnderWay)
+    }
+
+    /// False until something of the person's own is there. The copy of a free book does not count.
+    static func hasOwnTexts(_ documents: [Document]) -> Bool {
+        documents.contains { $0.catalogID == nil }
+    }
+
+    // MARK: Times
+
+    /// From an hour on, a cover shows no time.
+    private static let longForACover = 60
+    /// From an hour and a half on, a time is said in whole hours: nobody can picture "about 667 minutes".
+    private static let longInMinutes = 90
+
+    /// Whole hours for a long time. Never 1, because an hour and a half already rounds to 2.
+    private static func hours(_ minutes: Int) -> Int {
+        Int((Double(minutes) / 60).rounded())
     }
 
     /// "Chapter 3, about 6 minutes left". An empty chapter title is what stands before the first heading.
     static func chapterLine(title: String, minutes: Int) -> String {
+        if minutes >= longInMinutes {
+            if title.isEmpty { return String(localized: "Beginning, about \(Int(hours(minutes))) hours left") }
+            return String(localized: "\(title), about \(Int(hours(minutes))) hours left")
+        }
         if title.isEmpty { return String(localized: "Beginning, about \(Int(minutes)) minutes left") }
         return String(localized: "\(title), about \(Int(minutes)) minutes left")
     }
 
     static func timeLeft(minutes: Int) -> String {
-        String(localized: "About \(Int(minutes)) minutes left")
+        if minutes >= longInMinutes { return String(localized: "About \(Int(hours(minutes))) hours left") }
+        return String(localized: "About \(Int(minutes)) minutes left")
+    }
+
+    static func aboutMinutes(_ minutes: Int) -> String {
+        if minutes >= longInMinutes { return String(localized: "About \(Int(hours(minutes))) hours") }
+        return String(localized: "About \(Int(minutes)) minutes")
+    }
+
+    /// "14 min" where there is little room. A long time has the same words as everywhere else.
+    static func minutesShort(_ minutes: Int) -> String {
+        if minutes >= longInMinutes { return String(localized: "About \(Int(hours(minutes))) hours") }
+        return String(localized: "\(Int(minutes)) min")
     }
 
     // MARK: Free books
@@ -54,8 +96,21 @@ enum LibraryWords {
         }
     }
 
-    /// Under a cover: what it is and how long it takes.
+    /// Under a cover: what it is. The welcome says it in the same words.
+    static func kindLine(_ kind: PictureBook.Kind) -> String {
+        switch kind {
+        case .story: return String(localized: "A story")
+        case .poem: return String(localized: "A poem")
+        case .nature: return String(localized: "Nature")
+        case .space: return String(localized: "Space")
+        case .places: return String(localized: "Places")
+        case .art: return String(localized: "Art")
+        }
+    }
+
+    /// Under a cover: what it is and how long it takes. A long book says only what it is.
     static func kindAndMinutes(_ kind: PictureBook.Kind, minutes: Int) -> String {
+        if minutes >= longForACover { return kindLine(kind) }
         switch kind {
         case .story: return String(localized: "A story, \(Int(minutes)) min")
         case .poem: return String(localized: "A poem, \(Int(minutes)) min")
@@ -66,11 +121,16 @@ enum LibraryWords {
         }
     }
 
-    static func minutesShort(_ minutes: Int) -> String { String(localized: "\(Int(minutes)) min") }
-
     static func pictures(_ count: Int) -> String { String(localized: "\(Int(count)) pictures") }
 
-    static func aboutMinutes(_ minutes: Int) -> String { String(localized: "About \(Int(minutes)) minutes") }
+    /// Stories and poems whose words are as old as their pictures. Some old stories are told in new words here, and their
+    /// credit says so.
+    static func hasOldWords(_ book: PictureBook) -> Bool {
+        switch book.kind {
+        case .story, .poem: return !book.credit.contains("Words: Lagom")
+        case .nature, .space, .places, .art: return false
+        }
+    }
 
     /// The four headings of the free books, in their order.
     enum Shelf: CaseIterable {
@@ -86,11 +146,23 @@ enum LibraryWords {
         }
     }
 
-    /// Covers side by side: three on a phone and five on an iPad, two at large text, then one.
-    static func coverColumns(wide: Bool, largeText: Bool, largestText: Bool) -> Int {
-        if largestText { return 1 }
-        if largeText { return 2 }
-        return wide ? 5 : 3
+    /// How large the letters are, as far as covers side by side are concerned.
+    enum LetterSize { case usual, large, larger, largest }
+
+    /// Covers side by side: three on a phone and five on an iPad. Fewer when the letters are large, because a word that is
+    /// wider than its cover would be broken in the middle. The steps fit the longest words in the titles.
+    static func coverColumns(wide: Bool, letters: LetterSize) -> Int {
+        switch letters {
+        case .usual: return wide ? 5 : 3
+        case .large: return wide ? 4 : 2
+        case .larger: return 2
+        case .largest: return wide ? 2 : 1
+        }
+    }
+
+    /// A word of thirteen letters is wider than a third of a small phone. Its title is set a little smaller.
+    static func hasVeryLongWord(_ title: String) -> Bool {
+        title.split(separator: " ").contains { $0.count > 12 }
     }
 
     // MARK: Reading a file or a photo
@@ -104,7 +176,7 @@ enum LibraryWords {
     }
 
     static func unreadable(_ count: Int) -> String {
-        String(localized: "\(Int(count)) texts could not be read. They are still on this phone.")
+        String(localized: "\(Int(count)) texts could not be read. Nothing was removed from this device.")
     }
 
     // MARK: What was left out
@@ -141,8 +213,8 @@ enum LibraryWords {
         }
     }
 
-    static func startsAt(_ place: String) -> String {
-        String(localized: "Starts at: \(place)")
+    static func startsAt(_ title: String) -> String {
+        String(localized: "Starts at: \(title)")
     }
 }
 
@@ -157,23 +229,75 @@ struct RecognizedLine: Equatable, Sendable {
 
 /// Puts the lines of a photo into reading order, with a blank line between paragraphs.
 enum ScanLayout {
-    /// `landscape`: the photo is wider than high, so it may show two facing pages. The left one is read first.
-    static func text(_ lines: [RecognizedLine], landscape: Bool) -> String {
-        columns(lines, landscape: landscape)
-            .map(paragraphs)
-            .filter { !$0.isEmpty }
-            .joined(separator: "\n\n")
+    /// The words of each page on the photo. `landscape`: it is wider than high, so it may show two facing pages. The left
+    /// one is read first, and each is a page of its own, so its page number is found and left out like any other.
+    static func pages(_ lines: [RecognizedLine], landscape: Bool) -> [String] {
+        let pages = landscape ? facingPages(lines) : [lines]
+        return pages.map(text).filter { !$0.isEmpty }
     }
 
-    /// Two columns only when there is a clear gap down the middle and each side holds a real page.
-    static func columns(_ lines: [RecognizedLine], landscape: Bool) -> [[RecognizedLine]] {
-        guard landscape, lines.count >= 8 else { return [lines] }
+    /// Two pages only when there is a clear gap down the middle and each side holds a real page.
+    private static func facingPages(_ lines: [RecognizedLine]) -> [[RecognizedLine]] {
+        guard lines.count >= 8 else { return [lines] }
         let left = lines.filter { $0.box.maxX <= 0.55 && $0.box.midX < 0.5 }
         let right = lines.filter { $0.box.minX >= 0.45 && $0.box.midX >= 0.5 }
         let across = lines.count - left.count - right.count
         guard left.count >= 4, right.count >= 4, across * 10 <= lines.count else { return [lines] }
         // A heading or a page number that crosses the middle stays with the side where its middle is.
         return [lines.filter { $0.box.midX < 0.5 }, lines.filter { $0.box.midX >= 0.5 }]
+    }
+
+    private static func text(_ page: [RecognizedLine]) -> String {
+        parts(page).map { columns in
+            columns.map(paragraphs).reduce("") { before, column in
+                before.isEmpty ? column : before + (goesOn(before, in: column) ? "\n" : "\n\n") + column
+            }
+        }
+        .filter { !$0.isEmpty }
+        .joined(separator: "\n\n")
+    }
+
+    /// The parts of a page from top to bottom, each with its columns: one, or two that are read one after the other. A line
+    /// across both columns, such as a heading, stands before what is below it.
+    private static func parts(_ page: [RecognizedLine]) -> [[[RecognizedLine]]] {
+        var parts: [[[RecognizedLine]]] = []
+        var plain: [RecognizedLine] = []
+        var halves: [RecognizedLine] = []
+        func closeHalves() {
+            let left = halves.filter { $0.box.midX < 0.5 }
+            let right = halves.filter { $0.box.midX >= 0.5 }
+            if isColumn(left) && isColumn(right) {
+                parts += [[plain], [left, right]]
+                plain = []
+            } else {
+                plain += halves
+            }
+            halves = []
+        }
+        for line in page.sorted(by: { $0.box.midY > $1.box.midY }) {
+            if line.box.maxX <= 0.55 || line.box.minX >= 0.45 {
+                halves.append(line)
+            } else {
+                closeHalves()
+                plain.append(line)
+            }
+        }
+        closeHalves()
+        return parts + [[plain]]
+    }
+
+    /// Enough lines, and most of them wide. A list of words with their translations has two narrow columns, and there each
+    /// row belongs together.
+    private static func isColumn(_ lines: [RecognizedLine]) -> Bool {
+        guard lines.count >= 4 else { return false }
+        let widths = lines.map { $0.box.width }.sorted()
+        return widths[widths.count / 3] >= 0.25
+    }
+
+    /// True when a sentence runs on from one column to the next. A blank line there would cut it in two.
+    private static func goesOn(_ before: String, in next: String) -> Bool {
+        guard let last = before.last, let first = next.first else { return false }
+        return first.isLowercase && !".!?:".contains(last)
     }
 
     private static func paragraphs(_ lines: [RecognizedLine]) -> String {

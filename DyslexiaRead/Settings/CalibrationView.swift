@@ -28,6 +28,7 @@ struct CalibrationView: View {
     private let passagesInEnglish: Bool
 
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.drTheme) private var theme
     /// Leaving the app mid-passage would add the time away to the read, so that read is dropped.
     @Environment(\.scenePhase) private var scenePhase
@@ -55,17 +56,24 @@ struct CalibrationView: View {
         GeometryReader { proxy in
             let contentWidth = max(120, min(proxy.size.width - margin * 2, Metrics.readingColumn))
             VStack(spacing: 0) {
+                // Stays in reach while a long passage is scrolled.
+                backButton
+                    .frame(width: contentWidth, alignment: .leading)
+                    .frame(maxWidth: .infinity)
+                    .padding(.top, 8)
                 ScrollView {
                     VStack(alignment: .leading, spacing: 16) {
-                        backButton
                         ScreenTitle("My fastest font")
                         phaseContent(width: contentWidth)
                     }
                     .frame(width: contentWidth, alignment: .leading)
                     .frame(maxWidth: .infinity)
-                    .padding(.top, 8)
+                    .padding(.top, 16)
                     .padding(.bottom, 32)
                 }
+                // Each step starts at its top.
+                .id(run.phase)
+                .plainScrollEdges()
                 bottomBar
             }
         }
@@ -116,8 +124,11 @@ struct CalibrationView: View {
                 AreaButton("Next passage") { run.advance() }
             }
         case .results:
-            pinned {
-                resultButtons
+            // Two large buttons would leave no room for the results above them. There they come after the results.
+            if !typeSize.isAccessibilitySize {
+                pinned {
+                    resultButtons
+                }
             }
         }
     }
@@ -263,6 +274,9 @@ struct CalibrationView: View {
                     .foregroundStyle(theme.mutedColor)
                     .fixedSize(horizontal: false, vertical: true)
             }
+            if typeSize.isAccessibilitySize {
+                resultButtons
+            }
         }
     }
 
@@ -279,19 +293,21 @@ struct CalibrationView: View {
                     .font(ReaderFace.scaled(face, size: 20, relativeTo: .title3))
                     .fontWeight(isFastest ? .bold : .regular)
                     .foregroundStyle(theme.textColor)
+                // Under the name, so that neither of the two has to break where there is little room.
+                if isFastest {
+                    HStack(spacing: 4) {
+                        Image(systemName: "checkmark").imageScale(.small).accessibilityHidden(true)
+                        Text("Fastest")
+                    }
+                    .font(ChromeFont.label(.subheadline, bold: true))
+                    .foregroundStyle(theme.textColor)
+                }
                 resultDetail(score)
                     .font(ChromeFont.label(.subheadline))
                     .foregroundStyle(theme.mutedColor)
             }
+            .fixedSize(horizontal: false, vertical: true)
             .frame(maxWidth: .infinity, alignment: .leading)
-            if isFastest {
-                HStack(spacing: 4) {
-                    Image(systemName: "checkmark").imageScale(.small).accessibilityHidden(true)
-                    Text("Fastest")
-                }
-                .font(ChromeFont.label(.subheadline, bold: true))
-                .foregroundStyle(theme.textColor)
-            }
         }
         .padding(.vertical, 12)
         .accessibilityElement(children: .combine)

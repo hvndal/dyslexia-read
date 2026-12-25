@@ -5,7 +5,6 @@ import DRCore
 struct GalleryView: View {
     @Environment(AppModel.self) private var model
     @Environment(LibraryModel.self) private var library
-    @Environment(\.drTheme) private var theme
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.dynamicTypeSize) private var typeSize
 
@@ -13,18 +12,22 @@ struct GalleryView: View {
         ScreenScroll(maxWidth: 900) {
             BackButton()
             ScreenTitle(Text("Free picture books"))
-            if AppLanguage.code != "en" {
-                ScreenNote(Text("These books are in English. The short texts are in your language."))
-            }
-            LazyVStack(alignment: .leading, spacing: 16) {
-                ForEach(LibraryWords.Shelf.allCases, id: \.self) { shelf in
-                    section(shelf)
-                }
+            if AppLanguage.code != "en" { ScreenNote(languages) }
+            // Not a lazy stack: VoiceOver steps from heading to heading, so all of them have to be there. The rows of covers
+            // are lazy by themselves.
+            ForEach(LibraryWords.Shelf.allCases, id: \.self) { shelf in
+                section(shelf)
             }
             shortTexts
-            LibraryMessagesLine()
         }
-        .environment(\.drArea, .comfort)
+        .environment(\.drArea, .library)
+    }
+
+    /// The app has short texts of its own in some languages. In the others they are in English too.
+    private var languages: Text {
+        let own = library.shortTexts.first?.title != LocalizedContent.samples(for: "en").first?.title
+        return own ? Text("These books are in English. Most of the short texts are in your language.")
+            : Text("These books are in English.")
     }
 
     @ViewBuilder
@@ -32,8 +35,8 @@ struct GalleryView: View {
         let books = library.books.filter { shelf.kinds.contains($0.kind) }
         if !books.isEmpty {
             heading(shelf)
-            CoverGrid(items: books, columns: columns) { book, width in
-                BookCell(book: book, width: width)
+            CoverGrid(items: books, columns: LibraryWords.coverColumns(wide: sizeClass == .regular, letters: typeSize.forCovers)) { book in
+                BookCell(book: book, showsTime: true)
             }
         }
     }
@@ -46,11 +49,6 @@ struct GalleryView: View {
         case .places: SectionTitle(LocalizedStringKey("Places"))
         case .art: SectionTitle(LocalizedStringKey("Art"))
         }
-    }
-
-    private var columns: Int {
-        LibraryWords.coverColumns(wide: sizeClass == .regular, largeText: typeSize.isAccessibilitySize,
-                                  largestText: typeSize >= .accessibility3)
     }
 
     @ViewBuilder
@@ -69,16 +67,5 @@ struct GalleryView: View {
 
     private func minutes(_ text: String) -> Int {
         model.pace.minutes(for: text.split(whereSeparator: \.isWhitespace).count)
-    }
-}
-
-/// The reason when a book or a text could not be opened.
-struct LibraryMessagesLine: View {
-    @Environment(LibraryModel.self) private var library
-
-    var body: some View {
-        if let message = library.errorMessage {
-            ProblemWords(message: message)
-        }
     }
 }

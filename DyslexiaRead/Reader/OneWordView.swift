@@ -28,29 +28,27 @@ final class OneWordPlayer {
     /// The mandatory pause prompt is on show (after `RSVPPlan.pausePromptInterval` of words).
     private(set) var needsPause = false
 
-    private let blocks: [Block]
-    private let totalWords: Int
+    /// Called whenever the words stop, so the place is kept.
+    @ObservationIgnored var onPause: (@MainActor () -> Void)?
+
+    private let text: ReadingText
     private let wpm: Int
     @ObservationIgnored private var task: Task<Void, Never>?
     /// Seconds of words shown since the last pause.
     @ObservationIgnored private var shownSincePause: TimeInterval = 0
-    /// Block start indices, for a quick word lookup.
-    private let blockStarts: [Int]
 
-    init(blocks: [Block], totalWords: Int, start: Int, wpm: Int) {
-        self.blocks = blocks
-        self.totalWords = totalWords
+    init(text: ReadingText, start: Int, wpm: Int) {
+        self.text = text
         self.wpm = min(max(wpm, RSVPPlan.wpmRange.lowerBound), RSVPPlan.wpmRange.upperBound)
-        self.blockStarts = blocks.map { $0.start }
-        self.index = totalWords > 0 ? min(max(0, start), totalWords - 1) : 0
-        self.word = token(at: index)
+        self.index = 0
+        show(start)
     }
 
     /// True when the last word is on show.
-    var atEnd: Bool { index >= totalWords - 1 }
+    var atEnd: Bool { PictureText.readable(from: index + 1, forward: true, in: text) == nil }
 
     func play() {
-        guard !isPlaying, !needsPause, totalWords > 0 else { return }
+        guard !isPlaying, !needsPause, text.total > 0 else { return }
         if atEnd { return }
         isPlaying = true
         schedule()
@@ -60,6 +58,7 @@ final class OneWordPlayer {
         isPlaying = false
         task?.cancel()
         task = nil
+        onPause?()
     }
 
     func togglePlay() {
@@ -80,21 +79,23 @@ final class OneWordPlayer {
     /// "Back sentence": the start of this sentence, or of the one before when already at its start
     /// (`RSVPPlan.backSentenceIndex`). Keeps playing if it was playing.
     func backSentence() {
-        let lo = max(0, index - 4 * ResumeRecap.maxWords)
-        let hi = min(totalWords, index + 1)
-        guard lo < hi else { return }
-        let sentences = TextModel.sentenceRanges(blocks, overlapping: lo..<hi)
-        let target = RSVPPlan.backSentenceIndex(from: index, sentences: sentences)
+        guard let sentence = text.sentence(at: index) else { return }
+        // The sentence before, past any picture between the two.
+        let before = PictureText.readable(from: sentence.lowerBound - 1, forward: false, in: text).flatMap { text.sentence(at: $0) }
+        let target = RSVPPlan.backSentenceIndex(from: index, sentences: [before, sentence].compactMap { $0 })
         let wasPlaying = isPlaying
         pause()
         show(target)
         if wasPlaying { play() }
     }
 
+    /// Shows the word at `i`, or the next one that is not a picture.
     private func show(_ i: Int) {
-        guard totalWords > 0 else { return }
-        index = min(max(0, i), totalWords - 1)
-        word = token(at: index)
+        let i = min(max(0, i), max(0, text.total - 1))
+        guard let at = PictureText.readable(from: i, forward: true, in: text)
+                ?? PictureText.readable(from: i, forward: false, in: text) else { return }
+        index = at
+        word = PictureText.run(at..<(at + 1), in: text)?.text ?? ""
     }
 
     /// Waits for the word on show, then shows the next, until paused, at the end, or due for a pause.
@@ -109,25 +110,18 @@ final class OneWordPlayer {
                 self.shownSincePause += hold
                 if self.atEnd {
                     self.isPlaying = false
+                    self.onPause?()
                     return
                 }
                 self.show(self.index + 1)
                 if RSVPPlan.pausePromptDue(secondsSinceLastPause: self.shownSincePause) {
                     self.isPlaying = false
+                    self.onPause?()
                     self.needsPause = true
                     return
                 }
             }
         }
-    }
-
-    private func token(at global: Int) -> String {
-        guard !blocks.isEmpty else { return "" }
-        let b = PageMath.pageIndex(containing: global, firstWords: blockStarts)
-        guard blocks.indices.contains(b) else { return "" }
-        let block = blocks[b]
-        let local = global - block.start
-        return block.words.indices.contains(local) ? block.words[local] : ""
     }
 }
 
@@ -171,8 +165,8 @@ struct OneWordView: View {
 
             Spacer(minLength: 0)
             Text(verbatim: player.word)
-                .font(Self.wordFont(fontId: fontId, size: wordSize))
-                .kerning(CGFloat(letterEm) * wordSize)
+                .font(ReaderFace.fixed(ReaderFont.byId(fontId), size: wordSize))
+                .kerning(CGFloat(ReaderFont.byId(fontId).addedLetterEm(letterEm)) * wordSize)
                 .foregroundStyle(theme.textColor)
                 .lineLimit(1)
                 .minimumScaleFactor(0.4)
@@ -258,13 +252,5 @@ struct OneWordView: View {
         .background(theme.surfaceColor, in: shape)
         .overlay(shape.strokeBorder(theme.borderColor, lineWidth: 1))
         .accessibilityElement(children: .contain)
-    }
-
-    /// The reader's font at a fixed size (reading text, not Dynamic Type). The system font when the file is missing.
-    static func wordFont(fontId: String, size: CGFloat) -> Font {
-        if let name = ReaderFont.byId(fontId).regular, UIFont(name: name, size: size) != nil {
-            return Font.custom(name, fixedSize: size)
-        }
-        return Font.system(size: size)
     }
 }
