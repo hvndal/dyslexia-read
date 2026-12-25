@@ -5,6 +5,7 @@
 //   node tools/screenshots/carousel.js --shots shots --locale de,fr --device iphone
 //   node tools/screenshots/carousel.js --shots DIR --flat --locale en     DIR holds <scene>.png for one language
 //   node tools/screenshots/carousel.js --check [--locale de]              only: do the captions fit? (no screenshots needed)
+//   ... --jpeg --medium                                                   also the medium iPhone, in iphone-medium
 //   ... --jpeg                                                            .jpg files, much smaller than .png
 //   ... --strip FILE.png                                                  also the whole strip as one small picture
 //
@@ -255,6 +256,19 @@ async function main() {
       for (let i = 0; i < COUNT; i++) {
         await p.screenshot({ path: `${to}/${FRAMES[i].name}.${jpeg ? 'jpg' : 'png'}`, ...(jpeg ? { type: 'jpeg', quality: 92 } : {}), clip: { x: D.w * i, y: 0, width: D.w, height: D.h } })
         made++
+      }
+      // The medium iPhone (1206 x 2622) has the same shape, so it gets the same pictures, smaller.
+      if (device === 'iphone' && jpeg && has('medium')) {
+        const small = `${out}/${locale}/iphone-medium`, m = await browser.newPage({ viewport: { width: 1206, height: 2622 } })
+        fs.mkdirSync(small, { recursive: true })
+        for (const f of fs.readdirSync(small)) if (/^\d\d-[a-z0-9-]+\.(png|jpg)$/.test(f)) fs.unlinkSync(`${small}/${f}`)
+        for (const { name } of FRAMES) {
+          fs.writeFileSync(html + '.m.html', `<body style="margin:0"><img src="file://${path.resolve(to)}/${name}.jpg" style="display:block;width:1206px;height:2622px">`)
+          await m.goto('file://' + html + '.m.html')
+          await m.screenshot({ path: `${small}/${name}.jpg`, type: 'jpeg', quality: 90 })
+          made++
+        }
+        await m.close()
       }
     }
     if (arg('strip', '')) {
