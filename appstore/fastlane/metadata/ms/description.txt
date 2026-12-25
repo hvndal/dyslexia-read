@@ -1,27 +1,37 @@
 Lagom ialah apl bacaan yang tenang untuk orang dengan disleksia, untuk mata yang penat atau sensitif, dan untuk sesiapa yang menyukai halaman yang lebih tenang.
 
-Halaman bertukar serta-merta. Tiada apa yang meluncur, memudar atau menatal.
+Selak halaman atau tatal, ikut suka anda. Tiada apa yang bergerak sendiri.
 
 Membaca
-• Pembaca berhalaman: tiada penatalan, tiada animasi.
-• Lima warna halaman: krim putih, krim lembut, oat, gelap lembut dan gelap hangat. Tidak pernah putih tulen atau hitam tulen.
-• Laraskan panjang baris, jarak antara huruf dan baris, saiz teks dan fon. Ujian ringkas membantu anda mencari fon paling laju anda.
-• Bar kelabu menandakan baris anda dan bergerak satu baris pada satu masa, hanya apabila anda mengetik atau menekan kekunci. Terdapat juga lorek, garis bawah dan fokus lembut.
+• Halaman atau tatal. Semuanya berfungsi dalam kedua-duanya.
+• Enam halaman lembut: krim putih, krim lembut, oat, pic, gelap lembut dan gelap hangat. Tidak pernah putih tulen atau hitam tulen.
+• 14 fon: biasa, lebar, gaya buku, mesra atau tebal di bawah. Tetapkan saiz teks, panjang baris, dan jarak antara huruf serta baris.
+• Tidak pasti apa yang anda suka? Di bawah Cuba, anda lihat dua halaman dan simpan yang lebih mudah. Tiada skor. Ada juga ujian bermasa yang pendek untuk fon.
+• Jalur lembut menanda baris anda dan bergerak satu baris pada satu masa, hanya apabila anda mengetik atau menekan kekunci. Lorek, garis bawah dan fokus lembut juga ada.
+• Bab, carian dalam teks, dan tempat yang anda simpan sendiri.
+
+Buku bergambar untuk permulaan
+• 32 buku percuma di dalam apl: cerita dan puisi, haiwan, angkasa, seni dan tempat jauh, dengan lukisan dan foto sebenar. Buku-buku ini dalam bahasa Inggeris.
+
+Belajar
+• Pemasa belajar dalam bahasa yang mudah: baca 25 minit, kemudian berehat. Atau 10, atau 50, atau satu bab, atau rancangan anda sendiri. Berhenti bila-bila masa. Tiada rentetan hari.
+• Bunyi lembut di belakang halaman, jika anda suka: hingar putih, merah jambu, coklat dan hijau.
 
 Mendengar
-• Bacaan lantang dengan perkataan yang dituturkan diserlahkan. Pilih suara dan kelajuan.
-• Terus dimainkan semasa skrin dikunci, dengan kawalan skrin kunci dan pemasa tidur.
+• Bacaan lantang dengan perkataan yang disebut diserlahkan. Pilih suara dan kelajuan.
+• Terus dimainkan semasa skrin dikunci, dengan kawalan Skrin Kunci dan pemasa tidur.
 • Peringatan mata penat: selepas masa yang anda pilih, cadangan tenang untuk mendengar sebagai ganti. Tidak pernah mengganggu.
-• Tekan dan tahan sesuatu perkataan untuk mendengarnya dan melihatnya besar, dengan suku kata jika ada.
+• Tekan dan tahan satu perkataan untuk mendengarnya dan melihatnya besar, dengan suku kata jika ada.
 • Menyokong Suara Peribadi: dengar dengan suara anda sendiri, jika peranti anda menawarkannya.
 
 Penapis keselesaan
-• Satu ketikan untuk halaman yang lebih tenang: warna lembut, sedikit pemalapan, butiran halus yang kekal dan jalur fokus lembut. Ketik lagi dan tetapan anda kembali.
+• Satu ketikan untuk halaman yang lebih tenang: rona lembut, sedikit pemalapan, butiran halus yang tidak bergerak dan jalur fokus lembut. Satu ketikan lagi dan tetapan anda kembali.
 
 Bawa teks anda
-• Import fail EPUB, PDF, teks dan Markdown, atau tampal teks. PDF mesti mempunyai teks sebenar; imbasan tidak disokong.
-• Gunakan Buka dalam daripada apl lain, atau kongsi teks ke Lagom daripada helaian kongsi.
-• Kongsi tangkapan skrin dan teks di dalamnya dikenali pada peranti anda.
+• Import fail EPUB, PDF, teks dan Markdown, atau tampal teks.
+• Nombor halaman, tajuk yang berulang, halaman hak cipta dan senarai kandungan diketepikan daripada buku dan PDF. Anda nampak apa yang diketepikan, dan satu ketikan mengembalikannya.
+• Imbas halaman: ambil foto halaman buku atau surat. Perkataannya dibaca pada peranti anda dan foto itu tidak disimpan.
+• Gunakan Buka dalam daripada apl lain, atau kongsi teks ke Lagom daripada helaian kongsi. Kongsi tangkapan skrin dan perkataan di dalamnya dibaca pada peranti anda.
 • Pilihan: dapatkan artikel awam daripada pautannya. Hanya berlaku apabila anda mengetik, tidak pernah di latar belakang.
 
 Peribadi
@@ -29,8 +39,8 @@ Peribadi
 • Antara muka dalam 27 bahasa.
 
 Lagom Plus
-• Satu bayaran, milik anda selamanya. Tiada langganan. Membaca kekal percuma.
-• Dengan Plus: Import buku EPUB dan PDF, Simpan daripada menu Kongsi, sekerap yang anda mahu, Dapatkan teks daripada pautan web, Dengar dari Skrin Kunci, dengan pemasa tidur, Membaca dengan kuat lebih laju daripada 1.25x, Suara anda sendiri (Suara Peribadi), Eksperimen Labs.
+• Satu bayaran, milik anda. Tiada langganan. Membaca kekal percuma.
+• Dengan Plus: Import buku EPUB dan PDF, Imbas halaman, Hujan, ombak dan banyak lagi bunyi, Simpan daripada menu Kongsi sekerap yang anda mahu, Dapatkan teks daripada pautan web, Dengar dari Skrin Kunci dengan pemasa tidur, Membaca dengan kuat lebih laju daripada 1.25x, Suara anda sendiri (Suara Peribadi), Eksperimen Makmal.
 • Termasuk Perkongsian Keluarga. Ahli kumpulan Perkongsian Keluarga anda juga mendapat Plus, tanpa kos tambahan.
 
 Apl keselesaan membaca. Bukan peranti perubatan.

@@ -1,36 +1,46 @@
 Lagom ist eine ruhige Lese-App für Menschen mit Legasthenie, für müde oder empfindliche Augen und für alle, die eine ruhigere Seite mögen.
 
-Seiten wechseln sofort. Nichts gleitet, blendet über oder scrollt.
+Blättere um oder scrolle, wie du magst. Nichts bewegt sich von selbst.
 
 Lesen
-• Ein Seitenleser: kein Scrollen, keine Animation.
-• Fünf Seitenfarben: Cremeweiß, Weiches Creme, Hafer, Weiches Dunkel und Warmes Dunkel. Nie reines Weiß oder reines Schwarz.
-• Stelle Zeilenlänge, Buchstaben- und Zeilenabstand, Textgröße und Schrift ein. Ein kurzer Test hilft dir, deine schnellste Schrift zu finden.
-• Ein grauer Balken markiert deine Zeile und springt immer eine Zeile weiter, nur wenn du tippst oder eine Taste drückst. Dazu gibt es Schatten, Unterstrich und sanften Fokus.
+• Seiten oder Scrollen. Alles geht auf beide Arten.
+• Sechs sanfte Seiten: Cremeweiß, Weiches Creme, Hafer, Pfirsich, Weiches Dunkel und Warmes Dunkel. Nie reines Weiß oder reines Schwarz.
+• 14 Schriften: schlicht, breit, wie im Buch, freundlich oder unten dicker. Stelle Textgröße, Zeilenlänge sowie Buchstaben- und Zeilenabstand ein.
+• Nicht sicher, was du magst? Unter „Ausprobieren“ siehst du zwei Seiten und behältst die leichtere. Ohne Punkte. Für Schriften gibt es auch einen kurzen Test auf Zeit.
+• Ein sanfter Balken markiert deine Zeile und springt immer eine Zeile weiter, nur wenn du tippst oder eine Taste drückst. Dazu gibt es Schatten, Unterstrich und sanften Fokus.
+• Kapitel, Suche im Text und Stellen, die du selbst speicherst.
+
+Bilderbücher zum Start
+• 32 kostenlose Bücher in der App: Geschichten und Gedichte, Tiere, Weltraum, Kunst und ferne Orte, mit echten Gemälden und Fotos. Auf Englisch.
+
+Lernen
+• Ein einfacher Lern-Timer: 25 Minuten lesen, dann eine Pause. Oder 10, oder 50, oder ein Kapitel, oder dein eigener Plan. Du kannst jederzeit aufhören. Keine Serien.
+• Leise Klänge hinter der Seite, wenn du magst: weißes, rosa, braunes und grünes Rauschen.
 
 Vorlesen
 • Vorlesen mit hervorgehobenem gesprochenem Wort. Wähle Stimme und Tempo.
 • Läuft bei gesperrtem Bildschirm weiter, mit Steuerung auf dem Sperrbildschirm und Einschlaftimer.
 • Erinnerung bei müden Augen: nach einer Zeit, die du wählst, ein ruhiger Vorschlag, stattdessen zuzuhören. Sie unterbricht nie.
-• Tippe ein Wort an und halte es gedrückt, um es zu hören und groß zu sehen, wo möglich in Silben.
-• Unterstützt Persönliche Stimme: höre in deiner eigenen Stimme, wo dein Gerät es anbietet.
+• Halte ein Wort gedrückt, um es zu hören und groß zu sehen, wo möglich in Silben.
+• Unterstützt Persönliche Stimme: Höre in deiner eigenen Stimme, wo dein Gerät es anbietet.
 
 Komfortfilter
-• Ein Tipp für eine ruhigere Seite: eine sanfte Tönung, etwas Abdunkelung, feines stehendes Korn und ein sanftes Fokusband. Ein Tipp zurück, und deine eigenen Einstellungen sind wieder da.
+• Ein Tipp für eine ruhigere Seite: eine sanfte Tönung, etwas Abdunkelung, feines stilles Korn und ein sanftes Fokusband. Ein Tipp zurück, und deine eigenen Einstellungen sind wieder da.
 
-Texte einbringen
-• Importiere EPUB-, PDF-, Text- und Markdown-Dateien oder füge Text ein. PDFs brauchen echten Text; Scans werden nicht unterstützt.
-• Nutze „Öffnen in“ aus anderen Apps oder teile Text über das Teilen-Menü mit Lagom.
-• Teile einen Screenshot, und der Text darin wird auf deinem Gerät erkannt.
-• Optional: lade einen öffentlichen Artikel über seinen Link. Das passiert nur, wenn du tippst, nie im Hintergrund.
+Eigene Texte
+• Importiere EPUB-, PDF-, Text- und Markdown-Dateien oder füge Text ein.
+• Seitenzahlen, wiederholte Überschriften, Impressumsseiten und Inhaltsverzeichnisse bleiben aus Büchern und PDFs draußen. Du siehst, was weggelassen wurde, und ein Tipp holt es zurück.
+• Seite scannen: Fotografiere eine Buchseite oder einen Brief. Die Wörter werden auf deinem Gerät gelesen, und das Foto wird nicht behalten.
+• Nutze „Öffnen in“ aus anderen Apps oder teile Text über das Teilen-Menü mit Lagom. Teile einen Screenshot, und die Wörter darin werden auf deinem Gerät gelesen.
+• Wenn du magst: Hole einen öffentlichen Artikel über seinen Link. Das passiert nur, wenn du tippst, nie im Hintergrund.
 
 Privat
 • Keine Konten, keine Werbung, kein Tracking. Deine Bibliothek bleibt auf deinem Gerät und funktioniert offline.
 • Oberfläche in 27 Sprachen.
 
 Lagom Plus
-• Eine Zahlung, die dir bleibt. Kein Abo. Lesen bleibt kostenlos.
-• Mit Plus: EPUB- und PDF-Bücher importieren, Über das Teilen-Menü sichern, so oft du willst, Text von einem Weblink abrufen, Über den Sperrbildschirm zuhören, mit Einschlaftimer, Vorlesen schneller als 1,25x, Deine eigene Stimme (Persönliche Stimme), Labs-Experimente.
-• Familienfreigabe inklusive. Die Personen in deiner Familienfreigabe bekommen Plus ebenfalls, ohne Mehrkosten.
+• Einmal zahlen, für immer deins. Kein Abo. Lesen bleibt kostenlos.
+• Mit Plus: EPUB- und PDF-Bücher importieren, Seite scannen, Regen, Wellen und weitere Klänge, über das Teilen-Menü sichern, so oft du willst, Text von einem Weblink abrufen, auf dem Sperrbildschirm zuhören mit Einschlaftimer, Vorlesen schneller als 1,25x, deine eigene Stimme (Persönliche Stimme), Labs-Experimente.
+• Mit Familienfreigabe. Die Personen in deiner Familienfreigabe bekommen Plus auch, ohne Mehrkosten.
 
 Eine App für angenehmes Lesen. Kein Medizinprodukt.

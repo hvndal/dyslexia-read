@@ -1,36 +1,46 @@
-{{BRAND}}, disleksisi olan kişiler, yorgun ya da hassas gözler ve daha sakin bir sayfayı sevenler için sakin bir okuma uygulamasıdır.
+{{BRAND}}; disleksisi olanlar, yorgun ya da hassas gözler ve daha sakin bir sayfayı sevenler için sakin bir okuma uygulamasıdır.
 
-Sayfalar anında değişir. Hiçbir şey kaymaz, solmaz ya da kaydırılmaz.
+İster sayfa çevirin ister kaydırın. Hiçbir şey kendi kendine hareket etmez.
 
 Okuma
-• Sayfa sayfa okuyucu: kaydırma yok, animasyon yok.
-• Beş sayfa rengi: krem beyaz, yumuşak krem, yulaf, yumuşak koyu ve sıcak koyu. Asla saf beyaz ya da saf siyah değil.
-• Satır uzunluğunu, harf ve satır aralığını, metin boyutunu ve yazı tipini ayarlayın. Kısa bir test en hızlı yazı tipinizi bulmanıza yardım eder.
-• Gri çubuk satırınızı işaretler ve yalnızca dokunduğunuzda ya da bir tuşa bastığınızda satır satır ilerler. Gölge, alt çizgi ve yumuşak odak da var.
+• Sayfa sayfa ya da kaydırarak. Her şey ikisinde de çalışır.
+• Altı yumuşak sayfa: krem beyazı, yumuşak krem, yulaf, şeftali, yumuşak koyu ve sıcak koyu. Asla saf beyaz ya da saf siyah değil.
+• 14 yazı tipi: sade, geniş, kitap tarzı, samimi ya da altı kalın. Yazı boyutunu, satır uzunluğunu, harf ve satır aralığını ayarlayın.
+• Neyi sevdiğinizden emin değil misiniz? Dene bölümünde iki sayfa görür ve daha kolay olanı tutarsınız. Puan yok. Yazı tipleri için süreli kısa bir test de var.
+• Yumuşak bir çubuk satırınızı gösterir ve yalnızca dokunduğunuzda ya da bir tuşa bastığınızda satır satır ilerler. Gölge, alt çizgi ve yumuşak odak da var.
+• Bölümler, metin içinde arama ve kendi kaydettiğiniz yerler.
+
+Başlamak için resimli kitaplar
+• Uygulamanın içinde 32 ücretsiz kitap: öyküler ve şiirler, hayvanlar, uzay, sanat ve uzak yerler; gerçek tablolar ve fotoğraflarla. Kitaplar İngilizce.
+
+Çalışma
+• Sade sözlerle bir çalışma zamanlayıcısı: 25 dakika okuyun, sonra mola verin. Ya da 10, 50, bir bölüm veya kendi planınız. İstediğiniz zaman durun. Seri yok.
+• İsterseniz sayfanın arkasında sakin sesler: beyaz, pembe, kahverengi ve yeşil gürültü.
 
 Dinleme
 • Okunan kelimenin vurgulandığı sesli okuma. Bir ses ve hız seçin.
-• Ekran kilitliyken de çalmaya devam eder; kilit ekranı kontrolleri ve uyku zamanlayıcısı vardır.
-• Yorgun göz hatırlatıcısı: seçtiğiniz süre sonunda okumak yerine dinlemeniz için sakin bir öneri. Asla bölmez.
-• Bir kelimeye basılı tutarak onu duyun ve büyük görün; mümkün olduğunda hecelere ayrılır.
+• Ekran kilitliyken de sürer; Kilitli Ekran düğmeleri ve uyku zamanlayıcısı vardır.
+• Yorgun göz hatırlatıcısı: seçtiğiniz süre sonunda, okumak yerine dinlemeniz için sakin bir öneri. Asla bölmez.
+• Bir kelimeye basılı tutun; onu duyun ve büyük görün, mümkünse hecelerine ayrılmış olarak.
 • Kişisel Ses desteği: cihazınız sunuyorsa kendi sesinizle dinleyin.
 
 Konfor filtresi
-• Tek dokunuşla daha sakin bir sayfa: yumuşak bir ton, hafif karartma, ince ve sabit bir tanecik ve yumuşak bir odak şeridi. Bir daha dokunun, kendi ayarlarınız geri gelir.
+• Tek dokunuşla daha sakin bir sayfa: yumuşak bir renk tonu, hafif karartma, ince ve sabit bir doku ve yumuşak bir odak şeridi. Bir daha dokunun, kendi ayarlarınız geri gelir.
 
 Metinlerinizi getirin
-• EPUB, PDF, metin ve Markdown dosyalarını içe aktarın ya da metin yapıştırın. PDF’lerde gerçek metin olmalıdır; taramalar desteklenmez.
-• Diğer uygulamalardan dosya açın ya da metni paylaşım sayfasından {{BRAND}} uygulamasına gönderin.
-• Bir ekran görüntüsü paylaşın; içindeki metin cihazınızda tanınır.
-• İsteğe bağlı: herkese açık bir makaleyi bağlantısından alın. Yalnızca dokunduğunuzda olur, asla arka planda olmaz.
+• EPUB, PDF, metin ve Markdown dosyalarını içe aktarın ya da metin yapıştırın.
+• Sayfa numaraları, yinelenen başlıklar, telif hakkı sayfaları ve içindekiler, kitap ve PDF’lerin dışında kalır. Neyin dışarıda kaldığını görür, tek dokunuşla geri koyarsınız.
+• Sayfa tarayın: bir kitap sayfasının ya da mektubun fotoğrafını çekin. Kelimeler cihazınızda okunur ve fotoğraf saklanmaz.
+• Diğer uygulamalarda “Şununla Aç”ı kullanın ya da paylaşım menüsünden {{BRAND}} uygulamasına metin gönderin. Bir ekran görüntüsü paylaşın; içindeki kelimeler cihazınızda okunur.
+• İsteğe bağlı: herkese açık bir makaleyi bağlantısından alın. Yalnızca dokunduğunuzda olur, asla arka planda değil.
 
 Gizlilik
 • Hesap yok, reklam yok, izleme yok. Kitaplığınız cihazınızda kalır ve çevrimdışı çalışır.
 • 27 dilde arayüz.
 
 {{BRAND}} Plus
-• Tek ödeme, sonsuza dek sizin. Abonelik yok. Okumak ücretsiz kalır.
-• Plus ile: EPUB ve PDF kitapları içe aktarın, Paylaş menüsünden dilediğiniz kadar kaydedin, Bir web bağlantısından metin alın, Kilitli Ekran’dan dinleyin, uyku zamanlayıcısıyla, 1.25x üzerindeki hızlarda sesli okuma, Kendi sesiniz (Kişisel Ses), Labs denemeleri.
-• Aile Paylaşımı dahil. Aile Paylaşımı grubunuzdaki kişiler de ek ücret olmadan Plus özelliklerini kullanabilir.
+• Tek ödeme, hep sizin. Abonelik yok. Okumak ücretsiz kalır.
+• Plus ile: EPUB ve PDF kitapları içe aktarma, Sayfa tara, yağmur, dalgalar ve diğer sesler, Paylaş menüsünden dilediğiniz kadar kaydetme, Bir web bağlantısından metin alma, uyku zamanlayıcısıyla Kilitli Ekran’da dinleme, 1.25x üzerindeki hızlarda sesli okuma, Kendi sesiniz (Kişisel Ses), Laboratuvar denemeleri.
+• Aile Paylaşımı dahil. Aile Paylaşımı grubunuzdaki kişiler de ek ücret ödemeden Plus’ı kullanır.
 
 Rahat okuma için bir uygulama. Tıbbi cihaz değildir.

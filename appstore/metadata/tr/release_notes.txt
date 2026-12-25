@@ -1,1 +1,12 @@
-İlk sürüm. {{BRAND}}, yumuşak sayfalar, gri okuma çubuğu, vurgulu kelimeyle sesli okuma, konfor filtresi ve uyku zamanlayıcısı olan sakin bir sayfa okuyucudur. Kitaplığınız cihazınızda kalır.
+Şimdiye kadarki en büyük güncelleme. Metinleriniz, yerleriniz ve ayarlarınız bıraktığınız yerde.
+
+• Sayfa ya da kaydırma: seçim, okurken Ayarlar’ın içinde. Her şey ikisinde de çalışır.
+• 32 ücretsiz resimli kitap (İngilizce): öyküler, hayvanlar, uzay, sanat ve uzak yerler.
+• Kitaplar ve PDF’ler sayfa numaraları, telif hakkı sayfaları ve diğer fazlalıklar olmadan açılır. Hepsini geri koyabilirsiniz.
+• Molaları ve sakin sesleri olan bir çalışma zamanlayıcısı.
+• On yazı tipi daha ve iki sayfayı karşılaştırıp kolay olanı tuttuğunuz Dene bölümü.
+• Kamerayla sayfa tarayın ({{BRAND}} Plus kapsamında).
+• Her metinde bölümler, kayıtlı yerler ve arama.
+• Ayarlar konularına göre sıralandı, göz atması kolay.
+
+{{BRAND}} ile okuduğunuz için teşekkürler.

@@ -74,7 +74,7 @@
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A mentés nem sikerült. Nyissa meg egyszer az appot, majd próbálja újra."
+            "value" : "A mentés nem sikerült. Nyisd meg egyszer az appot, majd próbáld újra."
           }
         },
         "id" : {
@@ -410,7 +410,7 @@
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A Facebook nem engedi, hogy az appok olvassák a bejegyzéseket. Másolja ki a szöveget, vagy ossza meg inkább a képernyőképet."
+            "value" : "A Facebook nem engedi, hogy az appok olvassák a bejegyzéseket. Másold ki a szöveget, vagy oszd meg inkább a képernyőképet."
           }
         },
         "id" : {
@@ -578,7 +578,7 @@
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Az Instagram nem engedi, hogy az appok olvassák a bejegyzéseket. Másolja ki a szöveget, vagy ossza meg inkább a képernyőképet."
+            "value" : "Az Instagram nem engedi, hogy az appok olvassák a bejegyzéseket. Másold ki a szöveget, vagy oszd meg inkább a képernyőképet."
           }
         },
         "id" : {
@@ -746,7 +746,7 @@
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nem található szöveg. Ossza meg a szöveget vagy egy szöveget tartalmazó képet."
+            "value" : "Nem található szöveg. Oszd meg a szöveget vagy egy szöveget tartalmazó képet."
           }
         },
         "id" : {
@@ -1082,7 +1082,7 @@
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A hivatkozás mentve. Nyissa meg az appot, és koppintson a Szöveg lekérése gombra."
+            "value" : "A hivatkozás mentve. Nyisd meg az appot, és koppints a Szöveg lekérése gombra."
           }
         },
         "id" : {
@@ -1250,7 +1250,7 @@
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mentve. Nyissa meg az appot az olvasáshoz."
+            "value" : "Mentve. Nyisd meg az appot az olvasáshoz."
           }
         },
         "id" : {

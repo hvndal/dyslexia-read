@@ -25,31 +25,35 @@ Inget av detta betyder att det finns ett enda rätt sätt att läsa. Människor 
 private let welcomeText_sv = """
 ## Välkommen
 
-Det här är en lugn läsapp. Den visar din text en sida i taget, med milda färger, jämna avstånd och inget som rör sig. Du kan läsa exempeltexterna här eller lägga till egen text när du vill.
+Det här är en stilla läsare. Den visar din text med lugna färger, jämna avstånd och inget som rör sig av sig själv. Läs en gratis bok eller lägg till egen text.
 
-## Bläddra
+## Sidor eller skrollning
 
-Tryck till höger på sidan för att komma till nästa sida. Tryck till vänster på sidan för att gå tillbaka till föregående sida. Sidan byts direkt, så inget glider, tonar ut eller rullar. Om du använder ett tangentbord kan du också bläddra med piltangenterna höger och vänster.
+Tryck på höger sida av sidan för att gå till nästa sida. Tryck på vänster sida för att gå tillbaka. Sidan byts direkt, utan att glida. Vill du hellre skrolla? Tryck på Inställningar medan du läser och välj Skrolla. Allt fungerar på båda sätten. På ett tangentbord bläddrar du också med höger och vänster piltangent.
 
-## Hålla koll på raden
+## Hålla din plats
 
-Den grå listen markerar raden du läser. Flytta den nedåt eller uppåt med pilknapparna. Om du använder ett tangentbord trycker du på nedåtpilen eller uppåtpilen. Listen flyttas en rad i taget, och bara när du ber om det. Den följer aldrig med ditt finger.
+Den grå listen markerar raden du läser. Flytta den med Rad ned och Rad upp. På ett tangentbord trycker du på nedpilen eller uppilen. Listen flyttas en rad i taget, och bara när du ber den. Den följer aldrig ditt finger.
 
 ## Lyssna
 
-Tryck på Läs upp så läses sidan högt för dig. Ordet som läses är markerat med en mjuk, stadig ton, så att du kan följa med. Du kan stoppa när som helst.
+Tryck på Läs upp så läses texten upp. Ordet som sägs får en mjuk, stilla färg, så att du kan följa med. Du kan stoppa när du vill. Vill du bara höra ett ord? Håll in det.
 
 ## Gör det bekvämt
 
-Öppna Inställningar för att ändra sidans färg, radlängden, avstånden och typsnittet. Prova några kombinationer och behåll den som känns lättast. Det finns inget rätt svar, bara det som fungerar för dig. I Inställningar finns också några färdiga förval om du vill ha en snabb start.
+I Inställningar ändrar du sidfärg, avstånd, radlängd och typsnitt. Vet du inte vad du gillar? Prova visar två sidor, och du behåller den som är lättast. Det finns inget rätt svar, bara det som fungerar för dig.
+
+## Studera i små steg
+
+Studera håller tiden medan du läser och säger till när det är dags för paus. Ett stilla ljud kan spelas i bakgrunden om du vill.
 
 ## Lägga till egen text
 
-Från biblioteket kan du klistra in text eller öppna en vanlig textfil. Dina egna texter ligger bredvid exemplen och kommer ihåg var du slutade.
+Tryck på Lägg till text i biblioteket för att klistra in något, välja en fil eller skanna en sida. Dina texter minns var du slutade.
 
 ## Din integritet
 
-Allt stannar på din enhet. Det finns inga konton och ingen spårning, och du behöver ingen internetanslutning. Inget av det du läser skickas någonsin någonstans.
+Dina texter stannar på din enhet. Det finns inga konton och ingen spårning. Lagom går bara ut på internet när du ber om det: för att hämta en text från en länk eller för att hämta den naturliga rösten.
 """
 
 enum Content_sv {

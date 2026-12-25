@@ -1,36 +1,46 @@
 Lagom adalah aplikasi membaca yang tenang untuk penyandang disleksia, untuk mata lelah atau sensitif, dan untuk siapa saja yang menyukai halaman yang lebih tenang.
 
-Halaman berganti seketika. Tidak ada yang bergeser, memudar, atau bergulir.
+Balik halaman atau gulir, sesuka Anda. Tidak ada yang bergerak sendiri.
 
 Membaca
-• Pembaca per halaman: tanpa menggulir, tanpa animasi.
-• Lima warna halaman: krem putih, krem lembut, gandum, gelap lembut, dan gelap hangat. Tidak pernah putih murni atau hitam murni.
-• Atur panjang baris, jarak antarhuruf dan antarbaris, ukuran teks, dan font. Tes singkat membantu Anda menemukan font tercepat Anda.
-• Bilah abu-abu menandai baris Anda dan maju satu baris setiap kali, hanya saat Anda mengetuk atau menekan tombol. Ada juga bayangan, garis bawah, dan fokus lembut.
+• Halaman atau gulir. Semua berfungsi di keduanya.
+• Enam halaman lembut: krem putih, krem lembut, gandum, persik, gelap lembut, dan gelap hangat. Tidak pernah putih murni atau hitam murni.
+• 14 font: polos, lebar, gaya buku, ramah, atau tebal di bawah. Atur ukuran teks, panjang baris, dan jarak antarhuruf serta antarbaris.
+• Belum tahu mana yang Anda suka? Di Coba, Anda melihat dua halaman dan menyimpan yang lebih mudah. Tanpa skor. Ada juga tes berwaktu singkat untuk font.
+• Bilah lembut menandai baris Anda dan maju satu baris setiap kali, hanya saat Anda mengetuk atau menekan tombol. Ada juga bayangan, garis bawah, dan fokus lembut.
+• Bab, pencarian di dalam teks, dan posisi yang Anda simpan sendiri.
+
+Buku bergambar untuk memulai
+• 32 buku gratis di dalam aplikasi: cerita dan puisi, hewan, antariksa, seni, dan tempat jauh, dengan lukisan dan foto asli. Buku-buku ini berbahasa Inggris.
+
+Belajar
+• Timer belajar dengan bahasa sederhana: baca 25 menit, lalu istirahat. Atau 10, atau 50, atau satu bab, atau rencana Anda sendiri. Berhenti kapan saja. Tanpa rentetan hari.
+• Suara lembut di belakang halaman, jika Anda suka: derau putih, merah muda, cokelat, dan hijau.
 
 Mendengarkan
-• Bacakan teks dengan kata yang diucapkan disorot. Pilih suara dan kecepatan.
-• Tetap berbunyi saat layar terkunci, dengan kontrol di layar kunci dan timer tidur.
-• Pengingat mata lelah: setelah waktu yang Anda pilih, saran tenang untuk mendengarkan sebagai gantinya. Tidak pernah mengganggu.
+• Teks dibacakan dengan kata yang diucapkan disorot. Pilih suara dan kecepatan.
+• Tetap berbunyi saat layar terkunci, dengan kontrol di Layar Terkunci dan timer tidur.
+• Pengingat mata lelah: setelah waktu yang Anda pilih, saran tenang untuk mendengarkan saja. Tidak pernah mengganggu.
 • Tekan dan tahan sebuah kata untuk mendengarnya dan melihatnya besar, dengan suku kata jika tersedia.
-• Mendukung Suara Pribadi: dengarkan dengan suara Anda sendiri, jika perangkat Anda menawarkannya.
+• Mendukung Suara Pribadi: dengarkan dengan suara Anda sendiri, jika perangkat Anda menyediakannya.
 
 Filter kenyamanan
-• Satu ketukan untuk halaman yang lebih tenang: warna lembut, sedikit peredupan, butiran halus yang diam, dan pita fokus lembut. Ketuk lagi dan pengaturan Anda kembali.
+• Satu ketukan untuk halaman yang lebih tenang: rona lembut, sedikit peredupan, butiran halus yang diam, dan pita fokus lembut. Satu ketukan lagi dan pengaturan Anda kembali.
 
 Bawa teks Anda
-• Impor berkas EPUB, PDF, teks, dan Markdown, atau tempel teks. PDF harus berisi teks asli; hasil pindaian tidak didukung.
-• Gunakan Buka di dari aplikasi lain, atau bagikan teks ke Lagom dari lembar bagikan.
-• Bagikan tangkapan layar dan teks di dalamnya dikenali di perangkat Anda.
+• Impor berkas EPUB, PDF, teks, dan Markdown, atau tempel teks.
+• Nomor halaman, judul yang berulang, halaman hak cipta, dan daftar isi disisihkan dari buku dan PDF. Anda melihat apa yang disisihkan, dan satu ketukan mengembalikannya.
+• Pindai halaman: foto halaman buku atau surat. Kata-katanya dibaca di perangkat Anda dan fotonya tidak disimpan.
+• Gunakan Buka di dari aplikasi lain, atau bagikan teks ke Lagom dari lembar bagikan. Bagikan tangkapan layar dan kata-kata di dalamnya dibaca di perangkat Anda.
 • Opsional: ambil artikel publik dari tautannya. Hanya terjadi saat Anda mengetuk, tidak pernah di latar belakang.
 
 Privat
-• Tanpa akun, tanpa iklan, tanpa pelacakan. Perpustakaan Anda tetap di perangkat dan berfungsi secara offline.
+• Tanpa akun, tanpa iklan, tanpa pelacakan. Pustaka Anda tetap di perangkat dan berfungsi secara offline.
 • Antarmuka dalam 27 bahasa.
 
 Lagom Plus
-• Sekali bayar, jadi milik Anda selamanya. Tanpa langganan. Membaca tetap gratis.
-• Dengan Plus: Impor buku EPUB dan PDF, Simpan dari menu Bagikan, sesering yang Anda mau, Ambil teks dari tautan web, Dengarkan dari Layar Terkunci, dengan timer tidur, Membacakan lebih cepat dari 1.25x, Suara Anda sendiri (Suara Pribadi), Eksperimen Labs.
+• Sekali bayar, jadi milik Anda. Tanpa langganan. Membaca tetap gratis.
+• Dengan Plus: Impor buku EPUB dan PDF, Pindai halaman, Hujan, ombak, dan suara lainnya, Simpan dari menu Bagikan sesering yang Anda mau, Ambil teks dari tautan web, Dengarkan dari Layar Terkunci dengan timer tidur, Membacakan lebih cepat dari 1.25x, Suara Anda sendiri (Suara Pribadi), Eksperimen Lab.
 • Termasuk Berbagi Keluarga. Anggota grup Berbagi Keluarga Anda juga mendapatkan Plus, tanpa biaya tambahan.
 
 Aplikasi untuk kenyamanan membaca. Bukan perangkat medis.

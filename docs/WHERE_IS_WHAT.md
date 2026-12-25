@@ -7,7 +7,7 @@
 | Logic (Foundation only, tested on Linux) | `Packages/DRCore/` |
 | Project definition | `project.yml` (xcodegen makes the Xcode project in CI) |
 | Specs | `docs/CONTRACT*.md` (R5 is newest: version 1.2), research `docs/RESEARCH.md`, `docs/COMFORT.md` |
-| Store texts, 27 languages | `appstore/metadata` (templates), `appstore/final` (rendered), `appstore/listing.csv`, `appstore/fastlane` |
+| Store texts, 24 languages | `appstore/metadata` (templates), `appstore/final` (rendered), `appstore/listing.csv`, `appstore/fastlane` |
 | Render store texts | `python3 tools/aso/render.py --brand Lagom --pattern B` |
 | One-shot store upload | `.github/workflows/appstore-upload.yml`, `tools/aso/asc_upload.py`, `tools/aso/set_urls.py` |
 | Privacy & support pages | `site/` (`index.html`, `privacy.html`, `support.html`), `tools/publish_pages.sh` |

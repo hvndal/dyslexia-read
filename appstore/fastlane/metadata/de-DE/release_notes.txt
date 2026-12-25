@@ -1,1 +1,12 @@
-Erste Version. Lagom ist ein ruhiger Seitenleser mit weichen Seiten, einem grauen Lesebalken, Vorlesen mit hervorgehobenem gesprochenem Wort, einem Komfortfilter und einem Einschlaftimer. Deine Bibliothek bleibt auf deinem Gerät.
+Das bisher größte Update. Deine Texte, deine Stellen und deine Einstellungen sind genau da, wo du sie verlassen hast.
+
+• Seiten oder Scrollen: Du wählst das in den Einstellungen, während du liest. Alles geht auf beide Arten.
+• 32 kostenlose Bilderbücher (auf Englisch): Geschichten, Tiere, Weltraum, Kunst und ferne Orte.
+• Bücher und PDFs öffnen sich ohne Seitenzahlen, Impressumsseiten und anderen Ballast. Du kannst alles zurückholen.
+• Ein Lern-Timer mit Pausen und leisen Klängen.
+• Zehn neue Schriften und „Ausprobieren“: Vergleiche zwei Seiten und behalte die leichtere.
+• Eine Seite mit der Kamera scannen (Teil von Lagom Plus).
+• Kapitel, gespeicherte Stellen und Suche in jedem Text.
+• Die Einstellungen sind nach Themen sortiert und leicht zu überblicken.
+
+Danke, dass du mit Lagom liest.

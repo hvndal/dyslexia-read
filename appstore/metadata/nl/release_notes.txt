@@ -1,1 +1,12 @@
-Eerste versie. {{BRAND}} is een rustige paginalezer met zachte pagina’s, een grijze leesbalk, voorlezen met het uitgesproken woord gemarkeerd, een comfortfilter en een slaaptimer. Je bibliotheek blijft op je apparaat.
+De grootste update tot nu toe. Je teksten, je plekken en je instellingen staan precies waar je ze had.
+
+• Pagina’s of scrollen: je kiest dit in Instellingen terwijl je leest. Alles werkt op beide manieren.
+• 32 gratis prentenboeken (in het Engels): verhalen, dieren, het heelal, kunst en verre plekken.
+• Boeken en pdf’s openen zonder paginanummers, colofonpagina’s en andere ballast. Je kunt alles terugzetten.
+• Een studietimer met pauzes en zachte geluiden.
+• Tien nieuwe lettertypen, en Proberen: vergelijk twee pagina’s en houd de makkelijkste.
+• Scan een pagina met de camera (onderdeel van {{BRAND}} Plus).
+• Hoofdstukken, bewaarde plekken en zoeken in elke tekst.
+• De instellingen zijn per onderwerp geordend en makkelijk door te kijken.
+
+Dank je wel dat je met {{BRAND}} leest.

@@ -19,6 +19,9 @@ L10N_WORK = ROOT / "tools" / "l10n" / "work"
 
 # The 27 UI locales (docs/CONTRACT-R2.md section 5). English is the source language.
 LOCALES = ("en es fr fr-CA de it pt-BR pt-PT nl sv da nb fi pl cs sk hu ro hr ca tr id ms vi et lv lt").split()
+# App Store Connect offers no store page in these app languages. Their old templates stay in appstore/metadata, unused.
+NO_STORE = ("et", "lv", "lt")
+STORE_LOCALES = [x for x in LOCALES if x not in NO_STORE]
 
 BRAND_TOKEN = "{{BRAND}}"
 REF_BRAND_LEN = 10          # templates must still fit when the brand is up to this many characters

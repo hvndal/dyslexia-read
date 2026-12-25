@@ -1,12 +1,21 @@
-{{BRAND}} er en rolig lese-app for personer med dysleksi, for slitne eller følsomme øyne og for alle som liker en roligere side.
+{{BRAND}} er en rolig leseapp for personer med dysleksi, for slitne eller følsomme øyne og for alle som liker en roligere side.
 
-Sidene byttes med en gang. Ingenting glir, toner eller ruller.
+Bla i sider eller rull, som du vil. Ingenting beveger seg av seg selv.
 
 Les
-• En sideleser: ingen rulling, ingen animasjon.
-• Fem sidefarger: kremhvit, myk krem, havre, myk mørk og varm mørk. Aldri rent hvitt eller rent svart.
-• Still inn linjelengde, avstand mellom bokstaver og linjer, tekststørrelse og skrifttype. En kort test hjelper deg å finne din raskeste skrifttype.
-• En grå stolpe markerer linjen din og flytter seg én linje om gangen, bare når du trykker eller bruker en tast. Skygge, understrek og mykt fokus finnes også.
+• Sider eller rulling. Alt virker på begge måter.
+• Seks myke sider: kremhvit, myk krem, havre, fersken, myk mørk og varm mørk. Aldri rent hvitt eller rent svart.
+• 14 skrifttyper: enkle, brede, boklige, vennlige eller tunge nederst. Still inn tekststørrelse, linjelengde og avstanden mellom bokstaver og linjer.
+• Usikker på hva du liker? Under Prøv ser du to sider og beholder den som er lettest. Ingen poeng. Det finnes også en kort test på tid for skrifttyper.
+• En myk stolpe markerer linjen din og flytter seg én linje om gangen, bare når du trykker på skjermen eller en tast. Skygge, understrek og mykt fokus finnes også.
+• Kapitler, søk i teksten og steder du lagrer selv.
+
+Bildebøker å starte med
+• 32 gratis bøker i appen: fortellinger og dikt, dyr, verdensrommet, kunst og fjerne steder, med ekte malerier og bilder. Bøkene er på engelsk.
+
+Studer
+• En studietimer i vanlige ord: les i 25 minutter og ta så en pause. Eller 10, eller 50, eller ett kapittel, eller din egen plan. Stopp når du vil. Ingen rekker.
+• Stille lyder bak siden, hvis du liker det: hvit, rosa, brun og grønn støy.
 
 Lytt
 • Opplesing med det leste ordet uthevet. Velg stemme og hastighet.
@@ -19,9 +28,10 @@ Komfortfilter
 • Ett trykk for en roligere side: en myk tone, litt demping, fint stillestående korn og et mykt fokusbånd. Ett trykk til, og dine egne innstillinger er tilbake.
 
 Ta med teksten din
-• Importer EPUB-, PDF-, tekst- og Markdown-filer, eller lim inn tekst. PDF-er må ha ekte tekst; skanninger støttes ikke.
-• Bruk Åpne i fra andre apper, eller del tekst med {{BRAND}} fra delingsarket.
-• Del et skjermbilde, så gjenkjennes teksten i det på enheten din.
+• Importer EPUB-, PDF-, tekst- og Markdown-filer, eller lim inn tekst.
+• Sidetall, gjentatte overskrifter, kolofonsider og innholdslister holdes ute av bøker og PDF-er. Du ser hva som ble utelatt, og ett trykk legger det tilbake.
+• Skann en side: ta bilde av en bokside eller et brev. Ordene leses på enheten din, og bildet lagres ikke.
+• Bruk Åpne i fra andre apper, eller del tekst med {{BRAND}} fra delingsmenyen. Del et skjermbilde, så leses ordene i det på enheten din.
 • Valgfritt: hent en offentlig artikkel fra lenken. Det skjer bare når du trykker, aldri i bakgrunnen.
 
 Privat
@@ -30,7 +40,7 @@ Privat
 
 {{BRAND}} Plus
 • Én betaling, og den er din for alltid. Ikke noe abonnement. Lesing forblir gratis.
-• Med Plus: Importer EPUB- og PDF-bøker, Lagre fra Del-menyen, så ofte du vil, Hent tekst fra en nettlenke, Lytt fra låseskjermen, med sovetimer, Opplesing raskere enn 1,25x, Din egen stemme (Personlig stemme), Labs-eksperimenter.
+• Med Plus: importer EPUB- og PDF-bøker, skann en side, regn, bølger og flere lyder, lagre fra Del-menyen så ofte du vil, hent tekst fra en nettlenke, lytt med låst skjerm og sovetimer, opplesing raskere enn 1,25x, din egen stemme (Personlig stemme), Labs-eksperimenter.
 • Familiedeling er inkludert. Personer i familiedelingsgruppen din får også Plus uten ekstra kostnad.
 
 En app for lesekomfort. Ikke medisinsk utstyr.

@@ -28,33 +28,37 @@ Nada de esto significa que exista una única forma correcta de leer. Cada person
 """
 
 private let welcomeText = """
-## Bienvenida
+## Te damos la bienvenida
 
-Este es un lector tranquilo. Te muestra el texto página por página, con colores suaves, un espaciado constante y nada que se mueva. Puedes leer aquí los textos de muestra o añadir tu propio texto cuando quieras.
+Esta es una app de lectura tranquila. Muestra tu texto con colores serenos, un espaciado estable y nada que se mueva solo. Lee un libro gratis o añade tu propio texto.
 
-## Pasar las páginas
+## Páginas o desplazamiento
 
-Toca el lado derecho de la página para ir a la página siguiente. Toca el lado izquierdo para volver a la página anterior. La página cambia al instante, así que nada se desliza, se desvanece ni se desplaza. Si usas un teclado, las flechas derecha e izquierda también pasan las páginas.
+Toca el lado derecho para ir a la página siguiente. Toca el lado izquierdo para volver a la página anterior. La página cambia al instante, sin deslizarse. Si prefieres desplazarte, toca Configuración mientras lees y elige Desplazamiento. Todo funciona en los dos modos. Con un teclado, las flechas derecha e izquierda también pasan página.
 
-## Mantener el lugar
+## No perder el sitio
 
-La barra gris marca la línea que estás leyendo. Muévela hacia abajo o hacia arriba con los botones de flecha. Si usas un teclado, pulsa la flecha abajo o la flecha arriba. La barra se mueve una línea cada vez, y solo cuando tú lo pides. Nunca sigue tu dedo.
+La barra gris marca la línea que estás leyendo. Muévela con Bajar línea y Subir línea. Con un teclado, pulsa la flecha abajo o la flecha arriba. La barra avanza de línea en línea, y solo cuando tú lo pides. Nunca sigue tu dedo.
 
 ## Escuchar
 
-Toca Escuchar y la página se lee en voz alta. La palabra que se está leyendo se resalta con un tono suave y constante, para que puedas seguirla. Puedes parar cuando quieras.
+Toca Escuchar y el texto se lee en voz alta. La palabra que suena tiene un tinte suave y fijo, para que puedas seguirla. Puedes parar en cualquier momento. Para oír una sola palabra, mantenla pulsada.
 
-## Hacerlo cómodo
+## Ponte a gusto
 
-Abre Configuración (o Ajustes) para cambiar el color de la página, la longitud de las líneas, el espaciado y el tipo de letra. Prueba varias combinaciones y quédate con la que te resulte más fácil. No hay una respuesta correcta, solo lo que funciona para ti. Ahí también hay algunas combinaciones predefinidas por si quieres empezar rápido.
+En Configuración (los Ajustes de la app) puedes cambiar el color de la página, el espaciado, la longitud de línea y el tipo de letra. ¿No sabes qué te gusta? Probar te muestra dos páginas, y te quedas con la más fácil. No hay respuesta correcta, solo lo que te funciona a ti.
+
+## Estudia a pasos cortos
+
+Estudio cuenta el tiempo mientras lees y te avisa cuando toca descansar. Si te gusta, puede sonar de fondo un sonido suave.
 
 ## Añadir tu propio texto
 
-Desde la biblioteca puedes pegar texto o abrir un archivo de texto sin formato. Tus textos aparecen junto a los de muestra y recuerdan dónde te quedaste.
+Toca Añadir un texto en la biblioteca para pegar algo, elegir un archivo o escanear una página. Tus textos recuerdan dónde lo dejaste.
 
 ## Tu privacidad
 
-Todo se queda en tu dispositivo. No hay cuentas, ni seguimiento, y no hace falta conexión a internet. Nada de lo que lees se envía a ningún sitio.
+Tus textos se quedan en tu dispositivo. No hay cuentas ni seguimiento. Lagom solo se conecta a internet cuando tú se lo pides: para obtener el texto de un enlace o para descargar la voz natural.
 """
 
 enum Content_es {

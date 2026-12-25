@@ -6,9 +6,8 @@ files by hand; change `appstore/metadata/<locale>/` and render again.
 Brand: Lagom, name pattern B. 28 store localisations. Every file is the exact field value (no trailing newline).
 
 ## Before you run `fastlane deliver`
-1. TODO (owner): fill `support_url.txt` (required by App Store Connect) and, if you want one, `marketing_url.txt` in every folder.
-   They are empty on purpose. An empty file is uploaded as an empty value, so write the URL or delete the empty file.
-   Also decide the copyright line and the privacy policy URL (not part of these files).
+1. The support, marketing and privacy addresses come from `URLS` in `tools/aso/to_fastlane.py`. The copyright line is in
+   `copyright.txt` where one was set.
 2. TODO (owner): native-speaker review of every translated folder (all translations are machine-written).
 3. App Store Connect may not accept "What's New" (`release_notes.txt`) for a first version 1.0. Check; if it is rejected,
    delete the `release_notes.txt` files for the first submission and keep them for 1.1.
@@ -23,6 +22,6 @@ fastlane deliver --metadata_path appstore/fastlane/metadata --skip_binary_upload
 Do not use `--submit_for_review` until the owner has reviewed everything.
 
 ## Locales without a store localisation
-- `et`: skipped, no App Store Connect localisation known (verify). The files stay in `appstore/final/et/` and in `appstore/listing.csv`.
-- `lv`: skipped, no App Store Connect localisation known (verify). The files stay in `appstore/final/lv/` and in `appstore/listing.csv`.
-- `lt`: skipped, no App Store Connect localisation known (verify). The files stay in `appstore/final/lt/` and in `appstore/listing.csv`.
+- `et`: skipped, no App Store Connect localisation known (verify).
+- `lv`: skipped, no App Store Connect localisation known (verify).
+- `lt`: skipped, no App Store Connect localisation known (verify).

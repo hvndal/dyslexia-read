@@ -24,31 +24,35 @@ Niets hiervan betekent dat er één juiste manier van lezen is. Mensen verschill
 private let welcomeText_nl = """
 ## Welkom
 
-Dit is een rustige leesapp. Hij laat je tekst pagina voor pagina zien, met zachte kleuren, vaste afstanden en niets dat beweegt. Je kunt hier de voorbeeldteksten lezen of op elk moment je eigen tekst toevoegen.
+Dit is een rustige lezer. Je tekst staat er in rustige kleuren, met gelijkmatige afstanden en niets dat vanzelf beweegt. Lees een gratis boek of voeg je eigen tekst toe.
 
-## Pagina's omslaan
+## Pagina’s of scrollen
 
-Tik op de rechterkant van de pagina om naar de volgende pagina te gaan. Tik op de linkerkant van de pagina om terug te gaan naar de vorige pagina. De pagina verandert meteen, dus er schuift, vervaagt of scrolt niets. Met een toetsenbord kun je de pagina's ook omslaan met de pijltjestoetsen naar rechts en naar links.
+Tik rechts op de pagina om naar de volgende pagina te gaan. Tik links om terug te gaan. De pagina wisselt meteen, zonder te schuiven. Scrol je liever? Tik dan tijdens het lezen op Instellingen en kies Scrollen. Alles werkt op beide manieren. Op een toetsenbord kun je ook bladeren met de pijltjes naar rechts en naar links.
 
-## Je plek vasthouden
+## Je plek houden
 
-De grijze balk markeert de regel die je leest. Verplaats hem omlaag of omhoog met de pijlknoppen. Met een toetsenbord druk je op de toets Pijl omlaag of Pijl omhoog. De balk gaat steeds één regel verder, en alleen als jij dat wilt. Hij volgt nooit je vinger.
+De grijze balk markeert de regel die je leest. Verschuif hem met Regel omlaag en Regel omhoog. Op een toetsenbord druk je op de pijl omlaag of de pijl omhoog. De balk gaat één regel per keer, en alleen als jij dat vraagt. Hij volgt nooit je vinger.
 
 ## Luisteren
 
-Tik op Voorlezen en de pagina wordt hardop voorgelezen. Het woord dat wordt uitgesproken, krijgt een zachte, vaste kleurtint, zodat je kunt meelezen. Je kunt op elk moment stoppen.
+Tik op Voorlezen en de tekst wordt voorgelezen. Het woord dat wordt uitgesproken, krijgt een zachte, rustige kleur, zodat je kunt meelezen. Je kunt altijd stoppen. Wil je maar één woord horen? Houd het dan ingedrukt.
 
-## Het prettig maken
+## Maak het prettig
 
-Open Instellingen om de paginakleur, de regellengte, de afstanden en het lettertype te veranderen. Probeer een paar combinaties en houd degene die het makkelijkst voelt. Er is geen goed antwoord, alleen wat voor jou werkt. In Instellingen vind je ook een paar kant-en-klare voorinstellingen voor een snelle start.
+In Instellingen wijzig je de paginakleur, de afstanden, de regellengte en het lettertype. Weet je niet wat je fijn vindt? Proberen laat je twee pagina’s zien, en jij houdt de makkelijkste. Er is geen goed antwoord, alleen wat voor jou werkt.
+
+## Studeren in kleine stappen
+
+Studeren houdt de tijd bij terwijl je leest, en zegt wanneer het tijd is voor een pauze. Als je wilt, klinkt er een zacht geluid bij.
 
 ## Je eigen tekst toevoegen
 
-In de bibliotheek kun je tekst plakken of een tekstbestand openen. Je eigen teksten staan naast de voorbeelden en onthouden waar je gebleven bent.
+Tik in de bibliotheek op Tekst toevoegen om iets te plakken, een bestand te kiezen of een pagina te scannen. Je teksten onthouden waar je bent gestopt.
 
 ## Je privacy
 
-Alles blijft op je apparaat. Er zijn geen accounts, geen tracking en je hebt geen internetverbinding nodig. Niets wat je leest, wordt ooit ergens naartoe gestuurd.
+Je teksten blijven op je apparaat. Er zijn geen accounts en er is geen tracking. Lagom gaat alleen online als jij dat vraagt: om tekst van een link te halen, of om de natuurlijke stem te downloaden.
 """
 
 enum Content_nl {

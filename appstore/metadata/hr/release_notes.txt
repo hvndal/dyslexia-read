@@ -1,1 +1,12 @@
-Prva verzija. {{BRAND}} je mirni čitač po stranicama s mekanim stranicama, sivom trakom čitanja, čitanjem naglas s istaknutom izgovorenom riječi, filtrom ugode i timerom za spavanje. Vaša knjižnica ostaje na uređaju.
+Dosad najveće ažuriranje. Vaši tekstovi, mjesta i postavke ostali su tamo gdje ste ih ostavili.
+
+• Stranice ili pomicanje: izbor je u Postavkama dok čitate. Sve radi na oba načina.
+• 32 besplatne slikovnice: priče, životinje, svemir, umjetnost i daleka mjesta. Knjige su na engleskom.
+• Knjige i PDF-ovi otvaraju se bez brojeva stranica, stranica o autorskim pravima i drugog nereda. Sve možete vratiti.
+• Timer za učenje sa stankama i tihim zvukovima.
+• Deset novih fontova i stranica Isprobaj, gdje usporedite dvije stranice i zadržite lakšu.
+• Skeniranje stranice kamerom (dio paketa {{BRAND}} Plus).
+• Poglavlja, spremljena mjesta i pretraživanje u svakom tekstu.
+• Postavke su složene po temama i lako ih je pregledati.
+
+Hvala vam što čitate uz {{BRAND}}.

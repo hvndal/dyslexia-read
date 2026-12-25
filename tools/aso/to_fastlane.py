@@ -40,7 +40,7 @@ STORE_MAP = {
     "pl": ["pl"], "cs": ["cs"], "sk": ["sk"], "hu": ["hu"], "ro": ["ro"], "hr": ["hr"], "ca": ["ca"], "tr": ["tr"],
     "id": ["id"], "ms": ["ms"], "vi": ["vi"],
 }
-SKIPPED = ["et", "lv", "lt"]
+SKIPPED = list(C.NO_STORE)
 TEXT_FIELDS = ["name", "subtitle", "keywords", "promotional_text", "description", "release_notes"]
 # The pages the owner has online. App Store Connect needs the support page for every localisation, also the English variants.
 URLS = {"support_url": "https://www.mander.tech/apps/lagom/support", "marketing_url": "https://www.mander.tech/apps/lagom",
@@ -123,7 +123,7 @@ def main(argv=None) -> int:
         for code in codes:
             shutil.rmtree(out / code, ignore_errors=True)
 
-    for loc in C.LOCALES:
+    for loc in C.STORE_LOCALES:
         values, missing = read_final(loc, final)
         if missing:
             problems += [f"{loc}: missing {m}" for m in missing]
@@ -169,8 +169,7 @@ def main(argv=None) -> int:
         w.writerow(["locale", "field", "value", "length", "limit", "status"])
         w.writerows(rows)
 
-    skipped_text = "\n".join(f"- `{loc}`: skipped, no App Store Connect localisation known (verify). The files stay in "
-                             f"`appstore/final/{loc}/` and in `appstore/listing.csv`." for loc in SKIPPED)
+    skipped_text = "\n".join(f"- `{loc}`: skipped, no App Store Connect localisation known (verify)." for loc in SKIPPED)
     readme = README.format(brand=render_info.get("brand", "?"), pattern=render_info.get("pattern", "?"),
                            n_codes=len(written), skipped=skipped_text)
     C.write_exact(out.parent / "README.md", readme)
@@ -178,8 +177,8 @@ def main(argv=None) -> int:
     if not a.quiet:
         print(f"Brand {render_info.get('brand')!r}, pattern {render_info.get('pattern')}.")
         print(f"fastlane folders written: {len(written)}  ({', '.join(written)})")
-        print(f"skipped (no store localisation): {', '.join(SKIPPED)}  (rows kept in {csv_path.name} with status 'skipped')")
-        print(f"{csv_path}: {len(rows)} rows. support_url.txt and marketing_url.txt are empty files: TODO for the owner.")
+        print(f"skipped (no store localisation): {', '.join(SKIPPED)}")
+        print(f"{csv_path}: {len(rows)} rows.")
     for m in problems:
         print(f"PROBLEM {m}")
     print(f"{len(written)} store localisation(s) written, {len(problems)} problem(s)")

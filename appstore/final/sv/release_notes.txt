@@ -1,1 +1,12 @@
-Första versionen. Lagom är en lugn sidläsare med mjuka sidor, en grå läslist, uppläsning med det talade ordet markerat, ett komfortfilter och en sömntimer. Ditt bibliotek stannar på din enhet.
+Den största uppdateringen hittills. Dina texter, platser och inställningar är precis där du lämnade dem.
+
+• Sidor eller skrollning: valet finns under Inställningar medan du läser. Allt fungerar på båda sätten.
+• 32 gratis bilderböcker: berättelser, djur, rymden, konst och platser långt bort. På engelska.
+• Böcker och PDF-filer öppnas utan sidnummer, copyrightsidor och annan röra. Du kan lägga tillbaka allt.
+• En studietimer med pauser och stilla ljud.
+• Tio nya typsnitt och Prova, där du jämför två sidor och behåller den som är lättast.
+• Skanna en sida med kameran (ingår i Lagom Plus).
+• Kapitel, sparade platser och sökning i alla texter.
+• Inställningarna är sorterade efter ämne och lätta att överblicka.
+
+Tack för att du läser med Lagom.

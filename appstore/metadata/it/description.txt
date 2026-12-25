@@ -1,17 +1,26 @@
 {{BRAND}} è un’app di lettura tranquilla per persone con dislessia, per occhi stanchi o sensibili e per chi ama una pagina più serena.
 
-Le pagine cambiano all’istante. Niente scorre, sfuma o scivola.
+Volta le pagine o scorri, come preferisci. Niente si muove da solo.
 
 Leggi
-• Un lettore a pagine: niente scorrimento, niente animazioni.
-• Cinque colori di pagina: bianco crema, crema morbido, avena, scuro morbido e scuro caldo. Mai bianco puro né nero puro.
-• Regola la lunghezza della riga, la spaziatura tra lettere e righe, la dimensione del testo e il carattere. Un breve test ti aiuta a trovare il carattere più veloce per te.
-• Una barra grigia segna la tua riga e avanza di una riga alla volta, solo quando tocchi o premi un tasto. Ci sono anche ombra, sottolineatura e messa a fuoco morbida.
+• Pagine o scorrimento. Tutto funziona in entrambi i modi.
+• Sei pagine morbide: bianco crema, crema morbido, avena, pesca, scuro morbido e scuro caldo. Mai bianco puro né nero puro.
+• 14 caratteri: semplici, larghi, da libro, amichevoli o con la base spessa. Regola la dimensione del testo, la lunghezza della riga e lo spazio tra lettere e righe.
+• Non sai cosa ti piace? In Prova vedi due pagine e tieni quella più facile. Nessun punteggio. C’è anche un breve test a tempo per i caratteri.
+• Una barra leggera segna la tua riga e avanza di una riga alla volta, solo quando tocchi o premi un tasto. Ci sono anche ombra, sottolineatura e messa a fuoco morbida.
+• Capitoli, ricerca nel testo e posizioni che salvi tu.
+
+Libri illustrati per cominciare
+• 32 libri gratis dentro l’app: storie e poesie, animali, spazio, arte e luoghi lontani, con quadri e foto veri. I libri sono in inglese.
+
+Studio
+• Un timer di studio con parole semplici: leggi per 25 minuti, poi fai una pausa. Oppure 10, 50, un capitolo o il tuo piano. Smetti quando vuoi. Nessuna serie.
+• Suoni leggeri di sottofondo, se ti piacciono: rumore bianco, rosa, marrone e verde.
 
 Ascolta
 • Lettura ad alta voce con la parola pronunciata evidenziata. Scegli voce e velocità.
 • Continua con lo schermo bloccato, con controlli nella schermata di blocco e timer di spegnimento.
-• Promemoria occhi stanchi: dopo il tempo che scegli, un suggerimento calmo per ascoltare invece di leggere. Non interrompe mai.
+• Promemoria occhi stanchi: dopo il tempo che scegli, un suggerimento calmo per ascoltare. Non interrompe mai.
 • Tieni premuta una parola per sentirla e vederla ingrandita, con le sillabe quando disponibili.
 • Supporto per Voce personale: ascolta con la tua voce, se il tuo dispositivo lo offre.
 
@@ -19,9 +28,10 @@ Filtro comfort
 • Un tocco per una pagina più calma: una tinta morbida, un po’ di attenuazione, una grana sottile e ferma e una fascia di messa a fuoco morbida. Un altro tocco e tornano le tue impostazioni.
 
 Porta i tuoi testi
-• Importa file EPUB, PDF, testo e Markdown, oppure incolla del testo. I PDF devono contenere testo vero; le scansioni non sono supportate.
-• Usa “Apri in” da altre app, oppure condividi testo con {{BRAND}} dal foglio di condivisione.
-• Condividi uno screenshot e il testo al suo interno viene riconosciuto sul tuo dispositivo.
+• Importa file EPUB, PDF, testo e Markdown, oppure incolla del testo.
+• Numeri di pagina, intestazioni ripetute, pagine del copyright e sommari restano fuori da libri e PDF. Vedi cosa è stato tolto, e con un tocco lo rimetti.
+• Scansiona una pagina: scatta una foto di un libro o di una lettera. Le parole vengono lette sul tuo dispositivo e la foto non è conservata.
+• Usa “Apri in” da altre app, oppure condividi testo con {{BRAND}} dal foglio di condivisione. Condividi uno screenshot e le parole al suo interno vengono lette sul tuo dispositivo.
 • Facoltativo: recupera un articolo pubblico dal suo link. Succede solo quando tocchi, mai in background.
 
 Privata
@@ -30,7 +40,7 @@ Privata
 
 {{BRAND}} Plus
 • Un solo pagamento, tuo per sempre. Nessun abbonamento. La lettura resta gratis.
-• Con Plus: Importa libri EPUB e PDF, Salva dal menu Condividi, tutte le volte che vuoi, Scarica il testo da un link web, Ascolta dalla schermata di blocco, con timer di spegnimento, Lettura ad alta voce più veloce di 1,25x, La tua voce (Voce personale), Esperimenti Labs.
+• Con Plus: Importa libri EPUB e PDF, Scansiona una pagina, Pioggia, onde e altri suoni, Salva dal menu Condividi tutte le volte che vuoi, Scarica il testo da un link web, Ascolta dalla schermata di blocco con timer di spegnimento, Lettura ad alta voce più veloce di 1,25x, La tua voce (Voce personale), Esperimenti Labs.
 • In famiglia incluso. Anche le persone del tuo gruppo In famiglia ricevono Plus, senza costi aggiuntivi.
 
 Un’app per leggere con più comodità. Non è un dispositivo medico.

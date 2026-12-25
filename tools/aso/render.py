@@ -3,7 +3,7 @@
 
   python3 tools/aso/render.py --brand "Lagom" --pattern B
 
-Reads  appstore/metadata/<locale>/  (templates with the {{BRAND}} token, 27 locales)
+Reads  appstore/metadata/<locale>/  (templates with the {{BRAND}} token, 24 store languages)
 Writes appstore/final/<locale>/{name,subtitle,keywords,promotional_text,description,release_notes,screenshot_captions}.txt
        appstore/final/render_info.json   (brand, pattern, locales; read by to_fastlane.py)
 
@@ -160,7 +160,7 @@ def main(argv=None) -> int:
             print(f"ERROR brand: {m}", file=sys.stderr)
         return 2
     root, out = Path(a.metadata), Path(a.out)
-    wanted = [x.strip() for x in a.locale.split(",") if x.strip()] or list(C.LOCALES)
+    wanted = [x.strip() for x in a.locale.split(",") if x.strip()] or list(C.STORE_LOCALES)
     unknown = [x for x in wanted if x not in C.LOCALES]
     if unknown:
         print(f"unknown locale(s): {unknown}", file=sys.stderr)

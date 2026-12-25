@@ -24,31 +24,35 @@ Nichts davon bedeutet, dass es nur einen richtigen Weg zu lesen gibt. Menschen u
 private let welcomeText_de = """
 ## Willkommen
 
-Das ist eine ruhige Lese-App. Sie zeigt deinen Text Seite für Seite, mit sanften Farben, gleichmäßigen Abständen und nichts, das sich bewegt. Du kannst hier die Beispieltexte lesen oder jederzeit eigenen Text hinzufügen.
+Das ist ein ruhiger Reader. Er zeigt deinen Text mit ruhigen Farben, gleichmäßigen Abständen und nichts, was sich von selbst bewegt. Lies ein kostenloses Buch oder füge deinen eigenen Text hinzu.
 
-## Seiten umblättern
+## Seiten oder Scrollen
 
-Tippe rechts auf die Seite, um zur nächsten Seite zu gehen. Tippe links auf die Seite, um zur vorherigen Seite zurückzukehren. Die Seite wechselt sofort, nichts gleitet, verblasst oder scrollt. Mit einer Tastatur kannst du auch mit den Pfeiltasten nach rechts und nach links blättern.
+Tippe rechts auf die Seite, um zur nächsten Seite zu gehen. Tippe links, um zurückzugehen. Die Seite wechselt sofort, ohne zu gleiten. Wenn du lieber scrollst, tippe beim Lesen auf „Einstellungen“ und wähle „Scrollen“. Alles geht auf beide Arten. Mit einer Tastatur blätterst du auch mit den Pfeiltasten rechts und links.
 
-## Die Zeile im Blick behalten
+## Die Stelle behalten
 
-Der graue Balken markiert die Zeile, die du gerade liest. Mit den Pfeil-Schaltflächen schiebst du ihn nach unten oder nach oben. Mit einer Tastatur drückst du die Taste „Pfeil nach unten“ oder „Pfeil nach oben“. Der Balken springt immer nur eine Zeile weiter, und nur, wenn du es willst. Er folgt niemals deinem Finger.
+Der graue Balken markiert die Zeile, die du gerade liest. Bewege ihn mit „Zeile nach unten“ und „Zeile nach oben“. Auf einer Tastatur drückst du die Taste nach unten oder nach oben. Der Balken springt immer eine Zeile weiter, und nur, wenn du es willst. Er folgt nie deinem Finger.
 
-## Zuhören
+## Vorlesen
 
-Tippe auf „Vorlesen“, und die Seite wird dir laut vorgelesen. Das Wort, das gerade gesprochen wird, ist mit einem weichen, ruhigen Farbton hinterlegt, damit du mitlesen kannst. Du kannst jederzeit anhalten.
+Tippe auf „Vorlesen“, und der Text wird dir vorgelesen. Das gesprochene Wort ist sanft und ruhig eingefärbt, so kannst du mitlesen. Du kannst jederzeit aufhören. Um nur ein Wort zu hören, halte es gedrückt.
 
-## Angenehm einstellen
+## Es angenehm machen
 
-Öffne die Einstellungen, um Seitenfarbe, Zeilenlänge, Abstände und Schrift zu ändern. Probiere ein paar Kombinationen aus und behalte die, die sich am leichtesten anfühlt. Es gibt keine richtige Antwort, nur das, was für dich passt. In den Einstellungen findest du außerdem ein paar fertige Voreinstellungen für einen schnellen Start.
+In den Einstellungen änderst du Seitenfarbe, Abstände, Zeilenlänge und Schrift. Du weißt nicht, was dir gefällt? „Ausprobieren“ zeigt dir zwei Seiten, und du behältst die leichtere. Es gibt keine richtige Antwort, nur das, was für dich passt.
+
+## Lernen in kleinen Schritten
+
+„Lernen“ misst die Zeit, während du liest, und sagt dir, wann eine Pause dran ist. Wenn du magst, kann dabei ein leiser Klang laufen.
 
 ## Eigene Texte hinzufügen
 
-In der Bibliothek kannst du Text einfügen oder eine einfache Textdatei öffnen. Deine eigenen Texte stehen neben den Beispielen und merken sich, wo du aufgehört hast.
+Tippe in der Bibliothek auf „Text hinzufügen“, um etwas einzufügen, eine Datei zu wählen oder eine Seite zu scannen. Deine Texte merken sich, wo du aufgehört hast.
 
 ## Deine Privatsphäre
 
-Alles bleibt auf deinem Gerät. Es gibt keine Konten, kein Tracking, und du brauchst keine Internetverbindung. Nichts, was du liest, wird jemals irgendwohin gesendet.
+Deine Texte bleiben auf deinem Gerät. Es gibt keine Konten und kein Tracking. Lagom geht nur online, wenn du darum bittest: um Text von einem Link zu holen oder die natürliche Stimme zu laden.
 """
 
 enum Content_de {

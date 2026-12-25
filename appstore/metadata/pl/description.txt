@@ -1,36 +1,46 @@
-{{BRAND}} to spokojna aplikacja do czytania dla osób z dysleksją, dla zmęczonych lub wrażliwych oczu i dla wszystkich, którzy lubią spokojniejszą stronę.
+{{BRAND}} to spokojna aplikacja do czytania dla osób z dysleksją, dla zmęczonych lub wrażliwych oczu i dla każdego, kto lubi spokojniejszą stronę.
 
-Strony zmieniają się natychmiast. Nic się nie przesuwa, nie zanika i nie przewija.
+Zmieniaj strony albo przewijaj, jak wolisz. Nic nie porusza się samo.
 
 Czytanie
-• Czytnik stronami: bez przewijania i bez animacji.
-• Pięć kolorów strony: kremowa biel, miękki krem, owies, miękka ciemność i ciepła ciemność. Nigdy czysta biel ani czysta czerń.
-• Ustaw długość linijki, odstępy między literami i wierszami, rozmiar tekstu i czcionkę. Krótki test pomoże znaleźć Twoją najszybszą czcionkę.
-• Szary pasek wskazuje Twój wiersz i przesuwa się o jeden wiersz naraz, tylko gdy stukniesz lub naciśniesz klawisz. Są też cień, podkreślenie i łagodne skupienie.
+• Strony lub przewijanie. Wszystko działa w obu trybach.
+• Sześć łagodnych stron: kremowa biel, miękki krem, owies, brzoskwinia, miękka ciemność i ciepła ciemność. Nigdy czysta biel ani czysta czerń.
+• 14 czcionek: proste, szerokie, książkowe, przyjazne lub z cięższym dołem. Ustaw rozmiar tekstu, długość linijki oraz odstępy między literami i linijkami.
+• Nie wiesz, co lubisz? W miejscu Wypróbuj widzisz dwie strony i zostawiasz łatwiejszą. Bez punktów. Jest też krótki test czcionek na czas.
+• Delikatny pasek zaznacza Twoją linijkę i przesuwa się o jedną, tylko gdy dotkniesz ekranu lub naciśniesz klawisz. Są też cień, podkreślenie i łagodne skupienie.
+• Rozdziały, wyszukiwanie w tekście i miejsca, które zapisujesz.
+
+Książki z obrazkami na początek
+• 32 darmowe książki w aplikacji: opowieści i wiersze, zwierzęta, kosmos, sztuka i dalekie miejsca, z prawdziwymi obrazami i zdjęciami. Po angielsku.
+
+Nauka
+• Prosty minutnik do nauki: czytaj 25 minut, potem zrób przerwę. Albo 10, 50, jeden rozdział lub własny plan. Przerwij w każdej chwili. Bez serii.
+• Ciche dźwięki w tle, jeśli je lubisz: biały, różowy, brązowy i zielony szum.
 
 Słuchanie
-• Czytanie na głos z podświetlonym wypowiadanym słowem. Wybierz głos i tempo.
-• Gra dalej przy zablokowanym ekranie, z elementami sterowania na ekranie blokady i wyłącznikiem czasowym.
-• Przypomnienie o zmęczonych oczach: po wybranym czasie spokojna sugestia, by słuchać zamiast czytać. Nigdy nie przerywa.
-• Przytrzymaj słowo, aby je usłyszeć i zobaczyć w dużym rozmiarze, w miarę możliwości z podziałem na sylaby.
-• Obsługa Głosu osobistego: słuchaj własnym głosem, jeśli Twoje urządzenie to oferuje.
+• Czytanie na głos z zaznaczaniem czytanego słowa. Wybierz głos i szybkość.
+• Gra dalej przy zablokowanym ekranie, z przyciskami na ekranie blokady i wyłącznikiem czasowym.
+• Przypomnienie o zmęczonych oczach: po wybranym czasie spokojna propozycja, aby posłuchać. Nigdy nie przerywa.
+• Przytrzymaj słowo, aby je usłyszeć i zobaczyć w dużym rozmiarze, czasem z podziałem na sylaby.
+• Głos osobisty: słuchaj własnym głosem, jeśli urządzenie to umożliwia.
 
 Filtr komfortu
-• Jedno stuknięcie dla spokojniejszej strony: miękki odcień, lekkie przyciemnienie, drobne nieruchome ziarno i łagodne pasmo skupienia. Stuknij ponownie, a wrócą Twoje ustawienia.
+• Jedno dotknięcie i strona jest spokojniejsza: miękki odcień, lekkie przyciemnienie, drobne nieruchome ziarno i łagodne pasmo skupienia. Jeszcze jedno i wracają Twoje ustawienia.
 
-Wprowadź swoje teksty
-• Importuj pliki EPUB, PDF, tekstowe i Markdown albo wklej tekst. PDF musi zawierać prawdziwy tekst; skany nie są obsługiwane.
-• Użyj opcji Otwórz w z innych aplikacji albo udostępnij tekst aplikacji {{BRAND}} z arkusza udostępniania.
-• Udostępnij zrzut ekranu, a tekst z niego zostanie rozpoznany na Twoim urządzeniu.
-• Opcjonalnie: pobierz publiczny artykuł z linku. Dzieje się to tylko po stuknięciu, nigdy w tle.
+Dodaj swój tekst
+• Importuj pliki EPUB, PDF, tekstowe i Markdown albo wklej tekst.
+• Numery stron, powtarzane nagłówki, strony z prawami autorskimi i spisy treści są pomijane w książkach i plikach PDF. Widzisz, co pominięto, i jednym dotknięciem to przywracasz.
+• Zeskanuj stronę: zrób zdjęcie strony książki lub listu. Słowa są odczytywane na urządzeniu, a zdjęcie nie jest przechowywane.
+• Użyj „Otwórz w” w innych aplikacjach albo udostępnij tekst do {{BRAND}} z menu udostępniania. Udostępnij zrzut ekranu, a słowa z niego zostaną odczytane na urządzeniu.
+• Opcjonalnie: pobierz publiczny artykuł z linku. Dzieje się to tylko po dotknięciu, nigdy w tle.
 
 Prywatność
-• Bez kont, bez reklam, bez śledzenia. Twoja biblioteka zostaje na urządzeniu i działa offline.
+• Bez kont, reklam i śledzenia. Biblioteka zostaje na urządzeniu i działa offline.
 • Interfejs w 27 językach.
 
 {{BRAND}} Plus
-• Jedna opłata, na zawsze twoje. Bez subskrypcji. Czytanie pozostaje darmowe.
-• Z Plus: Import książek EPUB i PDF, Zapisywanie z menu udostępniania, tak często, jak chcesz, Pobieranie tekstu z linku, Słuchanie z ekranu blokady, z wyłącznikiem czasowym, Czytanie na głos szybciej niż 1,25x, Twój własny głos (Głos osobisty), Eksperymenty Labs.
-• Chmura rodzinna w cenie. Osoby z twojej grupy Chmury rodzinnej też dostają Plus, bez dodatkowych opłat.
+• Jedna opłata i jest Twoje. Bez subskrypcji. Czytanie pozostaje darmowe.
+• Z Plus: import książek EPUB i PDF, skanowanie strony, deszcz, fale i inne dźwięki, zapisywanie z menu udostępniania bez limitu, pobieranie tekstu z linku, słuchanie z ekranu blokady z wyłącznikiem czasowym, czytanie na głos szybciej niż 1,25x, Twój własny głos (Głos osobisty), eksperymenty z Laboratorium.
+• Chmura rodzinna w cenie. Osoby z Twojej grupy Chmury rodzinnej też mają Plus, bez dopłat.
 
 Aplikacja dla wygody czytania. To nie jest urządzenie medyczne.

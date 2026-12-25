@@ -1,1 +1,12 @@
-Primeira versão. {{BRAND}} é um leitor tranquilo por páginas, com páginas suaves, barra de leitura cinza, leitura em voz alta com a palavra falada destacada, filtro de conforto e timer de sono. Sua biblioteca fica no seu dispositivo.
+A maior atualização até agora. Seus textos, lugares e ajustes estão onde você os deixou.
+
+• Páginas ou rolagem: a escolha fica em Ajustes enquanto você lê. Tudo funciona dos dois jeitos.
+• 32 livros ilustrados grátis, em inglês: histórias, animais, espaço, arte e lugares distantes.
+• Livros e PDFs abrem sem números de página, páginas de direitos autorais e outros excessos. Você pode colocar tudo de volta.
+• Um timer de estudo com pausas e sons suaves.
+• Mais dez fontes e uma tela Testar, onde você compara duas páginas e fica com a mais fácil.
+• Escaneie uma página com a câmera (parte do {{BRAND}} Plus).
+• Capítulos, lugares salvos e busca em todos os textos.
+• Os ajustes estão organizados por assunto e fáceis de percorrer.
+
+Obrigado por ler com o {{BRAND}}.

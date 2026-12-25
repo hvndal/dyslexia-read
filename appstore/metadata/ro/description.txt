@@ -1,27 +1,37 @@
 {{BRAND}} este o aplicație de citit liniștită pentru persoanele cu dislexie, pentru ochi obosiți sau sensibili și pentru oricine preferă o pagină mai calmă.
 
-Paginile se schimbă instantaneu. Nimic nu glisează, nu se estompează și nu derulează.
+Întoarceți paginile sau derulați, cum vă place. Nimic nu se mișcă singur.
 
 Citire
-• Un cititor pe pagini: fără derulare, fără animații.
-• Cinci culori de pagină: alb crem, crem blând, ovăz, întunecat blând și întunecat cald. Niciodată alb pur sau negru pur.
-• Reglați lungimea rândului, spațierea dintre litere și rânduri, dimensiunea textului și fontul. Un test scurt vă ajută să găsiți fontul cel mai rapid pentru dvs.
-• O bară gri marchează rândul și avansează câte un rând, doar când atingeți sau apăsați o tastă. Există și umbră, subliniere și focalizare lină.
+• Pagini sau derulare. Totul merge în ambele moduri.
+• Șase pagini blânde: alb crem, crem blând, ovăz, piersică, întunecat blând și întunecat cald. Niciodată alb pur sau negru pur.
+• 14 fonturi: simple, late, de carte, prietenoase sau cu baza groasă. Reglați dimensiunea textului, lungimea rândului și spațiul dintre litere și rânduri.
+• Nu știți ce vă place? La Încearcă vedeți două pagini și o păstrați pe cea mai ușoară. Fără punctaj. Există și un scurt test cronometrat pentru fonturi.
+• O bară discretă vă marchează rândul și avansează câte un rând, doar când atingeți sau apăsați o tastă. Există și umbră, subliniere și focalizare lină.
+• Capitole, căutare în text și locuri pe care le salvați.
+
+Cărți ilustrate pentru început
+• 32 de cărți gratuite în aplicație: povești și poezii, animale, spațiu, artă și locuri îndepărtate, cu picturi și fotografii reale. Cărțile sunt în engleză.
+
+Studiu
+• Un temporizator de studiu pe înțelesul tuturor: citiți 25 de minute, apoi luați o pauză. Sau 10, 50, un capitol ori propriul plan. Opriți oricând. Fără serii.
+• Sunete discrete în fundal, dacă vă plac: zgomot alb, roz, brun și verde.
 
 Ascultare
 • Citire cu voce tare, cu cuvântul rostit evidențiat. Alegeți vocea și viteza.
 • Continuă și cu ecranul blocat, cu comenzi pe ecranul de blocare și temporizator de adormire.
-• Memento pentru ochi obosiți: după timpul ales, o sugestie calmă de a asculta în loc să citiți. Nu întrerupe niciodată.
-• Atingeți lung un cuvânt ca să-l auziți și să-l vedeți mare, cu silabe acolo unde este posibil.
-• Compatibil cu Vocea personală: ascultați cu propria voce, dacă dispozitivul o oferă.
+• Memento pentru ochi obosiți: după timpul ales, o sugestie calmă de a asculta. Nu întrerupe niciodată.
+• Țineți apăsat pe un cuvânt ca să-l auziți și să-l vedeți mare, cu silabe acolo unde este posibil.
+• Compatibil cu Voce personală: ascultați cu propria voce, dacă dispozitivul o oferă.
 
 Filtru de confort
-• O atingere pentru o pagină mai calmă: o nuanță blândă, puțină estompare, un grăunte fin și nemișcat și o bandă de focalizare lină. Încă o atingere și setările dvs. revin.
+• O atingere pentru o pagină mai calmă: o nuanță blândă, puțină estompare, o granulație fină și nemișcată și o bandă de focalizare lină. Încă o atingere și setările dvs. revin.
 
 Aduceți-vă textele
-• Importați fișiere EPUB, PDF, text și Markdown sau lipiți text. PDF-urile au nevoie de text real; scanările nu sunt acceptate.
-• Folosiți Deschide în din alte aplicații sau distribuiți text către {{BRAND}} din foaia de distribuire.
-• Distribuiți o captură de ecran, iar textul din ea este recunoscut pe dispozitivul dvs.
+• Importați fișiere EPUB, PDF, text și Markdown sau lipiți text.
+• Numerele de pagină, titlurile repetate, paginile cu drepturile de autor și cuprinsul rămân în afara cărților și a PDF-urilor. Vedeți ce a fost lăsat deoparte și puneți la loc cu o atingere.
+• Scanați o pagină: fotografiați o carte sau o scrisoare. Cuvintele se citesc pe dispozitivul dvs., iar fotografia nu se păstrează.
+• Folosiți Deschide în din alte aplicații sau distribuiți text către {{BRAND}} din foaia de distribuire. Distribuiți o captură de ecran, iar cuvintele din ea se citesc pe dispozitivul dvs.
 • Opțional: preluați un articol public din link. Se întâmplă doar când atingeți, niciodată în fundal.
 
 Privat
@@ -30,7 +40,7 @@ Privat
 
 {{BRAND}} Plus
 • O singură plată și rămâne al dvs. Fără abonament. Cititul rămâne gratuit.
-• Cu Plus: Importă cărți EPUB și PDF, Salvează din meniul Distribuie, ori de câte ori doriți, Preia text dintr-un link web, Ascultă de pe ecranul de blocare, cu temporizator de adormire, Citire cu voce tare mai rapidă de 1,25x, Propria dvs. voce (Voce personală), Experimente Labs.
+• Cu Plus: Importă cărți EPUB și PDF, Scanează o pagină, Ploaie, valuri și alte sunete, Salvează din meniul Distribuie ori de câte ori doriți, Preia text dintr-un link web, Ascultă de pe ecranul de blocare cu temporizator de adormire, Citire cu voce tare mai rapidă de 1,25x, Propria dvs. voce (Voce personală), Experimente Labs.
 • Partajarea familială este inclusă. Membrii grupului dvs. de Partajare familială primesc și ei Plus, fără cost suplimentar.
 
 O aplicație pentru confortul citirii. Nu este un dispozitiv medical.

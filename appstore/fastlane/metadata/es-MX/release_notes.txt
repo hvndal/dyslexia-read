@@ -1,1 +1,12 @@
-Primera versión. Lagom es un lector tranquilo por páginas, con páginas suaves, barra de lectura gris, lectura en voz alta con la palabra resaltada, filtro de confort y temporizador de sueño. Tu biblioteca se queda en tu dispositivo.
+La mayor actualización hasta ahora. Tus textos, tus sitios y tus ajustes siguen donde los dejaste.
+
+• Páginas o desplazamiento: la opción está en Configuración mientras lees. Todo funciona en los dos modos.
+• 32 libros ilustrados gratis, en inglés: cuentos, animales, espacio, arte y lugares lejanos.
+• Los libros y PDF se abren sin números de página, páginas de derechos ni otros estorbos. Puedes restaurarlo todo.
+• Un temporizador de estudio con descansos y sonidos suaves.
+• Diez tipos de letra nuevos, y Probar, donde comparas dos páginas y te quedas con la más fácil.
+• Escanea una página con la cámara (parte de Lagom Plus).
+• Capítulos, sitios guardados y búsqueda en todos los textos.
+• Los ajustes están ordenados por temas y son fáciles de recorrer.
+
+Gracias por leer con Lagom.

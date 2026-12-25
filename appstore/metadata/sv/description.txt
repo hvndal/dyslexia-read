@@ -1,27 +1,37 @@
 {{BRAND}} är en lugn läsapp för personer med dyslexi, för trötta eller känsliga ögon och för alla som gillar en lugnare sida.
 
-Sidor byts direkt. Inget glider, tonar ut eller rullar.
+Bläddra mellan sidor eller skrolla, som du vill. Inget rör sig av sig själv.
 
 Läsa
-• En sidläsare: ingen rullning, ingen animation.
-• Fem sidfärger: gräddvit, mjuk gräddvit, havre, mjukt mörkt och varmt mörkt. Aldrig rent vitt eller rent svart.
-• Ställ in radlängd, avstånd mellan bokstäver och rader, textstorlek och typsnitt. Ett kort test hjälper dig att hitta ditt snabbaste typsnitt.
-• En grå list markerar din rad och flyttas en rad i taget, bara när du knackar eller trycker på en tangent. Skugga, understrykning och mjukt fokus finns också.
+• Sidor eller skrollning. Allt fungerar på båda sätten.
+• Sex mjuka sidor: gräddvit, mjuk gräddvit, havre, persika, mjukt mörkt och varmt mörkt. Aldrig rent vitt eller rent svart.
+• 14 typsnitt: enkla, breda, boklika, vänliga eller med tung nederdel. Ställ in textstorlek, radlängd och avståndet mellan bokstäver och rader.
+• Osäker på vad du gillar? I Prova ser du två sidor och behåller den som är lättast. Inga poäng. Det finns också ett kort test på tid för typsnitt.
+• En mjuk list markerar din rad och flyttas en rad i taget, bara när du trycker på skärmen eller en tangent. Skugga, understrykning och mjukt fokus finns också.
+• Kapitel, sökning i texten och platser som du sparar själv.
+
+Bilderböcker att börja med
+• 32 gratis böcker i appen: berättelser och dikter, djur, rymden, konst och platser långt bort, med riktiga målningar och foton. Böckerna är på engelska.
+
+Studera
+• En studietimer med enkla ord: läs i 25 minuter och ta sedan en paus. Eller 10, eller 50, eller ett kapitel, eller ditt eget upplägg. Sluta när du vill. Inga sviter.
+• Stilla ljud bakom sidan, om du gillar det: vitt, rosa, brunt och grönt brus.
 
 Lyssna
 • Uppläsning med det talade ordet markerat. Välj röst och hastighet.
 • Fortsätter med låst skärm, med reglage på låsskärmen och sömntimer.
 • Påminnelse om trötta ögon: efter en tid du väljer, ett lugnt förslag att lyssna i stället. Den avbryter aldrig.
-• Håll ned ett ord för att höra det och se det stort, med stavelser där det går.
+• Håll in ett ord för att höra det och se det stort, med stavelser där det går.
 • Stöd för Personlig röst: lyssna med din egen röst, om din enhet erbjuder det.
 
 Komfortfilter
-• Ett tryck för en lugnare sida: en mjuk ton, lite dämpning, fint stillastående korn och ett mjukt fokusband. Ett tryck till och dina egna inställningar är tillbaka.
+• Ett tryck för en lugnare sida: en mjuk ton, lite dämpning, fint stilla korn och ett mjukt fokusband. Ett tryck till och dina egna inställningar är tillbaka.
 
 Ta med din text
-• Importera EPUB-, PDF-, text- och Markdown-filer eller klistra in text. PDF-filer behöver riktig text; skannade sidor stöds inte.
-• Använd Öppna i från andra appar eller dela text till {{BRAND}} från delningsarket.
-• Dela en skärmdump så känns texten i den igen på din enhet.
+• Importera EPUB-, PDF-, text- och Markdown-filer eller klistra in text.
+• Sidnummer, upprepade rubriker, copyrightsidor och innehållsförteckningar hålls borta från böcker och PDF-filer. Du ser vad som togs bort, och med ett tryck lägger du tillbaka det.
+• Skanna en sida: fotografera en boksida eller ett brev. Orden läses på din enhet och bilden sparas inte.
+• Använd Öppna i från andra appar eller dela text till {{BRAND}} från delningsmenyn. Dela en skärmbild så läses orden i den på din enhet.
 • Valfritt: hämta en offentlig artikel från dess länk. Det sker bara när du trycker, aldrig i bakgrunden.
 
 Privat
@@ -30,7 +40,7 @@ Privat
 
 {{BRAND}} Plus
 • En betalning, och det är ditt för alltid. Ingen prenumeration. Läsningen förblir gratis.
-• Med Plus: Importera EPUB- och PDF-böcker, Spara via Dela-menyn, så ofta du vill, Hämta text från en webblänk, Lyssna från låsskärmen, med sömntimer, Uppläsning snabbare än 1,25x, Din egen röst (Personlig röst), Labs-experiment.
+• Med Plus: importera EPUB- och PDF-böcker, skanna en sida, regn, vågor och fler ljud, spara från Dela-menyn så ofta du vill, hämta text från en webblänk, lyssna med låst skärm och sömntimer, uppläsning snabbare än 1,25x, din egen röst (Personlig röst), experimenten i Labb.
 • Familjedelning ingår. Personerna i din familjedelningsgrupp får också Plus, utan extra kostnad.
 
 En app för bekväm läsning. Inte en medicinteknisk produkt.

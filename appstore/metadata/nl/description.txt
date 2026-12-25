@@ -1,28 +1,38 @@
 {{BRAND}} is een rustige leesapp voor mensen met dyslexie, voor vermoeide of gevoelige ogen en voor iedereen die van een rustigere pagina houdt.
 
-Pagina’s wisselen meteen. Er schuift, vervaagt of scrolt niets.
+Blader of scrol, wat je wilt. Niets beweegt vanzelf.
 
 Lezen
-• Een lezer met pagina’s: niet scrollen, geen animatie.
-• Vijf paginakleuren: crèmewit, zacht crème, haver, zacht donker en warm donker. Nooit zuiver wit of zuiver zwart.
-• Stel regellengte, letter- en regelafstand, tekstgrootte en lettertype in. Een korte test helpt je je snelste lettertype te vinden.
-• Een grijze balk markeert je regel en schuift één regel per keer, alleen als je tikt of een toets indrukt. Schaduw, onderstreping en zachte focus zijn er ook.
+• Pagina’s of scrollen. Alles werkt op beide manieren.
+• Zes zachte pagina’s: crèmewit, zacht crème, haver, perzik, zacht donker en warm donker. Nooit zuiver wit of zuiver zwart.
+• 14 lettertypen: eenvoudig, breed, als in een boek, vriendelijk of zwaar onderaan. Stel tekstgrootte, regellengte en de ruimte tussen letters en regels in.
+• Weet je niet wat je fijn vindt? Bij Proberen zie je twee pagina’s en houd je de makkelijkste. Geen score. Voor lettertypen is er ook een korte test op tijd.
+• Een zachte balk markeert je regel en schuift één regel per keer, alleen als je tikt of een toets indrukt. Schaduw, onderstreping en zachte focus zijn er ook.
+• Hoofdstukken, zoeken in de tekst en plekken die je zelf bewaart.
+
+Prentenboeken om mee te beginnen
+• 32 gratis boeken in de app: verhalen en gedichten, dieren, het heelal, kunst en verre plekken, met echte schilderijen en foto’s. In het Engels.
+
+Studeren
+• Een gewone studietimer: 25 minuten lezen, dan pauze. Of 10, of 50, of één hoofdstuk, of je eigen plan. Stop wanneer je wilt. Geen reeksen.
+• Zachte geluiden achter de pagina, als je dat fijn vindt: witte, roze, bruine en groene ruis.
 
 Luisteren
 • Laat je tekst voorlezen met het uitgesproken woord gemarkeerd. Kies een stem en een snelheid.
-• Blijft spelen met vergrendeld scherm, met bediening op het vergrendelscherm en een slaaptimer.
-• Herinnering voor vermoeide ogen: na een tijd die je kiest, een rustige suggestie om te luisteren in plaats van te lezen. Onderbreekt nooit.
+• Blijft spelen met vergrendeld scherm, met bediening op het toegangsscherm en een slaaptimer.
+• Herinnering voor vermoeide ogen: na een tijd die je kiest, een rustig voorstel om te gaan luisteren. Onderbreekt nooit.
 • Houd een woord ingedrukt om het te horen en groot te zien, met lettergrepen waar mogelijk.
 • Ondersteunt Persoonlijke stem: luister met je eigen stem, als je apparaat dat biedt.
 
 Comfortfilter
-• Eén tik voor een rustigere pagina: een zachte tint, een beetje dimmen, fijne stilstaande korrel en een zachte focusband. Tik nog eens en je eigen instellingen zijn terug.
+• Eén tik voor een rustigere pagina: een zachte tint, een beetje dimmen, fijne stille korrel en een zachte focusband. Tik nog eens en je eigen instellingen zijn terug.
 
-Breng je teksten mee
-• Importeer EPUB-, PDF-, tekst- en Markdown-bestanden of plak tekst. PDF’s hebben echte tekst nodig; scans worden niet ondersteund.
-• Gebruik Open in vanuit andere apps of deel tekst met {{BRAND}} via het deelmenu.
-• Deel een screenshot en de tekst erin wordt op je apparaat herkend.
-• Optioneel: haal een openbaar artikel op via de link. Dat gebeurt alleen als je tikt, nooit op de achtergrond.
+Je eigen teksten
+• Importeer EPUB-, PDF-, tekst- en Markdown-bestanden of plak tekst.
+• Paginanummers, herhaalde koppen, colofonpagina’s en inhoudsopgaven blijven uit boeken en pdf’s. Je ziet wat is weggelaten, en met één tik zet je het terug.
+• Scan een pagina: maak een foto van een boekpagina of een brief. De woorden worden op je apparaat gelezen en de foto wordt niet bewaard.
+• Gebruik Open in vanuit andere apps of deel tekst met {{BRAND}} via het Deel-menu. Deel een schermafbeelding en de woorden erin worden op je apparaat gelezen.
+• Als je wilt: haal een openbaar artikel op via de link. Dat gebeurt alleen als je tikt, nooit op de achtergrond.
 
 Privé
 • Geen accounts, geen advertenties, geen tracking. Je bibliotheek blijft op je apparaat en werkt offline.
@@ -30,7 +40,7 @@ Privé
 
 {{BRAND}} Plus
 • Eén betaling, en het blijft van jou. Geen abonnement. Lezen blijft gratis.
-• Met Plus: EPUB- en PDF-boeken importeren, Bewaren via het Deel-menu, zo vaak je wilt, Tekst ophalen van een weblink, Luisteren vanaf het toegangsscherm, met slaaptimer, Sneller voorlezen dan 1,25x, Je eigen stem (Persoonlijke stem), Labs-experimenten.
+• Met Plus: EPUB- en PDF-boeken importeren, een pagina scannen, regen, golven en meer geluiden, zo vaak je wilt bewaren via het Deel-menu, tekst ophalen van een weblink, luisteren via het toegangsscherm met een slaaptimer, sneller voorlezen dan 1,25x, je eigen stem (Persoonlijke stem), Labs-experimenten.
 • Inclusief Delen met gezin. Mensen in je gezinsgroep krijgen Plus ook, zonder extra kosten.
 
 Een app voor prettig lezen. Geen medisch hulpmiddel.

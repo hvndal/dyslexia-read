@@ -33,31 +33,35 @@ Rien de tout cela ne veut dire qu’il existe une seule bonne façon de lire. Le
 private let welcomeText = """
 ## Bienvenue
 
-Voici un lecteur tranquille. Il affiche votre texte une page à la fois, avec des couleurs douces, un espacement régulier et rien qui bouge. Vous pouvez lire les exemples ici ou ajouter vos propres textes quand vous voulez.
+Voici un lecteur tout calme. Il montre votre texte avec des couleurs douces, un espacement régulier et rien qui bouge tout seul. Lisez un livre gratuit ou ajoutez votre texte.
 
-## Tourner les pages
+## Pages ou défilement
 
-Touchez le côté droit de la page pour passer à la page suivante. Touchez le côté gauche de la page pour revenir à la page précédente. La page change aussitôt, donc rien ne glisse, ne s’estompe ni ne défile. Si vous utilisez un clavier, les flèches droite et gauche tournent aussi les pages.
+Touchez le côté droit pour aller à la page suivante. Touchez le côté gauche pour revenir à la page précédente. La page change d’un coup, sans glisser. Si vous préférez faire défiler, touchez Réglages pendant la lecture et choisissez Défilement. Tout marche dans les deux cas. Avec un clavier, les flèches Droite et Gauche tournent aussi les pages.
 
-## Garder sa place
+## Garder votre ligne
 
-La barre grise marque la ligne que vous lisez. Déplacez-la vers le bas ou vers le haut avec les boutons fléchés. Avec un clavier, appuyez sur la flèche vers le bas ou sur la flèche vers le haut. La barre se déplace d’une ligne à la fois, et seulement quand vous le demandez. Elle ne suit jamais votre doigt.
+La barre grise marque la ligne que vous lisez. Déplacez-la avec Descendre et Monter. Avec un clavier, appuyez sur la flèche vers le bas ou la flèche vers le haut. La barre avance d’une ligne à la fois, seulement quand vous le demandez. Elle ne suit jamais votre doigt.
 
 ## Écouter
 
-Touchez Écouter et la page est lue à voix haute. Le mot prononcé est surligné d’une teinte douce et fixe, pour que vous puissiez suivre. Vous pouvez arrêter à tout moment.
+Touchez Écouter et le texte est lu à voix haute. Le mot prononcé a une teinte douce et fixe, pour que vous puissiez suivre. Vous pouvez arrêter à tout moment. Pour entendre un seul mot, appuyez longuement dessus.
 
-## Un confort sur mesure
+## Lire confortablement
 
-Ouvrez Réglages pour changer la couleur de la page, la longueur des lignes, l’espacement et la police. Essayez plusieurs combinaisons et gardez celle qui vous paraît la plus facile. Il n’y a pas de bonne réponse, seulement ce qui vous convient. Les Réglages proposent aussi quelques préréglages prêts à l’emploi si vous voulez démarrer vite.
+Les Réglages changent la couleur de la page, l’espacement, la longueur des lignes et la police. Si vous ne savez pas ce que vous préférez, Essayer vous montre deux pages, et vous gardez la plus facile. Il n’y a pas de bonne réponse, seulement ce qui vous convient.
 
-## Ajouter vos textes
+## Étudier par petites étapes
 
-Depuis la bibliothèque, vous pouvez coller du texte ou ouvrir un fichier texte brut. Vos textes apparaissent à côté des exemples et retiennent où vous en étiez.
+Étude compte le temps pendant que vous lisez et vous dit quand faire une pause. Un son discret peut vous accompagner, si vous aimez.
+
+## Ajouter votre texte
+
+Touchez Ajouter un texte dans la bibliothèque pour coller un texte, choisir un fichier ou scanner une page. Vos textes retiennent où vous vous êtes arrêté.
 
 ## Votre vie privée
 
-Tout reste sur votre appareil. Il n’y a ni compte, ni suivi, ni besoin de connexion internet. Rien de ce que vous lisez n’est jamais envoyé nulle part.
+Vos textes restent sur votre appareil. Il n’y a ni compte ni suivi. Lagom ne va sur Internet que si vous le demandez, pour récupérer le texte d’un lien ou télécharger la voix naturelle.
 """
 
 enum Content_fr {

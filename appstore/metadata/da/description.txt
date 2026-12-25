@@ -1,36 +1,46 @@
 {{BRAND}} er en rolig læse-app til ordblinde, til trætte eller følsomme øjne og til alle, der kan lide en roligere side.
 
-Siderne skifter med det samme. Intet glider, toner eller ruller.
+Bladr eller rul, som du vil. Intet bevæger sig af sig selv.
 
 Læs
-• En sidelæser: ingen rulning, ingen animation.
-• Fem sidefarver: cremehvid, blød creme, havre, blød mørk og varm mørk. Aldrig rent hvidt eller rent sort.
-• Indstil linjelængde, afstand mellem bogstaver og linjer, tekststørrelse og skrifttype. En kort test hjælper dig med at finde din hurtigste skrifttype.
-• En grå bjælke markerer din linje og flytter sig én linje ad gangen, kun når du trykker eller bruger en tast. Skygge, understreg og blidt fokus er der også.
+• Sider eller rulning. Alt virker på begge måder.
+• Seks bløde sider: cremehvid, blød creme, havre, fersken, blød mørk og varm mørk. Aldrig rent hvidt eller rent sort.
+• 14 skrifttyper: enkle, brede, som i en bog, venlige eller tunge forneden. Indstil tekststørrelse, linjelængde og afstanden mellem bogstaver og linjer.
+• Ved du ikke, hvad du kan lide? Under Prøv ser du to sider og beholder den letteste. Ingen point. Der er også en kort test på tid til skrifttyper.
+• En blød bjælke markerer din linje og flytter sig én linje ad gangen, kun når du trykker eller bruger en tast. Skygge, understreg og blidt fokus er der også.
+• Kapitler, søgning i teksten og pladser, du selv gemmer.
+
+Billedbøger til at starte med
+• 32 gratis bøger i appen: historier og digte, dyr, rummet, kunst og fjerne steder, med rigtige malerier og fotos. På engelsk.
+
+Læsetid
+• En enkel timer til din læsetid: læs i 25 minutter, og hold så en pause. Eller 10, eller 50, eller ét kapitel, eller din egen plan. Stop, når du vil. Ingen stimer.
+• Stille lyde bag siden, hvis du har lyst: hvid, lyserød, brun og grøn støj.
 
 Lyt
 • Oplæsning med det talte ord markeret. Vælg stemme og hastighed.
-• Fortsætter med låst skærm, med betjening på låseskærmen og sovetimer.
+• Fortsætter med låst skærm, med betjening på den låste skærm og sovetimer.
 • Påmindelse om trætte øjne: efter en tid, du vælger, et roligt forslag om at lytte i stedet. Den afbryder aldrig.
-• Hold fingeren på et ord for at høre det og se det stort, med stavelser, hvor det er muligt.
-• Understøtter Personlig stemme: lyt med din egen stemme, hvis din enhed tilbyder det.
+• Hold et ord nede for at høre det og se det stort, med stavelser, hvor det er muligt.
+• Understøtter Personlig stemme: Lyt med din egen stemme, hvis din enhed tilbyder det.
 
 Komfortfilter
-• Ét tryk for en roligere side: en blød tone, lidt dæmpning, fint stillestående korn og et blidt fokusbånd. Ét tryk mere, og dine egne indstillinger er tilbage.
+• Ét tryk for en roligere side: en blød farvetone, lidt dæmpning, fint stillestående korn og et blidt fokusbånd. Ét tryk mere, og dine egne indstillinger er tilbage.
 
-Tag din tekst med
-• Importér EPUB-, PDF-, tekst- og Markdown-filer, eller indsæt tekst. PDF-filer skal have rigtig tekst; scanninger understøttes ikke.
-• Brug Åbn i fra andre apps, eller del tekst med {{BRAND}} fra delearket.
-• Del et skærmbillede, og teksten i det genkendes på din enhed.
-• Valgfrit: hent en offentlig artikel fra dens link. Det sker kun, når du trykker, aldrig i baggrunden.
+Dine egne tekster
+• Importér EPUB-, PDF-, tekst- og Markdown-filer, eller indsæt tekst.
+• Sidetal, gentagne overskrifter, kolofonsider og indholdsfortegnelser udelades fra bøger og PDF-filer. Du kan se, hvad der blev udeladt, og ét tryk sætter det tilbage.
+• Scan en side: Tag et foto af en bogside eller et brev. Ordene læses på din enhed, og fotoet bliver ikke gemt.
+• Brug Åbn i fra andre apps, eller del tekst med {{BRAND}} fra Del-menuen. Del et skærmbillede, og ordene i det læses på din enhed.
+• Hvis du vil: Hent en offentlig artikel fra dens link. Det sker kun, når du trykker, aldrig i baggrunden.
 
 Privat
 • Ingen konti, ingen reklamer, ingen sporing. Dit bibliotek bliver på din enhed og virker offline.
 • Brugerflade på 27 sprog.
 
 {{BRAND}} Plus
-• Én betaling, og det er dit for altid. Intet abonnement. Læsning forbliver gratis.
-• Med Plus: Importér EPUB- og PDF-bøger, Gem via Del-menuen, så tit du vil, Hent tekst fra et weblink, Lyt fra låseskærmen, med sovetimer, Oplæsning hurtigere end 1,25x, Din egen stemme (Personlig stemme), Labs-eksperimenter.
-• Familiedeling er inkluderet. Personer i din familiedelingsgruppe får også Plus uden ekstra omkostninger.
+• Én betaling, og det er dit for altid. Intet abonnement. Det er stadig gratis at læse.
+• Med Plus: Importér EPUB- og PDF-bøger, scan en side, regn, bølger og flere lyde, gem fra Del-menuen, så tit du vil, hent tekst fra et weblink, lyt fra den låste skærm med sovetimer, oplæsning hurtigere end 1,25x, din egen stemme (Personlig stemme), Labs-eksperimenter.
+• Med Familiedeling. Personer i din familiedelingsgruppe får også Plus uden ekstra betaling.
 
 En app for læsekomfort. Ikke medicinsk udstyr.

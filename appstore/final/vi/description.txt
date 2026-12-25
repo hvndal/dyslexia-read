@@ -1,36 +1,46 @@
 Lagom là ứng dụng đọc nhẹ nhàng cho người có chứng khó đọc, cho đôi mắt mỏi hoặc nhạy cảm, và cho bất cứ ai thích một trang yên tĩnh hơn.
 
-Trang đổi ngay lập tức. Không có gì trượt, mờ dần hay cuộn.
+Lật trang hoặc cuộn, tùy bạn. Không có gì tự chuyển động.
 
 Đọc
-• Trình đọc theo trang: không cuộn, không hiệu ứng chuyển động.
-• Năm màu trang: trắng kem, kem dịu, yến mạch, tối dịu và tối ấm. Không bao giờ là trắng tinh hay đen tuyền.
-• Chỉnh độ dài dòng, khoảng cách giữa chữ và giữa các dòng, cỡ chữ và phông chữ. Một bài kiểm tra ngắn giúp bạn tìm ra phông chữ nhanh nhất của mình.
-• Thanh xám đánh dấu dòng của bạn và nhích từng dòng một, chỉ khi bạn chạm hoặc nhấn phím. Cũng có đổ bóng, gạch chân và tập trung nhẹ.
+• Lật trang hoặc cuộn. Mọi thứ đều dùng được ở cả hai.
+• Sáu kiểu trang dịu mắt: trắng kem, kem dịu, yến mạch, đào, tối dịu và tối ấm. Không bao giờ là trắng tinh hay đen tuyền.
+• 14 phông chữ: đơn giản, rộng, kiểu sách, thân thiện, hoặc đậm ở đáy. Chỉnh cỡ chữ, độ dài dòng, khoảng cách giữa chữ và giữa các dòng.
+• Chưa biết mình thích gì? Trong mục Thử, bạn xem hai trang và giữ trang dễ đọc hơn. Không chấm điểm. Còn có một bài kiểm tra ngắn có tính giờ cho phông chữ.
+• Một dải mờ đánh dấu dòng của bạn và nhích từng dòng một, chỉ khi bạn chạm hoặc nhấn phím. Cũng có đổ bóng, gạch chân và tập trung nhẹ.
+• Chương, tìm kiếm trong văn bản, và những chỗ bạn tự lưu.
+
+Sách tranh để bắt đầu
+• 32 cuốn sách miễn phí ngay trong ứng dụng: truyện và thơ, động vật, vũ trụ, nghệ thuật và những miền xa, với tranh và ảnh thật. Sách bằng tiếng Anh.
+
+Học
+• Hẹn giờ học bằng lời giản dị: đọc 25 phút, rồi nghỉ. Hoặc 10, hoặc 50, hoặc một chương, hoặc kế hoạch của riêng bạn. Dừng bất cứ lúc nào. Không tính chuỗi ngày.
+• Âm thanh êm phía sau trang, nếu bạn thích: nhiễu trắng, hồng, nâu và xanh lá.
 
 Nghe
-• Đọc to với từ đang được đọc được làm nổi bật. Chọn giọng đọc và tốc độ.
-• Vẫn phát khi màn hình bị khóa, có điều khiển trên màn hình khóa và hẹn giờ ngủ.
+• Đọc to, từ đang đọc được tô sáng. Chọn giọng đọc và tốc độ.
+• Vẫn phát khi khóa màn hình, có điều khiển trên Màn hình khóa và hẹn giờ ngủ.
 • Nhắc khi mỏi mắt: sau khoảng thời gian bạn chọn, một gợi ý nhẹ nhàng là nghe thay vì đọc. Không bao giờ làm gián đoạn.
 • Nhấn giữ một từ để nghe và xem từ đó thật lớn, kèm âm tiết nếu có.
-• Hỗ trợ Giọng nói cá nhân: nghe bằng chính giọng của bạn, nếu thiết bị của bạn cung cấp.
+• Hỗ trợ Giọng nói cá nhân: nghe bằng chính giọng của bạn, nếu thiết bị của bạn có tính năng này.
 
 Bộ lọc thoải mái
-• Chạm một lần để có trang dịu hơn: sắc thái nhẹ, độ sáng dịu hơn một chút, hạt mịn đứng yên và dải tập trung nhẹ. Chạm lần nữa, cài đặt của bạn trở lại.
+• Chạm một lần để có trang dịu hơn: màu phủ nhẹ, trang tối đi một chút, lớp hạt mịn đứng yên và dải tập trung nhẹ. Chạm lần nữa, cài đặt của bạn trở lại.
 
-Mang văn bản của bạn
-• Nhập tệp EPUB, PDF, văn bản và Markdown, hoặc dán văn bản. PDF cần có văn bản thật; bản quét không được hỗ trợ.
-• Dùng Mở trong từ các ứng dụng khác, hoặc chia sẻ văn bản tới Lagom từ bảng chia sẻ.
-• Chia sẻ ảnh chụp màn hình và văn bản trong ảnh được nhận dạng ngay trên thiết bị của bạn.
+Đưa văn bản của bạn vào
+• Nhập tệp EPUB, PDF, văn bản và Markdown, hoặc dán văn bản.
+• Số trang, tiêu đề lặp lại, trang bản quyền và mục lục được lược khỏi sách và PDF. Bạn thấy những gì đã lược, và một chạm là đưa trở lại.
+• Quét trang: chụp ảnh một trang sách hoặc lá thư. Chữ được đọc trên thiết bị của bạn và ảnh không được lưu lại.
+• Dùng Mở trong từ các ứng dụng khác, hoặc chia sẻ văn bản tới Lagom từ bảng chia sẻ. Chia sẻ ảnh chụp màn hình và chữ trong ảnh được đọc trên thiết bị của bạn.
 • Tùy chọn: lấy một bài viết công khai từ liên kết. Chỉ xảy ra khi bạn chạm, không bao giờ chạy nền.
 
 Riêng tư
-• Không tài khoản, không quảng cáo, không theo dõi. Thư viện của bạn nằm trên thiết bị và hoạt động ngoại tuyến.
+• Không tài khoản, không quảng cáo, không theo dõi. Thư viện của bạn nằm trên thiết bị và dùng được ngoại tuyến.
 • Giao diện 27 ngôn ngữ.
 
 Lagom Plus
-• Thanh toán một lần, dùng mãi mãi. Không đăng ký định kỳ. Việc đọc vẫn miễn phí.
-• Với Plus: Nhập sách EPUB và PDF, Lưu từ menu Chia sẻ, bao nhiêu lần tùy thích, Tải văn bản từ một liên kết web, Nghe từ Màn hình khóa, có hẹn giờ ngủ, Đọc to nhanh hơn 1,25x, Giọng nói của chính bạn (Giọng nói cá nhân), Thử nghiệm Labs.
+• Thanh toán một lần, là của bạn. Không đăng ký định kỳ. Việc đọc vẫn miễn phí.
+• Với Plus: Nhập sách EPUB và PDF, Quét trang, Mưa, sóng và nhiều âm thanh khác, Lưu từ menu Chia sẻ bao nhiêu lần tùy thích, Tải văn bản từ liên kết web, Nghe từ Màn hình khóa với hẹn giờ ngủ, Đọc to nhanh hơn 1,25x, Giọng nói của chính bạn (Giọng nói cá nhân), Thử nghiệm trong Phòng thí nghiệm.
 • Có Chia sẻ trong gia đình. Những người trong nhóm Chia sẻ trong gia đình của bạn cũng có Plus, không tốn thêm chi phí.
 
 Ứng dụng giúp đọc thoải mái hơn. Không phải thiết bị y tế.

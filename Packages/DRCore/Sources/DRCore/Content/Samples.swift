@@ -43,31 +43,35 @@ Either the well was very deep, or she fell very slowly, for she had plenty of ti
 private let welcomeText = """
 ## Welcome
 
-This is a quiet reader. It shows your text one page at a time, with calm colors, steady spacing and nothing that moves. You can read the samples here or add your own text whenever you like.
+This is a quiet reader. It shows your text with calm colors, steady spacing and nothing that moves by itself. Read a free book, or add your own text.
 
-## Turning pages
+## Pages or scroll
 
-Tap the right side of the page to go to the next page. Tap the left side of the page to go back to the previous page. The page changes at once, so nothing slides, fades or scrolls. If you use a keyboard, the Right and Left arrow keys turn pages too.
+Tap the right side of the page to go to the next page. Tap the left side of the page to go back. The page changes at once, without sliding. If you would rather scroll, tap Settings while you read and choose Scroll. Everything works in both. On a keyboard, the Right and Left arrow keys turn pages too.
 
 ## Keeping your place
 
-The gray bar marks the line you are reading. Move it down or up with the arrow buttons. If you use a keyboard, press the Down key or the Up key. The bar moves one line at a time, and only when you ask it to. It never follows your finger.
+The gray bar marks the line you are reading. Move it with Line down and Line up. On a keyboard, press the Down key or the Up key. The bar moves one line at a time, and only when you ask it to. It never follows your finger.
 
 ## Listening
 
-Tap Listen and the page is read aloud. The word being spoken is highlighted with a soft, steady tint, so you can follow along. You can stop at any time.
+Tap Listen and the text is read aloud. The word being spoken has a soft, steady tint, so you can follow along. You can stop at any time. To hear only one word, press and hold it.
 
 ## Making it comfortable
 
-Open Settings to change the page color, the line length, the spacing and the font. Try a few combinations and keep the one that feels easiest. There is no right answer, only what works for you. Settings also has a few ready-made presets if you would like a quick start.
+Settings changes the page color, the spacing, the line length and the font. Not sure what you like? Try shows you two pages, and you keep the easier one. There is no right answer, only what works for you.
+
+## Study in small steps
+
+Study keeps the time while you read, and tells you when a break is due. A quiet sound can play along if you like one.
 
 ## Adding your own text
 
-From the library you can paste text or open a plain text file. Your own texts sit next to the samples and remember where you stopped.
+Tap Add a text in the library to paste something, choose a file or scan a page. Your texts remember where you stopped.
 
 ## Your privacy
 
-Everything stays on your device. There are no accounts, no tracking and no internet connection needed. Nothing you read is ever sent anywhere.
+Your texts stay on your device. There are no accounts and there is no tracking. Lagom goes online only when you ask it to: to get a text from a link, or to download the natural voice.
 """
 
 public enum Samples {

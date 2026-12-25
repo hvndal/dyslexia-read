@@ -1,27 +1,37 @@
 Lagom és una aplicació de lectura tranquil·la per a persones amb dislèxia, per a ulls cansats o sensibles i per a qui prefereix una pàgina més serena.
 
-Les pàgines canvien a l’instant. No hi ha res que llisqui, s’esvaeixi o es desplaci.
+Passa pàgines o desplaça’t, com vulguis. Res no es mou sol.
 
 Llegir
-• Un lector per pàgines: sense desplaçament, sense animacions.
-• Cinc colors de pàgina: blanc crema, crema suau, civada, fosc suau i fosc càlid. Mai blanc pur ni negre pur.
-• Ajusta la longitud de la línia, l’espaiat entre lletres i línies, la mida del text i el tipus de lletra. Una prova breu t’ajuda a trobar el tipus de lletra més ràpid.
-• Una barra grisa marca la teva línia i avança d’una en una, només quan toques o prems una tecla. També hi ha ombra, subratllat i enfocament suau.
+• Pàgines o desplaçament. Tot funciona de les dues maneres.
+• Sis pàgines suaus: blanc crema, crema suau, civada, préssec, fosc suau i fosc càlid. Mai blanc pur ni negre pur.
+• 14 tipus de lletra: senzills, amples, de llibre, amables o amb la base gruixuda. Ajusta la mida del text, la longitud de la línia i l’espai entre lletres i línies.
+• No saps què t’agrada? A Prova veus dues pàgines i et quedes la més fàcil. Sense puntuació. També hi ha una prova breu cronometrada de tipus de lletra.
+• Una barra suau marca la teva línia i avança d’una en una, només quan toques o prems una tecla. També hi ha ombra, subratllat i enfocament suau.
+• Capítols, cerca dins del text i llocs que deses tu.
+
+Llibres il·lustrats per començar
+• 32 llibres gratis dins de l’app: contes i poemes, animals, espai, art i llocs llunyans, amb pintures i fotos de veritat. Els llibres són en anglès.
+
+Estudi
+• Un temporitzador d’estudi en paraules senzilles: llegeix 25 minuts i fes una pausa. O 10, o 50, o un capítol, o el teu propi pla. Para quan vulguis. Sense ratxes.
+• Sons suaus darrere la pàgina, si t’agraden: soroll blanc, rosa, marró i verd.
 
 Escoltar
-• Lectura en veu alta amb la paraula parlada ressaltada. Tria la veu i la velocitat.
+• Lectura en veu alta amb la paraula que es diu ressaltada. Tria la veu i la velocitat.
 • Continua sonant amb la pantalla bloquejada, amb controls a la pantalla de bloqueig i temporitzador de son.
-• Recordatori d’ulls cansats: passat el temps que triïs, un suggeriment tranquil per escoltar en lloc de llegir. Mai no interromp.
+• Recordatori d’ulls cansats: passat el temps que triïs, un suggeriment tranquil per escoltar en lloc de llegir. No interromp mai.
 • Mantén premuda una paraula per sentir-la i veure-la gran, amb síl·labes quan sigui possible.
 • Compatible amb Veu personal: escolta amb la teva pròpia veu, si el teu dispositiu ho ofereix.
 
-Filtre de confort
-• Un toc per a una pàgina més calmada: un to suau, una mica d’atenuació, un gra fi i fix i una banda d’enfocament suau. Un altre toc i tornen els teus ajustos.
+Filtre de comoditat
+• Un toc per a una pàgina més calmada: un matís suau, una mica d’atenuació, un gra fi i fix i una banda d’enfocament suau. Un altre toc i tornen els teus ajustos.
 
 Porta els teus textos
-• Importa fitxers EPUB, PDF, de text i Markdown, o enganxa text. Els PDF necessiten text real; els escanejos no són compatibles.
-• Obre fitxers des d’altres apps o comparteix text amb Lagom des del full de compartir.
-• Comparteix una captura de pantalla i el text que conté es reconeix al teu dispositiu.
+• Importa fitxers EPUB, PDF, de text i Markdown, o enganxa text.
+• Els números de pàgina, els títols repetits, les pàgines de drets d’autor i els sumaris queden fora dels llibres i els PDF. Veus què s’ha deixat fora, i amb un toc ho recuperes.
+• Escaneja una pàgina: fes una foto d’una pàgina d’un llibre o d’una carta. Les paraules es llegeixen al teu dispositiu i la foto no es guarda.
+• Obre fitxers des d’altres apps o comparteix text amb Lagom des del full de compartir. Comparteix una captura de pantalla i les seves paraules es llegeixen al teu dispositiu.
 • Opcional: obtén un article públic des del seu enllaç. Només passa quan toques, mai en segon pla.
 
 Privada
@@ -29,8 +39,8 @@ Privada
 • Interfície en 27 idiomes.
 
 Lagom Plus
-• Un sol pagament, i és teu per sempre. Sense subscripció. La lectura continua sent gratuïta.
-• Amb Plus: Importa llibres EPUB i PDF, Desa des del menú Comparteix, tantes vegades com vulguis, Obtén el text d’un enllaç web, Escolta des de la pantalla bloquejada, amb temporitzador de son, Llegir en veu alta a més d’1,25x, La teva pròpia veu (Veu personal), Experiments de Labs.
+• Un sol pagament, i és teu per sempre. Sense subscripció. Llegir continua sent gratis.
+• Amb Plus: importar llibres EPUB i PDF, escanejar una pàgina, pluja, onades i més sons, desar des del menú Comparteix tantes vegades com vulguis, obtenir el text d’un enllaç web, escoltar amb la pantalla bloquejada i temporitzador de son, llegir en veu alta a més d’1,25x, la teva pròpia veu (Veu personal), experiments del Laboratori.
 • En família inclòs. Les persones del teu grup d’En família també tenen Plus, sense cap cost addicional.
 
 Una app per llegir amb comoditat. No és un dispositiu mèdic.

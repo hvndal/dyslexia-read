@@ -1,36 +1,46 @@
-Lagom on rauhallinen lukusovellus ihmisille, joilla on dysleksia, väsyneille tai herkille silmille ja kaikille, jotka pitävät rauhallisemmasta sivusta.
+Lagom on rauhallinen lukusovellus niille, joilla on dysleksia, väsyneet tai herkät silmät, ja kaikille, jotka pitävät hiljaisemmasta sivusta.
 
-Sivut vaihtuvat heti. Mikään ei liu’u, häivy tai vierity.
+Käännä sivuja tai vieritä, miten haluat. Mikään ei liiku itsestään.
 
 Lukeminen
-• Sivuittain etenevä lukija: ei vierittämistä, ei animaatioita.
-• Viisi sivun väriä: kermanvalkoinen, pehmeä kerma, kaura, pehmeä tumma ja lämmin tumma. Ei koskaan puhdasta valkoista tai mustaa.
-• Säädä rivin pituus, kirjainten ja rivien väli, tekstin koko ja fontti. Lyhyt testi auttaa löytämään nopeimman fonttisi.
-• Harmaa palkki merkitsee rivisi ja siirtyy yhden rivin kerrallaan, vain kun napautat tai painat näppäintä. Mukana ovat myös varjo, alleviivaus ja lempeä tarkennus.
+• Sivut tai vieritys. Kaikki toimii molemmilla tavoilla.
+• Kuusi pehmeää sivua: kermanvalkoinen, pehmeä kerma, kaura, persikka, pehmeä tumma ja lämmin tumma. Ei koskaan puhdasta valkoista tai mustaa.
+• 14 fonttia: pelkistettyjä, leveitä, kirjamaisia, ystävällisiä tai alaosasta painavia. Säädä tekstin koko, rivin pituus sekä kirjainten ja rivien väli.
+• Etkö tiedä, mistä pidät? Kokeile-kohdassa näet kaksi sivua ja pidät helpomman. Ei pisteitä. Fonteille on myös lyhyt ajastettu testi.
+• Pehmeä palkki merkitsee rivisi ja siirtyy rivin kerrallaan, vain kun napautat tai painat näppäintä. Mukana ovat myös varjo, alleviivaus ja lempeä tarkennus.
+• Luvut, haku tekstistä ja itse tallentamasi kohdat.
+
+Kuvakirjoja aluksi
+• 32 ilmaista kirjaa apissa: tarinoita ja runoja, eläimiä, avaruutta, taidetta ja kaukaisia paikkoja, mukana oikeita maalauksia ja valokuvia. Kirjat ovat englanniksi.
+
+Opiskelu
+• Opiskeluajastin selkeillä sanoilla: lue 25 minuuttia ja pidä sitten tauko. Tai 10, tai 50, tai yksi luku, tai oma suunnitelmasi. Lopeta milloin vain. Ei putkia.
+• Hiljaisia ääniä sivun taustalle, jos pidät niistä: valkoista, vaaleanpunaista, ruskeaa ja vihreää kohinaa.
 
 Kuuntelu
-• Ääneenluku, jossa puhuttu sana on korostettu. Valitse ääni ja nopeus.
-• Jatkuu näytön ollessa lukittuna, lukitusnäytön hallinnalla ja uniajastimella.
-• Väsyneiden silmien muistutus: valitsemasi ajan jälkeen rauhallinen ehdotus kuunnella lukemisen sijaan. Se ei koskaan keskeytä.
-• Paina sanaa pitkään kuullaksesi sen ja nähdäksesi sen suurena, tavuina silloin kun se on mahdollista.
-• Tukee Henkilökohtaista ääntä: kuuntele omalla äänelläsi, jos laitteesi tukee sitä.
+• Ääneenluku, jossa puhuttu sana korostuu. Valitse ääni ja nopeus.
+• Jatkuu näyttö lukittuna, lukitusnäytön säätimillä ja uniajastimella.
+• Väsyneiden silmien muistutus: valitsemasi ajan jälkeen rauhallinen ehdotus kuunnella. Se ei koskaan keskeytä.
+• Paina sanaa pitkään, niin kuulet sen ja näet sen suurena, tavutettuna silloin kun se on mahdollista.
+• Tukee Henkilökohtaista ääntä: kuuntele omalla äänelläsi, jos laitteesi tarjoaa sen.
 
 Mukavuussuodatin
-• Yksi napautus rauhallisempaan sivuun: pehmeä sävy, hieman himmennystä, hieno paikallaan pysyvä rae ja lempeä tarkennuskaista. Napauta uudelleen, ja omat asetuksesi palaavat.
+• Yksi napautus, ja sivu on rauhallisempi: pehmeä sävy, hieman himmennystä, hieno paikallaan pysyvä rae ja lempeä tarkennuskaista. Toinen napautus palauttaa omat asetuksesi.
 
-Tuo tekstisi
-• Tuo EPUB-, PDF-, teksti- ja Markdown-tiedostoja tai liitä tekstiä. PDF:ssä on oltava oikeaa tekstiä; skannauksia ei tueta.
-• Avaa tiedosto muista sovelluksista tai jaa tekstiä sovellukseen Lagom jakovalikosta.
-• Jaa kuvakaappaus, niin sen teksti tunnistetaan laitteellasi.
+Tuo oma tekstisi
+• Tuo EPUB-, PDF-, teksti- ja Markdown-tiedostoja tai liitä tekstiä.
+• Sivunumerot, toistuvat otsikot, tekijänoikeussivut ja sisällysluettelot jäävät pois kirjoista ja PDF-tiedostoista. Näet, mitä jätettiin pois, ja yksi napautus palauttaa sen.
+• Skannaa sivu: kuvaa kirjan sivu tai kirje. Sanat luetaan laitteellasi, eikä kuvaa säilytetä.
+• Avaa tiedosto muista apeista tai jaa tekstiä appiin Lagom jakovalikosta. Jaa näyttökuva, niin sen sanat luetaan laitteellasi.
 • Valinnainen: hae julkinen artikkeli sen linkistä. Se tapahtuu vain kun napautat, ei koskaan taustalla.
 
 Yksityinen
-• Ei tilejä, ei mainoksia, ei seurantaa. Kirjastosi pysyy laitteellasi ja toimii ilman verkkoyhteyttä.
+• Ei tilejä, ei mainoksia, ei seurantaa. Kirjastosi pysyy laitteellasi ja toimii ilman verkkoa.
 • Käyttöliittymä 27 kielellä.
 
 Lagom Plus
 • Yksi maksu, ja se on sinun pysyvästi. Ei tilausta. Lukeminen pysyy ilmaisena.
-• Plus-versiolla: Tuo EPUB- ja PDF-kirjoja, Tallenna Jaa-valikosta niin usein kuin haluat, Hae teksti verkkolinkistä, Kuuntele lukitusnäytöltä, uniajastimen kanssa, Ääneen lukeminen nopeammin kuin 1,25x, Oma äänesi (Henkilökohtainen ääni), Labs-kokeilut.
-• Perhejako sisältyy. Perhejakoryhmäsi jäsenet saavat myös Plus-version ilman lisämaksua.
+• Plus-versiolla: EPUB- ja PDF-kirjojen tuonti, sivun skannaus, sade, aallot ja muita ääniä, tallennus Jaa-valikosta niin usein kuin haluat, tekstin haku verkkolinkistä, kuuntelu näyttö lukittuna uniajastimen kanssa, ääneen lukeminen nopeammin kuin 1,25x, oma äänesi (Henkilökohtainen ääni), Labs-kokeilut.
+• Perhejako sisältyy. Perhejakoryhmäsi jäsenet saavat Plus-version ilman lisämaksua.
 
 Lukemisen mukavuussovellus. Ei lääkinnällinen laite.

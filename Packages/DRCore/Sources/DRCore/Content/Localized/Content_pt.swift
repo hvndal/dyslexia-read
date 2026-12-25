@@ -32,31 +32,35 @@ Nada disso significa que exista uma única maneira certa de ler. As pessoas são
 private let welcomeText = """
 ## Boas-vindas
 
-Este é um leitor tranquilo. Mostra o texto uma página de cada vez, com cores suaves, espaçamento constante e nada que se mova. Pode ler aqui os textos de exemplo ou adicionar o seu próprio texto sempre que quiser.
+Este é um leitor tranquilo. Ele mostra o seu texto com cores calmas, espaçamento constante e nada que se mova sozinho. Leia um livro grátis ou adicione o seu próprio texto.
 
-## Virar a página
+## Páginas ou rolagem
 
-Toque no lado direito da página para ir para a página seguinte. Toque no lado esquerdo para voltar à página anterior. A página muda de imediato: nada desliza, nada esmaece e nada se mexe. Num teclado, as setas para a direita e para a esquerda também viram as páginas.
+Toque no lado direito para ir à página seguinte. Toque no lado esquerdo para voltar à página anterior. A página muda de uma vez, sem deslizar. Se preferir rolar o texto, toque em Ajustes (ou Definições) durante a leitura e escolha Rolagem (ou Deslocamento). Tudo funciona dos dois jeitos. Em um teclado, as setas para a direita e para a esquerda também viram as páginas.
 
-## Manter o lugar
+## Para não perder a linha
 
-A barra cinza marca a linha que é lida no momento. Mova-a para baixo ou para cima com os botões de seta. Num teclado, as setas para baixo e para cima fazem o mesmo. A barra desce ou sobe uma linha de cada vez, e só quando se pede. Nunca acompanha o seu dedo.
+A barra cinza marca a linha em leitura. Mova a barra com Descer linha e Subir linha. Em um teclado, aperte a seta para baixo ou a seta para cima. A barra avança uma linha por vez, e só quando se pede. Ela nunca segue o seu dedo.
 
 ## Ouvir
 
-Toque em Ouvir e a página é lida em voz alta. A palavra lida em cada momento fica destacada com um tom suave e constante, para que se possa acompanhar. Pode parar a qualquer momento.
+Toque em Ouvir e o texto é lido em voz alta. A palavra falada ganha um destaque suave e constante, para ser fácil acompanhar. Pode parar quando quiser. Para ouvir só uma palavra, toque e segure a palavra.
 
-## Deixar tudo confortável
+## Do seu jeito
 
-Abra os Ajustes (ou Definições) para mudar a cor da página, o comprimento das linhas, o espaçamento e o tipo de letra. Experimente algumas combinações e fique com a que parecer mais fácil. Não há uma resposta certa, apenas aquilo que funciona para cada pessoa. Aí também há algumas predefinições, para quem preferir um começo rápido.
+Em Ajustes (ou Definições) pode mudar a cor da página, o espaçamento, o comprimento da linha e a fonte. Não sabe do que gosta? Testar (ou Experimentar) mostra duas páginas, e basta ficar com a mais fácil. Não há resposta certa, só o que funciona melhor para cada pessoa.
 
-## Adicionar o seu próprio texto
+## Estudo em pequenos passos
 
-Na biblioteca é possível colar texto ou abrir um documento de texto simples. Os seus textos ficam junto aos de exemplo e guardam o ponto onde a leitura parou.
+Estudo conta o tempo durante a leitura e avisa quando é hora de uma pausa. Um som suave pode tocar junto, se gostar.
+
+## Para adicionar o seu texto
+
+Toque em Adicionar um texto na Biblioteca para colar algo, escolher um documento ou digitalizar uma página. Os seus textos lembram onde a leitura parou.
 
 ## A sua privacidade
 
-Tudo fica no seu dispositivo. Não há contas, não há análise do seu uso e não é preciso internet. Nada do que se lê é enviado para lugar nenhum.
+Os seus textos ficam no seu dispositivo. Não há contas nem rastreamento. O Lagom só usa a internet quando se pede: para buscar um texto de um link ou para baixar a voz natural.
 """
 
 enum Content_pt {

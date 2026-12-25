@@ -1,16 +1,25 @@
 Lagom est une application de lecture apaisante pour les personnes dyslexiques, pour les yeux fatigués ou sensibles et pour tous ceux qui aiment une page plus calme.
 
-Les pages changent instantanément. Rien ne glisse, ne s’estompe ni ne défile.
+Tournez les pages ou faites défiler, comme vous voulez. Rien ne bouge tout seul.
 
 Lire
-• Un lecteur par pages : pas de défilement, pas d’animation.
-• Cinq couleurs de page : blanc crème, crème douce, avoine, sombre doux et sombre chaud. Jamais de blanc pur ni de noir pur.
-• Réglez la longueur des lignes, l’espacement des lettres et des lignes, la taille du texte et la police. Un court test vous aide à trouver votre police la plus rapide.
-• Une barre grise repère votre ligne et avance d’une ligne à la fois, seulement quand vous touchez l’écran ou appuyez sur une touche. Il y a aussi l’ombre, le soulignement et la concentration douce.
+• Pages ou défilement. Tout marche dans les deux cas.
+• Six pages douces : blanc crème, crème douce, avoine, pêche, sombre doux et sombre chaud. Jamais de blanc pur ni de noir pur.
+• 14 polices : sobres, larges, style livre, chaleureuses ou au bas épais. Réglez la taille du texte, la longueur des lignes et l’espace entre les lettres et les lignes.
+• Vous hésitez? Dans Essayer, vous voyez deux pages et gardez la plus facile. Sans score. Il y a aussi un court test de polices chronométré.
+• Une barre douce marque votre ligne et avance d’une ligne à la fois, seulement quand vous touchez l’écran ou appuyez sur une touche. Il y a aussi l’ombre, le soulignement et la concentration douce.
+• Chapitres, recherche dans le texte et repères que vous enregistrez vous-même.
+
+Des livres illustrés pour commencer
+• 32 livres gratuits dans l’app : histoires et poèmes, animaux, espace, art et lieux lointains, avec de vraies peintures et photos. Les livres sont en anglais.
+
+Étude
+• Une minuterie d’étude en mots simples : lisez 25 minutes, puis faites une pause. Ou 10, ou 50, ou un chapitre, ou votre propre formule. Arrêtez quand vous voulez. Pas de séries.
+• Des sons discrets derrière la page, si vous les aimez : bruits blanc, rose, brun et vert.
 
 Écouter
 • Lecture à voix haute avec le mot prononcé en surbrillance. Choisissez une voix et une vitesse.
-• Continue avec l’écran verrouillé, avec commandes sur l’écran verrouillé et minuterie de sommeil.
+• La lecture continue avec l’écran verrouillé, avec des commandes sur l’écran verrouillé et une minuterie de sommeil.
 • Rappel yeux fatigués : après le temps de votre choix, une suggestion calme d’écouter à la place. Il n’interrompt jamais.
 • Appuyez longuement sur un mot pour l’entendre et le voir en grand, avec les syllabes quand c’est possible.
 • Compatible avec Voix personnelle : écoutez avec votre propre voix, si votre appareil le permet.
@@ -19,9 +28,10 @@ Filtre de confort
 • Une touche pour une page plus calme : une teinte douce, un peu d’atténuation, un grain fin et fixe et une bande de concentration douce. Une touche de plus et vos réglages reviennent.
 
 Apportez vos textes
-• Importez des fichiers EPUB, PDF, texte et Markdown, ou collez du texte. Les PDF doivent contenir du vrai texte ; les scans ne sont pas pris en charge.
-• Utilisez « Ouvrir dans » depuis d’autres apps, ou partagez du texte vers Lagom depuis la feuille de partage.
-• Partagez une capture d’écran : le texte qu’elle contient est reconnu sur votre appareil.
+• Importez des fichiers EPUB, PDF, texte et Markdown, ou collez du texte.
+• Les numéros de page, les titres répétés, les pages de droits d’auteur et les tables des matières sont mis de côté dans les livres et les PDF. Vous voyez ce qui a été retiré, et une touche le remet.
+• Scannez une page : prenez en photo une page de livre ou une lettre. Les mots sont lus sur votre appareil et la photo n’est pas conservée.
+• Utilisez « Ouvrir dans » depuis d’autres apps, ou partagez du texte vers Lagom depuis la feuille de partage. Partagez une capture d’écran : ses mots sont lus sur votre appareil.
 • En option : récupérez un article public à partir de son lien. Cela n’arrive que lorsque vous appuyez, jamais en arrière-plan.
 
 Privé
@@ -30,7 +40,7 @@ Privé
 
 Lagom Plus
 • Un seul paiement, à vous pour toujours. Pas d’abonnement. La lecture reste gratuite.
-• Avec Plus : Importer des livres EPUB et PDF, Enregistrer depuis le menu Partager, aussi souvent que vous le voulez, Récupérer le texte d’un lien Web, Écouter depuis l’écran verrouillé, avec une minuterie de sommeil, Lecture à voix haute plus rapide que 1,25x, Votre propre voix (Voix personnelle), Expériences Labs.
+• Avec Plus : importer des livres EPUB et PDF, scanner une page, pluie, vagues et d’autres sons, enregistrer depuis le menu Partager aussi souvent que vous voulez, récupérer le texte d’un lien Web, écouter depuis l’écran verrouillé avec une minuterie de sommeil, lecture à voix haute plus rapide que 1,25x, votre propre voix (Voix personnelle), expériences du Labo.
 • Partage familial inclus. Les membres de votre groupe Partage familial ont aussi Plus, sans frais supplémentaires.
 
 Une application de confort de lecture. Ce n’est pas un dispositif médical.

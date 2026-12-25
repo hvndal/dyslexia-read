@@ -1,1 +1,12 @@
-Første version. {{BRAND}} er en rolig sidelæser med bløde sider, en grå læsebjælke, oplæsning med det talte ord markeret, et komfortfilter og en sovetimer. Dit bibliotek bliver på din enhed.
+Den største opdatering hidtil. Dine tekster, dine pladser og dine indstillinger er lige, hvor du forlod dem.
+
+• Sider eller rulning: Du vælger det i Indstillinger, mens du læser. Alt virker på begge måder.
+• 32 gratis billedbøger (på engelsk): historier, dyr, rummet, kunst og fjerne steder.
+• Bøger og PDF-filer åbner uden sidetal, kolofonsider og andet rod. Du kan sætte det hele tilbage.
+• En timer til læsetid med pauser og stille lyde.
+• Ti nye skrifttyper og Prøv: Sammenlign to sider, og behold den letteste.
+• Scan en side med kameraet (en del af {{BRAND}} Plus).
+• Kapitler, gemte pladser og søgning i alle tekster.
+• Indstillingerne er sorteret efter emne og nemme at kigge igennem.
+
+Tak, fordi du læser med {{BRAND}}.

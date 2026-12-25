@@ -105,19 +105,19 @@ class Templates(unittest.TestCase):
     def test_all_locales_pass_the_checker(self):
         en, _ = C.load_template("en")
         en_shape = C.description_shape(en["description"])
-        for loc in C.LOCALES:
+        for loc in C.STORE_LOCALES:
             errors, warnings, info, _data = check_limits.check_locale(loc, C.METADATA, None if loc == "en" else en_shape, 10)
             self.assertEqual(errors, [], f"{loc}: {errors}")
             self.assertEqual(warnings, [], f"{loc}: {warnings}")
 
     def test_b_fits_a_ten_character_brand_everywhere(self):
-        for loc in C.LOCALES:
+        for loc in C.STORE_LOCALES:
             data, _ = C.load_template(loc)
             b = data["name_options"]["B"]
             self.assertLessEqual(len(C.substitute(b, "W" * 10)), 30, loc)
 
     def test_every_locale_has_all_files(self):
-        for loc in C.LOCALES:
+        for loc in C.STORE_LOCALES:
             for f in C.TEMPLATE_FILES:
                 self.assertTrue((C.METADATA / loc / f).is_file(), f"{loc}/{f}")
 
@@ -191,7 +191,7 @@ class RenderAndFastlane(unittest.TestCase):
         self.assertEqual(rc, 0)
         self.assertEqual((self.tmp / "final" / "en" / "name.txt").read_text(encoding="utf-8"), "Lagom: Reading Aid")
         self.assertEqual((self.tmp / "final" / "fr" / "name.txt").read_text(encoding="utf-8"), "Lagom : Aide à la lecture")
-        for loc in C.LOCALES:
+        for loc in C.STORE_LOCALES:
             for f in C.FINAL_FIELDS:
                 self.assertTrue((self.tmp / "final" / loc / f"{f}.txt").is_file(), f"{loc}/{f}")
             self.assertNotIn("{{", (self.tmp / "final" / loc / "description.txt").read_text(encoding="utf-8"))
@@ -238,19 +238,18 @@ class RenderAndFastlane(unittest.TestCase):
         self.assertEqual((meta / "es-ES" / "description.txt").read_text(encoding="utf-8"),
                          (meta / "es-MX" / "description.txt").read_text(encoding="utf-8"))
         for code in codes:
-            self.assertEqual((meta / code / "support_url.txt").read_bytes(), b"")
-            self.assertEqual((meta / code / "marketing_url.txt").read_bytes(), b"")
+            for field, url in to_fastlane.URLS.items():
+                self.assertEqual((meta / code / f"{field}.txt").read_text(encoding="utf-8"), url)
         with (self.tmp / "listing.csv").open(encoding="utf-8", newline="") as f:
             rows = list(csv.reader(f))
         self.assertEqual(rows[0], ["locale", "field", "value", "length", "limit", "status"])
         body = rows[1:]
-        self.assertEqual(len(body), 28 * 8 + 3 * 6)
+        self.assertEqual(len(body), 28 * 9)
         for loc, field, value, length, limit, status in body:
             self.assertEqual(int(length), len(value))
             if limit:
                 self.assertLessEqual(int(length), int(limit))
-        skipped = [r for r in body if r[0] in ("et", "lv", "lt")]
-        self.assertTrue(all(r[5].startswith("skipped") for r in skipped))
+        self.assertFalse([r for r in body if r[0] in C.NO_STORE])
 
     def test_fastlane_needs_render_first(self):
         rc, _ = quiet(to_fastlane.main, ["--final", str(self.tmp / "nothing"), "--out", str(self.tmp / "m"), "--csv", str(self.tmp / "c.csv")])

@@ -1,27 +1,37 @@
-{{BRAND}} é um app de leitura tranquila para pessoas com dislexia, para olhos cansados ou sensíveis e para quem prefere uma página mais serena.
+{{BRAND}} é um app de leitura calma para pessoas com dislexia, para olhos cansados ou sensíveis e para quem prefere uma página mais tranquila.
 
-As páginas mudam na hora. Nada desliza, esmaece ou rola.
+Vire páginas ou role, como quiser. Nada se move sozinho.
 
 Ler
-• Um leitor por páginas: sem rolagem, sem animação.
-• Cinco cores de página: branco creme, creme suave, aveia, escuro suave e escuro quente. Nunca branco puro nem preto puro.
-• Ajuste o comprimento da linha, o espaçamento entre letras e linhas, o tamanho do texto e a fonte. Um teste rápido ajuda a achar a sua fonte mais rápida.
-• Uma barra cinza marca a sua linha e avança uma linha por vez, só quando você toca ou aperta uma tecla. Também há sombreado, sublinhado e foco suave.
+• Páginas ou rolagem. Tudo funciona dos dois jeitos.
+• Seis páginas suaves: branco creme, creme suave, aveia, pêssego, escuro suave e escuro quente. Nunca branco puro nem preto puro.
+• 14 fontes: simples, largas, com estilo de livro, amigáveis ou com a base pesada. Ajuste o tamanho do texto, o comprimento da linha e o espaço entre letras e linhas.
+• Não sabe do que gosta? Em Testar, você vê duas páginas e fica com a mais fácil. Sem pontos. Há também um teste curto de fontes com tempo.
+• Uma barra suave marca a sua linha e avança uma linha por vez, só quando você toca ou aperta uma tecla. Também há sombreado, sublinhado e foco suave.
+• Capítulos, busca dentro do texto e lugares que você mesmo salva.
+
+Livros ilustrados para começar
+• 32 livros grátis dentro do app: histórias e poemas, animais, espaço, arte e lugares distantes, com pinturas e fotos de verdade. Os livros são em inglês.
+
+Estudo
+• Um timer de estudo em palavras simples: leia por 25 minutos e faça uma pausa. Ou 10, ou 50, ou um capítulo, ou o seu próprio plano. Pare quando quiser. Sem sequências.
+• Sons suaves atrás da página, se você gostar: ruído branco, rosa, marrom e verde.
 
 Ouvir
 • Leitura em voz alta com a palavra falada destacada. Escolha a voz e a velocidade.
-• Continua tocando com a tela bloqueada, com controles na tela de bloqueio e timer de sono.
-• Lembrete de olhos cansados: depois do tempo que você escolher, uma sugestão tranquila para ouvir em vez de ler. Nunca interrompe.
+• Continua tocando com a tela bloqueada, com controles na Tela Bloqueada e timer de sono.
+• Lembrete de olhos cansados: depois do tempo que você escolher, uma sugestão calma para ouvir em vez de ler. Nunca interrompe.
 • Toque e segure uma palavra para ouvi-la e vê-la grande, com sílabas quando disponíveis.
-• Compatível com Voz Pessoal: ouça com a sua própria voz, se o seu dispositivo oferecer.
+• Compatível com a Voz Pessoal: ouça com a sua própria voz, onde o seu dispositivo oferecer.
 
 Filtro de conforto
-• Um toque para uma página mais calma: um tom suave, um pouco de escurecimento, grão fino e parado e uma faixa de foco suave. Outro toque e suas configurações voltam.
+• Um toque para uma página mais calma: um tom suave, um pouco de escurecimento, grão fino e parado e uma faixa de foco suave. Outro toque e os seus ajustes voltam.
 
 Traga seus textos
-• Importe arquivos EPUB, PDF, texto e Markdown ou cole um texto. PDFs precisam ter texto de verdade; digitalizações não são compatíveis.
-• Use Abrir em de outros apps ou compartilhe texto com o {{BRAND}} pela folha de compartilhamento.
-• Compartilhe uma captura de tela e o texto dela é reconhecido no seu dispositivo.
+• Importe arquivos EPUB, PDF, de texto e Markdown ou cole um texto.
+• Números de página, cabeçalhos repetidos, páginas de direitos autorais e sumários ficam fora de livros e PDFs. Você vê o que ficou de fora e coloca de volta com um toque.
+• Escanear uma página: tire uma foto de uma página de livro ou de uma carta. As palavras são lidas no seu dispositivo e a foto não fica guardada.
+• Use Abrir em de outros apps ou compartilhe texto com o {{BRAND}} pelo menu Compartilhar. Compartilhe uma captura de tela e as palavras nela são lidas no seu dispositivo.
 • Opcional: busque um artigo público pelo link. Só acontece quando você toca, nunca em segundo plano.
 
 Privado
@@ -30,7 +40,7 @@ Privado
 
 {{BRAND}} Plus
 • Um único pagamento, e é seu para sempre. Sem assinatura. Ler continua grátis.
-• Com o Plus: Importar livros EPUB e PDF, Salvar pelo menu Compartilhar, quantas vezes quiser, Buscar texto de um link da web, Ouvir pela Tela Bloqueada, com timer de sono, Ler em voz alta acima de 1,25x, Sua própria voz (Voz Pessoal), Experimentos do Labs.
+• Com o Plus: importar livros EPUB e PDF, Escanear uma página, chuva, ondas e outros sons, salvar pelo menu Compartilhar quantas vezes quiser, Buscar texto de um link da web, ouvir com a Tela Bloqueada e timer de sono, Ler em voz alta acima de 1,25x, Sua própria voz (Voz Pessoal), Experimentos do Laboratório.
 • Compartilhamento Familiar incluído. As pessoas do seu grupo de Compartilhamento Familiar também recebem o Plus, sem custo extra.
 
 Um app para ler com conforto. Não é um dispositivo médico.

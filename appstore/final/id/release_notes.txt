@@ -1,1 +1,12 @@
-Rilis pertama. Lagom adalah pembaca halaman yang tenang dengan halaman lembut, bilah baca abu-abu, bacaan suara dengan kata yang disorot, filter kenyamanan, dan timer tidur. Perpustakaan Anda tetap di perangkat.
+Pembaruan terbesar sejauh ini. Teks, posisi, dan pengaturan Anda tetap seperti saat ditinggalkan.
+
+• Halaman atau gulir: pilihannya ada di Pengaturan saat Anda membaca. Semua berfungsi di keduanya.
+• 32 buku bergambar gratis: cerita, hewan, antariksa, seni, dan tempat jauh. Buku-buku ini berbahasa Inggris.
+• Buku dan PDF terbuka tanpa nomor halaman, halaman hak cipta, dan gangguan lain. Anda bisa mengembalikan semuanya.
+• Timer belajar dengan istirahat dan suara lembut.
+• Sepuluh font tambahan, dan halaman Coba untuk membandingkan dua halaman dan menyimpan yang lebih mudah.
+• Pindai halaman dengan kamera (bagian dari Lagom Plus).
+• Bab, posisi tersimpan, dan pencarian di setiap teks.
+• Pengaturan disusun menurut topik dan mudah dilihat.
+
+Terima kasih sudah membaca bersama Lagom.

@@ -1,1 +1,12 @@
-Prima versione. {{BRAND}} è un lettore tranquillo a pagine, con pagine morbide, una barra di lettura grigia, lettura ad alta voce con la parola evidenziata, un filtro comfort e un timer di spegnimento. La tua libreria resta sul tuo dispositivo.
+L’aggiornamento più grande finora. I tuoi testi, le posizioni e le impostazioni sono dove li hai lasciati.
+
+• Pagine o scorrimento: la scelta è in Impostazioni mentre leggi. Tutto funziona in entrambi i modi.
+• 32 libri illustrati gratis, in inglese: storie, animali, spazio, arte e luoghi lontani.
+• Libri e PDF si aprono senza numeri di pagina, pagine del copyright e altre cose inutili. Puoi rimettere tutto.
+• Un timer di studio con pause e suoni leggeri.
+• Dieci caratteri in più, e Prova, dove confronti due pagine e tieni quella più facile.
+• Scansiona una pagina con la fotocamera (parte di {{BRAND}} Plus).
+• Capitoli, posizioni salvate e ricerca in ogni testo.
+• Le impostazioni sono in ordine per argomento e facili da scorrere.
+
+Grazie di leggere con {{BRAND}}.

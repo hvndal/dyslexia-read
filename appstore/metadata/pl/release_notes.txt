@@ -1,1 +1,12 @@
-Pierwsza wersja. {{BRAND}} to spokojny czytnik stronami z miękkimi stronami, szarym paskiem czytania, czytaniem na głos z podświetlonym słowem, filtrem komfortu i wyłącznikiem czasowym. Twoja biblioteka zostaje na urządzeniu.
+Największa dotąd aktualizacja. Twoje teksty, miejsca i ustawienia są tam, gdzie były.
+
+• Strony lub przewijanie: wybór jest w Ustawieniach podczas czytania. Wszystko działa w obu trybach.
+• 32 darmowe książki z obrazkami, po angielsku: opowieści, zwierzęta, kosmos, sztuka i dalekie miejsca.
+• Książki i pliki PDF otwierają się bez numerów stron, stron z prawami autorskimi i innych zbędnych rzeczy. Wszystko można przywrócić.
+• Minutnik do nauki z przerwami i cichymi dźwiękami.
+• Dziesięć nowych czcionek i miejsce Wypróbuj, gdzie porównujesz dwie strony i zostawiasz łatwiejszą.
+• Skanowanie strony aparatem (część {{BRAND}} Plus).
+• Rozdziały, zapisane miejsca i wyszukiwanie w każdym tekście.
+• Ustawienia są pogrupowane tematami i łatwe do przejrzenia.
+
+Dziękujemy, że czytasz z {{BRAND}}.

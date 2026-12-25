@@ -1,36 +1,46 @@
-Lagom je pokojná čítacia aplikácia pre ľudí s dyslexiou, pre unavené alebo citlivé oči a pre všetkých, ktorým sa páči pokojnejšia strana.
+Lagom je pokojná aplikácia na čítanie pre ľudí s dyslexiou, pre unavené alebo citlivé oči a pre každého, kto má rád pokojnejšiu stranu.
 
-Strany sa menia okamžite. Nič sa neposúva, neprelína ani neskroluje.
+Listujte po stranách alebo posúvajte, ako chcete. Nič sa nehýbe samo.
 
 Čítanie
-• Čítačka po stranách: žiadne posúvanie, žiadne animácie.
-• Päť farieb strany: krémovo biela, jemná krémová, ovsená, jemná tmavá a teplá tmavá. Nikdy čisto biela ani čisto čierna.
-• Nastavte dĺžku riadka, medzery medzi písmenami a riadkami, veľkosť textu a písmo. Krátky test vám pomôže nájsť vaše najrýchlejšie písmo.
-• Sivý pruh označuje váš riadok a posúva sa o jeden riadok, len keď klepnete alebo stlačíte kláves. K dispozícii je aj tieň, podčiarknutie a jemné zameranie.
+• Strany alebo posúvanie. Všetko funguje oboma spôsobmi.
+• Šesť jemných strán: krémovo biela, jemná krémová, ovsená, broskyňová, jemná tmavá a teplá tmavá. Nikdy čisto biela ani čisto čierna.
+• 14 písem: obyčajné, široké, knižné, priateľské alebo ťažké dole. Nastavte veľkosť textu, dĺžku riadka a medzery medzi písmenami a riadkami.
+• Neviete, čo vám vyhovuje? V mieste Skúsiť uvidíte dve strany a necháte si tú ľahšiu. Bez bodovania. Je tu aj krátky test písem na čas.
+• Jemný pruh označuje váš riadok a posunie sa o jeden, len keď klepnete alebo stlačíte kláves. K dispozícii je aj tieň, podčiarknutie a jemné zameranie.
+• Kapitoly, hľadanie v texte a miesta, ktoré si uložíte.
+
+Obrázkové knihy na začiatok
+• 32 kníh zadarmo priamo v aplikácii: príbehy a básne, zvieratá, vesmír, umenie a ďaleké miesta, so skutočnými maľbami a fotkami. V angličtine.
+
+Učenie
+• Jednoduchý časovač na učenie: 25 minút čítajte a potom si dajte prestávku. Alebo 10, 50, jedna kapitola či vlastný plán. Skončiť môžete kedykoľvek. Žiadne série.
+• Tiché zvuky na pozadí, ak ich chcete: biely, ružový, hnedý a zelený šum.
 
 Počúvanie
-• Predčítanie so zvýrazneným vyslovovaným slovom. Vyberte hlas a rýchlosť.
+• Čítanie nahlas so zvýraznením čítaného slova. Vyberte si hlas a rýchlosť.
 • Hrá ďalej aj pri zamknutej obrazovke, s ovládaním na zamknutej obrazovke a časovačom spánku.
-• Pripomienka pri unavených očiach: po čase, ktorý zvolíte, pokojný návrh počúvať namiesto čítania. Nikdy neruší.
-• Podržte slovo, aby ste ho počuli a videli veľké, ak je to možné aj po slabikách.
-• Podpora Osobného hlasu: počúvajte vlastným hlasom, ak to vaše zariadenie ponúka.
+• Pripomienka pri unavených očiach: po čase, ktorý zvolíte, pokojný návrh radšej počúvať. Nikdy neruší.
+• Podržte slovo, budete ho počuť a uvidíte ho veľké, niekedy aj po slabikách.
+• Osobný hlas: počúvajte vlastným hlasom, ak to vaše zariadenie umožňuje.
 
-Komfortný filter
-• Jedno klepnutie pre pokojnejšiu stranu: jemný odtieň, trochu stlmenia, jemné stále zrno a pás jemného zamerania. Ďalšie klepnutie a vaše nastavenia sú späť.
+Filter pohodlia
+• Jedno klepnutie a strana je pokojnejšia: jemný odtieň, trochu stlmenia, jemné nehybné zrno a pás jemného zamerania. Ďalšie klepnutie a vaše nastavenia sú späť.
 
-Prineste svoje texty
-• Importujte súbory EPUB, PDF, textové a Markdown alebo vložte text. PDF musí obsahovať skutočný text; skeny nie sú podporované.
-• Použite Otvoriť v z iných aplikácií alebo zdieľajte text do Lagom z ponuky zdieľania.
-• Zdieľajte snímku obrazovky a text na nej sa rozpozná vo vašom zariadení.
-• Voliteľne: stiahnite verejný článok z jeho odkazu. Stane sa to iba po klepnutí, nikdy na pozadí.
+Pridajte vlastný text
+• Importujte súbory EPUB, PDF, textové a Markdown alebo vložte text.
+• Čísla strán, opakované nadpisy, strany s autorskými právami a obsahy sa v knihách a PDF vynechajú. Vidíte, čo sa vynechalo, a jedným klepnutím to vrátite.
+• Naskenujte stranu: odfoťte stranu knihy alebo list. Slová sa prečítajú vo vašom zariadení a fotka sa neukladá.
+• V iných aplikáciách použite „Otvoriť v“ alebo zdieľajte text do Lagom z ponuky zdieľania. Zdieľajte snímku obrazovky a slová na nej sa prečítajú vo vašom zariadení.
+• Voliteľne: načítajte verejný článok z odkazu. Stane sa to iba po klepnutí, nikdy na pozadí.
 
-Súkromné
-• Žiadne účty, žiadne reklamy, žiadne sledovanie. Vaša knižnica zostáva vo vašom zariadení a funguje offline.
+Súkromie
+• Žiadne účty, reklamy ani sledovanie. Knižnica zostáva v zariadení a funguje offline.
 • Rozhranie v 27 jazykoch.
 
 Lagom Plus
-• Jedna platba, navždy vaša. Bez predplatného. Čítanie zostáva zadarmo.
-• S Plus: Import kníh EPUB a PDF, Ukladanie z ponuky Zdieľať, kedykoľvek chcete, Načítanie textu z webového odkazu, Počúvanie zo zamknutej obrazovky, s časovačom spánku, Čítanie nahlas rýchlejšie ako 1,25x, Váš vlastný hlas (Osobný hlas), Experimenty Labs.
-• Vrátane Rodinného zdieľania. Ľudia vo vašej skupine Rodinného zdieľania dostanú Plus tiež, bez príplatku.
+• Jedna platba a je váš. Žiadne predplatné. Čítanie zostáva zadarmo.
+• S Plus: import kníh EPUB a PDF, skenovanie strany, dážď, vlny a ďalšie zvuky, ukladanie z ponuky Zdieľať bez obmedzenia, načítanie textu z webového odkazu, počúvanie zo zamknutej obrazovky s časovačom spánku, čítanie nahlas rýchlejšie ako 1,25x, váš vlastný hlas (Osobný hlas), experimenty z Laboratória.
+• Vrátane Rodinného zdieľania. Ľudia vo vašej skupine Rodinného zdieľania majú Plus tiež, bez príplatku.
 
 Aplikácia pre pohodlné čítanie. Nie je zdravotnícka pomôcka.

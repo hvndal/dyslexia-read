@@ -1,12 +1,21 @@
 Lagom is a calm reading app for people with dyslexia, for tired or sensitive eyes, and for anyone who likes a quieter page.
 
-Pages change instantly. Nothing slides, fades or scrolls.
+Turn pages or scroll, as you like. Nothing moves by itself.
 
 Read
-• A paged reader: no scrolling, no animation.
-• Six page colors: cream white, soft cream, oat, peach, soft dark and warm dark. Never pure white or pure black.
-• Set line length, letter and line spacing, text size and font. A short test helps you find your fastest font.
-• A gray bar marks your line and moves one line at a time, only when you tap or press a key. Shade, underline and gentle focus are there too.
+• Pages or scrolling. Everything works in both.
+• Six soft pages: cream white, soft cream, oat, peach, soft dark and warm dark. Never pure white or pure black.
+• 14 fonts: plain, wide, bookish, friendly, or heavy at the bottom. Set the text size, the line length and the space between letters and lines.
+• Not sure what you like? Under Try you see two pages and keep the easier one. No score. There is also a short timed test for fonts.
+• A soft bar marks your line and moves one line at a time, only when you tap or press a key. Shade, underline and gentle focus are there too.
+• Chapters, search inside the text, and places you save yourself.
+
+Picture books to start with
+• 32 free books inside the app: stories and poems, animals, space, art and faraway places, with real paintings and photos. In English.
+
+Study
+• A study timer in plain words: read for 25 minutes, then take a break. Or 10, or 50, or one chapter, or your own plan. Stop any time. No streaks.
+• Quiet sounds behind the page, if you like them: white, pink, brown and green noise.
 
 Listen
 • Read aloud with the spoken word highlighted. Choose a voice and a speed.
@@ -19,9 +28,10 @@ Comfort filter
 • One tap for a calmer page: a soft tint, a little dimming, fine still grain and a gentle focus band. One tap back and your own settings return.
 
 Bring in your text
-• Import EPUB, PDF, text and Markdown files, or paste text. PDFs need real text; scans are not supported.
-• Use Open in from other apps, or share text to Lagom from the share sheet.
-• Share a screenshot and the text in it is recognized on your device.
+• Import EPUB, PDF, text and Markdown files, or paste text.
+• Page numbers, repeated headings, copyright pages and tables of contents stay out of books and PDFs. You see what was left out, and one tap puts it back.
+• Scan a page: take a photo of a book page or a letter. The words are read on your device and the photo is not kept.
+• Use Open in from other apps, or share text to Lagom from the share sheet. Share a screenshot and the words in it are read on your device.
 • Optional: fetch a public article from its link. It only happens when you tap, never in the background.
 
 Private
@@ -30,7 +40,7 @@ Private
 
 Lagom Plus
 • One payment, yours to keep. No subscription. Reading stays free.
-• With Plus: Import EPUB and PDF books, Save from the Share menu, as often as you like, Fetch text from a web link, Listen from the Lock Screen, with a sleep timer, Read aloud faster than 1.25x, Your own voice (Personal Voice), Labs experiments.
+• With Plus: Import EPUB and PDF books, Scan a page, Rain, waves and more sounds, Save from the Share menu as often as you like, Fetch text from a web link, Listen from the Lock Screen with a sleep timer, Read aloud faster than 1.25x, Your own voice (Personal Voice), Labs experiments.
 • Family Sharing included. People in your Family Sharing group get Plus too, at no extra cost.
 
 A reading-comfort app. Not a medical device.

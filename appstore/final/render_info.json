@@ -2,7 +2,30 @@
   "brand": "Lagom",
   "pattern": "B",
   "locales": [
-    "en"
+    "en",
+    "es",
+    "fr",
+    "fr-CA",
+    "de",
+    "it",
+    "pt-BR",
+    "pt-PT",
+    "nl",
+    "sv",
+    "da",
+    "nb",
+    "fi",
+    "pl",
+    "cs",
+    "sk",
+    "hu",
+    "ro",
+    "hr",
+    "ca",
+    "tr",
+    "id",
+    "ms",
+    "vi"
   ],
   "tool": "tools/aso/render.py"
 }

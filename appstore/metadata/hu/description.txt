@@ -1,36 +1,46 @@
-{{BRAND}}: nyugodt olvasóalkalmazás diszlexiával élőknek, fáradt vagy érzékeny szemnek és mindenkinek, aki szereti a nyugodtabb oldalt.
+A {{BRAND}} egy nyugodt olvasóapp diszlexiával élőknek, fáradt vagy érzékeny szemnek, és mindenkinek, aki szereti a csendesebb oldalt.
 
-Az oldalak azonnal váltanak. Semmi nem csúszik, nem tűnik át és nem görög.
+Lapozhatsz vagy görgethetsz, ahogy szereted. Magától semmi nem mozog.
 
 Olvasás
-• Lapozós olvasó: nincs görgetés, nincs animáció.
-• Öt oldalszín: krémfehér, lágy krém, zab, lágy sötét és meleg sötét. Soha nem tiszta fehér vagy tiszta fekete.
-• Állítsa be a sorhosszt, a betű- és sortávolságot, a szövegméretet és a betűtípust. Egy rövid teszt segít megtalálni a leggyorsabb betűtípusát.
-• Egy szürke sáv jelöli a sort, és egyszerre egy sorral lép tovább, csak ha koppint vagy billentyűt nyom. Árnyék, aláhúzás és finom fókusz is van.
+• Lapozás vagy görgetés. Minden működik mindkét módon.
+• Hat lágy oldal: krémfehér, lágy krém, zab, barack, lágy sötét és meleg sötét. Soha nem tiszta fehér vagy tiszta fekete.
+• 14 betűtípus: egyszerű, széles, könyves, barátságos vagy vastag aljú. Beállíthatod a szövegméretet, a sorhosszt, a betűközt és a sorközt.
+• Nem tudod, mi tetszik? A Próba résznél két oldalt látsz, és megtartod a könnyebbet. Nincs pontszám. Van egy rövid, időre menő betűtípusteszt is.
+• Egy halvány sáv jelöli a sort, és soronként lép, csak ha koppintasz vagy billentyűt nyomsz. Árnyék, aláhúzás és finom fókusz is van.
+• Fejezetek, keresés a szövegben, és saját mentett helyek.
+
+Képeskönyvek a kezdéshez
+• 32 ingyenes könyv az appban: történetek és versek, állatok, világűr, művészet és távoli helyek, valódi festményekkel és fotókkal. A könyvek angol nyelvűek.
+
+Tanulás
+• Tanulási időzítő egyszerű szavakkal: olvass 25 percet, aztán tarts szünetet. Vagy 10-et, 50-et, egy fejezetet, vagy a saját terved szerint. Bármikor leállíthatod. Nincsenek sorozatok.
+• Halk hangok az oldal mögött, ha szereted: fehér, rózsaszín, barna és zöld zaj.
 
 Hallgatás
-• Felolvasás kiemelt kimondott szóval. Válasszon hangot és sebességet.
-• Lezárt képernyő mellett is szól, a zárolási képernyőn vezérlőkkel és elalvási időzítővel.
-• Fáradt szem emlékeztető: a választott idő után nyugodt javaslat, hogy inkább hallgassa. Soha nem szakít félbe.
-• Tartsa nyomva a szót, hogy meghallja és nagyban lássa, ahol lehet, szótagolva.
-• Támogatja a Személyes hangot: hallgasson saját hangján, ha az eszköze kínálja.
+• Felolvasás, közben az elhangzó szó ki van emelve. Te választod a hangot és a sebességet.
+• Lezárt képernyőnél is szól, a zárolási képernyőn vezérlőkkel és elalvási időzítővel.
+• Fáradt szem emlékeztető: a választott idő után csendes javaslat, hogy inkább hallgasd. Soha nem szakít félbe.
+• Tartsd nyomva a szót, hogy halld, és nagyban lásd, ahol lehet, szótagolva.
+• Személyes hang: hallgathatod a saját hangodon, ha az eszközöd kínálja.
 
-Komfortszűrő
-• Egy koppintás egy nyugodtabb oldalért: lágy árnyalat, kevés tompítás, finom, mozdulatlan szemcse és egy finom fókuszsáv. Még egy koppintás, és a saját beállításai visszatérnek.
+Kényelmi szűrő
+• Egy koppintás egy nyugodtabb oldalért: lágy árnyalat, kis tompítás, finom, mozdulatlan szemcse és finom fókuszsáv. Még egy koppintás, és visszatérnek a saját beállításaid.
 
-Hozza a szövegeit
-• Importáljon EPUB-, PDF-, szöveg- és Markdown-fájlokat, vagy illesszen be szöveget. A PDF-nek valódi szöveget kell tartalmaznia; a szkenneléseket nem támogatjuk.
-• Használja a Megnyitás ezzel funkciót más appokból, vagy ossza meg a szöveget a megosztás lapról ide: {{BRAND}}.
-• Ossza meg a képernyőképet, és a rajta lévő szöveget az eszköze ismeri fel.
-• Opcionális: töltsön le egy nyilvános cikket a linkjéről. Csak koppintásra történik, soha nem a háttérben.
+Hozd a szövegeidet
+• Importálj EPUB-, PDF-, szöveg- és Markdown-fájlokat, vagy illessz be szöveget.
+• Az oldalszámok, ismétlődő fejlécek, impresszumoldalak és tartalomjegyzékek kimaradnak a könyvekből és PDF-ekből. Látod, mi maradt ki, és egy koppintással visszateheted.
+• Oldal beolvasása: fotózz le egy könyvoldalt vagy levelet. A szavakat az eszközöd olvassa be, a fotót nem őrzi meg.
+• Használd a Megnyitás ezzel lehetőséget más appokból, vagy küldj szöveget a megosztási lapról ide: {{BRAND}}. Ossz meg egy képernyőképet, és a rajta lévő szavakat az eszközöd olvassa be.
+• Ha szeretnéd, lekérhetsz egy nyilvános cikket a hivatkozásából. Csak koppintásra történik, soha nem a háttérben.
 
-Magánjellegű
-• Nincs fiók, nincs reklám, nincs követés. A könyvtára az eszközén marad, és offline is működik.
+Privát
+• Nincs fiók, nincs reklám, nincs követés. A könyvtárad az eszközödön marad, és offline is működik.
 • Kezelőfelület 27 nyelven.
 
 {{BRAND}} Plus
-• Egyszeri fizetés, és az Öné marad. Nincs előfizetés. Az olvasás ingyenes marad.
-• Plus csomaggal: EPUB- és PDF-könyvek importálása, Mentés a Megosztás menüből, ahányszor csak szeretné, Szöveg lekérése webes hivatkozásból, Hallgatás a zárolási képernyőről, elalvási időzítővel, 1,25x-nél gyorsabb felolvasás, A saját hangja (Személyes hang), Labs-kísérletek.
+• Egyszeri fizetés, és a tiéd marad. Nincs előfizetés. Az olvasás ingyenes marad.
+• Plus csomaggal: EPUB- és PDF-könyvek importálása, Oldal beolvasása, Eső, hullámok és további hangok, Mentés a Megosztás menüből, ahányszor csak szeretnéd, Szöveg lekérése webes hivatkozásból, Hallgatás a zárolási képernyőről elalvási időzítővel, 1,25x-nél gyorsabb felolvasás, Saját hangod (Személyes hang), Labs-kísérletek.
 • A Családi megosztás is benne van. A Családi megosztási csoport tagjai is megkapják a Plus csomagot, külön költség nélkül.
 
 Az olvasás kényelmét segítő app. Nem orvosi eszköz.

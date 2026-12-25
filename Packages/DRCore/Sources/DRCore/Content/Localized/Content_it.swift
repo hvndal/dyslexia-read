@@ -32,33 +32,37 @@ Niente di tutto questo significa che esista un solo modo giusto di leggere. Le p
 """
 
 private let welcomeText = """
-## Per iniziare
+## Ti diamo il benvenuto
 
-Questo è un lettore tranquillo. Mostra il tuo testo una pagina alla volta, con colori morbidi, spaziatura regolare e niente che si muove. Puoi leggere gli esempi qui o aggiungere i tuoi testi quando vuoi.
+Questa è un’app di lettura tranquilla. Mostra il tuo testo con colori calmi, spazi regolari e niente che si muove da solo. Leggi un libro gratis, o aggiungi un tuo testo.
 
-## Girare le pagine
+## Pagine o scorrimento
 
-Tocca il lato destro della pagina per passare alla pagina successiva. Tocca il lato sinistro della pagina per tornare alla pagina precedente. La pagina cambia subito, quindi nulla scorre, sfuma o scivola. Se usi una tastiera, anche le frecce destra e sinistra girano le pagine.
+Tocca il lato destro per andare alla pagina successiva. Tocca il lato sinistro per tornare alla pagina precedente. La pagina cambia subito, senza scivolare. Se preferisci scorrere, tocca Impostazioni mentre leggi e scegli Scorrimento. Tutto funziona in entrambi i modi. Con una tastiera, anche le frecce destra e sinistra voltano pagina.
 
-## Non perdere il segno
+## Tenere il segno
 
-La barra grigia segna la riga che stai leggendo. Spostala in basso o in alto con i pulsanti a freccia. Se usi una tastiera, premi la freccia giù o la freccia su. La barra si sposta di una riga alla volta, e solo quando lo chiedi. Non segue mai il tuo dito.
+La barra grigia segna la riga che stai leggendo. Spostala con Riga in basso e Riga in alto. Con una tastiera, premi la freccia giù o la freccia su. La barra si sposta di una riga alla volta, e solo quando lo chiedi tu. Non segue mai il dito.
 
 ## Ascoltare
 
-Tocca Ascolta e la pagina viene letta ad alta voce. La parola pronunciata è evidenziata con una tinta morbida e costante, così puoi seguire il testo. Puoi fermarti in qualsiasi momento.
+Tocca Ascolta e il testo viene letto ad alta voce. La parola pronunciata ha una tinta leggera e ferma, così puoi seguire. Puoi fermarti in ogni momento. Per sentire una sola parola, tienila premuta.
 
-## Leggere comodamente
+## Stare comodi
 
-Apri Impostazioni per cambiare il colore della pagina, la lunghezza delle righe, la spaziatura e il tipo di carattere. Prova diverse combinazioni e tieni quella che ti sembra più facile. Non esiste una risposta giusta, solo ciò che funziona per te. Le Impostazioni offrono anche alcune combinazioni già pronte, se vuoi partire subito.
+In Impostazioni cambi il colore della pagina, la spaziatura, la lunghezza delle righe e il tipo di carattere. Non sai cosa ti piace? Prova ti mostra due pagine, e tieni quella più facile. Non c’è una risposta giusta, solo quello che va bene per te.
 
-## Aggiungere i tuoi testi
+## Studiare a piccoli passi
 
-Dalla libreria puoi incollare del testo o aprire un file di testo semplice. I tuoi testi compaiono accanto agli esempi e ricordano a che punto sei.
+Studio tiene il tempo mentre leggi e ti dice quando è ora di una pausa. Se ti piace, può esserci anche un suono leggero in sottofondo.
+
+## Aggiungere un tuo testo
+
+Tocca Aggiungi un testo nella libreria per incollare qualcosa, scegliere un file o scansionare una pagina. I tuoi testi ricordano dove ti eri fermato.
 
 ## La tua privacy
 
-Tutto resta sul tuo dispositivo. Non ci sono account, né tracciamento, né bisogno di una connessione a internet. Niente di ciò che leggi viene mai inviato altrove.
+I tuoi testi restano sul tuo dispositivo. Non ci sono account e non c’è tracciamento. Lagom va online solo quando lo chiedi tu: per scaricare il testo da un link o la voce naturale.
 """
 
 enum Content_it {

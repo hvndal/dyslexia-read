@@ -25,31 +25,35 @@ Bunların hiçbiri tek bir doğru okuma biçimi olduğu anlamına gelmez. İnsan
 private let welcomeText_tr = """
 ## Hoş geldiniz
 
-Burası sakin bir okuyucu. Acele etmeniz gerekmez, kendi hızınızda okuyabilirsiniz. Metninizi her seferinde tek bir sayfa olarak gösterir. Renkler dingindir, aralıklar düzenlidir ve hiçbir şey hareket etmez. Buradaki örnek metinleri okuyabilir ya da dilediğiniz zaman kendi metninizi ekleyebilirsiniz.
+Burası sakin bir okuyucu. Metninizi yumuşak renklerle, düzenli aralıklarla ve kendi kendine hareket eden hiçbir şey olmadan gösterir. İsterseniz ücretsiz bir kitap okuyun, isterseniz de okumak istediğiniz kendi metninizi uygulamaya ekleyin.
 
-## Sayfa çevirme
+## Sayfa mı, kaydırma mı
 
-Sonraki sayfaya geçmek için sayfanın sağ tarafına dokunun. Önceki sayfaya dönmek için sayfanın sol tarafına dokunun. Sayfa bir anda değişir; yani hiçbir şey kaymaz, silikleşmez ya da kaydırılmaz. Klavye kullanıyorsanız Sağ ok ve Sol ok tuşlarıyla da sayfaları çevirebilirsiniz.
+Sonraki sayfaya geçmek için sayfanın sağ tarafına dokunun. Geri dönmek için sol tarafına dokunun. Sayfa sağa sola kaymadan, bir anda değişir. Kaydırmayı tercih ederseniz, okurken Ayarlar’a dokunun ve Kaydırma’yı seçin. Uygulamadaki her şey iki okuma biçiminde de aynı şekilde çalışır. Klavye kullanıyorsanız, sağ ve sol ok tuşları da sayfa çevirir.
 
-## Yerinizi koruma
+## Yerinizi kaybetmemek
 
-Gri çubuk, okuduğunuz satırı işaretler. Çubuğu ok düğmeleriyle aşağı ya da yukarı taşıyabilirsiniz. Klavye kullanıyorsanız Aşağı ok ya da Yukarı ok tuşuna basın. Çubuk her seferinde yalnızca bir satır ilerler ve yalnızca siz istediğinizde hareket eder. Parmağınızı asla takip etmez.
+Gri çubuk, o anda okumakta olduğunuz satırı size gösterir. Onu Aşağı ve Yukarı düğmeleriyle hareket ettirin. Klavyede aşağı ok ya da yukarı ok tuşuna basın. Çubuk her seferinde bir satır ilerler ve yalnızca siz istediğinizde. Parmağınızın peşinden asla gitmez.
 
 ## Dinleme
 
-Dinle düğmesine dokunursanız sayfa sizin için sesli okunur. Okunan kelime yumuşak ve sabit bir tonla vurgulanır, böylece metni gözle takip edebilirsiniz. İstediğiniz zaman durdurabilirsiniz.
+Dinle’ye dokunun, metin sesli okunsun. Okunan kelime yumuşak, sabit bir renk tonuyla gösterilir; böylece siz de gözünüzle kolayca takip edebilirsiniz. Okumayı istediğiniz zaman durdurabilirsiniz. Yalnızca bir kelimeyi duymak için ona basılı tutun.
 
-## Kendinize göre ayarlama
+## Rahat hâle getirmek
 
-Sayfa rengini, satır uzunluğunu, aralıkları ve yazı tipini değiştirmek için Ayarlar ekranını açın. Birkaç düzen deneyin ve size en kolay geleni seçin. Tek bir doğru yoktur, yalnızca size uyan vardır. Hızlı bir başlangıç yapmak isterseniz Ayarlar ekranında hazır birkaç ön ayar da bulunur.
+Ayarlar’dan sayfa rengini, aralığı, satır uzunluğunu ve yazı tipini değiştirebilirsiniz. Neyi sevdiğinizden emin değil misiniz? Dene size iki sayfa gösterir, siz de daha kolay olanı tutarsınız. Doğru yanıt yoktur; yalnızca size uyan vardır.
 
-## Kendi metninizi ekleme
+## Küçük adımlarla çalışma
 
-Kitaplık ekranından metin yapıştırabilir ya da düz metin dosyası açabilirsiniz. Kendi metinleriniz örneklerin hemen yanında durur ve her birinde nerede kaldığınızı hatırlar. Dilediğiniz zaman geri dönüp kaldığınız yerden devam edebilirsiniz.
+Çalışma, siz okurken süreyi sizin için tutar ve mola verme zamanı gelince size haber verir. İsterseniz okurken arkada sakin bir ses de size eşlik edebilir.
+
+## Kendi metninizi eklemek
+
+Bir şey yapıştırmak, dosya seçmek ya da sayfa taramak için Kitaplık’ta Metin ekle’ye dokunun. Uygulama, her metinde en son nerede kaldığınızı sizin için hatırlar.
 
 ## Gizliliğiniz
 
-Her şey yalnızca cihazınızda kalır. Hesap yok, izleme yok ve internet bağlantısı da gerekmez. Okuduğunuz hiçbir şey hiçbir yere gönderilmez.
+Eklediğiniz bütün metinler yalnızca kendi cihazınızda kalır. Hesap yoktur, izleme yoktur. Lagom internete yalnızca siz istediğinizde bağlanır: bir bağlantıdan metin almak ya da doğal sesi indirmek için.
 """
 
 enum Content_tr {

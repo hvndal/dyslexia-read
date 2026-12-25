@@ -1,1 +1,12 @@
-Phiên bản đầu tiên. Lagom là trình đọc theo trang nhẹ nhàng với trang dịu, thanh xám, đọc to với từ được làm nổi bật, bộ lọc thoải mái và hẹn giờ ngủ. Thư viện của bạn nằm trên thiết bị.
+Bản cập nhật lớn nhất từ trước đến nay. Văn bản, chỗ đọc và cài đặt của bạn vẫn y nguyên.
+
+• Lật trang hoặc cuộn: lựa chọn nằm trong Cài đặt khi bạn đang đọc. Mọi thứ đều dùng được ở cả hai.
+• 32 cuốn sách tranh miễn phí: truyện, động vật, vũ trụ, nghệ thuật và những miền xa. Sách bằng tiếng Anh.
+• Sách và PDF mở ra không còn số trang, trang bản quyền và phần thừa khác. Bạn có thể đưa mọi thứ trở lại.
+• Hẹn giờ học với giờ nghỉ và âm thanh êm.
+• Thêm mười phông chữ, và trang Thử để so sánh hai trang rồi giữ trang dễ đọc hơn.
+• Quét trang bằng máy ảnh (thuộc Lagom Plus).
+• Chương, chỗ đã lưu và tìm kiếm trong mọi văn bản.
+• Cài đặt được xếp theo chủ đề, dễ xem lướt.
+
+Cảm ơn bạn đã đọc cùng Lagom.

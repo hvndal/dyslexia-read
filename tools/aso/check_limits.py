@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check the store text TEMPLATES in appstore/metadata against App Store limits and the house rules.
 
-Run from anywhere:  python3 tools/aso/check_limits.py            (all 27 locales)
+Run from anywhere:  python3 tools/aso/check_limits.py            (the 24 store languages)
                     python3 tools/aso/check_limits.py --locale de,fr --strict
 
 What is checked, per locale (every item is an error unless marked warning):
@@ -348,7 +348,7 @@ def main() -> int:
     a = ap.parse_args()
 
     root = Path(a.metadata)
-    wanted = [x.strip() for x in a.locale.split(",") if x.strip()] or list(C.LOCALES)
+    wanted = [x.strip() for x in a.locale.split(",") if x.strip()] or list(C.STORE_LOCALES)
     unknown = [x for x in wanted if x not in C.LOCALES]
     if unknown:
         print(f"unknown locale(s): {unknown}", file=sys.stderr)

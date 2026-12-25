@@ -1,1 +1,12 @@
-Ensimmäinen versio. {{BRAND}} on rauhallinen sivulukija: pehmeät sivut, harmaa lukupalkki, ääneenluku korostetulla sanalla, mukavuussuodatin ja uniajastin. Kirjastosi pysyy laitteellasi.
+Tähänastisista suurin päivitys. Tekstisi, kohtasi ja asetuksesi ovat juuri siellä, mihin jätit ne.
+
+• Sivut tai vieritys: valinta löytyy Asetuksista lukiessasi. Kaikki toimii molemmilla tavoilla.
+• 32 ilmaista kuvakirjaa: tarinoita, eläimiä, avaruutta, taidetta ja kaukaisia paikkoja. Englanniksi.
+• Kirjat ja PDF-tiedostot aukeavat ilman sivunumeroita, tekijänoikeussivuja ja muuta turhaa. Voit palauttaa kaiken.
+• Opiskeluajastin, jossa on tauot ja hiljaiset äänet.
+• Kymmenen uutta fonttia ja Kokeile-sivu, jolla vertaat kahta sivua ja pidät helpomman.
+• Skannaa sivu kameralla (kuuluu {{BRAND}} Plus -versioon).
+• Luvut, tallennetut kohdat ja haku joka tekstissä.
+• Asetukset on lajiteltu aiheittain ja niitä on helppo selata.
+
+Kiitos, että luet {{BRAND}}-apilla.

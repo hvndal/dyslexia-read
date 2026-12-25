@@ -25,31 +25,35 @@ Nic z tego nie znaczy, że istnieje jeden właściwy sposób czytania. Ludzie r�
 private let welcomeText_pl = """
 ## Witaj
 
-To spokojny czytnik. Pokazuje twój tekst po jednej stronie naraz, w łagodnych kolorach, ze stałymi odstępami i bez niczego, co się rusza. Możesz czytać tutaj przykładowe teksty albo dodać własny, kiedy tylko chcesz.
+To spokojny czytnik. Pokazuje Twój tekst w łagodnych kolorach, z równymi odstępami i bez niczego, co rusza się samo. Możesz przeczytać tu darmową książkę albo dodać własny tekst, który chcesz przeczytać.
 
-## Przewracanie stron
+## Strony lub przewijanie
 
-Dotknij prawej części strony, aby przejść do następnej strony. Dotknij lewej części strony, aby wrócić do poprzedniej strony. Strona zmienia się natychmiast, więc nic się nie przesuwa, nie zanika ani nie przewija. Jeśli używasz klawiatury, strony przewracają też strzałki w prawo i w lewo.
+Dotknij prawej strony ekranu, aby przejść do następnej strony. Dotknij lewej, aby wrócić. Strona zmienia się od razu, bez przesuwania. Jeśli wolisz przewijać, dotknij Ustawienia podczas czytania i wybierz Przewijanie. Wszystko działa tak samo w obu trybach. Jeśli masz klawiaturę, strony możesz zmieniać też strzałkami w prawo i w lewo.
 
-## Pilnowanie miejsca
+## Trzymanie się linijki
 
-Szary pasek zaznacza linijkę, którą czytasz. Przesuwasz go w dół lub w górę przyciskami ze strzałkami. Jeśli używasz klawiatury, naciśnij strzałkę w dół albo strzałkę w górę. Pasek przesuwa się o jedną linijkę naraz i tylko wtedy, gdy o to poprosisz. Nigdy nie podąża za twoim palcem.
+Szary pasek zaznacza linijkę, którą czytasz. Przesuwaj go przyciskami Linijka niżej i Linijka wyżej. Na klawiaturze naciśnij strzałkę w dół lub w górę. Pasek przesuwa się o jedną linijkę i tylko wtedy, gdy o to poprosisz. Nigdy nie podąża za palcem.
 
 ## Słuchanie
 
-Dotknij Słuchaj, a strona zostanie przeczytana na głos. Słowo, które jest akurat czytane, jest podświetlone miękkim, stałym odcieniem, więc możesz śledzić tekst. Możesz zatrzymać czytanie w każdej chwili.
+Dotknij Słuchaj, a tekst zostanie przeczytany na głos. Czytane słowo ma delikatne, stałe podświetlenie, więc łatwo je śledzić. Możesz przerwać w każdej chwili. Aby usłyszeć tylko jedno słowo, przytrzymaj je.
 
-## Wygoda czytania
+## Jak ustawić wygodnie
 
-Otwórz Ustawienia, aby zmienić kolor strony, długość linijki, odstępy i czcionkę. Wypróbuj kilka połączeń i zostaw to, które wydaje się najłatwiejsze. Nie ma jednej dobrej odpowiedzi, jest tylko to, co działa dla ciebie. W Ustawieniach znajdziesz też kilka gotowych zestawów na szybki start.
+W Ustawieniach zmienisz kolor strony, odstępy, długość linijki i czcionkę. Nie wiesz, co lubisz? Wypróbuj pokazuje dwie strony, a Ty zostawiasz łatwiejszą. Nie ma dobrej odpowiedzi, jest tylko to, co działa dla Ciebie.
+
+## Nauka małymi krokami
+
+Nauka pilnuje czasu, gdy czytasz, i mówi, kiedy pora na przerwę. W tle może grać cichy dźwięk, jeśli taki lubisz.
 
 ## Dodawanie własnego tekstu
 
-W bibliotece możesz wkleić tekst albo otworzyć zwykły plik tekstowy. Twoje teksty znajdują się obok przykładów i zapamiętują miejsce, w którym przerwano czytanie.
+Dotknij Dodaj tekst w bibliotece, aby coś wkleić, wybrać plik lub zeskanować stronę. Teksty pamiętają, gdzie kończy się Twoje czytanie.
 
 ## Twoja prywatność
 
-Wszystko zostaje na twoim urządzeniu. Nie ma kont, śledzenia ani potrzeby połączenia z internetem. Nic z tego, co czytasz, nie jest nigdzie wysyłane.
+Twoje teksty zostają na Twoim urządzeniu i nigdzie nie trafiają. Nie ma kont i nie ma śledzenia. Lagom łączy się z internetem tylko na Twoją prośbę: aby pobrać tekst z linku albo naturalny głos.
 """
 
 enum Content_pl {

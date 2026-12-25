@@ -1,17 +1,26 @@
 Lagom es una app de lectura tranquila para personas con dislexia, para ojos cansados o sensibles y para quien prefiere una página más serena.
 
-Las páginas cambian al instante. Nada se desliza, se desvanece ni se desplaza.
+Pasa las páginas o desplázate, como prefieras. Nada se mueve solo.
 
 Leer
-• Lector por páginas: sin desplazamiento y sin animaciones.
-• Cinco colores de página: blanco crema, crema suave, avena, oscuro suave y oscuro cálido. Nunca blanco puro ni negro puro.
-• Ajusta la longitud de línea, el espaciado entre letras y líneas, el tamaño del texto y la fuente. Una prueba breve te ayuda a encontrar tu fuente más rápida.
-• Una barra gris marca tu línea y avanza de una en una, solo cuando tocas o pulsas una tecla. También hay sombreado, subrayado y enfoque suave.
+• Páginas o desplazamiento. Todo funciona en los dos modos.
+• Seis páginas suaves: blanco crema, crema suave, avena, melocotón, oscuro suave y oscuro cálido. Nunca blanco puro ni negro puro.
+• 14 tipos de letra: sencillos, anchos, de libro, amables o de base gruesa. Ajusta el tamaño del texto, la longitud de línea y el espacio entre letras y líneas.
+• ¿No sabes qué te gusta? En Probar ves dos páginas y te quedas con la más fácil. Sin puntuación. También hay una prueba breve con cronómetro para los tipos de letra.
+• Una barra suave marca tu línea y avanza de una en una, solo cuando tocas o pulsas una tecla. También hay sombreado, subrayado y enfoque suave.
+• Capítulos, búsqueda dentro del texto y sitios que guardas tú.
+
+Libros ilustrados para empezar
+• 32 libros gratis dentro de la app: cuentos y poemas, animales, espacio, arte y lugares lejanos, con cuadros y fotos reales. Los libros están en inglés.
+
+Estudio
+• Un temporizador de estudio con palabras claras: lee 25 minutos y descansa. O 10, o 50, o un capítulo, o tu propio plan. Para cuando quieras. Sin rachas.
+• Sonidos suaves de fondo, si te gustan: ruido blanco, rosa, marrón y verde.
 
 Escuchar
 • Lectura en voz alta con la palabra que suena resaltada. Elige voz y velocidad.
-• Sigue sonando con la pantalla bloqueada, con controles en la pantalla de bloqueo y temporizador de sueño.
-• Recordatorio de ojos cansados: pasado el tiempo que elijas, una sugerencia tranquila para escuchar en lugar de leer. Nunca interrumpe.
+• Sigue sonando con la pantalla bloqueada, con controles en la pantalla bloqueada y temporizador de sueño.
+• Recordatorio de ojos cansados: pasado el tiempo que elijas, una sugerencia tranquila para escuchar. Nunca interrumpe.
 • Mantén pulsada una palabra para oírla y verla en grande, con sílabas cuando estén disponibles.
 • Compatible con Voz personal: escucha con tu propia voz, si tu dispositivo lo ofrece.
 
@@ -19,9 +28,10 @@ Filtro de confort
 • Un toque para una página más calmada: un tinte suave, algo de atenuación, un grano fino y fijo y una banda de enfoque suave. Otro toque y vuelven tus ajustes.
 
 Trae tus textos
-• Importa archivos EPUB, PDF, texto y Markdown, o pega texto. Los PDF necesitan texto real; los escaneos no son compatibles.
-• Usa Abrir en desde otras apps, o comparte texto con Lagom desde la hoja de compartir.
-• Comparte una captura de pantalla y el texto que contiene se reconoce en tu dispositivo.
+• Importa archivos EPUB, PDF, texto y Markdown, o pega texto.
+• Los números de página, los encabezados repetidos, las páginas de derechos y los índices quedan fuera de los libros y PDF. Ves lo que se quitó, y con un toque lo restauras.
+• Escanea una página: haz una foto de un libro o de una carta. El texto se lee en tu dispositivo y la foto no se guarda.
+• Usa Abrir en desde otras apps, o comparte texto con Lagom desde la hoja de compartir. Comparte una captura de pantalla y su texto se lee en tu dispositivo.
 • Opcional: obtén un artículo público desde su enlace. Solo ocurre cuando tocas, nunca en segundo plano.
 
 Privada
@@ -30,7 +40,7 @@ Privada
 
 Lagom Plus
 • Un solo pago, y es tuyo para siempre. Sin suscripción. Leer sigue siendo gratis.
-• Con Plus: Importar libros EPUB y PDF, Guardar desde el menú Compartir, todas las veces que quieras, Obtener texto de un enlace web, Escuchar desde la pantalla bloqueada, con temporizador de sueño, Leer en voz alta a más de 1,25x, Tu propia voz (Voz personal), Experimentos de Labs.
+• Con Plus: Importar libros EPUB y PDF, Escanear una página, Lluvia, olas y más sonidos, Guardar desde el menú Compartir todas las veces que quieras, Obtener texto de un enlace web, Escuchar desde la pantalla bloqueada con temporizador de sueño, Leer en voz alta a más de 1,25x, Tu propia voz (Voz personal), Experimentos de Labs.
 • Incluye En familia. Las personas de tu grupo de En familia también obtienen Plus, sin costo adicional.
 
 Una app para leer con comodidad. No es un dispositivo médico.

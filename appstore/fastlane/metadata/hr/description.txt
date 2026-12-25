@@ -1,27 +1,37 @@
-Lagom je mirna aplikacija za čitanje za osobe s disleksijom, za umorne ili osjetljive oči i za sve koji vole mirniju stranicu.
+Lagom je mirna aplikacija za čitanje za osobe s disleksijom, za umorne ili osjetljive oči i za sve koji vole tišu stranicu.
 
-Stranice se mijenjaju odmah. Ništa ne klizi, ne blijedi i ne pomiče se.
+Listajte stranice ili ih pomičite, kako vam odgovara. Ništa se ne miče samo od sebe.
 
 Čitanje
-• Čitač po stranicama: bez pomicanja, bez animacija.
-• Pet boja stranice: krem bijela, mekana krem, zob, mekana tamna i topla tamna. Nikad čisto bijela ni čisto crna.
-• Podesite duljinu retka, razmak između slova i redaka, veličinu teksta i font. Kratki test pomaže vam pronaći najbrži font.
-• Siva traka označava vaš redak i pomiče se po jedan redak, samo kad dodirnete ili pritisnete tipku. Tu su i sjena, podcrtavanje i blagi fokus.
+• Stranice ili pomicanje. Sve radi na oba načina.
+• Šest mekanih stranica: krem bijela, mekana krem, zob, breskva, mekana tamna i topla tamna. Nikad čisto bijela ni čisto crna.
+• 14 fontova: jednostavni, široki, knjiški, prijateljski ili s teškim dnom. Podesite veličinu teksta, duljinu retka i razmak između slova i redaka.
+• Niste sigurni što vam odgovara? Pod Isprobaj vidite dvije stranice i zadržite lakšu. Bez bodova. Tu je i kratak test fontova uz mjerenje vremena.
+• Blaga traka označava vaš redak i pomiče se po jedan redak, samo kad dodirnete ili pritisnete tipku. Tu su i sjena, podcrtavanje i blagi fokus.
+• Poglavlja, pretraživanje teksta i mjesta koja sami spremite.
+
+Slikovnice za početak
+• 32 besplatne knjige u aplikaciji: priče i pjesme, životinje, svemir, umjetnost i daleka mjesta, s pravim slikama i fotografijama. Knjige su na engleskom.
+
+Učenje
+• Timer za učenje jednostavnim riječima: čitajte 25 minuta, pa napravite stanku. Ili 10, ili 50, ili jedno poglavlje, ili vlastiti plan. Stanite kad god želite. Bez nizova.
+• Tihi zvukovi iza stranice, ako ih volite: bijeli, ružičasti, smeđi i zeleni šum.
 
 Slušanje
 • Čitanje naglas s istaknutom izgovorenom riječi. Odaberite glas i brzinu.
-• Nastavlja svirati i sa zaključanim zaslonom, uz kontrole na zaključanom zaslonu i timer za spavanje.
+• Nastavlja svirati i uz zaključan zaslon, s kontrolama na zaključanom zaslonu i timerom za spavanje.
 • Podsjetnik za umorne oči: nakon vremena koje odaberete, mirni prijedlog da slušate umjesto da čitate. Nikad ne prekida.
-• Dodirnite i držite riječ da je čujete i vidite veliku, uz slogove gdje je moguće.
-• Podrška za Osobni glas: slušajte vlastitim glasom ako vaš uređaj to nudi.
+• Dodirnite i držite riječ da je čujete i vidite veliku, uz slogove gdje je to moguće.
+• Osobni glas: slušajte vlastitim glasom ako vaš uređaj to nudi.
 
-Filtar ugode
-• Jedan dodir za mirniju stranicu: blaga nijansa, malo prigušenja, fino nepomično zrno i traka blagog fokusa. Još jedan dodir i vaše postavke vraćaju se.
+Filtar za udobnost
+• Jedan dodir za mirniju stranicu: blaga nijansa, malo zatamnjenja, fina nepomična zrnatost i traka blagog fokusa. Još jedan dodir i vraćaju se vaše postavke.
 
 Donesite svoje tekstove
-• Uvezite EPUB, PDF, tekstualne i Markdown datoteke ili zalijepite tekst. PDF mora sadržavati pravi tekst; skenovi nisu podržani.
-• Koristite Otvori u iz drugih aplikacija ili podijelite tekst s aplikacijom Lagom putem lista za dijeljenje.
-• Podijelite snimku zaslona, a tekst na njoj prepoznaje se na vašem uređaju.
+• Uvezite EPUB, PDF, tekstualne i Markdown datoteke ili zalijepite tekst.
+• Brojevi stranica, ponovljena zaglavlja, stranice o autorskim pravima i sadržaji ne ulaze u knjige i PDF-ove. Vidite što je izostavljeno i jednim dodirom to vratite.
+• Skeniranje stranice: fotografirajte stranicu knjige ili pismo. Riječi se čitaju na vašem uređaju, a fotografija se ne čuva.
+• Koristite Otvori u iz drugih aplikacija ili podijelite tekst s aplikacijom Lagom preko izbornika za dijeljenje. Podijelite snimku zaslona, a riječi na njoj čitaju se na vašem uređaju.
 • Neobavezno: dohvatite javni članak s njegove poveznice. To se događa samo kad dodirnete, nikad u pozadini.
 
 Privatno
@@ -29,8 +39,8 @@ Privatno
 • Sučelje na 27 jezika.
 
 Lagom Plus
-• Jedno plaćanje i zauvijek je vaše. Bez pretplate. Čitanje ostaje besplatno.
-• S Plusom: Uvoz EPUB i PDF knjiga, Spremanje iz izbornika Dijeli, koliko god često želite, Dohvat teksta s web poveznice, Slušanje sa zaključanog zaslona, uz timer za spavanje, Čitanje naglas brže od 1,25x, Vaš vlastiti glas (Osobni glas), Labs eksperimenti.
+• Jedno plaćanje i ostaje vaše. Bez pretplate. Čitanje ostaje besplatno.
+• Uz Plus: Uvoz EPUB i PDF knjiga, Skeniranje stranice, Kiša, valovi i drugi zvukovi, Spremanje iz izbornika Dijeli koliko god često želite, Dohvat teksta s web poveznice, Slušanje sa zaključanog zaslona uz timer za spavanje, Čitanje naglas brže od 1,25x, Vaš vlastiti glas (Osobni glas), Labs eksperimenti.
 • Uključeno je Dijeljenje s obitelji. Članovi vaše grupe Dijeljenja s obitelji također dobivaju Plus, bez dodatnog troška.
 
 Aplikacija za ugodnije čitanje. Nije medicinski uređaj.
