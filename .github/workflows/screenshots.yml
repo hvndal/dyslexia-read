@@ -13,8 +13,24 @@ on:
       languages:
         description: "Languages with a space between, for example: en de fr. Empty: all 24"
         default: ""
+      look:
+        description: "Only list the Mac's Xcode versions and simulators"
+        type: boolean
+        default: false
 jobs:
+  look:
+    if: ${{ inputs.look }}
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 15
+    steps:
+      - run: |
+          sw_vers; uname -m; ls -d /Applications/Xcode*; xcodebuild -version
+          for x in $(ls -d /Applications/Xcode_27*.app | sort -V | tail -1); do export DEVELOPER_DIR="$x/Contents/Developer"; xcodebuild -version; done
+          xcrun simctl list runtimes; xcrun simctl list devicetypes | grep -iE "duo|18|air"; xcrun simctl list devices available | grep -iE "duo|--|pro"
+          xcrun simctl help 2>&1; xcrun simctl help io 2>&1; xcrun simctl help ui 2>&1
+          ls "$DEVELOPER_DIR/usr/bin" | grep -iE "device|sim|hub"; xcrun devicectl --help 2>&1 | head -40
   build:
+    if: ${{ !inputs.look }}
     runs-on: ${{ inputs.runner || 'macos-26-intel' }}
     timeout-minutes: 60
     outputs:
