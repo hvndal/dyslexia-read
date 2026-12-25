@@ -101,7 +101,8 @@ def scan_violations(app_dir=ex.APP_DIR, core_dir=ex.CORE_DIR, root=ROOT, source_
                     add("concatenation", rel, t.line,
                         "string built by concatenation: use one literal with interpolation", text)
             # manual plural: x == 1 ? "word" : "words"
-            if ctx["ternary"] and has_letters and not cls:
+            # (a symbol name such as "1.circle.fill" is not a word)
+            if ctx["ternary"] and has_letters and not cls and not re.fullmatch(r"[a-z0-9]+(\.[a-z0-9]+)+", text):
                 k = i - 1
                 window = [x.val for x in toks[max(0, i - 8):i]]
                 if "?" in window and ("1" in window and ("=" in window or ">" in window)):

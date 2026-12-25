@@ -3,9 +3,9 @@
 
 Usage:
   python3 tools/aso/set_urls.py \\
-    --support-url https://hvndal.github.io/lagom-pages/support.html \\
-    --privacy-url https://hvndal.github.io/lagom-pages/privacy.html \\
-    --marketing-url https://hvndal.github.io/lagom-pages/ \\
+    --support-url https://www.mander.tech/apps/lagom/support \\
+    --privacy-url https://www.mander.tech/apps/lagom/privacy \\
+    --marketing-url https://www.mander.tech/apps/lagom \\
     --copyright "© 2026 Owner Name"
 """
 import sys

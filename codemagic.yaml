@@ -9,11 +9,15 @@ workflows:
     environment:
       xcode: latest
     scripts:
-      - name: Core tests and localisation lint
+      - name: Words, books and core tests
         script: |
           set -euo pipefail
-          (cd Packages/DRCore && swift test)
+          python3 tools/l10n/extract.py --check
           python3 tools/l10n/lint.py
+          python3 tools/books/build.py --check
+          (cd Packages/DRCore && swift test)
+      - name: Fetch official Microsoft ONNX Runtime (NuGet + objectivec)
+        script: bash tools/fetch_onnx.sh
       - name: Build for the simulator
         script: |
           set -euo pipefail
@@ -24,6 +28,74 @@ workflows:
             CODE_SIGNING_ALLOWED=NO build 2>&1 | tee build.log | grep -E "error:|BUILD (SUCCEEDED|FAILED)" || true
           grep -q "BUILD SUCCEEDED" build.log
     artifacts:
+      - build.log
+
+  # Real screenshots of the app in the simulator, made into the ten connected App Store pictures.
+  # Start it by hand. The pictures are under Artifacts (store-pictures.zip). It never submits anything.
+  store-pictures:
+    name: store-pictures
+    instance_type: mac_mini_m2
+    max_build_duration: 120
+    integrations:
+      app_store_connect: turnfork-admin
+    inputs:
+      languages:
+        description: 'Languages with a space between, for example: en de fr. Or: all'
+        type: string
+        default: 'en'
+      upload:
+        description: 'Also put the pictures into App Store Connect? They replace the ones of this version. Nothing is submitted.'
+        type: boolean
+        default: false
+    environment:
+      xcode: latest
+    scripts:
+      - name: Fetch official Microsoft ONNX Runtime (NuGet + objectivec)
+        script: bash tools/fetch_onnx.sh
+      - name: Build the app for the simulator
+        script: |
+          set -euo pipefail
+          brew install xcodegen
+          xcodegen generate
+          xcodebuild -project DyslexiaRead.xcodeproj -scheme DyslexiaRead \
+            -destination 'generic/platform=iOS Simulator' -configuration Debug -derivedDataPath build/app \
+            CODE_SIGNING_ALLOWED=NO build 2>&1 | tee build.log | grep -E "error:|BUILD (SUCCEEDED|FAILED)" || true
+          grep -q "BUILD SUCCEEDED" build.log
+      - name: Take the screenshots (iPhone and iPad at the same time)
+        script: |
+          set -euo pipefail
+          LANGUAGES="${{ inputs.languages }}"
+          [ "$LANGUAGES" != "all" ] || LANGUAGES=""
+          APP=build/app/Build/Products/Debug-iphonesimulator/DyslexiaRead.app
+          tools/screenshots/shoot.sh "$APP" build/shots iphone "$LANGUAGES" & A=$!
+          tools/screenshots/shoot.sh "$APP" build/shots ipad "$LANGUAGES" & B=$!
+          wait $A; wait $B
+      - name: Make the store pictures
+        script: |
+          set -euo pipefail
+          npm install --no-save --prefix build/node playwright
+          export NODE_PATH="$PWD/build/node/node_modules"
+          node build/node/node_modules/playwright/cli.js install chromium
+          LANGUAGES="${{ inputs.languages }}"
+          [ "$LANGUAGES" != "all" ] || LANGUAGES=""
+          LANGUAGES="$(echo $LANGUAGES | tr ' ' ',')"
+          node tools/screenshots/carousel.js --shots build/shots --out build/pictures ${LANGUAGES:+--locale "$LANGUAGES"}
+          (cd build && zip -qr store-pictures.zip pictures && zip -qr screenshots.zip shots)
+      - name: Put them into App Store Connect
+        script: |
+          set -euo pipefail
+          python3 -m pip install --quiet --break-system-packages PyJWT cryptography
+          VERSION="$(sed -n 's/^ *MARKETING_VERSION: "\(.*\)"$/\1/p' project.yml)"
+          export ASC_KEY_ID="$APP_STORE_CONNECT_KEY_IDENTIFIER" ASC_ISSUER_ID="$APP_STORE_CONNECT_ISSUER_ID"
+          export ASC_KEY_P8_PATH="$HOME/lagom-store-key.p8"
+          trap 'rm -f "$ASC_KEY_P8_PATH"' EXIT
+          (umask 077; python3 -c 'import os; print(os.environ["APP_STORE_CONNECT_PRIVATE_KEY"].replace("\\n", "\n").strip())' > "$ASC_KEY_P8_PATH")
+          python3 tools/aso/asc_upload.py --version "$VERSION" --screenshots build/pictures --pictures-only --replace-screenshots
+        when:
+          condition: ${{ inputs.upload }}
+    artifacts:
+      - build/store-pictures.zip
+      - build/screenshots.zip
       - build.log
 
   testflight:
@@ -38,50 +110,7 @@ workflows:
       xcode: latest
     scripts:
       - name: Fetch official Microsoft ONNX Runtime (NuGet + objectivec)
-        script: |
-          set -euo pipefail
-          ORT_VER="1.24.2"
-          DEST="Packages/OnnxRuntimeLocal"
-          TMP="$(mktemp -d)"
-          trap 'rm -rf "$TMP"' EXIT
-
-          echo "== Downloading official Microsoft.ML.OnnxRuntime ${ORT_VER} from NuGet"
-          curl -fsSL --retry 4 --retry-delay 3 \
-            -o "$TMP/ort.nupkg" \
-            "https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime/${ORT_VER}/microsoft.ml.onnxruntime.${ORT_VER}.nupkg"
-          unzip -q -o "$TMP/ort.nupkg" "runtimes/ios/native/onnxruntime.xcframework.zip" -d "$TMP/nupkg"
-          rm -rf "$DEST/onnxruntime.xcframework"
-          unzip -q -o "$TMP/nupkg/runtimes/ios/native/onnxruntime.xcframework.zip" -d "$TMP/xcf"
-          XCF_FOUND="$(find "$TMP/xcf" -maxdepth 3 -type d -name "onnxruntime.xcframework" | head -n 1)"
-          test -n "$XCF_FOUND"
-          mv "$XCF_FOUND" "$DEST/onnxruntime.xcframework"
-          test -d "$DEST/onnxruntime.xcframework"
-
-          echo "== Downloading official microsoft/onnxruntime v${ORT_VER} objectivec wrapper"
-          curl -fsSL --retry 4 --retry-delay 3 \
-            -o "$TMP/ort-src.tar.gz" \
-            "https://codeload.github.com/microsoft/onnxruntime/tar.gz/refs/tags/v${ORT_VER}"
-          rm -rf "$DEST/objectivec"
-          mkdir -p "$DEST/objectivec"
-          tar -xzf "$TMP/ort-src.tar.gz" -C "$DEST/objectivec" --strip-components=2 "onnxruntime-${ORT_VER}/objectivec"
-          test -f "$DEST/objectivec/cxx_api.h"
-          # Inspect xcframework slices (NuGet ships a static ar-archive framework, so vtool only applies to dylibs)
-          python3 - <<'PY'
-          import os, plistlib, subprocess
-          xcf = "Packages/OnnxRuntimeLocal/onnxruntime.xcframework"
-          for entry in sorted(os.listdir(xcf)):
-              fw = os.path.join(xcf, entry, "onnxruntime.framework")
-              for cand in (os.path.join(fw, "Info.plist"), os.path.join(fw, "Versions/A/Resources/Info.plist")):
-                  if os.path.isfile(cand):
-                      with open(cand, "rb") as f:
-                          pl = plistlib.load(f)
-                      print(f"== {entry}: MinimumOSVersion={pl.get('MinimumOSVersion')!r}, pkg={pl.get('CFBundlePackageType')!r}, ver={pl.get('CFBundleShortVersionString')!r}")
-              for cand in (os.path.join(fw, "onnxruntime"), os.path.join(fw, "Versions/A/onnxruntime")):
-                  if os.path.isfile(cand) and not os.path.islink(cand):
-                      ft = subprocess.run(["file", "-b", cand], capture_output=True, text=True).stdout.strip()
-                      print(f"   binary: {ft}")
-          PY
-          ls -la "$DEST/onnxruntime.xcframework"
+        script: bash tools/fetch_onnx.sh
 
       - name: Tools and project
         script: |
@@ -94,8 +123,10 @@ workflows:
           set -euo pipefail
           mkdir -p build/logs
           BUILD_NUMBER="$(date -u +%y%m%d%H%M)"
+          VERSION="$(sed -n 's/^ *MARKETING_VERSION: "\(.*\)"$/\1/p' project.yml)"
           echo "BUILD_NUMBER=${BUILD_NUMBER}" >> "$CM_ENV"
-          echo "== Archiving Lagom 1.1 (build ${BUILD_NUMBER})"
+          echo "VERSION=${VERSION}" >> "$CM_ENV"
+          echo "== Archiving Lagom ${VERSION} (build ${BUILD_NUMBER})"
           xcodebuild -project DyslexiaRead.xcodeproj -scheme DyslexiaRead \
             -destination 'generic/platform=iOS' -configuration Release \
             -archivePath build/Lagom.xcarchive CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
@@ -295,6 +326,6 @@ workflows:
           xcrun altool --upload-app -f build/out/*.ipa -t ios --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID" \
             2>&1 | tee build/logs/upload.log | tail -n 30
           ! grep -qE "UPLOAD FAILED|ERROR ITMS|Failed to upload" build/logs/upload.log
-          echo "== Uploaded Lagom 1.1 (build ${BUILD_NUMBER}) to TestFlight!"
+          echo "== Uploaded Lagom ${VERSION} (build ${BUILD_NUMBER}) to TestFlight!"
     artifacts:
       - build/logs/*

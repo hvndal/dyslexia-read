@@ -7,7 +7,7 @@
 
 What counts as a localised literal: Text, Button, Label, Toggle, Section, Picker, TextField, ... (first argument),
 .accessibilityLabel / Hint / Value / Action(named:), .help, .navigationTitle, String(localized:),
-LocalizedStringKey(...), parameters declared as LocalizedStringKey. Text(verbatim:) is skipped.
+LocalizedStringKey(...), parameters declared as LocalizedStringKey, with a label or without, also of an init. Text(verbatim:) is skipped.
 Explicit keys (theme.<id>.name ...) come from App/Localized.swift and Packages/DRCore.
 Interpolations follow SwiftUI: Int -> %lld, Double -> %lf, String and others -> %@, a literal % -> %%.
 Types are resolved from declarations; anything unresolved must be listed in tools/l10n/overrides.json.
@@ -49,7 +49,8 @@ INT_TYPES = {"Int", "Int8", "Int16", "Int32", "Int64", "UInt", "UInt8", "UInt16"
 DOUBLE_TYPES = {"Double", "CGFloat", "TimeInterval"}
 COUNT_NOUNS = {"words": "word", "word": "word", "minutes": "minute", "passages": "passage",
                "characters": "character", "lines": "line", "pages": "page", "percent": "percent",
-               "items": "item", "texts": "text"}
+               "items": "item", "texts": "text", "rounds": "round", "times": "time", "hours": "hour",
+               "books": "book", "points": "point", "pictures": "picture"}
 ADJECTIVES = {"short", "more", "new", "total", "different"}
 
 
@@ -158,12 +159,12 @@ class TypeIndex:
                     elif f.kind == "id":
                         self.alias[name] = f.val
             elif t.val in ("func", "init") and i + 1 < n:
-                self._add_func(toks, i)
+                self._add_func(toks, i, scope[i])
 
-    def _add_func(self, toks, i):
+    def _add_func(self, toks, i, owner=None):
         n = len(toks)
         name = toks[i + 1].val if toks[i].val == "func" else "init"
-        j = i + 2
+        j = i + 2 if toks[i].val == "func" else i + 1
         while j < n and toks[j].val != "(":
             if toks[j].val in "{};":
                 return
@@ -203,6 +204,8 @@ class TypeIndex:
                     self.loc_labels.add(label)
                 elif name != "init":
                     self.loc_positional[name].add(pos)
+                elif owner:
+                    self.loc_positional[owner].add(pos)     # `init(_ title: LocalizedStringKey)`: Owner("literal")
         if toks[i].val == "func":
             m = k + 1
             if m + 2 < n and toks[m].val == "-" and toks[m + 1].val == ">":
@@ -313,10 +316,10 @@ def classify(toks, i, ctx, idx):
         return "String(localized:)", {}
     if callee in ("LocalizedStringKey", "LocalizedStringResource") and ctx["arg_index"] == 0:
         return "LocalizedStringKey", {}
-    if label and label in idx.loc_labels and first:
-        return "LocalizedStringKey", {}
-    if callee and ctx["arg_index"] in idx.loc_positional.get(callee, ()) and first and label is None:
-        return "LocalizedStringKey", {}
+    if label and label in idx.loc_labels and (first or ternary):
+        return "LocalizedStringKey", {"ternary": ternary}
+    if callee and ctx["arg_index"] in idx.loc_positional.get(callee, ()) and (first or ternary) and label is None:
+        return "LocalizedStringKey", {"ternary": ternary}
     if _in_localized_array_literal(toks, ctx) and (first or ternary) and label is None:
         return "LocalizedStringKey", {"ternary": ternary}
     if ctx["call_open"] is None or ctx["brace_open"] is not None:

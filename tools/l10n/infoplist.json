@@ -1,0 +1,35 @@
+{
+  "_doc": "Texts iOS shows in its own dialogs. merge.py writes them into DyslexiaRead/Resources/InfoPlist.xcstrings, lint.py checks that every ...UsageDescription in project.yml is here, in all 27 languages, with the same English.",
+  "NSCameraUsageDescription": {
+    "comment": "iOS shows this when Lagom asks for the camera, for Scan a page.",
+    "values": {
+      "en": "Lagom uses the camera only when you scan a page. The picture is read on this device and is not kept.",
+      "es": "Lagom usa la cámara solo cuando escaneas una página. La imagen se lee en este dispositivo y no se guarda.",
+      "fr": "Lagom utilise l’appareil photo uniquement quand vous scannez une page. L’image est lue sur cet appareil et n’est pas conservée.",
+      "fr-CA": "Lagom utilise l’appareil photo seulement quand vous numérisez une page. L’image est lue sur cet appareil et n’est pas conservée.",
+      "de": "Lagom nutzt die Kamera nur, wenn du eine Seite scannst. Das Bild wird auf diesem Gerät gelesen und nicht aufbewahrt.",
+      "it": "Lagom usa la fotocamera solo quando scansioni una pagina. L’immagine viene letta su questo dispositivo e non viene conservata.",
+      "pt-BR": "O Lagom usa a câmera só quando você escaneia uma página. A imagem é lida neste aparelho e não fica guardada.",
+      "pt-PT": "O Lagom só usa a câmara quando digitaliza uma página. A imagem é lida neste dispositivo e não é guardada.",
+      "nl": "Lagom gebruikt de camera alleen als je een pagina scant. De foto wordt op dit apparaat gelezen en niet bewaard.",
+      "sv": "Lagom använder kameran bara när du skannar en sida. Bilden läses på den här enheten och sparas inte.",
+      "da": "Lagom bruger kun kameraet, når du scanner en side. Billedet læses på denne enhed og gemmes ikke.",
+      "nb": "Lagom bruker kameraet bare når du skanner en side. Bildet leses på denne enheten og blir ikke lagret.",
+      "fi": "Lagom käyttää kameraa vain, kun skannaat sivun. Kuva luetaan tällä laitteella, eikä sitä tallenneta.",
+      "pl": "Lagom używa aparatu tylko wtedy, gdy skanujesz stronę. Zdjęcie jest odczytywane na tym urządzeniu i nie jest zachowywane.",
+      "cs": "Lagom používá fotoaparát, jen když skenuješ stránku. Snímek se přečte v tomto zařízení a neukládá se.",
+      "sk": "Lagom používa fotoaparát, iba keď skenujete stránku. Snímka sa prečíta v tomto zariadení a neukladá sa.",
+      "hu": "A Lagom csak akkor használja a kamerát, amikor beolvasol egy oldalt. A képet ez az eszköz olvassa el, és nem őrzi meg.",
+      "ro": "Lagom folosește camera doar când scanați o pagină. Imaginea este citită pe acest dispozitiv și nu este păstrată.",
+      "hr": "Lagom koristi kameru samo kad skenirate stranicu. Slika se čita na ovom uređaju i ne sprema se.",
+      "ca": "Lagom fa servir la càmera només quan escaneges una pàgina. La imatge es llegeix en aquest dispositiu i no es desa.",
+      "tr": "Lagom kamerayı yalnızca bir sayfayı taradığınızda kullanır. Fotoğraf bu aygıtta okunur ve saklanmaz.",
+      "id": "Lagom memakai kamera hanya saat Anda memindai halaman. Gambarnya dibaca di perangkat ini dan tidak disimpan.",
+      "ms": "Lagom menggunakan kamera hanya apabila anda mengimbas halaman. Gambar dibaca pada peranti ini dan tidak disimpan.",
+      "vi": "Lagom chỉ dùng camera khi bạn quét một trang. Ảnh được đọc ngay trên thiết bị này và không được lưu lại.",
+      "et": "Lagom kasutab kaamerat ainult siis, kui skannid lehekülge. Pilt loetakse selles seadmes ja seda ei salvestata.",
+      "lv": "Lagom izmanto kameru tikai tad, kad skenējat lappusi. Attēls tiek nolasīts šajā ierīcē un netiek saglabāts.",
+      "lt": "„Lagom“ naudoja kamerą tik tada, kai nuskaitote puslapį. Vaizdas perskaitomas šiame įrenginyje ir neišsaugomas."
+    }
+  }
+}

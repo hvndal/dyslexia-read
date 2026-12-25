@@ -12,7 +12,7 @@ C is switched off (null in name_options.json) wherever the local descriptor is t
 
 Checked for every locale (exit code 1 on any violation, nothing is written for a locale that fails):
   name <= 30, subtitle <= 30, keywords <= 100 (comma separated, no spaces around commas), promotional text <= 170,
-  description <= 4000, release notes <= 4000, 5 screenshot captions <= 40 each, no {{BRAND}} left over, NFC text,
+  description <= 4000, release notes <= 4000, 20 screenshot captions (title <= 40, text <= 100), no {{BRAND}} left over, NFC text,
   no emoji, no treatment or outcome wording, no third-party marks, no marketing words in name, subtitle or keywords.
 Reported (violations only when a keyword repeats a word from the name or subtitle, or a word twice; the rest are warnings):
   words repeated across name, subtitle and keywords, with case and diacritics folded.
@@ -92,8 +92,8 @@ def render_locale(locale: str, brand: str, pattern: str, root: Path):
     if len(caps) != C.CAPTION_COUNT:
         violations.append(f"screenshot_captions: {len(caps)} lines, need {C.CAPTION_COUNT}")
     for i, cap in enumerate(caps, 1):
-        if not cap.strip() or len(cap) > C.LIMITS["caption"]:
-            violations.append(f"screenshot_captions line {i}: {len(cap)} characters (limit {C.LIMITS['caption']}, not empty)")
+        if not cap.strip() or len(cap) > C.caption_limit(i):
+            violations.append(f"screenshot_captions line {i}: {len(cap)} characters (limit {C.caption_limit(i)}, not empty)")
         violations += C.hygiene_problems(f"screenshot_captions line {i}", cap)
     if ", " in kw or " ," in kw or kw.startswith(",") or kw.endswith(",") or ",," in kw:
         violations.append("keywords: no spaces around commas, no empty entries")
@@ -191,7 +191,7 @@ def main(argv=None) -> int:
     if not a.quiet:
         print()
         print(f"Brand {a.brand!r}, pattern {a.pattern}. Limits: name 30, subtitle 30, keywords 100, promo 170, "
-              f"description 4000, release notes 4000, caption 40.")
+              f"description 4000, release notes 4000, caption title 40, caption text 100.")
         print(f"{'locale':7} {'name':>4} {'sub':>4} {'kw':>4} {'promo':>5} {'desc':>5} {'notes':>5} {'cap':>4}  name")
         for loc, name, info in rows:
             if info:

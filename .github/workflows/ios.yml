@@ -30,9 +30,12 @@ jobs:
       - name: DRCore tests
         working-directory: Packages/DRCore
         run: swift test 2>&1 | tail -60
-      - name: Localisation lint
-        run: python3 tools/l10n/lint.py
-        continue-on-error: false
+      - name: Words and books
+        run: |
+          python3 tools/l10n/extract.py --check
+          python3 tools/l10n/lint.py
+          python3 tools/books/build.py --check
+      - run: bash tools/fetch_onnx.sh
       - run: brew install xcodegen
       - run: xcodegen generate
       - name: Build app (Debug, simulator)

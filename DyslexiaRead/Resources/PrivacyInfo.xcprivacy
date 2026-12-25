@@ -9,7 +9,13 @@
   <array>
     <dict>
       <key>NSPrivacyAccessedAPIType</key><string>NSPrivacyAccessedAPICategoryUserDefaults</string>
-      <key>NSPrivacyAccessedAPITypeReasons</key><array><string>CA92.1</string></array>
+      <!-- CA92.1: the app's own settings. 1C8F.1: the few values shared with "Send to reader" through the App Group. -->
+      <key>NSPrivacyAccessedAPITypeReasons</key><array><string>CA92.1</string><string>1C8F.1</string></array>
+    </dict>
+    <dict>
+      <!-- 35F9.1: the time between two taps on the page (a double tap). -->
+      <key>NSPrivacyAccessedAPIType</key><string>NSPrivacyAccessedAPICategorySystemBootTime</string>
+      <key>NSPrivacyAccessedAPITypeReasons</key><array><string>35F9.1</string></array>
     </dict>
     <dict>
       <key>NSPrivacyAccessedAPIType</key><string>NSPrivacyAccessedAPICategoryFileTimestamp</string>

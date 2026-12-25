@@ -119,7 +119,7 @@ def lint_catalog(data, locales=LOCALES, source=None):
     return errors
 
 
-def lint_infoplist(path=INFOPLIST, brand=None):
+def lint_infoplist(path=INFOPLIST, brand=None, project_yml=ROOT / "project.yml"):
     errors = []
     if not path.exists():
         return [f"{path} not found"]
@@ -138,6 +138,22 @@ def lint_infoplist(path=INFOPLIST, brand=None):
         errors.append(f"[CFBundleDisplayName] differs between locales: {sorted(set(values.values()))}")
     if brand and values and set(values.values()) != {brand}:
         errors.append(f"[CFBundleDisplayName] {sorted(set(values.values()))} != Brand.appName {brand!r}")
+    # The reasons iOS shows when the app asks for something (camera ...): one for each in project.yml, in every language.
+    import re
+    wanted = dict(re.findall(r"^\s*(NS\w+UsageDescription):\s*(.+?)\s*$", project_yml.read_text(encoding="utf-8"), re.M))
+    for key in sorted(set(wanted) | (set(data.get("strings", {})) - {"CFBundleDisplayName"})):
+        texts = data.get("strings", {}).get(key, {}).get("localizations", {})
+        if key not in wanted:
+            errors.append(f"[{key}] is in InfoPlist.xcstrings but not in project.yml")
+        for loc in LOCALES:
+            text = texts.get(loc, {}).get("stringUnit", {}).get("value", "").strip()
+            if not text:
+                errors.append(f"[{key}] missing locale {loc}")
+            elif brand and brand not in text:
+                errors.append(f"[{key}] {loc}: does not name the app {brand!r}")
+        english = texts.get("en", {}).get("stringUnit", {}).get("value")
+        if key in wanted and english and english != wanted[key].strip("\"'"):
+            errors.append(f"[{key}] English differs from project.yml")
     return errors
 
 

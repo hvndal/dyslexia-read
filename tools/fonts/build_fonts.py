@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Rebuild and verify the bundled reader fonts for Dyslexia Read (iOS).
 
-The bundle is six upstream static TrueType files (SIL OFL 1.1) plus their licence texts.
+This script builds six of the bundled files: upstream static TrueType files (SIL OFL 1.1) plus their licence texts. The six
+families added in 1.2 (ADDED below) are in the repository exactly as published; the script checks that they stay that way.
 Lexend and Literata are installed byte for byte as published. Atkinson Hyperlegible is
 the upstream "Atkinson Hyperlegible Next" v2.001 with ONLY its name table changed (family,
 unique ID, full name and PostScript name drop the word "Next", ID 10 describes the change) so
@@ -116,6 +117,55 @@ FAMILIES: tuple[Family, ...] = (
                      "b6af95b3b443cdbce964aa06741596987f2f5c3ede46a2bc846e5addd99d061f"),
         ),
     ),
+)
+
+@dataclass(frozen=True)
+class AddedFamily:
+    """A family added in 1.2. The files are in the repository exactly as published: never subset, rename or change them
+    (OpenDyslexic has a Reserved Font Name). They are only checked here, not downloaded."""
+    display: str
+    licence: str
+    licence_sha256: str
+    source: str
+    files: tuple[FontFile, ...]
+
+
+ADDED: tuple[AddedFamily, ...] = (
+    AddedFamily("Inclusive Sans", "OFL-InclusiveSans.txt",
+                "84048759136f41584eff64a65d823601a4f3348970a484ad4f403f379e3e6235",
+                "Google Fonts v5", (
+        FontFile("InclusiveSans-Regular.ttf", "Regular", 400, "7ac74fad49ddb77620e0b500d3292d06b57b3844e0d77a630a149820cb63ec06"),
+        FontFile("InclusiveSans-Bold.ttf", "Bold", 700, "6eb9fc6ea10cf4910dd5c84b5892832ff9c6f8d01c9d3b122eb7a11ff7df047f"),
+    )),
+    AddedFamily("Luciole", "CC-BY-4.0-Luciole.txt",
+                "22e26f983191926c0a9780999950eb694ae3336135c2e3c818649cbe58f346da",
+                "https://www.luciole-vision.com, version 2.002", (
+        FontFile("Luciole-Regular.ttf", "Regular", 400, "271b6265f16681c26b3fb169509585109a43fe321e56809191f2f22d632d9353"),
+        FontFile("Luciole-Bold.ttf", "Bold", 700, "39852eea069d678d389cc621d9418c94172261d4af940a8e6602578e4e2284ed"),
+    )),
+    AddedFamily("Aleo", "OFL-Aleo.txt",
+                "3f1cfc8f3d618734a6ce4c38a17c2f75ab9ff9526d079a364fdac8308460976c",
+                "Google Fonts v16", (
+        FontFile("Aleo-Regular.ttf", "Regular", 400, "a75cf818031567ae7927ce97cac3f3c6a4c2435a8b2a89e7406608d8c7efb88d"),
+        FontFile("Aleo-Bold.ttf", "Bold", 700, "c9dbfca0d3b282081f64a18e7b799a44644b1572e4ccf3981be9fab5e2f8fd3f"),
+    )),
+    AddedFamily("OpenDyslexic", "OFL-OpenDyslexic.txt",
+                "caafcccfb70fc72458fcbda812ec8f0a06cb300cbabb87eabbb30b946124394b",
+                "https://forge.hackers.town/antijingoist/opendyslexic commit 48218028cc8b, version 0.990", (
+        FontFile("OpenDyslexic-Regular.otf", "Regular", 400, "215f0b29780dbafa8c02f2f22118fb9e2ab6b27b6686e3f13c8754041a035f64"),
+    )),
+    AddedFamily("Comic Relief", "OFL-ComicRelief.txt",
+                "5fe2ccfb810c966236ee8b1295b1c78083397df5cebb0a1b7206111fc47e9801",
+                "Google Fonts v2", (
+        FontFile("ComicRelief-Regular.ttf", "Regular", 400, "023f9064c4be987dc311efba9af8f4a956e84f6380f61113af612a7430abaabb"),
+        FontFile("ComicRelief-Bold.ttf", "Bold", 700, "723569be8a5ffe305152d8e2a3f5b3a5319b38520c98be491380aa359b4e12cf"),
+    )),
+    AddedFamily("Courier Prime", "OFL-CourierPrime.txt",
+                "a9d7a07ee335ba80a4eeff4fac895eda4b36865743a10242f0282f89f57c170f",
+                "Google Fonts v11", (
+        FontFile("CourierPrime-Regular.ttf", "Regular", 400, "b4da920fa50d874bce2cab0517e4732384a6eef8fe7e1e653d2befcb8aac1aa6"),
+        FontFile("CourierPrime-Bold.ttf", "Bold", 700, "1170ca4279b38da20d390544636462ff1c76d744b15fe5db43568424d5690f8f"),
+    )),
 )
 
 # The Atkinson Hyperlegible v1.006 files the bundle used before the switch to Next (unmodified upstream). Kept only so that
@@ -339,9 +389,36 @@ def verify_licence(path: Path, want_sha: str) -> list[str]:
     return problems
 
 
+def verify_added(dest: Path) -> tuple[list[str], int]:
+    """The families of 1.2: the pinned files, the PostScript names the app asks for, one weight each, allowed to be embedded."""
+    problems: list[str] = []
+    count = 0
+    for fam in ADDED:
+        licence = dest / fam.licence
+        if not licence.exists() or sha256_file(licence) != fam.licence_sha256:
+            problems.append(f"{fam.licence}: missing or changed")
+        for ff in fam.files:
+            path = dest / ff.filename
+            if not path.exists() or sha256_file(path) != ff.sha256:
+                problems.append(f"{ff.filename}: missing or changed")
+                continue
+            count += 1
+            font = TTFont(str(path))
+            if set(name_records(font, 6)) != {path.stem}:
+                problems.append(f"{path.name}: the PostScript name is {name_records(font, 6)}, the app asks for {path.stem}")
+            if font["OS/2"].usWeightClass != ff.weight:
+                problems.append(f"{path.name}: usWeightClass {font['OS/2'].usWeightClass}, expected {ff.weight}")
+            if font["OS/2"].fsType & 0x0002:
+                problems.append(f"{path.name}: may not be embedded (fsType {font['OS/2'].fsType})")
+            if "fvar" in font:
+                problems.append(f"{path.name}: still a variable font (fvar present)")
+    return problems, count
+
+
 def verify_dest_dir(dest: Path) -> list[str]:
     """Everything under DyslexiaRead/ except *.md is bundled, so the folder must hold exactly our files."""
     expected = {ff.filename for f in FAMILIES for ff in f.files} | {f"OFL-{f.stem}.txt" for f in FAMILIES}
+    expected |= {ff.filename for f in ADDED for ff in f.files} | {f.licence for f in ADDED}
     present = {p.name for p in dest.iterdir() if p.is_file()} if dest.exists() else set()
     out = [f"unexpected file in {dest}: {n} (it would be bundled into the app)"
            for n in sorted(present - expected) if not n.endswith(".md")]
@@ -479,7 +556,8 @@ def generated_sections(facts: list[dict], content: dict, dest: Path) -> dict[str
             urls.append(f"- `{src}`: {RAW.format(repo=fam.repo, commit=fam.commit, path=fam.ttf_dir + '/' + src)}{note}")
         urls.append(f"- `OFL-{fam.stem}.txt`: {RAW.format(repo=fam.repo, commit=fam.commit, path='OFL.txt')}")
 
-    ui = ["```yaml", "UIAppFonts:"] + [f"  - {f['stem']}.ttf" for f in facts] + ["```"]
+    ui = ["```yaml", "UIAppFonts:"] + [f"  - {f['stem']}.ttf" for f in facts] \
+        + [f"  - {ff.filename}" for fam in ADDED for ff in fam.files] + ["```"]
 
     cov = ["| Font | Glyphs | cmap entries | Required sets | Gaps that fall back to a system font |",
            "|---|---|---|---|---|"]
@@ -560,7 +638,8 @@ def main(argv: list[str]) -> int:
             problems += p
             facts.append(facts_one)
         problems += verify_licence(args.dest / f"OFL-{fam.stem}.txt", fam.ofl_sha256)
-    problems += verify_dest_dir(args.dest)
+    added_problems, added_count = verify_added(args.dest)
+    problems += added_problems + verify_dest_dir(args.dest)
 
     print()
     for f in facts:
@@ -592,7 +671,8 @@ def main(argv: list[str]) -> int:
         for p in problems:
             print("  -", p)
         return 1
-    print("VERIFY OK: 6 fonts + 3 licences, names/weights/bits/fsType/coverage all as required")
+    print(f"VERIFY OK: 6 fonts + 3 licences, names/weights/bits/fsType/coverage all as required; "
+          f"{added_count} files of the {len(ADDED)} families added in 1.2 are unchanged")
     if content_gaps:
         print("CONTENT GAPS: some characters used in Content/*.swift have no glyph in the listed fonts")
         return 2

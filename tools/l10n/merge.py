@@ -24,6 +24,7 @@ SOURCE_JSON = ROOT / "tools/l10n/source.json"
 WORK_DIR = ROOT / "tools/l10n/work"
 CATALOG = ROOT / "DyslexiaRead/Resources/Localizable.xcstrings"
 INFOPLIST = ROOT / "DyslexiaRead/Resources/InfoPlist.xcstrings"
+INFOPLIST_JSON = ROOT / "tools/l10n/infoplist.json"
 BRAND = ROOT / "Packages/DRCore/Sources/DRCore/Brand.swift"
 PROJECT_YML = ROOT / "project.yml"
 OMITTABLE = {"zero", "one", "two"}   # these plural forms may drop the number ("Ein Wort")
@@ -175,19 +176,25 @@ def project_display_name():
     return m.group(1).strip("\"'") if m else None
 
 
-def build_infoplist(name):
-    """CFBundleDisplayName is a brand name: identical in every locale."""
-    return {
-        "sourceLanguage": "en",
-        "strings": {
-            "CFBundleDisplayName": {
-                "comment": "App name on the Home Screen. A brand name: keep it identical in every language.",
-                "extractionState": "manual",
-                "localizations": {loc: unit(name) for loc in sorted(L.LOCALES)},
-            }
-        },
-        "version": "1.0",
+def build_infoplist(name, extra=None):
+    """CFBundleDisplayName is a brand name: identical in every locale. The permission texts come from infoplist.json."""
+    extra = extra if extra is not None else json.loads(INFOPLIST_JSON.read_text(encoding="utf-8"))
+    strings = {
+        "CFBundleDisplayName": {
+            "comment": "App name on the Home Screen. A brand name: keep it identical in every language.",
+            "extractionState": "manual",
+            "localizations": {loc: unit(name) for loc in sorted(L.LOCALES)},
+        }
     }
+    for key, entry in extra.items():
+        if key.startswith("_"):
+            continue
+        strings[key] = {
+            "comment": entry["comment"],
+            "extractionState": "manual",
+            "localizations": {loc: unit(entry["values"][loc]) for loc in sorted(entry["values"])},
+        }
+    return {"sourceLanguage": "en", "strings": dict(sorted(strings.items())), "version": "1.0"}
 
 
 def dumps(obj):

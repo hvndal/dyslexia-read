@@ -32,9 +32,16 @@ LIMITS = {
     "promotional_text": 170,
     "description": 4000,
     "release_notes": 4000,
-    "caption": 40,
+    "caption_title": 40,
+    "caption_text": 100,
 }
-CAPTION_COUNT = 5
+# Ten store pictures: for each a title and the line under it. tools/screenshots/carousel.js --check tells whether they fit.
+CAPTION_COUNT = 20
+
+
+def caption_limit(line: int) -> int:
+    """Longest caption allowed on this line of screenshot_captions.txt (the first line is 1)."""
+    return LIMITS["caption_title" if line % 2 else "caption_text"]
 
 TEMPLATE_FILES = (
     "name_options.json", "subtitle.txt", "keywords.txt", "promotional_text.txt",

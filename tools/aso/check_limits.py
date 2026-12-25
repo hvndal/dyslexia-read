@@ -13,7 +13,7 @@ What is checked, per locale (every item is an error unless marked warning):
                       from any name option or the subtitle (case and diacritics folded). Loose stem overlaps are warnings.
   promotional_text    <= 170 with a 10 character brand.   description <= 4000, plain text, same paragraph layout as
   English, brand token present, last paragraph equals the in-app translation of "A reading-comfort app. Not a medical device."
-  release_notes <= 4000.   screenshot_captions.txt exactly 5 lines, each <= 40.
+  release_notes <= 4000.   screenshot_captions.txt exactly 20 lines: title <= 40, then text <= 100.
   audience_terms.json valid, and every keyword word is explained there; terms say where they were placed.
   everywhere          NFC text, no emoji, no markdown, no treatment or outcome wording, no third-party marks, no
                       marketing words ("free", "best") in name, subtitle or keywords, no condition names outside keywords.
@@ -235,14 +235,14 @@ def check_locale(locale: str, root: Path, en_shape: list[str] | None, brand_len:
     caps = data.get("captions", [])
     if len(caps) != C.CAPTION_COUNT:
         errors.append(f"screenshot_captions.txt: {len(caps)} lines, need exactly {C.CAPTION_COUNT} "
-                      "(page, gray bar, comfort filter, listen, share)")
+                      "(ten pictures: a title, then the line under it)")
     info["cap_max"] = max((len(c) for c in caps), default=0)
     for i, cap in enumerate(caps, 1):
         if not cap.strip():
             errors.append(f"screenshot_captions.txt: line {i} is empty")
         errors += C.hygiene_problems(f"screenshot_captions.txt line {i}", cap)
-        if len(cap) > C.LIMITS["caption"]:
-            errors.append(f"screenshot_captions.txt: line {i} has {len(cap)} characters (limit {C.LIMITS['caption']})")
+        if len(cap) > C.caption_limit(i):
+            errors.append(f"screenshot_captions.txt: line {i} has {len(cap)} characters (limit {C.caption_limit(i)})")
         if C.claim_hits(cap, locale):
             errors.append(f"screenshot_captions.txt: line {i} claim wording {C.claim_hits(cap, locale)}")
         if C.third_party_hits(cap):
@@ -377,7 +377,7 @@ def main() -> int:
 
     if not a.quiet:
         print()
-        print(f"Limits: name 30, subtitle 30, keywords 100, promo 170, description 4000, release notes 4000, caption 40. "
+        print(f"Limits: name 30, subtitle 30, keywords 100, promo 170, description 4000, release notes 4000, caption title 40, caption text 100. "
               f"Brand stand-in: {a.brand_len} characters.")
         print(f"{'locale':7} {'B max':>5} {'C max':>5} {'sub':>4} {'kw':>4} {'promo':>5} {'desc':>5} {'notes':>5} {'cap':>4} {'err':>4} {'warn':>4}")
         for r in rows:

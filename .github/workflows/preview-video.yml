@@ -10,6 +10,7 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+      - run: bash tools/fetch_onnx.sh
       - run: brew install xcodegen ffmpeg
       - run: xcodegen generate --spec preview.yml
       - run: tools/screenshots/record.sh "iPhone [0-9]+ Pro \(" 886 1920 out/lagom-preview-iphone.mp4

@@ -13,7 +13,7 @@ packages:
 settings:
   base:
     SWIFT_VERSION: "5"
-    MARKETING_VERSION: "1.1"
+    MARKETING_VERSION: "1.2"
     CURRENT_PROJECT_VERSION: "1"
 targets:
   DyslexiaRead:
@@ -21,7 +21,11 @@ targets:
     platform: iOS
     sources:
       - path: DyslexiaRead
-        excludes: ["**/*.md", "Info.plist"]
+        excludes: ["**/*.md", "Info.plist", "Resources/Books"]
+      # The free picture books keep their folders in the app: every book has its own cover.webp and text.txt.
+      - path: DyslexiaRead/Resources/Books
+        type: folder
+        buildPhase: resources
     dependencies:
       - package: DRCore
       - package: onnxruntime
@@ -38,6 +42,7 @@ targets:
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         CFBundleDisplayName: Lagom
+        NSCameraUsageDescription: Lagom uses the camera only when you scan a page. The picture is read on this device and is not kept.
         UILaunchScreen:
           UIColorName: LaunchBackground
         UIApplicationSceneManifest:
@@ -49,6 +54,17 @@ targets:
           - Lexend-Bold.ttf
           - Literata-Regular.ttf
           - Literata-Bold.ttf
+          - InclusiveSans-Regular.ttf
+          - InclusiveSans-Bold.ttf
+          - Luciole-Regular.ttf
+          - Luciole-Bold.ttf
+          - Aleo-Regular.ttf
+          - Aleo-Bold.ttf
+          - OpenDyslexic-Regular.otf
+          - ComicRelief-Regular.ttf
+          - ComicRelief-Bold.ttf
+          - CourierPrime-Regular.ttf
+          - CourierPrime-Bold.ttf
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
           - UIInterfaceOrientationLandscapeLeft

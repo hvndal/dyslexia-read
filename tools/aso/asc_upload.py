@@ -6,19 +6,19 @@ Uses the official App Store Connect REST API v1 and the same API key secrets as 
 
 Reads:
   appstore/fastlane/metadata/<asc_locale>/   (created by tools/aso/to_fastlane.py)
-  assets/store/<repo_locale>/{iphone,ipad}/  (created by tools/screenshots/compose.py)
+  assets/store/<repo_locale>/{iphone,ipad}/  (created by tools/screenshots/carousel.js)
 
 Safety:
   Never triggers App Review submission. Supports --dry-run (no network calls required).
 
 Usage:
   python3 tools/aso/asc_upload.py --dry-run \\
-    --privacy-url https://hvndal.github.io/lagom-pages/privacy.html \\
-    --support-url https://hvndal.github.io/lagom-pages/support.html
+    --privacy-url https://www.mander.tech/apps/lagom/privacy \\
+    --support-url https://www.mander.tech/apps/lagom/support
 
   python3 tools/aso/asc_upload.py \\
-    --privacy-url https://hvndal.github.io/lagom-pages/privacy.html \\
-    --support-url https://hvndal.github.io/lagom-pages/support.html \\
+    --privacy-url https://www.mander.tech/apps/lagom/privacy \\
+    --support-url https://www.mander.tech/apps/lagom/support \\
     --copyright "© 2026 Owner Name" \\
     --set-categories --upload-screenshots
 """
@@ -320,9 +320,81 @@ def upload_screenshot_set(
     return f"uploaded {len(files)}"
 
 
+def put_texts(client: ASCClient, loc: str, data: dict, app_info_id: str, version_id: str,
+              existing_info_locs: dict, existing_ver_locs: dict) -> tuple[str, str, str]:
+    """Writes the texts of one language. Returns the id of its version texts and what happened to both parts."""
+    # App Info Localization (name, subtitle, privacyPolicyUrl)
+    if loc in existing_info_locs:
+        loc_id = existing_info_locs[loc]["id"]
+        client.request(
+            "PATCH",
+            f"/v1/appInfoLocalizations/{loc_id}",
+            {"data": {"type": "appInfoLocalizations", "id": loc_id, "attributes": data["appInfo"]}},
+        )
+        info_status = "updated"
+    else:
+        attrs = dict(data["appInfo"])
+        attrs["locale"] = loc
+        client.request(
+            "POST",
+            "/v1/appInfoLocalizations",
+            {
+                "data": {
+                    "type": "appInfoLocalizations",
+                    "attributes": attrs,
+                    "relationships": {"appInfo": {"data": {"type": "appInfos", "id": app_info_id}}},
+                }
+            },
+        )
+        info_status = "created"
+
+    # Version Localization (description, keywords, promotionalText, supportUrl, marketingUrl)
+    # Apple creates it on its own when a new app-info localisation is added, so look again first.
+    if loc not in existing_ver_locs:
+        existing_ver_locs.update({
+            x["attributes"]["locale"]: x
+            for x in client.get_all(f"/v1/appStoreVersions/{version_id}/appStoreVersionLocalizations")
+        })
+    if loc in existing_ver_locs:
+        vloc_id = existing_ver_locs[loc]["id"]
+        client.request(
+            "PATCH",
+            f"/v1/appStoreVersionLocalizations/{vloc_id}",
+            {
+                "data": {
+                    "type": "appStoreVersionLocalizations",
+                    "id": vloc_id,
+                    "attributes": data["version"],
+                }
+            },
+        )
+        ver_status = "updated"
+    else:
+        attrs = dict(data["version"])
+        attrs["locale"] = loc
+        created_vl = client.request(
+            "POST",
+            "/v1/appStoreVersionLocalizations",
+            {
+                "data": {
+                    "type": "appStoreVersionLocalizations",
+                    "attributes": attrs,
+                    "relationships": {
+                        "appStoreVersion": {"data": {"type": "appStoreVersions", "id": version_id}}
+                    },
+                }
+            },
+        )
+        vloc_id = created_vl["data"]["id"]
+        ver_status = "created"
+    return vloc_id, info_status, ver_status
+
+
 def run(args: argparse.Namespace) -> int:
     meta_root = Path(args.metadata)
     store_root = Path(args.screenshots)
+    if args.pictures_only:
+        args.upload_screenshots = True
     payloads = collect_locale_payloads(
         meta_root,
         privacy_url=args.privacy_url,
@@ -333,6 +405,8 @@ def run(args: argparse.Namespace) -> int:
     if args.locale:
         wanted = {x.strip() for x in args.locale.split(",") if x.strip()}
         payloads = {k: v for k, v in payloads.items() if k in wanted}
+    if args.pictures_only:
+        payloads = {k: v for k, v in payloads.items() if collect_screenshots(store_root, k)}
     if not payloads:
         print("No matching locales found.", file=sys.stderr)
         return 1
@@ -435,70 +509,13 @@ def run(args: argparse.Namespace) -> int:
     failures = 0
     for loc, data in payloads.items():
         try:
-            # App Info Localization (name, subtitle, privacyPolicyUrl)
-            if loc in existing_info_locs:
-                loc_id = existing_info_locs[loc]["id"]
-                client.request(
-                    "PATCH",
-                    f"/v1/appInfoLocalizations/{loc_id}",
-                    {"data": {"type": "appInfoLocalizations", "id": loc_id, "attributes": data["appInfo"]}},
-                )
-                info_status = "updated"
+            if args.pictures_only:
+                if loc not in existing_ver_locs:
+                    raise RuntimeError("this version has no texts in this language yet, so pictures cannot be added")
+                vloc_id, info_status, ver_status = existing_ver_locs[loc]["id"], "kept", "kept"
             else:
-                attrs = dict(data["appInfo"])
-                attrs["locale"] = loc
-                client.request(
-                    "POST",
-                    "/v1/appInfoLocalizations",
-                    {
-                        "data": {
-                            "type": "appInfoLocalizations",
-                            "attributes": attrs,
-                            "relationships": {"appInfo": {"data": {"type": "appInfos", "id": app_info_id}}},
-                        }
-                    },
-                )
-                info_status = "created"
-
-            # Version Localization (description, keywords, promotionalText, supportUrl, marketingUrl)
-            # Apple creates it on its own when a new app-info localisation is added, so look again first.
-            if loc not in existing_ver_locs:
-                existing_ver_locs = {
-                    x["attributes"]["locale"]: x
-                    for x in client.get_all(f"/v1/appStoreVersions/{version_id}/appStoreVersionLocalizations")
-                }
-            if loc in existing_ver_locs:
-                vloc_id = existing_ver_locs[loc]["id"]
-                client.request(
-                    "PATCH",
-                    f"/v1/appStoreVersionLocalizations/{vloc_id}",
-                    {
-                        "data": {
-                            "type": "appStoreVersionLocalizations",
-                            "id": vloc_id,
-                            "attributes": data["version"],
-                        }
-                    },
-                )
-                ver_status = "updated"
-            else:
-                attrs = dict(data["version"])
-                attrs["locale"] = loc
-                created_vl = client.request(
-                    "POST",
-                    "/v1/appStoreVersionLocalizations",
-                    {
-                        "data": {
-                            "type": "appStoreVersionLocalizations",
-                            "attributes": attrs,
-                            "relationships": {
-                                "appStoreVersion": {"data": {"type": "appStoreVersions", "id": version_id}}
-                            },
-                        }
-                    },
-                )
-                vloc_id = created_vl["data"]["id"]
-                ver_status = "created"
+                vloc_id, info_status, ver_status = put_texts(
+                    client, loc, data, app_info_id, version_id, existing_info_locs, existing_ver_locs)
 
             shot_statuses = []
             if args.upload_screenshots:
@@ -528,6 +545,8 @@ def main(argv=None) -> int:
     ap.add_argument("--set-categories", action="store_true", help="Set Books + Productivity categories")
     ap.add_argument("--upload-screenshots", action="store_true", help="Upload iPhone 6.9\" and iPad 13\" screenshots")
     ap.add_argument("--replace-screenshots", action="store_true", help="Delete and re-upload existing screenshot sets")
+    ap.add_argument("--pictures-only", action="store_true",
+                    help="Only screenshots, only for the languages that have some. All texts stay as they are.")
     ap.add_argument("--include-whats-new", action="store_true", help="Include release_notes.txt (off for v1.0)")
     ap.add_argument("--dry-run", action="store_true", help="Validate and print plan without calling Apple")
     return run(ap.parse_args(argv))

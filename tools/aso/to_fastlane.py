@@ -6,7 +6,7 @@
 
 Reads  appstore/final/<locale>/{name,subtitle,keywords,promotional_text,description,release_notes}.txt
 Writes appstore/fastlane/metadata/<code>/{name,subtitle,keywords,promotional_text,description,release_notes,
-                                         support_url,marketing_url}.txt   (the two URL files are EMPTY on purpose)
+                                         support_url,marketing_url,privacy_url}.txt
        appstore/fastlane/README.md
        appstore/listing.csv   columns: locale, field, value, length, limit, status
 
@@ -18,7 +18,7 @@ appstore/keyword_variants/<code>.txt gives one of these its own keywords.   et, 
   appear in listing.csv only, with the status 'skipped'.
 
 Status values in listing.csv: ready (English source text) | needs native review (every translation) |
-  needs owner (support and marketing URL) | skipped (no store localisation) | blocked (over its limit).
+  skipped (no store localisation) | blocked (over its limit).
 Files are written exactly as the field value, with no trailing newline, because deliver uploads file contents as they are.
 Exit code 1 when a limit is exceeded or the rendered files are missing.
 """
@@ -42,7 +42,9 @@ STORE_MAP = {
 }
 SKIPPED = ["et", "lv", "lt"]
 TEXT_FIELDS = ["name", "subtitle", "keywords", "promotional_text", "description", "release_notes"]
-URL_FIELDS = ["support_url", "marketing_url"]
+# The pages the owner has online. App Store Connect needs the support page for every localisation, also the English variants.
+URLS = {"support_url": "https://www.mander.tech/apps/lagom/support", "marketing_url": "https://www.mander.tech/apps/lagom",
+        "privacy_url": "https://www.mander.tech/apps/lagom/privacy"}
 # Store localisations that share a language but search differently: <code>.txt replaces the keywords for that code.
 VARIANTS = C.ROOT / "appstore" / "keyword_variants"
 
@@ -54,9 +56,8 @@ files by hand; change `appstore/metadata/<locale>/` and render again.
 Brand: {brand}, name pattern {pattern}. {n_codes} store localisations. Every file is the exact field value (no trailing newline).
 
 ## Before you run `fastlane deliver`
-1. TODO (owner): fill `support_url.txt` (required by App Store Connect) and, if you want one, `marketing_url.txt` in every folder.
-   They are empty on purpose. An empty file is uploaded as an empty value, so write the URL or delete the empty file.
-   Also decide the copyright line and the privacy policy URL (not part of these files).
+1. The support, marketing and privacy addresses come from `URLS` in `tools/aso/to_fastlane.py`. The copyright line is in
+   `copyright.txt` where one was set.
 2. TODO (owner): native-speaker review of every translated folder (all translations are machine-written).
 3. App Store Connect may not accept "What's New" (`release_notes.txt`) for a first version 1.0. Check; if it is rejected,
    delete the `release_notes.txt` files for the first submission and keep them for 1.1.
@@ -106,8 +107,7 @@ def main(argv=None) -> int:
     rows = []   # csv rows
     written = []
 
-    # Files this script does not write (copyright, privacy URL) and the owner's URLs survive a rebuild. A new
-    # localisation starts with the English ones.
+    # Files this script does not write (the copyright line) survive a rebuild. A new localisation starts with the English ones.
     kept = {}
     for loc_codes in STORE_MAP.values():
         for code in loc_codes:
@@ -115,7 +115,7 @@ def main(argv=None) -> int:
             if loc_codes[0] != "en-US" and not (out / code).is_dir():
                 continue
             for p in sorted(folder.glob("*.txt")):
-                if p.stem not in TEXT_FIELDS:
+                if p.stem not in TEXT_FIELDS and p.stem not in URLS:
                     kept.setdefault(code, {})[p.name] = p.read_text(encoding="utf-8")
 
     # clean only the folders this script owns
@@ -134,7 +134,7 @@ def main(argv=None) -> int:
         targets = codes if codes else [loc]
         for code in targets:
             variant = VARIANTS / f"{code}.txt"
-            own = dict(values, keywords=variant.read_text(encoding="utf-8")) if variant.is_file() else values
+            own = dict(values, keywords=variant.read_text(encoding="utf-8").strip()) if variant.is_file() else values
             for field in TEXT_FIELDS:
                 v = own[field]
                 limit = C.LIMITS[field]
@@ -149,16 +149,16 @@ def main(argv=None) -> int:
                     status = "needs native review"
                 rows.append([code, field, v, len(v), limit, status])
             if codes:
-                for field in URL_FIELDS:
-                    rows.append([code, field, "", 0, "", "needs owner (TODO: public URL)"])
+                for field, url in URLS.items():
+                    rows.append([code, field, url, len(url), "", "ready"])
         if codes and len(problems) == before:
             for code in codes:
                 variant = VARIANTS / f"{code}.txt"
                 for field in TEXT_FIELDS:
-                    v = variant.read_text(encoding="utf-8") if field == "keywords" and variant.is_file() else values[field]
+                    v = variant.read_text(encoding="utf-8").strip() if field == "keywords" and variant.is_file() else values[field]
                     C.write_exact(out / code / f"{field}.txt", v)
-                for field in URL_FIELDS:
-                    C.write_exact(out / code / f"{field}.txt", "")
+                for field, url in URLS.items():
+                    C.write_exact(out / code / f"{field}.txt", url)
                 for name, text in kept.get(code, {}).items():
                     (out / code / name).write_text(text, encoding="utf-8")
                 written.append(code)

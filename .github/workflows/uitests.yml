@@ -8,6 +8,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      - run: bash tools/fetch_onnx.sh
       - run: brew install xcodegen
       - run: xcodegen generate --spec preview.yml
       - name: Blank-screen and purchase tests

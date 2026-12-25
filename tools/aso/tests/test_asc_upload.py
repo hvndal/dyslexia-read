@@ -58,5 +58,60 @@ class UploadToolsTest(unittest.TestCase):
         self.assertEqual(rc, 0)
 
 
+class FakeClient:
+    """Answers like App Store Connect and remembers every change that was asked for."""
+    def __init__(self, _token):
+        FakeClient.changes = []
+
+    def get_all(self, path):
+        locales = [{"id": "loc-" + x, "attributes": {"locale": x}} for x in ("en-US", "de-DE")]
+        if "/apps?" in path:
+            return [{"id": "app"}]
+        if path.endswith("/appInfos"):
+            return [{"id": "info", "attributes": {"appStoreState": "PREPARE_FOR_SUBMISSION"}}]
+        if "appStoreVersions?" in path:
+            return [{"id": "version"}]
+        if path.endswith("Localizations"):
+            return locales
+        if path.endswith("/appScreenshotSets"):
+            return [{"id": "set", "attributes": {"screenshotDisplayType": "APP_IPHONE_67"}}]
+        return [{"id": "old", "attributes": {}}]
+
+    def request(self, method, path, body=None):
+        FakeClient.changes.append((method, path))
+        return {"data": {"id": "new", "attributes": {"uploadOperations": []}}}
+
+
+class PicturesOnlyTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp(prefix="asc-pictures-"))
+        for locale in ("en", "fr"):
+            d = self.tmp / locale / "iphone"
+            d.mkdir(parents=True)
+            for n in range(1, 11):
+                (d / f"{n:02d}-x.png").write_bytes(b"png")
+        self.kept = U.ASCClient, U.load_p8_pem, dict(U.os.environ)
+        U.ASCClient, U.load_p8_pem = FakeClient, lambda: b""
+        U.os.environ.update(ASC_KEY_ID="k", ASC_ISSUER_ID="i")
+
+    def tearDown(self):
+        U.ASCClient, U.load_p8_pem, env = self.kept
+        U.os.environ.clear()
+        U.os.environ.update(env)
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def test_texts_stay_and_only_languages_with_pictures_change(self):
+        rc = U.main(["--version", "1.2", "--screenshots", str(self.tmp), "--pictures-only", "--replace-screenshots",
+                     "--locale", "en-US,de-DE"])
+        self.assertEqual(rc, 0)
+        self.assertEqual([c for c in FakeClient.changes if "creenshot" not in c[1]], [])
+        self.assertEqual(sum(c == ("POST", "/v1/appScreenshots") for c in FakeClient.changes), 10)
+
+    def test_a_language_without_texts_is_reported(self):
+        rc = U.main(["--version", "1.2", "--screenshots", str(self.tmp), "--pictures-only", "--locale", "fr-FR"])
+        self.assertEqual(rc, 1)
+        self.assertEqual(FakeClient.changes, [])
+
+
 if __name__ == "__main__":
     unittest.main()

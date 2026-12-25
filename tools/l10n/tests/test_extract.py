@@ -64,6 +64,24 @@ class ExtractTests(unittest.TestCase):
         self.assertNotIn("system", src)
         self.assertNotIn("Not a key in a String array", src)
 
+    def test_unlabelled_init_of_an_own_view(self):
+        _, _, _, src, problems = self.build({"App/Kit.swift": '''
+struct BigButton: View {
+    let title: Text
+    init(_ title: LocalizedStringKey, symbol: String? = nil) { self.title = Text(title) }
+    init(_ title: Text, symbol: String? = nil) { self.title = title }
+}
+struct Page: View {
+    var body: some View {
+        BigButton("Start reading", symbol: "book")
+        BigButton(isOn ? "Pause" : "Go on")
+        BigButton(Text(verbatim: "9:41"))
+    }
+}
+'''})
+        self.assertEqual(problems, [])
+        self.assertEqual(sorted(src), ["Go on", "Pause", "Start reading"])
+
     def test_plural_marking(self):
         _, _, _, src, _ = self.build()
         self.assertTrue(src["%lld words"]["plural"])

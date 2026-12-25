@@ -197,7 +197,7 @@ class RenderAndFastlane(unittest.TestCase):
             self.assertNotIn("{{", (self.tmp / "final" / loc / "description.txt").read_text(encoding="utf-8"))
 
     def test_ten_character_brand_fits_pattern_b_in_every_locale(self):
-        rc, out = quiet(render.main, ["--brand", "Oat Reader", "--pattern", "B", "--dry-run", "--quiet"])
+        rc, out = quiet(render.main, ["--brand", "Oat Fields", "--pattern", "B", "--dry-run", "--quiet"])
         self.assertEqual(rc, 0, out)
 
     def test_pattern_a_is_brand_only(self):
@@ -265,6 +265,19 @@ class KeywordVariantTests(unittest.TestCase):
             self.assertEqual(len(set(texts)), len(group), group)
             for text in texts:
                 self.assertLessEqual(len(text), C.LIMITS["keywords"])
+
+    def test_english_variants_are_clean(self):
+        page = {"lagom", "reading", "aid", "for", "dyslexia", "tired", "eyes", "books", "productivity"}
+        for code in ("en-GB", "en-CA", "en-AU"):
+            words = (C.ROOT / "appstore/keyword_variants" / f"{code}.txt").read_text(encoding="utf-8").split(",")
+            self.assertEqual(len(words), len(set(words)), code)
+            self.assertEqual([w for w in words if w != w.strip() or w in page], [], code)
+
+    def test_every_store_folder_has_its_addresses(self):
+        meta = C.ROOT / "appstore" / "fastlane" / "metadata"
+        for folder in meta.iterdir():
+            for name in ("support_url", "marketing_url", "privacy_url"):
+                self.assertTrue((folder / f"{name}.txt").read_text(encoding="utf-8").startswith("https://"), f"{folder.name}/{name}")
 
 
 if __name__ == "__main__":
