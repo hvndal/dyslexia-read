@@ -15,6 +15,7 @@
 | UI strings | `DyslexiaRead/Resources/Localizable.xcstrings`, pipeline `tools/l10n` |
 | Free picture books | words in `tools/books/src/*.md`, pictures in `DyslexiaRead/Resources/Books/<id>/`, rules in `docs/BOOKS.md`. Build and check: `python3 tools/books/build.py [--check]` |
 | Fonts | `DyslexiaRead/Resources/Fonts`, `docs/FONTS.md`, check: `tools/fonts/build_fonts.py --verify-only` |
+| Japanese, Russian and other scripts: what works, what comes later | `docs/OTHER_SCRIPTS.md` |
 | Figma design of 1.2 | file key `4GRJN3EfcNR9gAP6PwmMRu` (all screens, parts, store pictures). The older file `be00zdrpIVzzQCDzI8Ebr0` belongs to 1.0 |
 | Codemagic | `codemagic.yaml`: `check` (tests, words, books, build), `store-pictures` (real screens in the connected frames), `testflight` |
 | Native screenshots | Codemagic `store-pictures` or GitHub Actions > screenshots: 27 languages x 9 scenes, iPhone 1320x2868 and iPad 2064x2752 |
