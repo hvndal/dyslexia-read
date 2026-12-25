@@ -49,7 +49,7 @@ function search(locale) {
   const first = fs.readdirSync(dir).filter(f => /^0[123]-.*\.(jpg|png)$/.test(f)).sort()
   if (first.length !== 3) throw new Error(`${dir}: run carousel.js first`)
   return `<!doctype html><meta charset="utf8"><style>${FONTS}
-body{margin:0;width:440px;height:432px;background:#fff;font-family:"Liberation Sans",Arial,sans-serif;padding:20px 18px}
+body{margin:0;width:440px;height:396px;background:#fff;font-family:"Liberation Sans",Arial,sans-serif;padding:20px 18px}
 .top{display:flex;gap:12px;align-items:center;margin-bottom:16px}.top img{width:62px;height:62px;border-radius:14px;border:.5px solid #ddd}
 b{display:block;font-size:17px;color:#000}span{display:block;font-size:13.5px;color:#76767b;margin-top:3px}
 .shots{display:flex;gap:8px}.shots img{width:129px;border-radius:13px;border:.5px solid #ddd}
@@ -86,7 +86,7 @@ async function main() {
   }
   for (const l of locales) {
     await make(header(l, `${shots}/${l}/iphone`), 1500, 500, 2, `${ROOT}/assets/header/${l}.jpg`)
-    await make(search(l), 440, 432, 3, `${ROOT}/assets/search/${l}.jpg`)
+    await make(search(l), 440, 396, 3, `${ROOT}/assets/search/${l}.jpg`)
   }
   await browser.close()
   fs.rmSync(tmp, { recursive: true })

@@ -177,19 +177,33 @@ ${D.slips.map(([t, x, y, turn]) => `<div class="slip" style="left:${x}px;top:${y
 </body>`
 }
 
+/** Where the ring of picture 7 is, with its stroke (see `clock` in `thread`). */
+const ringOf = D => ({ left: 2962 * D.w / 440 - 25 * D.sway - D.stroke, top: D.lineY - 50 * D.sway - D.stroke })
+
 /** Runs in the page. Makes long titles smaller until every caption fits; gives back the ones that do not. */
-function fit({ title, text, gap, bottom, deep, lineY, stroke }) {
+function fit({ title, text, gap, bottom, deep, lineY, stroke, ring }) {
   const moon = document.querySelector('.moon')
   const caps = [...document.querySelectorAll('.cap')].map(el => {
     const h = el.querySelector('h2'), p = el.querySelector('p'), i = +el.dataset.i
     if (i === 8) p.style.maxWidth = moon.offsetLeft - el.offsetLeft - gap + 'px'   // the line under the title ends before the moon
     return { el, h, p, i, limit: i === 3 ? deep : bottom, most: i === 3 ? 3 : 2 }
   })
+  // In picture 7 the line makes a ring. Words that reach down to it must end before it.
+  const hitsRing = c => {
+    if (c.i !== 6) return false
+    const words = document.createRange()
+    words.selectNodeContents(c.p)
+    return [...words.getClientRects()].some(r => r.bottom > ring.top - 6 && r.right > ring.left - 10)
+  }
   const lines = (n, size, k) => Math.round(n.offsetHeight / (size * k))
   const ok = (c, size) => c.h.scrollWidth <= c.h.clientWidth && lines(c.h, size, 1.04) <= c.most
-    && c.el.offsetTop + c.el.offsetHeight <= c.limit
+    && c.el.offsetTop + c.el.offsetHeight <= c.limit && !hitsRing(c)
   const set = (c, size, small) => { c.h.style.fontSize = size + 'px'; c.p.style.fontSize = small + 'px' }
   const sizes = caps.map(c => {
+    if (c.i === 6) {      // the longest words may need the width before the ring
+      set(c, title, text)
+      if (hitsRing(c)) c.p.style.maxWidth = ring.left - 20 - c.el.offsetLeft + 'px'
+    }
     for (const small of [text, text * .95, text * .9]) {
       for (let size = title; size >= title * .62; size--) { set(c, size, small); if (ok(c, size)) return size }
     }
@@ -231,7 +245,7 @@ async function main() {
     const p = await browser.newPage({ viewport: { width: D.w * COUNT, height: D.h }, deviceScaleFactor: check ? 1 : D.scale })
     await p.goto('file://' + html)
     await p.evaluate(() => document.fonts.ready)
-    const bad = await p.evaluate(fit, { ...D.cap, lineY: D.lineY, stroke: D.stroke })
+    const bad = await p.evaluate(fit, { ...D.cap, lineY: D.lineY, stroke: D.stroke, ring: ringOf(D) })
     if (bad.length) problems.push(`${locale} ${device}: the words do not fit in picture ${bad.join(', ')}`)
     if (!check) {
       const to = `${out}/${locale}/${device}`
@@ -247,7 +261,7 @@ async function main() {
       const small = await browser.newPage({ viewport: { width: D.w * COUNT, height: D.h }, deviceScaleFactor: 1 })
       await small.goto('file://' + html)
       await small.evaluate(() => document.fonts.ready)
-      await small.evaluate(fit, { ...D.cap, lineY: D.lineY, stroke: D.stroke })
+      await small.evaluate(fit, { ...D.cap, lineY: D.lineY, stroke: D.stroke, ring: ringOf(D) })
       await small.screenshot({ path: arg('strip').replace(/(\.png)?$/, `${locales.length * devices.length > 1 ? `-${locale}-${device}` : ''}.png`) })
       await small.close()
     }
