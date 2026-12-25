@@ -149,7 +149,7 @@ public struct ImportCleanup: Codable, Equatable, Sendable {
                 for line in part.text.split(separator: "\n") where ImportText.letters(String(line)) >= 3 { furniture[String(line), default: 0] += 1 }
             }
             if found[reason] == nil {
-                found[reason] = LeftOutSummary(reason: reason, pieces: 1, words: words, sample: ImportText.excerpt(part.text))
+                found[reason] = LeftOutSummary(reason: reason, pieces: 1, words: words, sample: ImportText.excerpt(Self.withoutHashes(part.text)))
             } else {
                 found[reason]!.pieces += 1
                 found[reason]!.words += words
@@ -159,6 +159,13 @@ public struct ImportCleanup: Codable, Equatable, Sendable {
             found[.pageFurniture]?.sample = ImportText.excerpt(top.key)
         }
         return LeftOutReason.allCases.compactMap { found[$0] }
+    }
+
+    /// The marks that make a line a heading are not for people to read.
+    private static func withoutHashes(_ text: String) -> String {
+        text.prefix(2000).split(separator: "\n", omittingEmptySubsequences: true)
+            .map { line in line.hasPrefix("#") ? String(line.drop { $0 == "#" }.drop { $0 == " " }) : String(line) }
+            .joined(separator: "\n")
     }
 
     /// The first heading, or the first words when the text starts without one. nil for an empty text.

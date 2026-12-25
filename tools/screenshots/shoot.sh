@@ -10,8 +10,8 @@ SCENES="reading listening report scroll gallery study compare dark library"
 # our language -> "AppleLanguages code|AppleLocale"
 LANGUAGES="en|en|en_US es|es|es_ES fr|fr|fr_FR fr-CA|fr-CA|fr_CA de|de|de_DE it|it|it_IT pt-BR|pt-BR|pt_BR pt-PT|pt-PT|pt_PT nl|nl|nl_NL sv|sv|sv_SE da|da|da_DK nb|nb|nb_NO fi|fi|fi_FI pl|pl|pl_PL cs|cs|cs_CZ sk|sk|sk_SK hu|hu|hu_HU ro|ro|ro_RO hr|hr|hr_HR ca|ca|ca_ES tr|tr|tr_TR id|id|id_ID ms|ms|ms_MY vi|vi|vi_VN"
 case "$DEVICE" in
-  iphone) PATTERN='iPhone [0-9]+ Pro Max'; SIZE="1320 2868";;
-  ipad)   PATTERN='iPad Pro 13';           SIZE="2064 2752";;
+  iphone) PATTERN='iPhone [0-9]+ Pro Max'; SIZE="1320 2868"; EMPTY=125000;;
+  ipad)   PATTERN='iPad Pro 13';           SIZE="2064 2752"; EMPTY=160000;;
   *) echo "The third word must be iphone or ipad"; exit 1;;
 esac
 
@@ -40,6 +40,16 @@ for entry in $LANGUAGES; do
     # The first start of a new install is slower, and the voice needs a moment before it marks a word.
     case "$n$scene" in 1*|*listening) sleep 9;; *) sleep 4;; esac
     xcrun simctl io "$UDID" screenshot --type=png "$FILE" 2>/dev/null
+    # A screen that is still empty makes a very small file. A slow Mac may need a minute to open a book.
+    waited=0
+    while [ "$(stat -f%z "$FILE")" -lt "$EMPTY" ]; do
+      if [ $waited -ge 120 ]; then echo "$FILE stayed empty for 2 minutes"; exit 1; fi
+      sleep 4; waited=$((waited+4)); xcrun simctl io "$UDID" screenshot --type=png "$FILE" 2>/dev/null
+    done
+    if [ $waited -gt 0 ]; then
+      echo "$code $scene: $waited s until it was on the screen"
+      if [ "$scene" = listening ]; then sleep 6; xcrun simctl io "$UDID" screenshot --type=png "$FILE" 2>/dev/null; fi
+    fi
     # Nothing in the app moves by itself, so a finished screen looks the same twice. A slow machine gets more time.
     if [ "$scene" != listening ]; then
       for _ in 1 2 3 4 5 6; do

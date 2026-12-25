@@ -18,6 +18,9 @@ enum ShotMode {
 
     static func apply(_ model: AppModel, _ library: LibraryModel, _ study: StudyModel) {
         guard let scene else { return }
+        // Every picture starts from an empty library, without the one-time hint about holding a word.
+        library.documents.map(\.id).forEach(library.delete)
+        if scene != "word" { WordHint.markShown(.standard) }
         var settings = AppModel.firstRunSettings
         settings.onboarded = true
         settings.themeId = "creamWhite"
@@ -60,7 +63,8 @@ enum ShotMode {
         case "listening": return open("the-selfish-giant", at: nil, library)
         case "dark": return open("the-night-sky", at: "eclipse.webp", library)
         case "scroll": return open("a-home-in-sweden", at: "dining-room.webp", library)
-        default: return open("a-home-in-sweden", at: "steps.webp", library)
+        // The picture first and words under it: both fit on a phone and on an iPad.
+        default: return open("a-home-in-sweden", at: "house.webp", pictureFirst: true, library)
         }
     }
 
@@ -71,12 +75,12 @@ enum ShotMode {
     }
 
     /// Opens a free book where the paragraph (or heading) before a picture starts, or at its first paragraph.
-    private static func open(_ id: String, at picture: String?, _ library: LibraryModel) -> Document? {
+    private static func open(_ id: String, at picture: String?, pictureFirst: Bool = false, _ library: LibraryModel) -> Document? {
         guard let doc = library.openBook(id) else { return nil }
         let text = ReadingText(blocks: doc.blocks, pictures: doc.pictures ?? [])
         var word = 0
         if let picture, let index = doc.pictures?.firstIndex(where: { $0.file == picture }), index < text.pictureWords.count {
-            word = start(of: max(0, text.pictureWords[index] - 1), in: text)
+            word = pictureFirst ? text.pictureWords[index] : start(of: max(0, text.pictureWords[index] - 1), in: text)
         } else {
             while word < text.total, let block = text.blockIndex(of: word), text.blocks[block].heading || text.isPicture(word) {
                 word += 1
@@ -105,9 +109,13 @@ enum ShotMode {
             library.markFinished(doc.id, share == 1)
         }
         library.flushPendingPosition()
-        guard let book = library.openBook("the-pied-piper") else { return }
-        library.setPosition(book.id, position: book.wordCount * 2 / 5)
-        library.flushPendingPosition()
+        // Dates count whole seconds: the book comes later, so it is the text read last.
+        Task {
+            try? await Task.sleep(for: .seconds(1.5))
+            guard let book = library.openBook("the-pied-piper") else { return }
+            library.setPosition(book.id, position: book.wordCount * 2 / 5)
+            library.flushPendingPosition()
+        }
     }
 
     // MARK: What was left out
@@ -117,37 +125,49 @@ enum ShotMode {
     private static func report(_ library: LibraryModel) -> UUID? {
         let texts = library.shortTexts
         guard let guide = texts.first(where: \.isMarkdown), let story = texts.first(where: { !$0.isMarkdown }) else { return nil }
-        if let have = library.documents.first(where: { $0.title == story.title && library.hasReport($0.id) }) { return have.id }
-        let pages = bookPages(title: story.title, guide: guide.text)
+        let pages = bookPages(title: story.title, guide: guide.text, story: story.text)
         let cleanup = PDFTextCleaner.cleanup(pages: pages, outline: [], language: AppLanguage.code)
         return library.addForShot(ImportedText(
             text: cleanup.text(), fileName: "book.pdf", isMarkdown: false, title: story.title, cleanup: cleanup, pages: pages.count))?.id
     }
 
-    /// Title page, copyright page, contents, an empty page, and each section of `guide` as a chapter with a running title and a
-    /// page number.
-    static func bookPages(title: String, guide: String) -> [PDFPageText] {
+    /// Title page, copyright page, contents, an empty page, and each section of `guide` as a chapter of three pages, filled up
+    /// from `story`, with running titles and page numbers. Long enough for the clean-up to know it is a book.
+    static func bookPages(title: String, guide: String, story: String) -> [PDFPageText] {
         func page(_ lines: [(String, Double)]) -> PDFPageText {
             PDFPageText(text: lines.map(\.0).joined(separator: "\n"), lineSizes: lines.map(\.1))
         }
-        let chapters = guide.components(separatedBy: "## ").dropFirst().map { section -> (title: String, text: [String]) in
+        let chapters = guide.components(separatedBy: "## ").dropFirst().map { section -> (title: String, text: String) in
             let lines = section.components(separatedBy: "\n").filter { !$0.isEmpty }
-            return (lines.first ?? "", Array(lines.dropFirst()))
+            return (lines.first ?? "", lines.dropFirst().joined(separator: " "))
         }
+        let words = story.split(whereSeparator: \.isWhitespace).map(String.init)
+        // Every chapter begins elsewhere in the story, so no two pages are the same.
+        func body(_ index: Int, _ text: String) -> [String] {
+            let from = words.count * index / max(1, chapters.count)
+            let all: [String] = [text] + Array(words[from...]) + Array(words[..<from])
+            return wrapped(all.joined(separator: " "))
+        }
+        let perPage = 26
+        let pagesEach = 3
         var contents: [(String, Double)] = [("Contents", 18)]
         for (index, chapter) in chapters.enumerated() {
-            contents.append((chapter.title + " . . . . . . . . . . " + String(index + 5), 11))
+            contents.append((chapter.title + " . . . . . . . . . . " + String(index * pagesEach + 5), 11))
         }
         var pages: [PDFPageText] = []
         pages.append(page([(title, 26), ("Lagom", 14)]))
-        pages.append(page([("Copyright \u{A9} 2026 Lagom", 9), ("ISBN 978-3-16-148410-0", 9), ("All rights reserved.", 9)]))
+        pages.append(page([("Copyright \u{A9} 2026 Lagom", 9), ("All rights reserved.", 9), ("First published in 2026", 9),
+                           ("ISBN 978-3-16-148410-0", 9)]))
         pages.append(page(contents))
         pages.append(page([("", 0)]))
         for (index, chapter) in chapters.enumerated() {
-            var lines: [(String, Double)] = [(title, 9), (chapter.title, 18)]
-            for line in chapter.text.flatMap({ wrapped($0) }) { lines.append((line, 11)) }
-            lines.append((String(index + 5), 9))
-            pages.append(page(lines))
+            let lines = body(index, chapter.text)
+            for part in 0..<pagesEach {
+                var out: [(String, Double)] = part == 0 ? [(chapter.title, 18)] : [(title, 9)]
+                for line in lines.dropFirst(part * perPage).prefix(perPage) { out.append((line, 11)) }
+                out.append((String(index * pagesEach + part + 5), 9))
+                pages.append(page(out))
+            }
         }
         return pages
     }

@@ -1,42 +1,75 @@
 name: screenshots
 # Real screenshots of the app on an iPhone and an iPad simulator. Manual: Actions > screenshots > Run workflow.
-# Output: the artifacts "shots-iphone" and "shots-ipad", <language>/<device>/NN-<scene>.png. Unpack both into one folder, then
+# Output: the artifacts "shots-<device>-<n>", <language>/<device>/NN-<scene>.png. Unpack all of them into one folder, then
 #   node tools/screenshots/carousel.js --shots FOLDER --jpeg        makes the connected App Store pictures in assets/store
-# Standard Mac runners are free while this repository is public.
+#   node tools/screenshots/views.js --shots FOLDER                  makes the headers and the views of the search results
+# Standard Mac runners are free while this repository is public. Intel Macs are slower but have no queue.
 on:
   workflow_dispatch:
     inputs:
       runner:
         description: "Runner label"
-        default: "macos-latest"
+        default: "macos-26-intel"
       languages:
         description: "Languages with a space between, for example: en de fr. Empty: all 24"
         default: ""
 jobs:
-  shots:
-    runs-on: ${{ inputs.runner || 'macos-latest' }}
-    timeout-minutes: 150
-    strategy:
-      fail-fast: false
-      matrix:
-        device: [iphone, ipad]
-    env:
-      LANGUAGES: ${{ inputs.languages }}
+  build:
+    runs-on: ${{ inputs.runner || 'macos-26-intel' }}
+    timeout-minutes: 60
+    outputs:
+      groups: ${{ steps.groups.outputs.groups }}
     steps:
       - uses: actions/checkout@v4
       - run: bash tools/fetch_onnx.sh
-      - run: brew install xcodegen
-      - run: xcodegen generate
+      - name: Get xcodegen
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/xcodegen.zip" https://github.com/yonaskolb/XcodeGen/releases/latest/download/xcodegen.zip
+          unzip -q "$RUNNER_TEMP/xcodegen.zip" -d "$RUNNER_TEMP"
+          "$RUNNER_TEMP/xcodegen/bin/xcodegen" generate
       - name: Build Debug for the simulator
         run: |
           set -o pipefail
           xcodebuild -project DyslexiaRead.xcodeproj -scheme DyslexiaRead \
             -destination 'generic/platform=iOS Simulator' -derivedDataPath build/app \
             -configuration Debug CODE_SIGNING_ALLOWED=NO build | tail -30
+          tar -czf app.tgz -C build/app/Build/Products/Debug-iphonesimulator DyslexiaRead.app
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app
+          path: app.tgz
+      - id: groups
+        env:
+          LANGUAGES: ${{ inputs.languages }}
+        run: |
+          if [ -n "$LANGUAGES" ]; then
+            python3 -c 'import json,os; print("groups=" + json.dumps([os.environ["LANGUAGES"]]))' >> "$GITHUB_OUTPUT"
+          else
+            echo 'groups=["en es fr fr-CA de it","pt-BR pt-PT nl sv da nb","fi pl cs sk hu ro","hr ca tr id ms vi"]' >> "$GITHUB_OUTPUT"
+          fi
+  shots:
+    needs: build
+    runs-on: ${{ inputs.runner || 'macos-26-intel' }}
+    timeout-minutes: 170
+    strategy:
+      fail-fast: false
+      matrix:
+        languages: ${{ fromJSON(needs.build.outputs.groups) }}
+        device: [iphone, ipad]
+    env:
+      LANGUAGES: ${{ matrix.languages }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/screenshots
+      - uses: actions/download-artifact@v4
+        with:
+          name: app
+      - run: tar -xzf app.tgz
       - name: Take the screenshots
-        run: tools/screenshots/shoot.sh build/app/Build/Products/Debug-iphonesimulator/DyslexiaRead.app build/shots ${{ matrix.device }} "$LANGUAGES"
+        run: tools/screenshots/shoot.sh "$PWD/DyslexiaRead.app" build/shots ${{ matrix.device }} "$LANGUAGES"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: shots-${{ matrix.device }}
+          name: shots-${{ matrix.device }}-${{ strategy.job-index }}
           path: build/shots

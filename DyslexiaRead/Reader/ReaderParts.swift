@@ -403,11 +403,14 @@ struct ReaderStrip: View {
             HStack(spacing: 6) {
                 Image(systemName: symbol)
                     .accessibilityHidden(true)
-                title
-                    .lineLimit(2)
-                    .multilineTextAlignment(.center)
-                    .minimumScaleFactor(0.7)
-                if needsPlus { PlusTag() }
+                // Three of these share a phone's width, so "Plus" stands under the words, not beside them.
+                VStack(spacing: 1) {
+                    title
+                        .lineLimit(needsPlus ? 1 : 2)
+                        .multilineTextAlignment(.center)
+                        .minimumScaleFactor(0.7)
+                    if needsPlus { PlusTag() }
+                }
             }
             .font(ChromeFont.label(.subheadline, bold: bold || area != nil))
             .padding(.horizontal, 10)
