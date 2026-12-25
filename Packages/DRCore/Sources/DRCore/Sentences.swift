@@ -34,7 +34,7 @@ extension TextModel {
         let words = renderedWords(text)
         var starts = Set(text.blockStartWords.map { $0 - text.firstWord })
         starts.insert(0)
-        return sentenceRanges(words: words, paragraphStarts: starts).map {
+        return sentenceRanges(words: words, paragraphStarts: starts, tight: text.tightWords).map {
             ($0.lowerBound + text.firstWord)..<($0.upperBound + text.firstWord)
         }
     }
@@ -57,7 +57,7 @@ extension TextModel {
             let end = b.start + b.words.count
             if end <= words.lowerBound { continue }
             if b.start >= words.upperBound { break }
-            for r in sentenceRanges(words: b.words, paragraphStarts: [0]) {
+            for r in sentenceRanges(words: b.words, paragraphStarts: [0], tight: b.tight) {
                 let g = (r.lowerBound + b.start)..<(r.upperBound + b.start)
                 if g.overlaps(words) { out.append(g) }
             }
@@ -78,7 +78,7 @@ extension TextModel {
 
     /// The splitter. `words` are one run of text; `paragraphStarts` are local indices where a new paragraph or
     /// heading begins (a sentence always ends before them). Returns local ranges covering every word once.
-    public static func sentenceRanges(words: [String], paragraphStarts: Set<Int>) -> [Range<Int>] {
+    public static func sentenceRanges(words: [String], paragraphStarts: Set<Int>, tight: Set<Int> = []) -> [Range<Int>] {
         guard !words.isEmpty else { return [] }
         var out: [Range<Int>] = []
         var start = 0
@@ -93,6 +93,9 @@ extension TextModel {
                 while end < words.count, !paragraphStarts.contains(end), SentenceRules.isOnlyClosers(words[end]) { end += 1 }
                 breakHere = true
             }
+            // Thai and Lao have no full stop: a space is the pause. Units of at least 6 words, so the band stays calm.
+            if !breakHere, end < words.count, !tight.isEmpty, !tight.contains(end), end - start >= SentenceRules.minimumPhrase,
+               SentenceRules.isSpacePaused(words[i]), SentenceRules.isSpacePaused(words[end]) { breakHere = true }
             if breakHere || end >= words.count {
                 out.append(start..<min(end, words.count))
                 start = end
@@ -117,8 +120,8 @@ extension TextModel {
 enum SentenceRules {
     static let terminals: Set<Character> = [".", "!", "?", "…", "‼", "⁇", "⁈", "⁉"]
     /// These end a sentence whatever comes next (no letter case in CJK).
-    static let cjkTerminals: Set<Character> = ["。", "！", "？"]
-    static let closers: Set<Character> = ["\"", "'", ")", "]", "}", "”", "’", "»", "›", "」", "』", "）", "】", "\u{00A0}", "\u{202F}"]
+    static let cjkTerminals: Set<Character> = ["。", "！", "？", "｡", "．", "﹖", "﹗", "؟", "۔", "।", "॥", "։", "។", "៕", "။", "۞"]
+    static let closers: Set<Character> = ["\"", "'", ")", "]", "}", "”", "’", "»", "›", "」", "』", "）", "】", "》", "〉", "〕", "\u{00A0}", "\u{202F}"]
     static let openers: Set<Character> = ["\"", "'", "(", "[", "{", "“", "‘", "„", "‚", "«", "‹", "¿", "¡", "—", "–", "-", "「", "『", "（", "【", "\u{00A0}", "\u{202F}"]
 
     /// Lowercased abbreviations without their final period. Multi-language (en fr es de it pt nl sv pl tr).
@@ -152,8 +155,12 @@ enum SentenceRules {
         let core = stripped(word)
         guard let last = core.last else { return false }
         if cjkTerminals.contains(last) { return true }
+        // NFC turns the Greek question mark (U+037E) into ";". It only ends a sentence after a Greek letter.
+        if last == ";", let l = core.dropLast().last(where: { $0.isLetter })?.unicodeScalars.first, ScriptProfile.script(of: l) == .greek {
+            return !(next.map { $0.isLetter && $0.isLowercase } ?? false)
+        }
         guard terminals.contains(last) else { return false }
-        if let n = next, n.isLetter, n.isLowercase { return false }
+        if let n = next, n.isLetter, n.isLowercase, !isGeorgian(n) { return false }
         if last == "." {
             let body = String(core.dropLast()).lowercased()
             let bare = String(body.drop { openers.contains($0) })
@@ -167,6 +174,17 @@ enum SentenceRules {
         }
         return true
     }
+
+    static let minimumPhrase = 6
+
+    /// Thai and Lao words: the scripts that mark a pause with a space and nothing else.
+    static func isSpacePaused(_ word: String) -> Bool {
+        guard let s = word.unicodeScalars.lazy.compactMap({ ScriptProfile.script(of: $0) }).first else { return false }
+        return s == .thai || s == .lao
+    }
+
+    /// Unicode gives Georgian letters capital forms that nobody starts a sentence with, so they all count as small.
+    static func isGeorgian(_ c: Character) -> Bool { c.unicodeScalars.first.map { (0x10D0...0x10FF).contains($0.value) } ?? false }
 
     /// `word` without trailing closing quotes, brackets and no-break spaces.
     static func stripped(_ word: String) -> Substring {

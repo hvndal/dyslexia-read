@@ -45,7 +45,12 @@ public enum ResumeRecap {
         for b in blocks {
             let lo = max(r.lowerBound, b.start), hi = min(r.upperBound, b.start + b.words.count)
             guard lo < hi else { continue }
-            parts.append(b.words[(lo - b.start)..<(hi - b.start)].joined(separator: " "))
+            var line = ""
+            for k in (lo - b.start)..<(hi - b.start) {
+                if !line.isEmpty, !b.tight.contains(k) { line += " " }
+                line += b.words[k]
+            }
+            parts.append(line)
         }
         return parts.isEmpty ? nil : parts.joined(separator: "\n")
     }

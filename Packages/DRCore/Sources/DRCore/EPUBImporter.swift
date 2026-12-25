@@ -221,7 +221,7 @@ public enum EPUBImporter {
 
     // MARK: XHTML to text
 
-    private static let skipElements: Set<String> = ["head", "script", "style", "nav", "svg", "math", "noscript", "template"]
+    private static let skipElements: Set<String> = ["head", "script", "style", "nav", "svg", "math", "noscript", "template", "rt", "rp"]
     static let blockElements: Set<String> = [
         "p", "div", "section", "article", "aside", "header", "footer", "main", "blockquote", "pre", "ul", "ol", "li",
         "dl", "dt", "dd", "table", "tr", "caption", "figure", "figcaption", "hr", "address", "fieldset", "details",
@@ -238,10 +238,9 @@ public enum EPUBImporter {
         var hiddenDepth = 0
 
         func flush() {
-            let t = collapse(current)
+            let pieces = Text.paragraphs(current).map(collapse)
             current = ""
-            guard !t.isEmpty else { return }
-            out.append(inHeading ? "## " + t : t)
+            for t in pieces where !t.isEmpty { out.append(inHeading ? "## " + t : t) }
         }
 
         for token in tokenize(xhtml) {
@@ -257,7 +256,7 @@ public enum EPUBImporter {
                 }
                 if hiddenDepth > 0, !selfClosing, !voidElements.contains(name) { hiddenDepth += 1; continue }
                 if attrs["hidden"] != nil, !selfClosing, !voidElements.contains(name) { hiddenDepth = 1; flush(); continue }
-                if name == "br" { current += " "; continue }
+                if name == "br" { current += "\u{0B}"; continue }
                 if blockElements.contains(name) {
                     flush()
                     // Sloppy markup may never close a heading, so any other block element ends it.
@@ -460,10 +459,21 @@ public enum EPUBImporter {
 
     /// Whitespace (including no-break and zero-width spaces) collapsed to single spaces, trimmed.
     static func collapse(_ s: String) -> String {
-        var parts: [Substring] = []
         let cleaned = String(String.UnicodeScalarView(s.unicodeScalars.filter { $0.value != 0x200B && $0.value != 0xFEFF && $0.value != 0x00AD }))
-        for w in cleaned.split(whereSeparator: { $0.isWhitespace }) { parts.append(w) }
-        return parts.joined(separator: " ")
+        var out = ""
+        var rest = cleaned[...]
+        while true {
+            let gap = rest.prefix { $0.isWhitespace }
+            rest = rest[gap.endIndex...]
+            let word = rest.prefix { !$0.isWhitespace }
+            if word.isEmpty { return out }
+            if let a = out.unicodeScalars.last, let b = word.unicodeScalars.first {
+                let broken = gap.contains { $0 == "\n" || $0 == "\r" || $0 == "\r\n" }
+                if !(broken && Segmentation.joinsTight(a, b)) { out.append(" ") }
+            }
+            out.append(contentsOf: word)
+            rest = rest[word.endIndex...]
+        }
     }
 
     static func decode(_ data: Data) -> String {

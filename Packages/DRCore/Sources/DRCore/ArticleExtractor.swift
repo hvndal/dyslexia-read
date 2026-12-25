@@ -863,7 +863,7 @@ private final class Page {
             case .br:
                 if preDepth > 0 { flush() }
                 else if lastWasBreak { flush() }
-                else { appendSpace(); lastWasBreak = true }
+                else { appendBreak(); lastWasBreak = true }
             case .a:
                 linkDepth += 1
             case .header:
@@ -912,7 +912,13 @@ private final class Page {
         }
 
         private mutating func appendSpace() {
-            if let last = line.last, last != 0x20 { line.append(0x20) }
+            if let last = line.last, last != 0x20 { if last == 0x0A { line[line.count - 1] = 0x20 } else { line.append(0x20) } }
+        }
+
+        /// A `<br>`: a vertical tab until `flush`, which knows the letters on both sides.
+        private mutating func appendBreak() {
+            guard let last = line.last else { return }
+            if last == 0x20 || last == 0x0A { line[line.count - 1] = 0x0B } else { line.append(0x0B) }
         }
 
         private mutating func appendText(_ node: Node) {
@@ -923,7 +929,11 @@ private final class Page {
             for b in scratch {
                 if isSpaceByte(b) {
                     if preDepth > 0, b == 0x0A { flush(); continue }
-                    if let last = line.last, last != 0x20 { line.append(0x20) }
+                    // A line break in the page source stays a line feed here, so `Text.normalize` can drop it between
+                    // two letters of a script written without spaces.
+                    let isBreak = b == 0x0A || b == 0x0D
+                    if let last = line.last, last != 0x20, last != 0x0A, last != 0x0B { line.append(isBreak ? 0x0A : 0x20) }
+                    else if isBreak, line.last == 0x20, !lastWasBreak { line[line.count - 1] = 0x0A }
                     continue
                 }
                 line.append(b)
@@ -943,9 +953,13 @@ private final class Page {
                 lastWasBreak = false
             }
             guard visible > 0 else { return }
-            let text = Text.normalize(String(decoding: line, as: UTF8.self))
-            guard !text.isEmpty else { return }
-            emit(text, link: linkVisible, chars: visible)
+            let pieces = Text.paragraphs(String(decoding: line, as: UTF8.self))
+            for piece in pieces {
+                let text = Text.normalize(piece)
+                guard !text.isEmpty else { continue }
+                // A paragraph cut at line breaks shares its links evenly: the "mostly links" test needs one ratio.
+                emit(text, link: linkVisible / pieces.count, chars: visible / pieces.count)
+            }
         }
 
         private mutating func emit(_ text: String, link: Int, chars: Int) {
@@ -1044,10 +1058,28 @@ private final class Page {
 
 // MARK: - Text helpers
 
-private enum Text {
+enum Text {
     /// One line: white space collapsed, invisible characters removed, ends trimmed.
     static func clean(_ s: String) -> String {
         normalize(s.replacingOccurrences(of: "\u{00A0}", with: " ").replacingOccurrences(of: "\u{202F}", with: " "))
+    }
+
+    /// Splits at the `<br>` marks that end a paragraph (`Segmentation.breakEndsParagraph`); the others become spaces.
+    static func paragraphs(_ s: String) -> [String] {
+        guard s.utf8.contains(0x0B) else { return [s] }
+        var out = [""]
+        var previous: Unicode.Scalar?
+        let v = s.unicodeScalars
+        var i = v.startIndex
+        while i != v.endIndex {
+            let u = v[i]
+            i = v.index(after: i)
+            if u.value != 0x0B { out[out.count - 1].unicodeScalars.append(u); if !u.properties.isWhitespace { previous = u }; continue }
+            var j = i
+            while j != v.endIndex, v[j].value == 0x20 || v[j].value == 0x0A { j = v.index(after: j) }
+            if j != v.endIndex, let a = previous, Segmentation.breakEndsParagraph(a, v[j]) { out.append("") } else { out[out.count - 1].append(" ") }
+        }
+        return out
     }
 
     /// Paragraph text from the page, ready for the reader.
@@ -1075,6 +1107,7 @@ private enum Text {
                     if gluedAfter || gluedBefore { out.append(only); previous = only; return }
                 }
             }
+            if run.contains("\n"), let p = previous, Segmentation.joinsTight(p, next) { return }
             out.append(" ")
             previous = " "
         }
@@ -1110,7 +1143,8 @@ private enum Text {
     /// Han, kana and Thai: scripts that run words together.
     private static func isUnspaced(_ v: UInt32) -> Bool {
         (v >= 0x4E00 && v <= 0x9FFF) || (v >= 0x3400 && v <= 0x4DBF) || (v >= 0xF900 && v <= 0xFAFF) || (v >= 0x20000 && v <= 0x2FA1F)
-            || (v >= 0x3040 && v <= 0x30FF) || (v >= 0x31F0 && v <= 0x31FF) || (v >= 0x0E00 && v <= 0x0E7F)
+            || (v >= 0x3040 && v <= 0x30FF) || (v >= 0x31F0 && v <= 0x31FF) || (v >= 0x0E00 && v <= 0x0EFF)
+            || (v >= 0x1000 && v <= 0x109F) || (v >= 0x1780 && v <= 0x17FF)
     }
 }
 

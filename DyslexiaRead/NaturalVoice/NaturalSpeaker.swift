@@ -53,7 +53,7 @@ final class NaturalSpeaker {
     private func speak(words: [String], language: String, style: String, rate: Double) async throws {
         let pieces = NaturalVoiceText.pieces(of: words)
         func make(_ range: Range<Int>) -> Task<NaturalVoiceEngine.Audio, Error> {
-            let text = words[range].joined(separator: " ")
+            let text = Segmentation.spoken(Array(words[range]))
             return Task.detached(priority: .userInitiated) {
                 try await NaturalVoiceEngine.shared().synthesize(text, language: language, style: style, speed: rate)
             }

@@ -16,7 +16,7 @@ enum DocumentLanguage {
     /// Primary language of a text as a lower-case code ("en", "de", "pt"; a region or script is dropped), or nil when
     /// the sample is too short (under 20 characters) or the recogniser is not at least half sure.
     static func detect(in text: String) -> String? {
-        let sample = String(text.prefix(sampleLength))
+        let sample = String(text.prefix(sampleLength)).replacingOccurrences(of: "\u{200B}", with: "")
         guard sample.count >= 20 else { return nil }
         let recognizer = NLLanguageRecognizer()
         recognizer.processString(sample)

@@ -176,7 +176,7 @@ public final class ReadingText: @unchecked Sendable {
               let b = blockIndex(of: from) else { return "" }
         let end = starts[b] + blocks[b].words.count
         let to = min(end, from + min(max(1, count), 100))
-        let text = tokens(from..<to).filter { $0 != TextModel.pictureWord }.joined(separator: " ")
+        let text = Segmentation.spoken(tokens(from..<to).filter { $0 != TextModel.pictureWord })
         // A paragraph in a script without spaces is one word, so characters count too.
         if text.count > 60 { return TextModel.shorten(text, limit: 60) }
         return to < end ? text + "…" : text

@@ -95,20 +95,21 @@ public struct Document: Codable, Identifiable, Equatable, Sendable {
     public var segmentation: Int?
 
     /// Computes `wordCount`. Dates are whole seconds so a save and load round trip is exact.
-    public init(title: String, text: String, isMarkdown: Bool = false) {
+    public init(title: String, text: String, isMarkdown: Bool = false, segmentation: Int? = nil) {
         let now = Document.wholeSeconds(Date())
         self.id = UUID()
         self.title = title
         self.text = text
         self.isMarkdown = isMarkdown
-        self.wordCount = TextModel.wordCount(TextModel.blocks(from: text, markdown: isMarkdown))
+        self.segmentation = segmentation == Segmentation.none ? nil : segmentation
+        self.wordCount = TextModel.wordCount(TextModel.blocks(from: text, markdown: isMarkdown, segmentation: segmentation))
         self.position = 0
         self.created = now
         self.updated = now
     }
 
     /// Parsed on every call (it walks the whole text). Callers that read it often should keep the result.
-    public var blocks: [Block] { TextModel.blocks(from: text, markdown: isMarkdown) }
+    public var blocks: [Block] { TextModel.blocks(from: text, markdown: isMarkdown, segmentation: segmentation) }
 
     /// `position / wordCount`, 0...1. 1 for a text that is finished, wherever the place is now.
     public var progress: Double {
@@ -150,17 +151,17 @@ public struct Document: Codable, Identifiable, Equatable, Sendable {
         let updated = ((try? c.decodeIfPresent(Date.self, forKey: .updated)) ?? nil)
         self.created = created ?? updated ?? now
         self.updated = updated ?? created ?? now
+        segmentation = ((try? c.decodeIfPresent(Int.self, forKey: .segmentation)) ?? nil).flatMap { $0 >= 0 ? $0 : nil }
         if let wc = (try? c.decodeIfPresent(Int.self, forKey: .wordCount)) ?? nil, wc >= 0 {
             wordCount = wc
         } else {
-            wordCount = TextModel.wordCount(TextModel.blocks(from: text, markdown: isMarkdown))
+            wordCount = TextModel.wordCount(TextModel.blocks(from: text, markdown: isMarkdown, segmentation: segmentation))
         }
         position = max(0, ((try? c.decodeIfPresent(Int.self, forKey: .position)) ?? nil) ?? 0)
         catalogID = (try? c.decodeIfPresent(String.self, forKey: .catalogID)) ?? nil
         pictures = DocumentPicture.list(from: c, forKey: .pictures)
         savedPlaces = ((try? c.decodeIfPresent([Readable<SavedPlace>].self, forKey: .savedPlaces)) ?? nil)?.compactMap(\.value)
         finished = (try? c.decodeIfPresent(Bool.self, forKey: .finished)) ?? nil
-        segmentation = ((try? c.decodeIfPresent(Int.self, forKey: .segmentation)) ?? nil).flatMap { $0 >= 0 ? $0 : nil }
     }
 
     static func wholeSeconds(_ d: Date) -> Date {

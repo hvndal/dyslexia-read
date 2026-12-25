@@ -14,6 +14,7 @@ final class ReaderMemory {
         let text: ReadingText
         let chapters: [Chapter]
         let language: String?
+        let script: Script
     }
 
     /// What is on the screen besides the saved word.
@@ -51,7 +52,8 @@ final class ReaderMemory {
         if let prepared, key == wanted { return prepared }
         let blocks = document.blocks
         let made = Prepared(text: ReadingText(blocks: blocks, pictures: document.pictures ?? []),
-                            chapters: Chapters.list(blocks), language: DocumentLanguage.detect(in: document.text))
+                            chapters: Chapters.list(blocks), language: DocumentLanguage.detect(in: document.text),
+                            script: ScriptProfile.dominant(in: document.text))
         key = wanted
         prepared = made
         return made

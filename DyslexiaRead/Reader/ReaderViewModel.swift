@@ -99,6 +99,7 @@ final class ReaderViewModel {
     @ObservationIgnored private(set) var text = ReadingText(blocks: [])
     @ObservationIgnored private var chapters: [Chapter] = []
     @ObservationIgnored private var language: String?
+    @ObservationIgnored private var script: Script = .latin
     @ObservationIgnored private var isLoaded = false
     @ObservationIgnored private var startPosition = 0
     @ObservationIgnored private var inputs: SurfaceInputs?
@@ -193,6 +194,7 @@ final class ReaderViewModel {
         text = prepared.text
         chapters = prepared.chapters
         language = prepared.language
+        script = prepared.script
         startPosition = text.total > 0 ? min(max(0, doc.position), text.total - 1) : 0
         isEmpty = text.total == 0
         isLoaded = true
@@ -295,7 +297,7 @@ final class ReaderViewModel {
     private func drawnStyle(_ settings: ReaderSettings) -> ReaderStyle {
         ReaderStyle(fontId: settings.fontId, sizePt: settings.sizePt, letterEm: settings.letterEm,
                     lineHeight: ReaderLineHeight.drawn(settings.lineHeight, language: language),
-                    paragraphSpacing: settings.paragraphSpacing, boldStarts: features.boldStarts)
+                    paragraphSpacing: settings.paragraphSpacing, boldStarts: features.boldStarts, script: script)
     }
 
     /// Other words are on show, or the same ones in another layout. `old` is nil when nobody read on.
@@ -453,7 +455,7 @@ final class ReaderViewModel {
 
     /// The words of a range as VoiceOver says them.
     private func words(_ range: Range<Int>) -> String {
-        (PictureText.run(range, in: text, describing: true)?.words ?? []).filter { !$0.isEmpty }.joined(separator: " ")
+        Segmentation.spoken((PictureText.run(range, in: text, describing: true)?.words ?? []).filter { !$0.isEmpty })
     }
 
     private func announceLine() {

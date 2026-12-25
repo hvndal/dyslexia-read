@@ -51,6 +51,8 @@ struct ReaderStyle: Equatable {
     var paragraphSpacing: Double = ReaderSettings.legacyParagraphSpacing
     /// Labs: the first part of longer words in the bold face.
     var boldStarts: Bool = false
+    /// The letters most of the text is written in: joined letters get no gaps, Arabic and Hebrew begin on the right.
+    var script: Script = .latin
 
     /// The style of these settings as they are. Bold word starts stay off here (the reader turns them on itself when
     /// the experiment is allowed); they hardly change the characters per line Settings measures with this.
@@ -63,13 +65,14 @@ struct ReaderStyle: Equatable {
     }
 
     init(fontId: String, sizePt: Int, letterEm: Double, lineHeight: Double,
-         paragraphSpacing: Double = ReaderSettings.legacyParagraphSpacing, boldStarts: Bool = false) {
+         paragraphSpacing: Double = ReaderSettings.legacyParagraphSpacing, boldStarts: Bool = false, script: Script = .latin) {
         self.fontId = fontId
         self.sizePt = sizePt
         self.letterEm = letterEm
         self.lineHeight = lineHeight
         self.paragraphSpacing = paragraphSpacing
         self.boldStarts = boldStarts
+        self.script = script
     }
 
     /// The point size the font is really drawn at: `sizePt` scaled so the x-height matches the reference font's.
@@ -236,11 +239,14 @@ enum ReaderTypesetter {
         let size = style.pointSize
         let body = font(fontId: style.fontId, size: size, bold: false)
         let face = ReaderFont.byId(style.fontId)
-        let letterKern = CGFloat(face.addedLetterEm(style.letterEm)) * size
-        let spaceKern = CGFloat(face.addedLetterEm(style.letterEm) + face.addedWordEm(style.letterEm)) * size
+        let rules = ScriptProfile.of(style.script)
+        let letters = rules.keepsLettersTogether ? 0 : face.addedLetterEm(style.letterEm)
+        let letterKern = CGFloat(letters) * size
+        let spaceKern = CGFloat(letters + face.addedWordEm(style.letterEm)) * size
 
         let paragraph = NSMutableParagraphStyle()
-        paragraph.alignment = .left
+        paragraph.alignment = rules.isRightToLeft ? .right : .left
+        if rules.isRightToLeft { paragraph.baseWritingDirection = .rightToLeft }
         paragraph.lineBreakMode = .byWordWrapping
         paragraph.lineBreakStrategy = []
         paragraph.hyphenationFactor = 0
@@ -280,7 +286,7 @@ enum ReaderTypesetter {
         let face = ReaderFont.byId(style.fontId)
         let bold = ReaderFace.boldAttributes(face, size: style.pointSize)
         let ranges = rendered.wordRanges
-        if style.boldStarts {
+        if style.boldStarts, ScriptProfile.of(style.script).allowsBoldStarts {
             // Labs: the start of each longer word in the bold face (DRCore `BoldStart`). Headings are bold already
             // (set below, over this).
             // Semibold where the font has it (the device's own fonts); the other families have Regular and Bold only.

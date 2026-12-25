@@ -53,7 +53,8 @@ struct ImportEPUBReader {
     private(set) var files: [Int] = []
     private(set) var paths: [String] = []
 
-    private static let skipped: Set<String> = ["head", "script", "style", "noscript", "template", "audio", "video", "iframe", "object"]
+    private static let skipped: Set<String> = ["head", "script", "style", "noscript", "template", "audio", "video", "iframe", "object",
+                                               "rt", "rp"]      // The small reading aid above Japanese words would be read twice.
     private static let pageKinds: Set<String> = ["pagebreak", "doc-pagebreak", "pagenum", "pageno", "pagenumber", "page-number", "page_number", "pagenumbers"]
     private static let noteKinds: Set<String> = ["footnote", "footnotes", "endnote", "endnotes", "rearnote", "rearnotes", "note", "doc-footnote", "doc-endnote", "doc-endnotes"]
 
@@ -227,13 +228,18 @@ struct ImportEPUBReader {
         close(0)
     }
 
-    /// One line. White space of any length is one space in a book of this kind.
+    /// One line. White space of any length is one space in a book of this kind. A line break inside Japanese, Chinese or Thai
+    /// text is none.
     static func tidy(_ s: String) -> String {
-        var out = String.UnicodeScalarView(), space = false
+        var out = String.UnicodeScalarView(), space = false, broken = false
         out.reserveCapacity(s.utf8.count)
         for u in s.unicodeScalars {
-            if u == " " || u == "\n" || u == "\t" || u == "\r" || u.value == 0x2028 { space = true; continue }
-            if space { out.append(" "); space = false }
+            if u == " " || u == "\n" || u == "\t" || u == "\r" || u.value == 0x2028 { space = true; if u != " " && u != "\t" { broken = true }; continue }
+            if space {
+                if !(broken && out.last.map { Segmentation.joinsTight($0, u) } == true) { out.append(" ") }
+                space = false
+                broken = false
+            }
             out.append(u)
         }
         return ImportText.line(String(out))

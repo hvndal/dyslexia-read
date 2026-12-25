@@ -7,13 +7,14 @@ public enum SpeechPlan {
     public static let fallbackDelay: Double = 0.7
 
     /// UTF-16 start offset of each word in `words.joined(separator: " ")`.
-    public static func offsets(for words: [String]) -> [Int] {
+    public static func offsets(for words: [String], tight: Set<Int> = []) -> [Int] {
         var out: [Int] = []
         out.reserveCapacity(words.count)
         var pos = 0
-        for w in words {
+        for (i, w) in words.enumerated() {
+            if i > 0, !tight.contains(i) { pos += 1 }
             out.append(pos)
-            pos += w.utf16.count + 1
+            pos += w.utf16.count
         }
         return out
     }
@@ -57,8 +58,8 @@ public enum SpeechPlan {
         return zip(words, lengths).map { w, len in
             var t = perWord * (0.55 + 0.45 * Double(len) / average)
             switch lastMeaningfulCharacter(w) {
-            case ".", "!", "?", "…", "。", "！", "？": t += perWord * 0.9
-            case ",", ";", ":", "，", "；", "：", "、": t += perWord * 0.4
+            case ".", "!", "?", "…", "。", "！", "？", "؟", "۔", "।", "॥", "։": t += perWord * 0.9
+            case ",", ";", ":", "，", "；", "：", "、", "،", "؛": t += perWord * 0.4
             default: break
             }
             return max(0.09, t)

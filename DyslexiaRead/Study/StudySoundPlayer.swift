@@ -117,7 +117,8 @@ final class StudySoundPlayer {
         AudioSessionOwner.shared.release(.studySound)
     }
 
-    /// After a phone call, or when headphones come and go, the engine has stopped: start the same sound again.
+    /// After a phone call, or when another loudspeaker is chosen, the engine has stopped: start the same sound again. When the
+    /// headphones are pulled out the sound stops, so it never fills a quiet room. A tap on its tile starts it again.
     private func watch() {
         let center = NotificationCenter.default
         watchers.append(center.addObserver(forName: .AVAudioEngineConfigurationChange, object: engine, queue: .main) { [weak self] _ in
@@ -130,13 +131,25 @@ final class StudySoundPlayer {
             guard ended, options?.contains(.shouldResume) == true else { return }
             MainActor.assumeIsolated { self?.restart() }
         })
+        watchers.append(center.addObserver(forName: AVAudioSession.routeChangeNotification, object: nil, queue: .main) { [weak self] note in
+            let reason = (note.userInfo?[AVAudioSessionRouteChangeReasonKey] as? NSNumber)?.uintValue ?? 99
+            guard ListenInterruption.shouldPauseOnRouteChange(reasonRaw: reason) else { return }
+            MainActor.assumeIsolated {
+                self?.stop()
+                self?.loopNode.stop()
+            }
+        })
     }
 
     private func restart() {
         guard let sound = playing ?? wanted else { return }
         playing = nil
         let volume = self.volume
-        Task { await play(sound, volume: volume) }
+        Task {
+            // The headphones may have been pulled out in the meantime.
+            guard wanted == sound else { return }
+            await play(sound, volume: volume)
+        }
     }
 
     private func makeBuffer(_ samples: [Float]) -> AVAudioPCMBuffer? {

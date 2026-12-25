@@ -8,13 +8,27 @@ public struct Block: Equatable, Sendable {
     /// Global index of this block's first word.
     public var start: Int
     public var words: [String]
+    /// Indices in `words` that follow the word before them without a space (`Segmentation.marked`). Empty otherwise.
+    public var tight: Set<Int>
 
     /// A heading without a `level` is a main heading, so calls from before there were levels mean what they meant.
-    public init(heading: Bool, level: Int? = nil, start: Int, words: [String]) {
+    public init(heading: Bool, level: Int? = nil, start: Int, words: [String], tight: Set<Int> = []) {
         self.heading = heading
         self.level = heading ? min(max(level ?? 1, 1), 6) : 0
         self.start = start
         self.words = words
+        self.tight = tight
+    }
+
+    /// The first words as one line, with a space only where the text has one. Pictures are left out.
+    func line(_ count: Int) -> String {
+        var out = "", taken = 0
+        for (i, word) in words.enumerated() where word != TextModel.pictureWord && taken < count {
+            if !out.isEmpty, !tight.contains(i) { out += " " }
+            out += word
+            taken += 1
+        }
+        return out
     }
 
     /// True for a paragraph that holds nothing but the picture mark: the place of a picture.
@@ -35,13 +49,16 @@ public struct RenderedText: Sendable {
     /// Global indices of words that start a paragraph (heading or body). A page that begins mid-paragraph
     /// does not list its first word here.
     public let blockStartWords: [Int]
+    /// Word indices counted from `firstWord` that follow the word before them without a space.
+    public let tightWords: Set<Int>
 
-    public init(string: String, firstWord: Int, wordRanges: [Range<Int>], headingWords: Set<Int>, blockStartWords: [Int]) {
+    public init(string: String, firstWord: Int, wordRanges: [Range<Int>], headingWords: Set<Int>, blockStartWords: [Int], tightWords: Set<Int> = []) {
         self.string = string
         self.firstWord = firstWord
         self.wordRanges = wordRanges
         self.headingWords = headingWords
         self.blockStartWords = blockStartWords
+        self.tightWords = tightWords
     }
 }
 
@@ -70,17 +87,22 @@ public enum TextModel {
     /// - French punctuation spacing: a no-break space (U+00A0) before `?` `!` `:` `;` `»` or after `«` keeps that mark
     ///   in the same word as its neighbour, so no one-character "word" is left to highlight. The narrow no-break
     ///   space (U+202F) never splits a word. Ordinary spaces still separate words.
-    public static func blocks(from raw: String, markdown: Bool) -> [Block] {
-        let source = normalized(raw)
+    /// - `segmentation` is `Document.segmentation`: nil and 0 cut at white space only; `Segmentation.marked` also at the
+    ///   zero-width spaces that `Segmentation.prepare` put where a word starts without a space.
+    public static func blocks(from raw: String, markdown: Bool, segmentation: Int? = nil) -> [Block] {
+        let marked = (segmentation ?? Segmentation.none) >= Segmentation.marked
+        let source = normalized(raw, keepingMarks: marked)
         var blocks: [Block] = []
         var count = 0
         var para: [String] = []
         var inFence = false
 
         func add(_ text: String, heading: Bool, level: Int = 0) {
-            let words = cutIntoWords(text)
+            var words: [String] = []
+            var tight = Set<Int>()
+            if marked { (words, tight) = splitMarked(text) } else { words = cutIntoWords(text) }
             guard !words.isEmpty else { return }
-            blocks.append(Block(heading: heading, level: level, start: count, words: words))
+            blocks.append(Block(heading: heading, level: level, start: count, words: words, tight: tight))
             count += words.count
         }
         func flush() {
@@ -174,6 +196,7 @@ public enum TextModel {
         var ranges: [Range<Int>] = []
         var headings = Set<Int>()
         var starts: [Int] = []
+        var tight = Set<Int>()
         var offset = 0
         var wroteBlock = false
 
@@ -189,7 +212,7 @@ public enum TextModel {
             wroteBlock = true
             if from == 0 { starts.append(b.start) }
             for k in from..<to {
-                if k > from { string.append(" "); offset += 1 }
+                if k > from { if b.tight.contains(k) { tight.insert(ranges.count) } else { string.append(" "); offset += 1 } }
                 let w = b.words[k]
                 let n = w.utf16.count
                 ranges.append(offset..<(offset + n))
@@ -198,7 +221,7 @@ public enum TextModel {
                 if b.heading { headings.insert(b.start + k) }
             }
         }
-        return RenderedText(string: string, firstWord: lo, wordRanges: ranges, headingWords: headings, blockStartWords: starts)
+        return RenderedText(string: string, firstWord: lo, wordRanges: ranges, headingWords: headings, blockStartWords: starts, tightWords: tight)
     }
 
     // MARK: Pictures
@@ -239,7 +262,7 @@ public enum TextModel {
     }
 
     /// Imported text with invisible characters removed, composed to NFC. Text that cannot change is returned as it is.
-    static func normalized(_ raw: String) -> String {
+    static func normalized(_ raw: String, keepingMarks: Bool = false) -> String {
         let settled = raw.unicodeScalars.allSatisfy { u in
             u.value < 0x80 || isSettled(u.value) || u.value == noBreakSpace || u.value == narrowNoBreakSpace
         }
@@ -247,7 +270,7 @@ public enum TextModel {
         var kept = String.UnicodeScalarView()
         var removed = false
         for u in raw.unicodeScalars {
-            if isStrippedInvisible(u.value) { removed = true } else { kept.append(u) }
+            if isStrippedInvisible(u.value), !(keepingMarks && u.value == 0x200B) { removed = true } else { kept.append(u) }
         }
         return nfc(removed ? String(kept) : raw)
     }
@@ -353,6 +376,23 @@ public enum TextModel {
         }
         flush()
         return words
+    }
+
+    /// `splitWords` for a text with `Segmentation.marked`: U+200B separates words too. `tight` are the words that
+    /// follow such a mark, with no white space before them.
+    private static func splitMarked(_ text: String) -> (words: [String], tight: Set<Int>) {
+        var words: [String] = []
+        var tight = Set<Int>()
+        for run in splitWords(text) {
+            var first = true
+            for piece in run.unicodeScalars.split(whereSeparator: { $0.value == 0x200B }) {
+                guard let w = cleanWord(String(piece)) else { continue }
+                if !first { tight.insert(words.count) }
+                words.append(w)
+                first = false
+            }
+        }
+        return (words, tight)
     }
 
     /// Turns narrow no-break spaces (U+202F, French "1 234", "Quoi !") into no-break spaces (U+00A0), which the

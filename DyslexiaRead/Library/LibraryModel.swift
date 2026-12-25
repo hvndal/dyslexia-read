@@ -407,14 +407,24 @@ final class LibraryModel {
         let text = new.cleanup.text()
         // Leaving everything out again can never empty a text.
         guard !LibraryImport.normalize(text).isEmpty else { return }
-        doc.text = text
-        let blocks = TextModel.blocks(from: text, markdown: doc.isMarkdown)
+        // Words are counted the way this text counts them, so a place stays at its word.
+        let isMarked = (doc.segmentation ?? Segmentation.none) >= Segmentation.marked
+        let isMarkdown = doc.isMarkdown
+        let cut = isMarked ? Self.wordStarts(text, markdown: isMarkdown) : (text: text, segmentation: Segmentation.none)
+        let count: (String) -> Int = { piece in
+            guard isMarked else { return ImportCleanup.words(in: piece) }
+            let own = Self.wordStarts(piece, markdown: isMarkdown)
+            return TextModel.wordCount(TextModel.blocks(from: own.text, markdown: isMarkdown, segmentation: own.segmentation))
+        }
+        doc.text = cut.text
+        doc.segmentation = cut.segmentation == Segmentation.none ? nil : cut.segmentation
+        let blocks = doc.blocks
         doc.wordCount = TextModel.wordCount(blocks)
-        doc.position = min(old.cleanup.place(doc.position, movingTo: new.cleanup), doc.wordCount)
+        doc.position = min(old.cleanup.place(doc.position, movingTo: new.cleanup, counting: count), doc.wordCount)
         doc.savedPlaces = doc.savedPlaces.map { places in
             places.map { place in
                 var moved = place
-                moved.word = min(old.cleanup.place(place.word, movingTo: new.cleanup), max(0, doc.wordCount - 1))
+                moved.word = min(old.cleanup.place(place.word, movingTo: new.cleanup, counting: count), max(0, doc.wordCount - 1))
                 return moved
             }
         }
@@ -457,7 +467,8 @@ final class LibraryModel {
         var finalTitle = typed.isEmpty ? TextModel.title(from: body, filename: filename) : typed
         finalTitle = String(finalTitle.prefix(80)).trimmingCharacters(in: .whitespacesAndNewlines)
         if finalTitle.isEmpty { finalTitle = String(localized: "Untitled") }
-        let doc = Document(title: finalTitle, text: body, isMarkdown: isMarkdown)
+        let cut = Self.wordStarts(body, markdown: isMarkdown)
+        let doc = Document(title: finalTitle, text: cut.text, isMarkdown: isMarkdown, segmentation: cut.segmentation)
         save(doc)
         return doc
     }
@@ -730,6 +741,13 @@ final class LibraryModel {
         readyFile = nil
     }
 
+    /// Marks where words start in Japanese, Chinese and Thai, which are written without spaces. Any other text comes back as it is.
+    private static func wordStarts(_ text: String, markdown: Bool) -> (text: String, segmentation: Int) {
+        Segmentation.prepare(text, markdown: markdown) { name in
+            Bundle.main.url(forResource: "phrases-\(name)", withExtension: "json").flatMap { try? Data(contentsOf: $0) }
+        }
+    }
+
     private static func title(of file: ImportedText) -> String {
         let own = (file.title ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
         let title = own.isEmpty ? TextModel.title(from: file.text, filename: file.fileName) : own
@@ -744,7 +762,8 @@ final class LibraryModel {
             errorMessage = String(localized: "There is no text to add.")
             return nil
         }
-        var doc = Document(title: Self.title(of: file), text: body, isMarkdown: file.isMarkdown)
+        let cut = Self.wordStarts(body, markdown: file.isMarkdown)
+        var doc = Document(title: Self.title(of: file), text: cut.text, isMarkdown: file.isMarkdown, segmentation: cut.segmentation)
         var pictures: [DocumentPicture] = []
         for (number, picture) in file.pictures.enumerated() {
             let name = String(format: "p%04d.jpg", number + 1)

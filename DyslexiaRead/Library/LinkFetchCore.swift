@@ -360,6 +360,10 @@ enum LinkContent {
         case "iso-8859-2", "latin2", "l2": return .isoLatin2
         case "windows-1250", "cp1250": return .windowsCP1250
         case "windows-1251", "cp1251": return .windowsCP1251
+        case "shift_jis", "shift-jis", "sjis", "x-sjis", "windows-31j": return .shiftJIS
+        case "euc-jp", "x-euc-jp": return .japaneseEUC
+        case "iso-2022-jp": return .iso2022JP
+        case "koi8-r": return String.Encoding(rawValue: 0x8000_0A02)
         case "windows-1254", "cp1254", "iso-8859-9", "latin5": return .windowsCP1254
         default: return nil
         }

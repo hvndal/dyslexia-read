@@ -35,7 +35,7 @@ public enum TextSearch {
         var found: [FoundWord] = []
         var line = Line()
         for block in blocks where !block.isPicture {
-            line.read(block.words, &letters)
+            line.read(block.words, tight: block.tight, &letters)
             var from = 0
             while let hit = needle.first(in: line, from: from) {
                 let word = line.word(at: hit)
@@ -58,12 +58,16 @@ public enum TextSearch {
         let begin = from.lowerBound, end = to.upperBound
 
         let match = word == lastWord ? String(first[begin..<end])
-            : ([String(first[begin...])] + block.words[(word + 1)..<lastWord] + [String(last[..<end])]).joined(separator: " ")
+            : Segmentation.spoken([String(first[begin...])] + block.words[(word + 1)..<lastWord] + [String(last[..<end])])
         let left = max(0, word - around), right = min(block.words.count, lastWord + 1 + around)
         let before = readable(block.words[left..<word]) + [String(first[..<begin])]
         let after = [String(last[end...])] + readable(block.words[(lastWord + 1)..<right])
-        return FoundWord(word: block.start + word, before: clipStart(before.joined(separator: " "), isCut: left > 0),
-                         match: match, after: clipEnd(after.joined(separator: " "), isCut: right < block.words.count))
+        return FoundWord(word: block.start + word, before: clipStart(besideText(before, block), isCut: left > 0),
+                         match: match, after: clipEnd(besideText(after, block), isCut: right < block.words.count))
+    }
+
+    private static func besideText(_ words: [String], _ block: Block) -> String {
+        block.tight.isEmpty ? words.joined(separator: " ") : Segmentation.spoken(words)
     }
 
     private static func readable(_ words: ArraySlice<String>) -> [String] { words.filter { $0 != TextModel.pictureWord } }
@@ -180,14 +184,16 @@ public enum TextSearch {
         var borders: [UInt8] = []
         var starts: [Int] = []
 
-        mutating func read(_ words: [String], _ letters: inout Letters) {
+        /// A word in `tight` follows the word before it without a space, so letters go on across it.
+        mutating func read(_ words: [String], tight: Set<Int>, _ letters: inout Letters) {
             bytes.removeAll(keepingCapacity: true)
             borders.removeAll(keepingCapacity: true)
             starts.removeAll(keepingCapacity: true)
-            for word in words {
+            for (number, word) in words.enumerated() {
+                let lead = tight.contains(number) ? none : gap
                 let start = bytes.count
                 starts.append(start)
-                var border = gap
+                var border = lead
                 var isPlain = true
                 Letters.ascii.withUnsafeBufferPointer { table in
                     for b in word.utf8 {
@@ -202,7 +208,7 @@ public enum TextSearch {
                 if isPlain { continue }
                 bytes.removeLast(bytes.count - start)
                 borders.removeLast(borders.count - start)
-                border = gap
+                border = lead
                 for u in word.unicodeScalars {
                     let f = letters.fold(u)
                     if f.separates, border == none { border = mark }

@@ -38,8 +38,9 @@ final class ChapterShelf {
         asked.insert(key)
         let text = document.text
         let markdown = document.isMarkdown
+        let segmentation = document.segmentation
         let chapters = await Task.detached(priority: .utility) {
-            Chapters.list(TextModel.blocks(from: text, markdown: markdown))
+            Chapters.list(TextModel.blocks(from: text, markdown: markdown, segmentation: segmentation))
         }.value
         found[key] = chapters
     }

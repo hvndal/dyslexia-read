@@ -181,6 +181,8 @@ public enum PDFTextCleaner {
     }
 
     /// "12", "- 12 -", "Page 12", "12 of 40", "12 / 40", and roman numerals i to xxxix.
+    private static let pageWords = ["第", "стр.", "сторінка", "с.", "σελίδα", "σελ.", "עמוד", "עמ׳", "صفحة", "ص", "صفحه", "صفحہ", "पृष्ठ", "পৃষ্ঠা", "பக்கம்", "หน้า", "გვერდი", "էջ"]
+    private static let pageTails = ["頁", "页", "ページ", "쪽", "페이지"]
     static func isPageNumber(_ line: String) -> Bool {
         let t = line.trimmingCharacters(in: CharacterSet(charactersIn: " -–—.\u{00A0}"))
         if t.isEmpty { return false }
@@ -189,8 +191,10 @@ public enum PDFTextCleaner {
         if body.hasPrefix("page ") { body = body.dropFirst(5) }
         else if body.hasPrefix("p. ") { body = body.dropFirst(3) }
         else if body.hasPrefix("p.") { body = body.dropFirst(2) }
+        else if let w = pageWords.first(where: { body.hasPrefix($0) }) { body = body.dropFirst(w.count) }
+        if let w = pageTails.first(where: { body.hasSuffix($0) }) { body = body.dropLast(w.count) }
         let s = body.trimmingCharacters(in: .whitespaces)
-        func allDigits(_ x: String, max: Int) -> Bool { !x.isEmpty && x.count <= max && x.allSatisfy { $0.isASCII && $0.isNumber } }
+        func allDigits(_ x: String, max: Int) -> Bool { !x.isEmpty && x.count <= max && x.unicodeScalars.allSatisfy { $0.properties.numericType == .decimal } }
         if allDigits(s, max: 5) { return true }
         for sep in [" of ", "/", " / "] {
             let parts = s.components(separatedBy: sep)
@@ -204,8 +208,8 @@ public enum PDFTextCleaner {
 
     // MARK: Joining
 
-    private static let closers: Set<Character> = ["\"", "'", "\u{201D}", "\u{2019}", ")", "]", "\u{00BB}", "}"]
-    private static let enders: Set<Character> = [".", "?", "!", ":", "\u{2026}"]
+    private static let closers: Set<Character> = ["\"", "'", "\u{201D}", "\u{2019}", ")", "]", "\u{00BB}", "}", "」", "』", "）", "】", "》"]
+    private static let enders: Set<Character> = Set([".", "?", "!", ":", "\u{2026}"]).union(SentenceRules.cjkTerminals)
 
     private static func endsSentence(_ s: String) -> Bool {
         var i = s.endIndex
@@ -221,6 +225,8 @@ public enum PDFTextCleaner {
     private static func startsLikeSentence(_ s: String) -> Bool {
         guard let f = s.first else { return false }
         if f.isUppercase || f.isNumber { return true }
+        // Scripts without capital letters: any letter can open a sentence, the line before decides.
+        if let u = f.unicodeScalars.first, let s = ScriptProfile.script(of: u), !ScriptProfile.of(s).hasLetterCase { return true }
         return ["\"", "\u{201C}", "\u{2018}", "'", "\u{00AB}", "(", "\u{2014}", "\u{2013}"].contains(f)
     }
 
@@ -242,6 +248,7 @@ public enum PDFTextCleaner {
                 if last == "-" || last == "\u{2010}" { return a + b }
             }
         }
+        if let x = a.unicodeScalars.last, let y = b.unicodeScalars.first, Segmentation.joinsTight(x, y) { return a + b }
         return a + " " + b
     }
 }

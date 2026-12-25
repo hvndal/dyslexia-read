@@ -200,6 +200,8 @@ enum LibraryImport {
         if let guessed = decodeUTF16WithoutBOM(data) { return guessed }
 
         if let utf8 = String(data: data, encoding: .utf8) { return utf8 }
+        // Old Japanese and Russian files.
+        if let text = LegacyText.decode(data) { return text }
         if let windows = String(data: data, encoding: .windowsCP1252) { return windows }
         return String(data: data, encoding: .isoLatin1)
     }

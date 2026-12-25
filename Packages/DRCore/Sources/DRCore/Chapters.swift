@@ -227,7 +227,7 @@ public enum Chapters {
     private static func heading(of block: Block, _ numberWords: Set<String>) -> Heading? {
         let words = block.words.filter { $0 != TextModel.pictureWord }
         guard words.contains(where: { $0.contains { $0.isLetter || $0.isNumber } }) else { return nil }
-        let title = words.prefix(60).joined(separator: " "), isPart = startsWith(title, partWords)
+        let title = block.line(60), isPart = startsWith(title, partWords)
         let isNumbered = !isPart && (isNumbered(title) || numberWord(words).map(numberWords.contains) ?? false)
         return Heading(level: block.level, start: block.start, title: title, isNumbered: isNumbered, isPart: isPart)
     }

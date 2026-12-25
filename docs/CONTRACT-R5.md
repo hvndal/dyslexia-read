@@ -449,7 +449,7 @@ not kept. `NSCameraUsageDescription` is localised. A PDF that is only pictures l
 
 ### 4.2 Reader (`DyslexiaRead/Reader`)
 
-The plan is `r5/map-reader.md`, with these choices:
+How it is built: `docs/READER.md`, with these choices:
 
 - The view model keeps the text, voice, card, recap, rest, timers and saving. Everything that knows pages, lines or TextKit is
   behind `protocol ReadingSurface`: `PagedSurface` (the code of 1.1, moved, no visible change) and `ScrollSurface`.
