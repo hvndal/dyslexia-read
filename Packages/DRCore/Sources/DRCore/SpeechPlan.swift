@@ -36,8 +36,20 @@ public enum SpeechPlan {
     /// Estimated speaking time of each word in seconds, for voices that send no word callbacks.
     /// Longer words take longer; sentence ends and commas add a pause. `rate` is the `ttsRate` multiplier
     /// (1.0 = normal). Counts letters and digits in any script, so non-Latin words are not treated as empty.
+    ///
+    /// A picture is one entry of a `SpokenRun` but is said as a whole description, or not at all: an entry with spaces takes
+    /// the time of all its words, an empty one takes none.
     public static func estimatedDurations(words: [String], rate: Double) -> [Double] {
         guard !words.isEmpty else { return [] }
+        if words.contains(where: { $0.isEmpty || $0.utf8.contains(0x20) }) {
+            let parts = words.map { $0.split(separator: " ").map(String.init) }
+            let each = estimatedDurations(words: parts.flatMap { $0 }, rate: rate)
+            var next = 0
+            return parts.map { p in
+                defer { next += p.count }
+                return each[next..<(next + p.count)].reduce(0, +)
+            }
+        }
         let r = rate.isFinite ? max(0.3, rate) : 1
         let perWord = 60.0 / (baseWordsPerMinute * r)
         let lengths = words.map { w in w.reduce(0) { $0 + (($1.isLetter || $1.isNumber) ? 1 : 0) } }

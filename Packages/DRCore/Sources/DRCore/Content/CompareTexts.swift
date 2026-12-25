@@ -86,7 +86,7 @@ extension LocalizedContent {
                 + "guardato fuori fino a sera.",
         ],
         "pt": [
-            "O pão saiu do forno logo cedo pela manhã. Estava quente demais para cortar, por isso deixamos ele perto da "
+            "O pão saiu do forno logo cedo pela manhã. Estava quente demais para cortar, por isso o deixamos perto da "
                 + "janela aberta. Em pouco tempo a cozinha toda cheirava bem e cada um queria a primeira fatia com um pouco de "
                 + "manteiga.",
             "A minha velha bicicleta tem uma campainha que só toca na segunda tentativa. Desço com ela pela rua calma até a "
@@ -142,7 +142,7 @@ extension LocalizedContent {
             "Ekmek sabah erkenden fırından çıktı. Hemen kesmek için hâlâ çok sıcaktı, bu yüzden onu açık pencerenin yanına "
                 + "koyduk. Kısa süre sonra bütün mutfak mis gibi koktu ve herkes üzerine biraz tereyağı sürülmüş ilk dilimi yemek "
                 + "istedi.",
-            "Eski bisikletimin zili ancak ikinci denemede çalıyor. Onunla her sabah sakin yoldan aşağıya, dükkana kadar "
+            "Eski bisikletimin zili ancak ikinci denemede çalıyor. Onunla her sabah sakin yoldan aşağıya, dükkâna kadar "
                 + "gidiyorum, iki kırmızı evin ve uzun bir taş duvarın önünden geçiyorum. Eve dönerken sepetim taze ve güzel kokulu "
                 + "elmalarla dolu oluyor.",
             "Yağmur öğle yemeğinden hemen sonra başladı ve çatıya hafifçe vurdu. Sandalyeleri hemen içeri taşıdık ve sıcak "

@@ -58,6 +58,24 @@ public struct StudySession: Codable, Equatable, Sendable {
         readEnd = end(ofReadingFrom: now)
     }
 
+    /// A stored session with numbers no session can have (a damaged file) is pulled into range, so that no later call
+    /// overflows. A missing or unreadable field still fails the decode, and `StudySettings` then drops the session.
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        plan = try c.decode(StudyPlan.self, forKey: .plan).sanitized()
+        phase = try c.decode(Phase.self, forKey: .phase)
+        round = min(max(try c.decode(Int.self, forKey: .round), 1), plan.rounds)
+        documentID = try c.decodeIfPresent(UUID.self, forKey: .documentID)
+        isPaused = try c.decode(Bool.self, forKey: .isPaused)
+        seen = try c.decode(Date.self, forKey: .seen)
+        touched = try c.decode(Date.self, forKey: .touched)
+        roundStart = try c.decode(Date.self, forKey: .roundStart)
+        readEnd = try c.decodeIfPresent(Date.self, forKey: .readEnd)
+        restEnd = try c.decodeIfPresent(Date.self, forKey: .restEnd)
+        pausedAt = try c.decodeIfPresent(Date.self, forKey: .pausedAt)
+        banked = max(0, try c.decode(Double.self, forKey: .banked))
+    }
+
     /// Moves the session to `now`. After a long time away it goes at most to `restOver` (the next round never starts by
     /// itself). The last event returned matches the phase the session is in now.
     public mutating func tick(now: Date) -> [Event] {
@@ -112,6 +130,8 @@ public struct StudySession: Codable, Equatable, Sendable {
     /// Takes the break now. In the last round there is no rest after it, so this ends the session.
     public mutating func restNow(now: Date) -> [Event] {
         guard catchUp(now) else { return advance(now) }
+        // During a rest there is no break to take, and a paused rest stays paused.
+        guard phase == .reading || phase == .finishing else { return advance(now) }
         if isPaused { unpause(now) }
         var events = advance(now)
         guard phase == .reading || phase == .finishing else { return events }
@@ -141,7 +161,8 @@ public struct StudySession: Codable, Equatable, Sendable {
         }
     }
 
-    /// Whole minutes of reading so far, without rests and pauses. Never falls as time goes on.
+    /// Whole minutes of reading so far, without rests and pauses. It can fall in one case: once the session has been
+    /// left longer than `abandonedAfter`, only the reading up to the last sign of life counts.
     public func minutesRead(now: Date) -> Int {
         var seconds = banked
         if phase == .reading || phase == .finishing {

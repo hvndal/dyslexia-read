@@ -3,15 +3,22 @@ import Foundation
 /// A paragraph or heading, already split into words.
 public struct Block: Equatable, Sendable {
     public var heading: Bool
+    /// 1...6 for a heading (the number of `#` marks), 0 for a paragraph. It never changes how words are cut.
+    public var level: Int
     /// Global index of this block's first word.
     public var start: Int
     public var words: [String]
 
-    public init(heading: Bool, start: Int, words: [String]) {
+    /// A heading without a `level` is a main heading, so calls from before there were levels mean what they meant.
+    public init(heading: Bool, level: Int? = nil, start: Int, words: [String]) {
         self.heading = heading
+        self.level = heading ? min(max(level ?? 1, 1), 6) : 0
         self.start = start
         self.words = words
     }
+
+    /// True for a paragraph that holds nothing but the picture mark: the place of a picture.
+    public var isPicture: Bool { words.count == 1 && words[0] == TextModel.pictureWord }
 }
 
 /// A run of words turned into one string for TextKit.
@@ -46,6 +53,9 @@ public enum TextModel {
 
     /// Splits text into paragraphs and headings of words.
     ///
+    /// These rules are frozen. A saved place is a word number, so a rule that cuts a stored text differently moves every
+    /// place in it. New rules belong into the import, before a text is stored (FrozenWordsTests, OldDataTests).
+    ///
     /// - Soft line wraps inside a paragraph are joined; a blank line ends a paragraph.
     /// - Lines starting with `#` to `######` and a space are headings (in plain text too).
     /// - A line starting with a bullet (`-`, `*`, `+`, `•`) is its own block and loses the bullet.
@@ -67,10 +77,10 @@ public enum TextModel {
         var para: [String] = []
         var inFence = false
 
-        func add(_ text: String, heading: Bool) {
-            let words = splitWords(text).compactMap(cleanWord)
+        func add(_ text: String, heading: Bool, level: Int = 0) {
+            let words = cutIntoWords(text)
             guard !words.isEmpty else { return }
-            blocks.append(Block(heading: heading, start: count, words: words))
+            blocks.append(Block(heading: heading, level: level, start: count, words: words))
             count += words.count
         }
         func flush() {
@@ -100,7 +110,7 @@ public enum TextModel {
             }
             if let h = headingText(line) {
                 flush()
-                add(markdown ? stripInline(h) : h, heading: true)
+                add(markdown ? stripInline(h.text) : h.text, heading: true, level: h.level)
                 continue
             }
             if let item = bulletText(line) {
@@ -125,7 +135,7 @@ public enum TextModel {
     }
 
     /// A short title: the file name without extension (dashes and underscores become spaces),
-    /// otherwise the first line of text without heading marks, otherwise "Untitled".
+    /// otherwise the first line of text without heading marks and pictures, otherwise "Untitled".
     /// At most 80 characters; long ones are cut at a word and end with an ellipsis.
     public static func title(from raw: String, filename: String?) -> String {
         if var filename {
@@ -139,8 +149,9 @@ public enum TextModel {
         for line in splitLines(normalized(raw)) {
             var t = trimmed(line)
             if t.isEmpty { continue }
-            if let h = headingText(t) { t = h }
-            t = collapse(t)
+            if let h = headingText(t) { t = h.text }
+            // A book may open with a picture. Its mark is no title, and a title never holds one.
+            t = collapse(t.contains(pictureWord) ? t.replacingOccurrences(of: pictureWord, with: " ") : t)
             if !t.isEmpty { return shorten(t) }
         }
         return "Untitled"
@@ -190,6 +201,22 @@ public enum TextModel {
         return RenderedText(string: string, firstWord: lo, wordRanges: ranges, headingWords: headings, blockStartWords: starts)
     }
 
+    // MARK: Pictures
+
+    /// A picture is a paragraph that holds only this character. It counts as one word, so windows and places need no
+    /// special case. Importers remove stray ones.
+    public static let pictureWord = "\u{FFFC}"
+
+    /// Global word numbers of the pictures, in order. The nth one shows `Document.pictures[n]`.
+    public static func pictureWords(_ blocks: [Block]) -> [Int] {
+        blocks.compactMap { $0.isPicture ? $0.start : nil }
+    }
+
+    /// Words without the pictures: for "1,671 words" and reading times.
+    public static func readableWordCount(_ blocks: [Block]) -> Int {
+        blocks.reduce(0) { $0 + ($1.isPicture ? 0 : $1.words.count) }
+    }
+
     // MARK: Private helpers
 
     /// Index of the last block whose `start <= index` (0 when none, `blocks.count` when index is past the end).
@@ -211,11 +238,12 @@ public enum TextModel {
         v == 0x200B || v == 0xFEFF || v == 0x2060 || v == 0x00AD
     }
 
-    /// Imported text with invisible characters removed, composed to NFC. Pure ASCII text is returned as it is.
+    /// Imported text with invisible characters removed, composed to NFC. Text that cannot change is returned as it is.
     static func normalized(_ raw: String) -> String {
-        var needsWork = false
-        for u in raw.unicodeScalars where u.value >= 0x80 { needsWork = true; break }
-        guard needsWork else { return raw }
+        let settled = raw.unicodeScalars.allSatisfy { u in
+            u.value < 0x80 || isSettled(u.value) || u.value == noBreakSpace || u.value == narrowNoBreakSpace
+        }
+        if settled { return raw }
         var kept = String.UnicodeScalarView()
         var removed = false
         for u in raw.unicodeScalars {
@@ -226,6 +254,67 @@ public enum TextModel {
 
     private static func nfc(_ s: String) -> String {
         s.precomposedStringWithCanonicalMapping
+    }
+
+    // MARK: Quick ways
+    //
+    // A book of 5 MB is cut into words each time it is opened. The exact rules below look at every character several times,
+    // so text that needs none of them takes a quick way first. A quick way never decides anything of its own: it answers only
+    // where the exact rule gives the same answer, and leaves the rest to it.
+
+    /// Letters and marks outside ASCII that composing never changes, that never join the character before them, and that are
+    /// neither white space nor invisible: Latin, Greek, Cyrillic, Chinese, Japanese and Korean letters and common marks.
+    static func isSettled(_ v: UInt32) -> Bool {
+        switch v {
+        case 0xA1...0xAC, 0xAE...0x2FF: return true                                    // Latin
+        case 0x2010...0x2027, 0x2030...0x205E, 0x20A0...0x20C0: return true            // dashes, quotes, dots, currencies
+        case 0x388...0x3FF, 0x400...0x482, 0x48A...0x52F, 0x1E00...0x1EFF: return true // Greek, Cyrillic, more Latin
+        case 0x3001...0x3029, 0x3041...0x3096, 0x309D...0x30FF: return true            // Japanese
+        case 0x4E00...0x9FFF, 0xAC00...0xD7A3, 0xFF01...0xFF9D, 0xFFFC: return true    // Chinese, Korean, full width, pictures
+        default: return false
+        }
+    }
+
+    /// True for a scalar that is no white space and starts a character of its own.
+    private static func standsAlone(_ v: UInt32) -> Bool { (0x21...0x7E).contains(v) || isSettled(v) }
+
+    private static func isPlainSpace(_ v: UInt32) -> Bool { v == 0x20 || (0x09...0x0D).contains(v) }
+
+    /// `splitWords` and `cleanWord` in one pass over the bytes. Only a paragraph with a no-break space, a soft hyphen or white
+    /// space outside ASCII needs the exact rules.
+    private static func cutIntoWords(_ text: String) -> [String] {
+        var text = text
+        let quick: [String]? = text.withUTF8 { bytes in
+            var words: [String] = []
+            words.reserveCapacity(bytes.count / 6 + 1)
+            var start = -1
+            for i in bytes.indices {
+                let b = bytes[i]
+                if b == 0x20 || (b >= 0x09 && b <= 0x0D) {
+                    if start >= 0 { words.append(String(decoding: UnsafeBufferPointer(rebasing: bytes[start..<i]), as: UTF8.self)) }
+                    start = -1
+                    continue
+                }
+                if start < 0 { start = i }
+                if b >= 0xC2, b <= 0xE3, needsExactRules(bytes, at: i) { return nil }
+            }
+            if start >= 0 { words.append(String(decoding: UnsafeBufferPointer(rebasing: bytes[start...]), as: UTF8.self)) }
+            return words
+        }
+        return quick ?? splitWords(text).compactMap(cleanWord)
+    }
+
+    /// True where a no-break space, a soft hyphen or white space outside ASCII begins. `bytes` are well-formed UTF-8.
+    private static func needsExactRules(_ bytes: UnsafeBufferPointer<UInt8>, at i: Int) -> Bool {
+        let second = i + 1 < bytes.count ? bytes[i + 1] : 0, third = i + 2 < bytes.count ? bytes[i + 2] : 0
+        switch bytes[i] {
+        case 0xC2: return second == 0xA0 || second == 0xAD || second == 0x85                  // U+00A0, U+00AD, U+0085
+        case 0xE1: return second == 0x9A && third == 0x80                                      // U+1680
+        case 0xE2: return (second == 0x80 && (third <= 0x8A || (0xA8...0xAF).contains(third))) // U+2000...200A, 2028...202F
+            || (second == 0x81 && third == 0x9F)                                               // U+205F
+        case 0xE3: return second == 0x80 && third == 0x80                                      // U+3000
+        default: return false
+        }
     }
 
     // MARK: Words
@@ -286,29 +375,42 @@ public enum TextModel {
 
     /// Splits on \n, \r, \r\n, vertical tab, form feed, NEL, LS and PS. Drops a leading BOM.
     private static func splitLines(_ raw: String) -> [String] {
-        var lines: [String] = []
-        var cur = String.UnicodeScalarView()
-        var previousWasCR = false
-        var firstScalar = true
-        for u in raw.unicodeScalars {
-            if firstScalar { firstScalar = false; if u.value == 0xFEFF { continue } }
-            switch u.value {
-            case 0x0A where previousWasCR:
-                previousWasCR = false
-            case 0x0A, 0x0B, 0x0C, 0x0D, 0x85, 0x2028, 0x2029:
-                lines.append(String(cur))
-                cur = String.UnicodeScalarView()
-                previousWasCR = (u.value == 0x0D)
-            default:
-                previousWasCR = false
-                cur.append(u)
+        var raw = raw
+        return raw.withUTF8 { bytes in
+            var lines: [String] = []
+            var start = bytes.starts(with: [0xEF, 0xBB, 0xBF]) ? 3 : 0
+            var i = start
+            while i < bytes.count {
+                let b = bytes[i]
+                var length = 0
+                if b <= 0x0D {
+                    if b >= 0x0A { length = b == 0x0D && i + 1 < bytes.count && bytes[i + 1] == 0x0A ? 2 : 1 }
+                } else if b == 0xC2 {
+                    if bytes[i + 1] == 0x85 { length = 2 }                                    // NEL
+                } else if b == 0xE2, bytes[i + 1] == 0x80 {
+                    if bytes[i + 2] == 0xA8 || bytes[i + 2] == 0xA9 { length = 3 }            // LS and PS
+                }
+                guard length > 0 else { i += 1; continue }
+                lines.append(String(decoding: UnsafeBufferPointer(rebasing: bytes[start..<i]), as: UTF8.self))
+                i += length
+                start = i
             }
+            lines.append(String(decoding: UnsafeBufferPointer(rebasing: bytes[start...]), as: UTF8.self))
+            return lines
         }
-        lines.append(String(cur))
-        return lines
     }
 
     private static func trimmed(_ s: String) -> String {
+        // The quick way: plain spaces beside a letter or mark that stands alone. A space before a loose accent does not.
+        let scalars = s.unicodeScalars
+        var from = scalars.startIndex, to = scalars.endIndex
+        while from < to, isPlainSpace(scalars[from].value) { from = scalars.index(after: from) }
+        guard from < to else { return "" }
+        var last = scalars.index(before: to)
+        while isPlainSpace(scalars[last].value) { to = last; last = scalars.index(before: last) }
+        if standsAlone(scalars[from].value), standsAlone(scalars[last].value) {
+            return from == scalars.startIndex && to == scalars.endIndex ? s : String(scalars[from..<to])
+        }
         var sub = Substring(s)
         while let f = sub.first, f.isWhitespace { sub.removeFirst() }
         while let l = sub.last, l.isWhitespace { sub.removeLast() }
@@ -319,7 +421,7 @@ public enum TextModel {
         s.split(whereSeparator: { $0.isWhitespace }).joined(separator: " ")
     }
 
-    private static func shorten(_ s: String, limit: Int = 80) -> String {
+    static func shorten(_ s: String, limit: Int = 80) -> String {
         guard s.count > limit else { return s }
         var cut = String(s.prefix(limit - 1))
         if let space = cut.lastIndex(of: " "), cut.distance(from: cut.startIndex, to: space) >= limit / 2 {
@@ -329,8 +431,8 @@ public enum TextModel {
         return cut + "…"
     }
 
-    /// Text after `#`...`######` plus a space, or nil when the line is not a heading.
-    private static func headingText(_ line: String) -> String? {
+    /// Text after `#`...`######` plus a space with the number of marks, or nil when the line is not a heading.
+    private static func headingText(_ line: String) -> (text: String, level: Int)? {
         var hashes = 0
         for ch in line { if ch == "#" { hashes += 1 } else { break } }
         guard (1...6).contains(hashes) else { return nil }
@@ -343,7 +445,7 @@ public enum TextModel {
             while t.last == "#" { t.removeLast() }
             if t.isEmpty || t.last!.isWhitespace { text = trimmed(String(t)) }
         }
-        return text
+        return (text, hashes)
     }
 
     private static func bulletText(_ line: String) -> String? {
@@ -371,6 +473,7 @@ public enum TextModel {
     }
 
     private static func isRule(_ line: String) -> Bool {
+        guard let mark = line.utf8.first, mark == 0x2D || mark == 0x2A || mark == 0x5F else { return false }   // - * _
         let chars = line.filter { !$0.isWhitespace }
         guard chars.count >= 3, let f = chars.first, "-*_".contains(f) else { return false }
         return chars.allSatisfy { $0 == f }
@@ -457,6 +560,9 @@ public enum TextModel {
     }
 
     private static func stripInline(_ s: String) -> String {
+        // No byte of the marks * _ ` [ ~ < \ means no mark. Their bytes never occur inside another character.
+        guard s.utf8.contains(where: { $0 == 0x2A || $0 == 0x5F || $0 == 0x60 || $0 == 0x5B || $0 == 0x7E || $0 == 0x3C || $0 == 0x5C })
+        else { return s }
         guard s.contains(where: { "*_`[~<\\".contains($0) }) else { return s }
         if s.unicodeScalars.contains(where: { $0.value >= shieldBase && $0.value <= shieldBase + 0x7F }) { return s }
         var out = shieldEscapesAndCode(s)

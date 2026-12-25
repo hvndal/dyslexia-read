@@ -49,6 +49,32 @@ public enum ResumeRecap {
         }
         return parts.isEmpty ? nil : parts.joined(separator: "\n")
     }
+
+    /// The same recap for a text that may hold pictures: a picture is no sentence, so it is passed over and never counted. It
+    /// looks only at the words around `index`, however long the text is.
+    public static func recapRange(_ text: ReadingText, before index: Int) -> Range<Int>? {
+        guard let last = PictureText.readable(from: min(index, text.total) - 1, forward: false, in: text),
+              let sentence = text.sentence(at: last) else { return nil }
+        let end = last + 1
+        // A run without any sentence end is not a sentence: then the last words are the recap.
+        var start = text.isCutForLength(sentence.lowerBound) ? 0 : sentence.lowerBound
+        if sentenceCount > 1, let before = PictureText.readable(from: start - 1, forward: false, in: text),
+           let earlier = text.sentence(at: before), end - earlier.lowerBound <= maxWords {
+            start = earlier.lowerBound
+        }
+        return max(start, end - maxWords)..<end
+    }
+
+    /// `recapRange` as text, without the marks of pictures: words joined by spaces, paragraphs by "\n".
+    public static func recapText(_ text: ReadingText, before index: Int) -> String? {
+        guard let r = recapRange(text, before: index) else { return nil }
+        var parts: [String] = []
+        text.eachPart(of: r) { block, part in
+            let words = block.words[part].filter { $0 != TextModel.pictureWord }
+            if !words.isEmpty { parts.append(words.joined(separator: " ")) }
+        }
+        return parts.isEmpty ? nil : parts.joined(separator: "\n")
+    }
 }
 
 /// Opt-in rest reminder (default off). Counts reading time between page turns; at a page turn after 20 minutes it
