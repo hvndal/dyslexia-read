@@ -21,7 +21,7 @@ Never change the bundle IDs, the App Group or the purchase ID: people's texts an
 
 ## Version history
 
-**1.2** (written, not built yet)
+**1.2** (ready for its first build)
 - New design: Library, Study and Settings at the bottom, each area with its own color, real Liquid Glass bars.
 - Pages or scrolling. Every reading tool is made for both.
 - 32 free picture books with 331 pictures.
@@ -54,7 +54,7 @@ Each English-speaking market reads its own line. Words from the name and subtitl
 | Canada | `reader,font,dyslexic,overlay,ruler,adhd,timer,study,strain,sound,classic,aloud,pdf,epub,visual,snow` |
 | Australia, New Zealand (plus the UK line) | `visual,snow,study,focus,timer,brown,pink,noise,rain,sound,ebook,voice,listen,literacy,dyscalculia` |
 
-The other languages have their own line in `appstore/metadata/<language>/keywords.txt`, written for 1.1 and still right. Checked for length and repeats by
+The other languages have their own line in `appstore/metadata/<language>/keywords.txt`, written for 1.1 and unchanged. Checked for length and repeats by
 `tools/aso/check_limits.py`, **not** checked against search volumes.
 
 ## What it does
@@ -103,8 +103,9 @@ The screens in `site/img` are **preview drawings, not screenshots** of the app. 
 ## Status
 
 - **1.0 and 1.1 are live in the App Store.** Real people use the app: read section 0 of docs/CONTRACT-R5.md before changing anything that is stored.
-- **Version 1.2 (branch `claude/loving-gauss-vpekqj`) is written, not built.** The core package is tested on Linux, and the app's Swift files were type-checked against a
-  hand-made copy of Apple's interfaces. No compiler from Apple and no phone has seen it yet. Order of work: docs/REVIEW_NOTES.md.
+- **Version 1.2 (branch `claude/loving-gauss-vpekqj`) is written, translated and ready for its first build.** On Linux: 1,098 core tests pass, the app's Swift
+  files pass a type check against a hand-made copy of Apple's interfaces, and 1.2 reads data written by 1.1's own code without a loss. No compiler from Apple and no
+  phone has seen it yet. Start with the Codemagic job `check`. Order of work after that: docs/REVIEW_NOTES.md.
 - **Before release:** the live privacy page must mention the camera and photos (docs/REVIEW_NOTES.md, step 4), and the voice licence's use restrictions belong in the app's
   terms (docs/NATURAL_VOICE.md).
 - **Pricing:** free download plus the one-time **Lagom Plus** unlock (`com.lagomreader.app.plus`, Family Sharing). Recommended: USD 7.99, one payment, no subscription.

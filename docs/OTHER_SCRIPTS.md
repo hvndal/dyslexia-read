@@ -9,7 +9,7 @@ People can already add texts in any script. 1.2 makes them read properly:
 - **Old text files** in Japanese and Russian encodings open as readable text.
 - **Arabic, Hebrew, Hindi**: letters stay joined and lines run in the right direction. Only the page; the app around it is not mirrored.
 
-Code: `Segmentation`, `PhraseModel`, `ScriptProfile`, `LegacyText` in `Packages/DRCore`. Data: `DyslexiaRead/Resources/Phrases` (the BudouX models, Apache License 2.0, 168 KB). Tests: `SegmentationTests`.
+Code: `Segmentation`, `PhraseModel`, `ScriptProfile`, `LegacyText` in `Packages/DRCore`. Data: `DyslexiaRead/Resources/Phrases` (the BudouX models, Apache License 2.0, 168 KB). Tests: `SegmentationTests`, `ImportOtherScriptsTests` (PDF and EPUB clean-up, search and chapters in five scripts).
 
 The app, the store page and the free books are not in these languages. That is the work below.
 
