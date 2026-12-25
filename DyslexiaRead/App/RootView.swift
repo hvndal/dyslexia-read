@@ -65,6 +65,7 @@ struct RootView: View {
         // Paints this app's own window in the page colour (see WindowPainter).
         .background(WindowPainter(color: theme.uiBg))
         .onChange(of: purchases.isPlus, initial: true) { _, unlocked in
+            model.isPlus = unlocked
             library.isPlus = unlocked
             study.isPlus = unlocked
             if unlocked { model.plusUnlocked() }

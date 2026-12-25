@@ -20,7 +20,7 @@ struct DyslexiaReadApp: App {
             RootView(model: model, library: library, study: study)
                 .onOpenURL { url in openFromSystem(url) }
                 #if DEBUG
-                .task { ShotMode.apply(model, library) }
+                .task { ShotMode.apply(model, library, study) }
                 #endif
         }
     }
@@ -29,9 +29,8 @@ struct DyslexiaReadApp: App {
     /// same way as a picked file, then opened. During first-run setup it is only added, so the setup screens are not skipped.
     private func openFromSystem(_ url: URL) {
         guard url.isFileURL else { return }
-        let setupPending = model.route == .onboarding
         library.importFile(at: url) { [model, library] result in
-            FileOpener.finish(result, model: model, library: library, opens: !setupPending)
+            FileOpener.finish(result, model: model, library: library, opens: model.route != .onboarding)
         }
     }
 }
@@ -45,7 +44,8 @@ enum FileOpener {
             if opens { show(doc, model: model, library: library) }
         case .failure(.needsPlus):
             // The file has been read and waits. Buying opens it at once; "Not now" forgets it and changes nothing else.
-            guard opens else { return library.dropReadyFile() }
+            // During the welcome it waits. `OnboardingView` offers it when the welcome is left.
+            guard opens else { return }
             model.offerPlus(.books, then: {
                 if let doc = library.addReadyFile() { show(doc, model: model, library: library) }
             }, declined: {

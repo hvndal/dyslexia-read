@@ -3,16 +3,13 @@ import Observation
 import AVFoundation
 import DRCore
 
-// Voices and the "Hear a sample" button for the Listening section of Settings.
+// Voices and the "Hear a sample" button for the Listening and Voice pages of Settings.
 //
 // The list of voices, its order and the Personal Voice permission all come from the reader's `VoiceCatalog`
 // (Reader/VoiceCatalog.swift, docs/CONTRACT-R3.md section 5), so Settings and the reader can never disagree about
 // which voice is which. This file only turns what the catalog returns into rows (`SettingsVoice`) and maps the
 // system's Personal Voice answer onto the Foundation-only wording logic in SettingsLogic.swift.
 //
-// Symbols relied on (VoiceCatalog, reader3): authorizationStatus, requestAuthorization(completion:),
-// personalVoices(), voices(for:), isPersonal(_:).
-// App target only (AVFoundation). Written without a compiler on this machine: unverified until macOS CI.
 
 /// One installed voice the reader can offer.
 struct SettingsVoice: Identifiable, Equatable {
@@ -124,6 +121,9 @@ enum SettingsVoices {
 final class SettingsSpeechSampler: NSObject, AVSpeechSynthesizerDelegate {
     private(set) var isSpeaking = false
 
+    /// Called when a sample ends by itself or is stopped by the system.
+    @ObservationIgnored var onDone: (@MainActor () -> Void)?
+
     /// Made on first use, because SwiftUI may build a throwaway copy of the screen's state more than once.
     @ObservationIgnored private lazy var synthesizer: AVSpeechSynthesizer = {
         let made = AVSpeechSynthesizer()
@@ -137,10 +137,10 @@ final class SettingsSpeechSampler: NSObject, AVSpeechSynthesizerDelegate {
         super.init()
     }
 
-    /// Speaks `text` with the saved voice (nil is the system default) at the saved speed.
+    /// Speaks `text` with the saved voice (nil is the system default) at the saved speed. The caller claims the
+    /// audio session first.
     func speak(_ text: String, voiceId: String?, ttsRate: Double) {
         stop()
-        configureAudioSession()
         let utterance = AVSpeechUtterance(string: text)
         if let id = voiceId, let voice = AVSpeechSynthesisVoice(identifier: id) {
             utterance.voice = voice
@@ -159,12 +159,6 @@ final class SettingsSpeechSampler: NSObject, AVSpeechSynthesizerDelegate {
         if hasSynthesizer, synthesizer.isSpeaking {
             synthesizer.stopSpeaking(at: .immediate)
         }
-    }
-
-    /// Stops and hands the audio session back. Call when the screen goes away.
-    func shutDown() {
-        stop()
-        try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
     }
 
     // MARK: AVSpeechSynthesizerDelegate
@@ -187,12 +181,59 @@ final class SettingsSpeechSampler: NSObject, AVSpeechSynthesizerDelegate {
         if current == id {
             current = nil
             isSpeaking = false
+            onDone?()
         }
     }
+}
 
-    private func configureAudioSession() {
-        let session = AVAudioSession.sharedInstance()
-        try? session.setCategory(.playback, mode: .spokenAudio)
-        try? session.setActive(true)
+/// The sample of the Listening and Voice pages: the natural voice when one is chosen and can speak the language,
+/// otherwise an iPhone voice. It claims the audio session before it starts and gives it back when it ends.
+@MainActor
+@Observable
+final class SettingsSample {
+    private let system = SettingsSpeechSampler()
+    @ObservationIgnored private let natural = NaturalSpeaker()
+    private var naturalPlaying = false
+
+    var isPlaying: Bool { naturalPlaying || system.isSpeaking }
+
+    private static let englishSample = "This is how the voice sounds at this speed."
+
+    func play(settings: ReaderSettings, isPlus: Bool) {
+        // Without giving the audio session back in between: other apps' music would start again for a moment.
+        silence()
+        // The voice and the speed the reader would really use, with and without Plus.
+        let reader = ReaderFeatures(settings: settings, isPlus: isPlus,
+                                    isPersonalVoice: { VoiceCatalog.isPersonalVoice(id: $0) })
+        let rate = reader.speechRate
+        let device = AppLanguage.code
+        AudioSessionOwner.shared.claim(.settingsSample)
+        if NaturalVoiceStore.shared.isInstalled, let style = NaturalVoice.style(fromVoiceId: reader.voiceId),
+           let language = NaturalVoice.language(for: device) {
+            naturalPlaying = true
+            natural.onFinish = { [weak self] in self?.stop() }
+            natural.onInterrupted = { [weak self] in self?.stop() }
+            let words = String(localized: "This is how the voice sounds at this speed.")
+                .split(separator: " ").map(String.init)
+            natural.start(words: words, language: language, style: style, rate: rate)
+            return
+        }
+        // Said in the language of the voice: the device language, or English for an English voice.
+        let voice = reader.voiceId.flatMap { AVSpeechSynthesisVoice(identifier: $0) }
+        let english = (voice?.language.hasPrefix("en") ?? false) && device != "en"
+        let text = english ? Self.englishSample : String(localized: "This is how the voice sounds at this speed.")
+        system.onDone = { [weak self] in self?.stop() }
+        system.speak(text, voiceId: voice?.identifier, ttsRate: rate)
+    }
+
+    func stop() {
+        silence()
+        AudioSessionOwner.shared.release(.settingsSample)
+    }
+
+    private func silence() {
+        natural.stop()
+        naturalPlaying = false
+        system.stop()
     }
 }

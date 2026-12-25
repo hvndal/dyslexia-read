@@ -1,4 +1,5 @@
 import Foundation
+import DRCore
 
 /// A text file that was read and decoded, ready to become a Document.
 struct ImportedText: Sendable, Equatable {
@@ -10,6 +11,21 @@ struct ImportedText: Sendable, Equatable {
     var title: String? = nil
     /// The book's own cover picture, already made small. `nil` means the library shows the title instead.
     var cover: Data? = nil
+    /// The parts of the file and what was left out of them. `nil` when nothing was looked at.
+    var cleanup: ImportCleanup? = nil
+    /// One for each picture paragraph of `cleanup`, in order, also in parts that are left out.
+    var pictures: [ImportedPicture] = []
+    /// Pages of a PDF.
+    var pages: Int? = nil
+}
+
+/// A picture from a book, already made small enough for a page.
+struct ImportedPicture: Sendable, Equatable {
+    var data: Data
+    var width: Int
+    var height: Int
+    var alt: String
+    var caption: String? = nil
 }
 
 /// Why a file could not be imported. `message` is plain, friendly, already localised and safe to show inline.
@@ -25,8 +41,10 @@ enum ImportFailure: Error, Sendable, Equatable {
     case unreadablePDF
     /// A problem with an EPUB, already localised (see `ZipReadError.message`).
     case book(String)
-    /// An EPUB or PDF while Lagom Plus is not unlocked. Callers show the Plus screen rather than this message.
+    /// An EPUB or PDF while Lagom Plus is not unlocked. Callers show the offer rather than this message.
     case needsPlus
+    /// "Cancel" was tapped. Nobody sees this message.
+    case cancelled
 
     var message: String {
         switch self {
@@ -43,7 +61,7 @@ enum ImportFailure: Error, Sendable, Equatable {
         case .textTooLong:
             return String(localized: "That file has more text than we can open at once. Try a smaller one.")
         case .scannedPDF:
-            return String(localized: "This PDF is a scan; it has no text we can read.")
+            return String(localized: "This PDF is made of pictures of pages, so it has no words we can read. Take photos of the pages instead.")
         case .lockedPDF:
             return String(localized: "This PDF is locked with a password, so we cannot read it.")
         case .unreadablePDF:
@@ -52,6 +70,8 @@ enum ImportFailure: Error, Sendable, Equatable {
             return text
         case .needsPlus:
             return String(localized: "Importing EPUB and PDF books is part of Lagom Plus.")
+        case .cancelled:
+            return ""
         }
     }
 }
@@ -77,8 +97,9 @@ enum LibraryImport {
 
     static let markdownExtensions: Set<String> = ["md", "markdown", "mdown"]
 
-    /// Read, size-check and decode one file (.txt, .md, .epub or .pdf). Safe to call off the main thread.
-    static func read(url: URL) -> Result<ImportedText, ImportFailure> {
+    /// Read, size-check and decode one file (.txt, .md, .epub or .pdf). Safe to call off the main thread. `report` hears the
+    /// page being read and the number of pages, now and then, for a file with many pages.
+    static func read(url: URL, report: @escaping @Sendable (Int, Int) -> Void = { _, _ in }) -> Result<ImportedText, ImportFailure> {
         #if canImport(UIKit)
         // Files from the system picker are outside the app. Ask for access first.
         let scoped = url.startAccessingSecurityScopedResource()
@@ -98,7 +119,7 @@ enum LibraryImport {
                 return limitText(EPUBImport.extract(data: data, fileName: url.lastPathComponent))
             case .pdf:
                 #if canImport(PDFKit)
-                return limitText(PDFImport.extract(data: data, fileName: url.lastPathComponent))
+                return limitText(PDFImport.extract(data: data, fileName: url.lastPathComponent, report: report))
                 #else
                 return .failure(.unreadablePDF)
                 #endif
@@ -112,10 +133,14 @@ enum LibraryImport {
         if text.isEmpty { return .failure(.empty) }
         if looksBinary(text) { return .failure(.notText) }
         let ext = url.pathExtension.lowercased()
+        // Project Gutenberg's own header and licence are the only things looked for in a plain text.
+        let cleanup = ImportCleanup.plainText(text)
+        let kept = normalize(cleanup.text())
         return .success(ImportedText(
-            text: text,
+            text: kept.isEmpty ? text : kept,
             fileName: url.lastPathComponent,
-            isMarkdown: markdownExtensions.contains(ext)
+            isMarkdown: markdownExtensions.contains(ext),
+            cleanup: kept.isEmpty || cleanup.summary.isEmpty ? nil : cleanup
         ))
     }
 

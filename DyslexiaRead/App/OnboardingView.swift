@@ -1,203 +1,235 @@
 import SwiftUI
+import UIKit
 import DRCore
 
-/// First run, three short steps: watch the intro, say what makes reading hard (the page sets itself up), then start
-/// reading a sample text. Every step can be skipped and nothing here is permanent.
+/// First start, five steps: a crowded page made calm, what makes reading hard, a font, Pages or Scroll, a first book.
+/// "Skip" leaves from every step. Answers stay in memory and are stored once, when the welcome is left, so an app
+/// closed half way starts over with nothing changed.
+///
+/// RootView draws from the stored settings, which do not change here. So the welcome works out the chosen settings
+/// itself and hands their page colours to everything inside it.
 @MainActor
 struct OnboardingView: View {
-    let model: AppModel
-    let library: LibraryModel
+    @Environment(AppModel.self) private var model
+    @Environment(LibraryModel.self) private var library
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.horizontalSizeClass) private var sizeClass
 
-    @State private var step = 0
-    @State private var needs: Set<ReadingNeed> = []
-    /// The settings before any answer, so unticking one puts the page back.
-    @State private var base: ReaderSettings?
+    @State private var step = 1
+    /// Step 1: the crowded page has been made calm.
+    @State private var calm = false
+    @State private var answers = WelcomeAnswers()
 
-    private var theme: Theme { model.settings.effectiveTheme }
+    private static let steps = 5
+
+    /// What a new install starts with, in a font that has every letter of the person's language.
+    private var start: ReaderSettings {
+        var settings = AppModel.firstRunSettings
+        settings.fontId = ReaderFont.resolved(id: settings.fontId, for: AppLanguage.code).id
+        return settings
+    }
+
+    /// The settings being chosen. Nothing is stored from here.
+    private var chosen: ReaderSettings { answers.settings(from: start) }
+
+    /// The page with every answer of step 2, which takes the most room.
+    private var roomiest: ReaderSettings {
+        WelcomeAnswers(needs: Set(WelcomeNeed.allCases), fontID: answers.fontID).settings(from: start).effective()
+    }
+
+    private var margin: CGFloat { sizeClass == .regular ? AppMetrics.marginPad : AppMetrics.marginPhone }
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 0) {
-                topBar
-                switch step {
-                case 0: welcome
-                case 1: questions
-                default: ready
+        let settings = chosen
+        let theme = settings.effectiveTheme
+        let drawn = settings.effective()
+        VStack(spacing: 0) {
+            if !typeSize.isAccessibilitySize {
+                topBar(theme)
+                    .frame(maxWidth: 640)
+                    .padding(.horizontal, margin)
+                    .padding(.top, 4)
+                    .frame(maxWidth: .infinity)
+            }
+            ScreenScroll {
+                // At the largest text sizes pinned buttons would leave no room to read, so they scroll with the page.
+                if typeSize.isAccessibilitySize { topBar(theme) }
+                page(settings: drawn)
+                if typeSize.isAccessibilitySize { footer }
+            }
+            .id(step)
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                if !typeSize.isAccessibilitySize {
+                    footer
+                        .frame(maxWidth: 640)
+                        .padding(.horizontal, margin)
+                        .padding(.vertical, 8)
+                        .frame(maxWidth: .infinity)
+                        .background(theme.bgColor)
                 }
             }
-            .padding(.vertical, AppMetrics.grid * 2)
-            .screenMargins()
         }
-        .id(step)
-        .scrollBounceBehavior(.basedOnSize)
-        // The way forward is always on screen, however tall the step is.
-        .safeAreaInset(edge: .bottom, spacing: 0) {
-            footer
-                .screenMargins()
-                .padding(.bottom, AppMetrics.grid * 2)
-                .background(theme.bgColor)
+        .background(theme.bgColor.ignoresSafeArea())
+        .overlay { GrainOverlay(settings: drawn) }
+        .environment(\.drTheme, theme)
+        .environment(\.drAreaStrength, drawn.areaColors)
+        .environment(\.drArea, .read)
+        .onChange(of: step) { _, _ in
+            UIAccessibility.post(notification: .screenChanged, argument: nil)
         }
-        .onAppear { if base == nil { base = model.settings } }
     }
 
-    private var topBar: some View {
-        HStack {
-            if step > 0 {
-                Button("Back") { step -= 1 }
-                    .buttonStyle(ThemedButtonStyle(theme: theme, kind: .quiet))
+    // MARK: Top bar
+
+    /// The step stands between the two buttons. Where a language or a text size needs more room, it goes below them, and at
+    /// last everything goes below each other, so no word ever covers another.
+    private func topBar(_ theme: Theme) -> some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 8) {
+                ZStack(alignment: .leading) {
+                    sideRoom
+                    back
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                progress(theme)
+                    .fixedSize()
+                ZStack(alignment: .trailing) {
+                    sideRoom
+                    skip
+                }
+                .frame(maxWidth: .infinity, alignment: .trailing)
             }
-            Spacer(minLength: 8)
-            Button("Skip") { finish(openSample: false) }
-                .buttonStyle(ThemedButtonStyle(theme: theme, kind: .quiet))
+            VStack(spacing: 4) {
+                HStack {
+                    back
+                    Spacer(minLength: 8)
+                    skip
+                }
+                progress(theme)
+            }
+            VStack(alignment: .leading, spacing: 4) {
+                back
+                skip
+                progress(theme)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
+        // On a new page VoiceOver says the step first, then the ways to leave it.
+        .accessibilityElement(children: .contain)
     }
 
-    private func title(_ text: LocalizedStringKey) -> some View {
-        Text(text)
-            .font(ChromeFont.serifTitle(.largeTitle))
-            .foregroundStyle(theme.textColor)
-            .fixedSize(horizontal: false, vertical: true)
-            .accessibilityAddTraits(.isHeader)
-            .padding(.top, AppMetrics.grid * 2)
-    }
-
-    private func note(_ text: LocalizedStringKey) -> some View {
-        Text(text)
-            .font(ChromeFont.label(.body))
-            .foregroundStyle(theme.mutedColor)
-            .lineSpacing(4)
-            .fixedSize(horizontal: false, vertical: true)
-            .padding(.top, AppMetrics.grid)
-    }
-
-    private func primary(_ text: LocalizedStringKey, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            Text(text).frame(maxWidth: .infinity)
+    /// As wide as the wider of the two buttons. On both sides, so the step stays in the middle and in the same place on
+    /// every step, also on the first, which has no way back.
+    private var sideRoom: some View {
+        ZStack {
+            HStack(spacing: 4) {
+                Image(systemName: "chevron.backward")
+                    .imageScale(.medium)
+                Text("Back")
+            }
+            Text("Skip")
+                .padding(.horizontal, 4)
         }
-        .buttonStyle(ThemedButtonStyle(theme: theme, kind: .primary))
-        .padding(.top, AppMetrics.grid * 2)
+        .font(ChromeFont.label(.body, bold: true))
+        .fixedSize()
+        .hidden()
     }
 
     @ViewBuilder
-    private var footer: some View {
-        switch step {
-        case 0: primary("Next") { step = 1 }
-        case 1: primary("Next") { step = 2 }
-        default: primary("Start reading") { finish(openSample: true) }
+    private var back: some View {
+        if step > 1 {
+            BackButton(title: LocalizedStringKey("Back"), action: { step -= 1 })
         }
+    }
+
+    private var skip: some View {
+        Button { leave() } label: { Text("Skip") }
+            .buttonStyle(AreaButtonStyle(kind: .plain, fillsWidth: false))
+    }
+
+    private func progress(_ theme: Theme) -> some View {
+        VStack(spacing: 6) {
+            Text("Step \(Int(step)) of \(Int(Self.steps))")
+                .font(ChromeFont.label(.subheadline))
+                .foregroundStyle(theme.mutedColor)
+            Painted { paint in
+                HStack(spacing: 4) {
+                    ForEach(1...Self.steps, id: \.self) { n in
+                        Capsule()
+                            .fill(n <= step ? paint.ink : theme.borderColor)
+                            .frame(width: 22, height: 5)
+                    }
+                }
+            }
+            .accessibilityHidden(true)
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilitySortPriority(1)
     }
 
     // MARK: Steps
 
-    private var welcome: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            title("Reading, made calmer")
-            IntroVideo(theme: theme)
-                .padding(.top, AppMetrics.grid * 2)
-            note("A reading-comfort app. Not a medical device.")
+    @ViewBuilder
+    private func page(settings: ReaderSettings) -> some View {
+        switch step {
+        case 1: WelcomeCalmStep(calm: calm, settings: settings)
+        case 2: WelcomeNeedsStep(answers: $answers, settings: settings, roomiest: roomiest)
+        case 3: WelcomeFontStep(answers: $answers, settings: settings)
+        case 4: WelcomeLayoutStep(answers: $answers)
+        default:
+            WelcomeBooksStep(needs: answers.needs, open: openBook, addText: addText)
         }
     }
 
-    private var questions: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            title("What makes reading hard for you?")
-            note("Pick any that fit, or none. You can change everything later.")
-            VStack(alignment: .leading, spacing: 0) {
-                HairlineRule(theme: theme)
-                ForEach(ReadingNeed.allCases) { need in
-                    needRow(need)
+    @ViewBuilder
+    private var footer: some View {
+        VStack(spacing: 4) {
+            switch step {
+            case 1:
+                if calm {
+                    AreaButton(Text("Set up my page")) { step = 2 }
+                    AreaButton(Text("Not now"), kind: .plain) { leave() }
+                } else {
+                    AreaButton(Text("Make it calmer")) {
+                        calm = true
+                        UIAccessibility.post(notification: .screenChanged, argument: nil)
+                    }
+                    AreaButton(Text("Skip"), kind: .plain) { leave() }
                 }
-            }
-            .padding(.top, AppMetrics.sectionGap)
-        }
-    }
-
-    private func needRow(_ need: ReadingNeed) -> some View {
-        let isOn = needs.contains(need)
-        return Button {
-            if isOn { needs.remove(need) } else { needs.insert(need) }
-            if let base { model.settings = ReadingNeed.settings(for: needs, from: base) }
-        } label: {
-            HStack(alignment: .firstTextBaseline, spacing: 12) {
-                Image(systemName: isOn ? "checkmark.circle.fill" : "circle")
-                    .foregroundStyle(theme.accentColor)
-                    .accessibilityHidden(true)
-                Text(need.label)
-                    .font(ChromeFont.label(.body, bold: isOn))
-                    .foregroundStyle(theme.textColor)
-                    .fixedSize(horizontal: false, vertical: true)
-                Spacer(minLength: 0)
-            }
-        }
-        .buttonStyle(ThemedButtonStyle(theme: theme, kind: .row))
-        .accessibilityAddTraits(isOn ? .isSelected : [])
-    }
-
-    private var ready: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            title("Your page is ready")
-            note("This is how the reader will set your text.")
-            Text("Read one line at a time. Take your time. You can change the page whenever you like.")
-                .font(sampleFont)
-                .kerning(CGFloat(model.settings.letterEm) * CGFloat(model.settings.sizePt))
-                .foregroundStyle(theme.textColor)
-                .lineSpacing(CGFloat(model.settings.sizePt) * CGFloat(model.settings.lineHeight - 1))
-                .fixedSize(horizontal: false, vertical: true)
-                .padding(.top, AppMetrics.sectionGap)
-            if needs.contains(.numbers) {
-                note("Press and hold any number to see it in groups and in words.")
-                    .padding(.top, AppMetrics.sectionGap)
+            case 3:
+                AreaButton(Text("Next")) { step = 4 }
+                AreaButton(Text("They all look the same to me"), kind: .plain) {
+                    answers.fontID = nil
+                    step = 4
+                }
+            case 5:
+                AreaButton(Text("Go to my Library"), kind: .plain) { leave() }
+            default:
+                AreaButton(Text("Next")) { step += 1 }
             }
         }
     }
 
-    private var sampleFont: Font {
-        let size = CGFloat(model.settings.sizePt)
-        if let name = ReaderFont.byId(model.settings.fontId).regular {
-            return Font.custom(name, size: size, relativeTo: .body)
-        }
-        return Font.system(size: size)
-    }
+    // MARK: Leaving
 
-    private func finish(openSample: Bool) {
-        model.finishOnboarding()
-        if openSample, let sample = library.documents.first {
-            model.open(sample.id)
-        } else {
-            model.go(.library)
-        }
-    }
-}
-
-/// What a person can say is hard. Each answer only moves ordinary settings, all of them in Settings later.
-/// No condition is named: this is a comfort app, not a medical one.
-enum ReadingNeed: String, CaseIterable, Identifiable {
-    case losingPlace, glare, longWords, numbers
-
-    var id: String { rawValue }
-
-    var label: LocalizedStringKey {
-        switch self {
-        case .losingPlace: return LocalizedStringKey("I lose my place between lines")
-        case .glare: return LocalizedStringKey("Bright pages tire my eyes")
-        case .longWords: return LocalizedStringKey("Long words are hard to take in")
-        case .numbers: return LocalizedStringKey("Numbers are hard to read")
+    /// The one place that stores the answers. The welcome ends in the library, and `next` goes on from there.
+    private func leave(then next: () -> Void = {}) {
+        model.finishOnboarding(with: chosen)
+        next()
+        // A PDF or EPUB that another app handed over during the welcome was read and waits. Its offer comes last, because
+        // going to a screen answers an open offer.
+        if library.readyFile != nil {
+            FileOpener.finish(.failure(.needsPlus), model: model, library: library)
         }
     }
 
-    @MainActor
-    static func settings(for needs: Set<ReadingNeed>, from base: ReaderSettings) -> ReaderSettings {
-        var s = base
-        if needs.contains(.glare) { s = AppModel.firstRunSpacing(Preset.light.applied(to: s)) }
-        if needs.contains(.losingPlace) {
-            s.cpl = 38
-            if !needs.contains(.glare) { s.ruler = .grey }
+    private func openBook(_ id: String) {
+        leave {
+            if let document = library.openBook(id) { model.open(document.id) }
         }
-        if needs.contains(.longWords) {
-            s.letterEm = 0.09
-            s.lineHeight = 1.7
-        }
-        s.sanitize()
-        return s
+    }
+
+    private func addText() {
+        leave { model.go(.addText) }
     }
 }

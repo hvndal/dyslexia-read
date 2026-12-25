@@ -2,7 +2,7 @@ import SwiftUI
 import UIKit
 import DRCore
 
-// Text that looks the way the reader will draw it. Used by the Settings preview and by the calibration
+// Text that looks the way the reader will draw it. Used by the Settings samples and by the calibration
 // passages, so what you adjust is what you read.
 //
 // The attributes and the column width come straight from the reader's own helper, so the two screens can never
@@ -13,13 +13,9 @@ import DRCore
 //  - `ReaderTypesetter.column(style:cpl:availableWidth:)`: width = cpl * average character width, clamped to the
 //    width that is available.
 //  - `ReaderTypesetter.metrics(settings:availableWidth:)`: the measured characters per line shown in Settings
-//    (SettingsView calls it directly).
-// Symbols relied on: ReaderStyle(fontId:sizePt:letterEm:lineHeight:), ReaderTypesetter.baseAttributed(_:style:),
-// ReaderTypesetter.column(style:cpl:availableWidth:) returning PageMath.Column (width, clamped),
-// ReaderTypesetter.metrics(settings:availableWidth:) returning ReaderMetrics (measuredCpl, clamped).
-// If the reader renames one, this file and SettingsView are the only places to change.
+//    (the Text page calls it directly).
 //
-// Round 3: the page is drawn the way the reader draws it with the comfort filter in play.
+// The page is drawn the way the reader draws it with the comfort filter in play.
 //  - Colour: `settings.effectiveTheme` (the tinted and dimmed page when the filter is on, the plain theme when not).
 //  - Line height: `SettingsAccent.lineHeight`, which is `settings.effective().lineHeight` raised to the floor the
 //    text's language needs for its accents (`AccentSupport.minLineHeight(forLanguage:)`).
@@ -34,9 +30,6 @@ struct SettingsColumn: Equatable {
 }
 
 enum SettingsText {
-    /// One complete sentence from Alice's Adventures in Wonderland (public domain) for the preview.
-    static var previewSentence: String { SettingsPreviewSample.plainText }
-
     // MARK: Attributed text
 
     /// `text` set exactly as the reader sets it, in `fontId` (the calibration changes the font and nothing
@@ -89,6 +82,29 @@ enum SettingsText {
             height = manager.usedRect(for: container).height
         }
         return CGSize(width: width, height: ceil(height) + 2)
+    }
+}
+
+extension SettingsText {
+    /// The lines `layoutSize` measured, so a reading guide can be drawn on them.
+    static func lineBoxes(_ text: NSAttributedString, width: CGFloat, maxLines: Int) -> [LineBox] {
+        let storage = NSTextStorage(attributedString: text)
+        let manager = NSLayoutManager()
+        let container = NSTextContainer(size: CGSize(width: width, height: CGFloat.greatestFiniteMagnitude))
+        container.lineFragmentPadding = 0
+        container.maximumNumberOfLines = maxLines
+        container.lineBreakMode = maxLines > 0 ? .byTruncatingTail : .byWordWrapping
+        manager.addTextContainer(container)
+        storage.addLayoutManager(manager)
+
+        var boxes: [LineBox] = []
+        withExtendedLifetime(storage) {
+            manager.ensureLayout(for: container)
+            manager.enumerateLineFragments(forGlyphRange: manager.glyphRange(for: container)) { rect, _, _, _, _ in
+                boxes.append(LineBox(top: Double(rect.minY), height: Double(rect.height), firstWord: 0))
+            }
+        }
+        return boxes
     }
 }
 

@@ -15,9 +15,14 @@ final class PlusFlowTests: XCTestCase {
         app.launchArguments = ["-LagomShot", "settings", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
 
-        let more = app.buttons["More settings"]
-        for _ in 0..<12 where !more.isHittable { app.swipeUp() }
-        more.tap()
+        let reading = app.descendants(matching: .any)["settings.reading"].firstMatch
+        XCTAssertTrue(reading.waitForExistence(timeout: 15), "settings did not open")
+        for _ in 0..<6 where !reading.isHittable { app.swipeUp() }
+        reading.tap()
+        let labs = button(startingWith: "Labs")
+        XCTAssertTrue(labs.waitForExistence(timeout: 5), "no Labs row on the Reading view page")
+        for _ in 0..<12 where !labs.isHittable { app.swipeUp() }
+        labs.tap()
         for _ in 0..<12 where !oneWord.isHittable { app.swipeUp() }
         try snapshot("labs")
         oneWord.tap()

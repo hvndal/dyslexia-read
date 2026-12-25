@@ -31,9 +31,20 @@ private func settingsEvidenceWord(_ level: EvidenceLevel) -> Text {
     }
 }
 
-/// The body of the "What the research says" section.
-struct SettingsResearchList: View {
-    let theme: Theme
+/// What the app builds and why, and what it does not do, each with how strong the evidence is.
+@MainActor
+struct SettingsResearchPage: View {
+    var body: some View {
+        SettingsScaffold { _, _ in
+            ScreenNote(Text("Each label says how strong the evidence is. It does not say how well something will work for you."))
+            SettingsResearchList()
+                .settingsAnchor(.research)
+        }
+    }
+}
+
+private struct SettingsResearchList: View {
+    @Environment(\.drTheme) private var theme
 
     // In order of how strong the evidence is: Strong, Moderate, Experimental.
     private static let built: [SettingsBuiltItem] = [
@@ -104,8 +115,8 @@ struct SettingsResearchList: View {
             level: .experimental),
         SettingsBuiltItem(
             key: "motion",
-            title: Text("No motion"),
-            why: Text("Pages change instantly. Nothing slides, fades or scrolls, which is easier on tired or sensitive eyes. This follows how motion affects vision more than any reading trial."),
+            title: Text("Still pages"),
+            why: Text("Pages change instantly, and nothing slides or fades. Scrolling is a choice you can make, and then the text moves only when you move it. This follows how motion affects vision more than any reading trial."),
             level: .experimental),
         SettingsBuiltItem(
             key: "dimmer",
@@ -133,6 +144,16 @@ struct SettingsResearchList: View {
             why: Text("A frozen, very fine texture. No study has tested it while reading."),
             level: .experimental),
         SettingsBuiltItem(
+            key: "timer",
+            title: Text("Study timer"),
+            why: Text("In a 2023 study (Biwer and colleagues), 87 students felt less tired and distracted with breaks at set times than with breaks whenever they liked, and got as much done. It was one day of studying. There are no scores and no streaks, because a timer should not add pressure."),
+            level: .experimental),
+        SettingsBuiltItem(
+            key: "sounds",
+            title: Text("Quiet sounds"),
+            why: Text("A 2024 review (Nigg and colleagues) of 13 small studies found that white and pink noise helped young people with attention problems a little, and made the same kind of task a little harder for others. It found no study of brown noise. So Lagom starts silent, and a sound is your choice."),
+            level: .experimental),
+        SettingsBuiltItem(
             key: "tired",
             title: Text("Tired-eyes and rest reminders"),
             why: Text("A calm suggestion to listen for a while, or to look up and away for 20 seconds. Short breaks are widely recommended, but the research on them is mostly observational."),
@@ -154,7 +175,7 @@ struct SettingsResearchList: View {
             why: Text("Studies suggest blurring the edges slows reading, because you lose sight of the words just ahead.")),
         SettingsAvoidedItem(
             key: "drift",
-            title: Text("Drifting text"),
+            title: Text("Text that moves by itself"),
             why: Text("Studies suggest it is slower to read, and moving text can make many people dizzy.")),
         SettingsAvoidedItem(
             key: "turns",
@@ -166,8 +187,8 @@ struct SettingsResearchList: View {
             why: Text("Flickering or shifting grain can bother sensitive eyes. Our grain option never moves.")),
         SettingsAvoidedItem(
             key: "fonts",
-            title: Text("Specialty fonts"),
-            why: Text("Studies find no reliable benefit once the spacing is right, so we offer a few clear fonts.")),
+            title: Text("A special font as a fix"),
+            why: Text("Studies find no reliable benefit once the spacing is right. Several fonts are offered so you can choose the one that feels easiest, not because one of them helps with dyslexia.")),
         SettingsAvoidedItem(
             key: "overlays",
             title: Text("Colored overlays as a fix"),
@@ -179,14 +200,14 @@ struct SettingsResearchList: View {
             subheading(Text("What is built, and why"))
             ForEach(Self.built, id: \.key) { item in
                 builtRow(item)
-                Hairline(theme: theme)
+                HairlineRule(theme: theme)
             }
 
             subheading(Text("What we deliberately do not do"))
                 .padding(.top, 24)
             ForEach(Self.avoided, id: \.key) { item in
                 avoidedRow(item)
-                Hairline(theme: theme)
+                HairlineRule(theme: theme)
             }
 
             Text("A reading-comfort app. Not a medical device.")
@@ -207,12 +228,18 @@ struct SettingsResearchList: View {
 
     private func builtRow(_ item: SettingsBuiltItem) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            HStack(alignment: .firstTextBaseline, spacing: 12) {
+            RowStack(spacing: 12) {
                 item.title
                     .font(ChromeFont.label(.body, bold: true))
                     .foregroundStyle(theme.textColor)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                SettingsBadge(theme: theme, text: settingsEvidenceWord(item.level))
+                settingsEvidenceWord(item.level)
+                    .font(ChromeFont.label(.footnote, bold: true))
+                    .foregroundStyle(theme.textColor)
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 4)
+                    .overlay(Capsule().strokeBorder(theme.borderColor, lineWidth: 1))
+                    .fixedSize()
             }
             item.why
                 .font(ChromeFont.label(.subheadline))

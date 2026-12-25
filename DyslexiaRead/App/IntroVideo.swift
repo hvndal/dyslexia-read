@@ -4,7 +4,7 @@ import UIKit
 import DRCore
 
 /// The slow, wordless intro (tools/intro/render.js) with a caption for each 5 second scene. It has no sound, so it
-/// never interrupts audio. With Reduce Motion on it does not start by itself.
+/// never interrupts audio. It is watched from Help. With Reduce Motion on it does not start by itself.
 @MainActor
 struct IntroVideo: View {
     let theme: Theme
@@ -55,7 +55,7 @@ struct IntroVideo: View {
                         Text("Play video")
                     }
                 }
-                .buttonStyle(ThemedButtonStyle(theme: theme, kind: .quiet))
+                .buttonStyle(AreaButtonStyle(kind: .plain, fillsWidth: false))
             }
             .onAppear(perform: start)
             .onDisappear(perform: stop)

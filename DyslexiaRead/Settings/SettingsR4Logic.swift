@@ -13,7 +13,7 @@ enum SettingsSpeed {
     /// Steps of five hundredths (`ReaderSettings.ttsRateStep`): 0.70, 0.75 ... 2.00.
     static var perUnit: Double { (1 / ReaderSettings.ttsRateStep).rounded() }
     /// The fastest speed that is free. Anything above is marked Plus.
-    static let plusThreshold = 1.25
+    static let plusThreshold = Entitlement.freeMaxTTSRate
 
     static var range: ClosedRange<Double> { ReaderSettings.ttsRateRange }
 

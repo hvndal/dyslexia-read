@@ -85,6 +85,9 @@ final class AppModel {
     /// Which Plus feature sent the person to the Plus screen, so it can say why in one line. `nil` when it was
     /// opened on purpose (from Settings or the library).
     private(set) var plusFeature: PlusFeature?
+    /// True when Lagom Plus is unlocked. RootView keeps it up to date. There is nothing to offer then, so a tap does its work
+    /// at once.
+    @ObservationIgnored var isPlus = false
     /// The Plus feature being offered in a card over the current screen (nil = no card).
     private(set) var plusPrompt: PlusFeature?
     /// What the tap that raised the offer wanted to do. Runs once Plus is unlocked, on the card or on the full screen, so
@@ -210,8 +213,8 @@ final class AppModel {
             plusFeature = nil
             return
         }
-        if route == .plus {
-            plusFeature = feature
+        if isPlus {
+            action?()
             return
         }
         plusPrompt = feature
@@ -222,7 +225,7 @@ final class AppModel {
     /// The same offer for something that already waits, such as a file that was read: `declined` tidies it away.
     func offerPlus(_ feature: PlusFeature, then action: @escaping () -> Void, declined: @escaping () -> Void) {
         showPlus(feature, then: action)
-        plusDeclined = declined
+        if !isPlus { plusDeclined = declined }
     }
 
     /// "Not now" on the card, or a tap outside it.

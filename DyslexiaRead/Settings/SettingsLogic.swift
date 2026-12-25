@@ -136,10 +136,13 @@ enum ComfortRanges {
 /// Which preset, if any, matches the current settings.
 enum SettingsPresetMatch {
     /// A preset counts as chosen when applying it would change nothing. Grain is ignored because a preset
-    /// always switches it off, and it is a separate experimental extra.
+    /// always switches it off, and it is a separate extra.
     static func isActive(_ preset: Preset, settings: ReaderSettings) -> Bool {
         var expected = preset.applied(to: settings)
         expected.grain = settings.grain
+        // The glass bars and Pages or Scroll are not part of what a start point is.
+        expected.glassChrome = settings.glassChrome
+        expected.layout = settings.layout
         return expected == settings
     }
 }

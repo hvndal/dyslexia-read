@@ -1,109 +1,40 @@
 import SwiftUI
 import UIKit
-import UniformTypeIdentifiers
 import DRCore
 
-/// The home screen: your texts, newest first, set as a plain typographic list. Add, open and delete all
-/// happen in place. Hairlines separate rows. The add button is the one control here that may sit on glass.
-@MainActor
+/// Home. The text read last, the person's own texts, links that wait, the free books, and what else the app can do.
 struct LibraryView: View {
-    let model: AppModel
-    let library: LibraryModel
+    @Environment(AppModel.self) private var model
+    @Environment(LibraryModel.self) private var library
+    @Environment(PurchaseManager.self) private var purchases
+    @Environment(\.drTheme) private var theme
+    @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.dynamicTypeSize) private var typeSize
 
-    @State private var addOpen = false
-    @State private var pickingFile = false
-    @State private var pendingDelete: UUID?
-    /// "Edit" shows a Delete button under each book; otherwise the shelf is just covers.
     @State private var editing = false
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-
-    private var theme: Theme { model.settings.effectiveTheme }
-    private var isEmpty: Bool { library.documents.isEmpty }
-
-    /// Plain text, Markdown, EPUB and PDF. System picker only; the app never reads anything else.
-    private static let importTypes: [UTType] = {
-        var types: [UTType] = [.plainText, .epub, .pdf]
-        if let md = UTType(filenameExtension: "md") { types.append(md) }
-        if let md2 = UTType("net.daringfireball.markdown") { types.append(md2) }
-        return types
-    }()
+    /// The text VoiceOver's "Remove" action was used on: it opens in edit mode with the question already asked.
+    @State private var askedToRemove: UUID?
+    @State private var scan = PageScan()
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 0) {
-                header
-
-                // Links shared with the app come first: they are waiting for a tap, and they show even when
-                // there are no documents yet.
-                if !library.pendingLinks.isEmpty {
-                    linksWaiting
-                        .padding(.top, AppMetrics.sectionGap)
-                }
-
-                if isEmpty {
-                    emptyState
-                        .padding(.top, AppMetrics.sectionGap)
-                } else {
-                    addControl
-                        .padding(.top, AppMetrics.sectionGap)
-                }
-
-                messages
-
-                if library.isImporting {
-                    Text("Reading the file.")
-                        .font(ChromeFont.label(.body))
-                        .foregroundStyle(theme.mutedColor)
-                        .padding(.top, AppMetrics.grid * 2)
-                }
-
-                if !isEmpty {
-                    HStack {
-                        Spacer(minLength: 0)
-                        Button {
-                            editing.toggle()
-                            pendingDelete = nil
-                        } label: {
-                            if editing {
-                                Text("Done")
-                            } else {
-                                Text("Edit")
-                            }
-                        }
-                        .buttonStyle(ThemedButtonStyle(theme: theme, kind: .quiet))
-                    }
-                    .padding(.top, AppMetrics.sectionGap)
-                    documentList
-                        .padding(.top, AppMetrics.grid)
-                }
-
-                fontFinder
-                    .padding(.top, AppMetrics.sectionGap)
-
-                Text("Your texts stay on this device. There are no accounts and no tracking.")
-                    .font(ChromeFont.label(.footnote))
-                    .foregroundStyle(theme.mutedColor)
-                    .lineSpacing(3)
-                    .padding(.top, AppMetrics.sectionGap)
+        ScreenScroll(maxWidth: 900) {
+            header
+            LibraryMessages(takePhotos: takePhotos)
+            PageScanStatus(scan: scan)
+            if model.showsWhatsNew { whatsNew }
+            if library.documents.isEmpty {
+                firstDay
+            } else {
+                texts
             }
-            .padding(.vertical, AppMetrics.sectionGap)
-            .screenMargins()
+            links
+            freeBooks
+            tryCard
+            if !purchases.isPlus { plusCard }
+            SmallPrint(Text("Your texts stay on this device. There are no accounts and no tracking."))
         }
-        .scrollBounceBehavior(.basedOnSize)
-        #if DEBUG
-        .onAppear {
-            if ShotMode.scene == "library" { addOpen = true }
-        }
-        #endif
-        .fileImporter(isPresented: $pickingFile, allowedContentTypes: Self.importTypes) { result in
-            handlePicked(result)
-        }
-        .onChange(of: library.errorMessage) { _, message in
-            if let message { UIAccessibility.post(notification: .announcement, argument: message) }
-        }
-        .onChange(of: library.infoMessage) { _, message in
-            if let message { UIAccessibility.post(notification: .announcement, argument: message) }
-        }
+        .environment(\.drArea, .library)
+        .pageScanner(scan, finished: addScan)
         // A fetch has started, or a fetch failed: say so, because the row changes without anything moving.
         .onChange(of: library.fetchingLinkIDs) { old, new in
             if !new.subtracting(old).isEmpty {
@@ -115,274 +46,174 @@ struct LibraryView: View {
                 UIAccessibility.post(notification: .announcement, argument: failure.message)
             }
         }
-    }
-
-    // MARK: Header
-
-    private var title: some View {
-        Text("Library")
-            .font(ChromeFont.serifTitle(.largeTitle))
-            .foregroundStyle(theme.textColor)
-            .accessibilityAddTraits(.isHeader)
-    }
-
-    private var settingsButton: some View {
-        Button("Settings") { model.go(.settings) }
-            .buttonStyle(ThemedButtonStyle(theme: theme, kind: .quiet))
+        .task { await purchases.loadProducts() }
     }
 
     private var header: some View {
-        ViewThatFits(in: .horizontal) {
-            HStack(alignment: .firstTextBaseline, spacing: 16) {
-                title
-                Spacer(minLength: 8)
-                settingsButton
-            }
-            VStack(alignment: .leading, spacing: 8) {
-                title
-                settingsButton
-            }
+        RowStack {
+            ScreenTitle(Text("Library"))
+            AreaButton(Text("Add a text"), symbol: "plus", area: .library, fillsWidth: false) { model.go(.addText) }
         }
     }
 
-    // MARK: Add
+    // MARK: After an update
 
-    /// The add button (static glass, or the solid fallback) and, when open, the three ways to add a text.
-    private var addControl: some View {
-        let hint: LocalizedStringKey = addOpen ? "Choices shown" : "Choices hidden"
-        return VStack(alignment: .leading, spacing: AppMetrics.grid * 2) {
-            Button {
-                addOpen.toggle()
-            } label: {
-                Label("Add a text", systemImage: addOpen ? "minus" : "plus")
-            }
-            .buttonStyle(ChromeGlassButtonStyle(theme, enabled: model.settings.glassChrome))
-            .accessibilityValue(hint)
-
-            if addOpen {
-                addChoices
-            }
-        }
-    }
-
-    /// Three plain rows. An inline list, not a popup.
-    private var addChoices: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            HairlineRule(theme: theme)
-
-            Button {
-                addOpen = false
-                library.clearMessages()
-                model.go(.paste)
-            } label: {
-                Text("Paste text")
-            }
-            .buttonStyle(ThemedButtonStyle(theme: theme, kind: .row))
-            .accessibilityHint("Opens a page where you paste or type text")
-
-            Button {
-                addOpen = false
-                library.clearMessages()
-                pickingFile = true
-            } label: {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("Import file (txt, md, epub, pdf)")
-                    if !library.isPlus {
-                        Text("EPUB and PDF come with Lagom Plus.")
-                            .font(ChromeFont.label(.subheadline))
-                            .foregroundStyle(theme.mutedColor)
-                    }
-                }
-            }
-            .buttonStyle(ThemedButtonStyle(theme: theme, kind: .row))
-            .accessibilityHint("Opens the Files picker for a text, Markdown, EPUB or PDF file")
-
-            Button {
-                addOpen = false
-                library.addMissingSamples()
-            } label: {
-                Text("Samples")
-            }
-            .buttonStyle(ThemedButtonStyle(theme: theme, kind: .row))
-            .accessibilityHint("Adds short example texts you can read right away")
-        }
-    }
-
-    // MARK: Links waiting
-
-    /// Links shared with the app (Share > "Send to reader") that have not been fetched. Quiet: a small heading, one
-    /// plain note, hairline rows. Nothing is fetched until a row's "Fetch text (online)" is tapped.
-    private var linksWaiting: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            Text("Links waiting")
-                .font(ChromeFont.label(.subheadline, bold: true))
-                .foregroundStyle(theme.mutedColor)
-                .accessibilityAddTraits(.isHeader)
-            Text("Uses the internet only when you tap Fetch text (online).")
-                .font(ChromeFont.label(.footnote))
-                .foregroundStyle(theme.mutedColor)
-                .lineSpacing(3)
-                .padding(.top, 4)
-            HairlineRule(theme: theme)
-                .padding(.top, AppMetrics.grid * 2)
-            ForEach(library.pendingLinks) { link in
-                PendingLinkRow(
-                    link: link,
-                    theme: theme,
-                    isFetching: library.fetchingLinkIDs.contains(link.id),
-                    failure: library.linkFailures[link.id],
-                    fetch: {
-                        // Fetching from a link is Lagom Plus. Without it the link stays waiting, untouched.
-                        guard library.isPlus else {
-                            model.showPlus(.fetchLink) {
-                                library.isPlus = true
-                                Task { await library.fetchPendingLink(link.id) }
-                            }
-                            return
-                        }
-                        Task { await library.fetchPendingLink(link.id) }
-                    },
-                    remove: { library.removePendingLink(link.id) }
-                )
-            }
-        }
-    }
-
-    // MARK: Empty
-
-    private var emptyState: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            LineIllustration(name: "IllustrationEmptyLibrary", theme: theme)
-                .padding(.bottom, AppMetrics.sectionGap)
-
-            Text("Your library is empty")
+    private var whatsNew: some View {
+        AreaCard(area: .library) {
+            Text("New in Lagom")
                 .font(ChromeFont.serifTitle(.title2))
                 .foregroundStyle(theme.textColor)
                 .accessibilityAddTraits(.isHeader)
+            Text("Your texts, places and settings are just as you left them.")
+                .font(ChromeFont.label(.subheadline))
+                .foregroundStyle(theme.textColor)
+                .fixedSize(horizontal: false, vertical: true)
+            newLine("photo", Text("Free books with pictures"))
+            newLine("arrow.up.and.down", Text("Scroll, if you like that better than pages"))
+            newLine("timer", Text("A study timer with quiet sounds"))
+            newLine("doc", Text("PDFs open without the clutter"))
+            WrapRow(spacing: 10, lineSpacing: 8) {
+                AreaButton(Text("Show me"), fillsWidth: false) {
+                    model.dismissWhatsNew()
+                    model.go(.gallery)
+                }
+                AreaButton(Text("Got it"), kind: .line, fillsWidth: false) { model.dismissWhatsNew() }
+            }
+        }
+    }
 
-            Text("Add a text to start reading.")
+    private func newLine(_ symbol: String, _ text: Text) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 12) {
+            Image(systemName: symbol)
+                .frame(minWidth: 24)
+                .accessibilityHidden(true)
+            text.fixedSize(horizontal: false, vertical: true)
+        }
+        .font(ChromeFont.label(.body))
+        .foregroundStyle(theme.textColor)
+        .accessibilityElement(children: .combine)
+    }
+
+    // MARK: Texts
+
+    private var firstDay: some View {
+        AreaCard(area: .library) {
+            Text("Your own texts will be here")
+                .font(ChromeFont.serifTitle(.title2))
+                .foregroundStyle(theme.textColor)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityAddTraits(.isHeader)
+            Text("Copied a letter, homework or a web page? Paste it here and it turns into a calm page.")
                 .font(ChromeFont.label(.body))
-                .foregroundStyle(theme.mutedColor)
-                .lineSpacing(4)
-                .padding(.top, AppMetrics.grid)
-
-            addChoices
-                .padding(.top, AppMetrics.sectionGap)
+                .foregroundStyle(theme.textColor)
+                .fixedSize(horizontal: false, vertical: true)
+            PasteTextButton()
         }
     }
-
-    // MARK: List
-
-    /// Two or three books across on a phone, more on iPad; one when the text is very large.
-    private var shelfColumns: [GridItem] {
-        let minimum: CGFloat = dynamicTypeSize.isAccessibilitySize ? 260 : 140
-        return [GridItem(.adaptive(minimum: minimum, maximum: 260), spacing: AppMetrics.grid * 2, alignment: .top)]
-    }
-
-    private var documentList: some View {
-        LazyVGrid(columns: shelfColumns, alignment: .leading, spacing: AppMetrics.sectionGap) {
-            ForEach(library.documents) { doc in
-                BookCell(
-                    doc: doc,
-                    cover: library.cover(doc.id),
-                    theme: theme,
-                    isConfirmingDelete: pendingDelete == doc.id,
-                    isEditing: editing,
-                    waitingForPlus: library.isWaitingForPlus(doc.id),
-                    open: {
-                        // Only shared texts past the free ones wait for Plus. Everything else always opens.
-                        if library.isWaitingForPlus(doc.id) {
-                            model.showPlus(.shareSaves) { model.go(.reader(doc.id)) }
-                        } else {
-                            model.go(.reader(doc.id))
-                        }
-                    },
-                    askDelete: { pendingDelete = doc.id },
-                    confirmDelete: {
-                        library.delete(doc.id)
-                        pendingDelete = nil
-                    },
-                    cancelDelete: { pendingDelete = nil }
-                )
-            }
-        }
-    }
-
-    // MARK: Find my fastest font
-
-    private var fontFinder: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            HairlineRule(theme: theme)
-            Button {
-                model.go(.calibration)
-            } label: {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("Find my fastest font")
-                        .font(ChromeFont.serifTitle(.title3))
-                        .foregroundStyle(theme.textColor)
-                    Text("A short test of which font you read fastest in.")
-                        .font(ChromeFont.label(.subheadline))
-                        .foregroundStyle(theme.mutedColor)
-                        .lineSpacing(3)
-                }
-            }
-            .buttonStyle(ThemedButtonStyle(theme: theme, kind: .row))
-            .accessibilityLabel("Find my fastest font")
-
-            Button {
-                model.showPlus()
-            } label: {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("Lagom Plus")
-                        .font(ChromeFont.serifTitle(.title3))
-                        .foregroundStyle(theme.textColor)
-                    if library.isPlus {
-                        Text("Unlocked. Thank you.")
-                            .font(ChromeFont.label(.subheadline))
-                            .foregroundStyle(theme.mutedColor)
-                    } else {
-                        Text("Books, links and more, for one payment. Reading stays free.")
-                            .font(ChromeFont.label(.subheadline))
-                            .foregroundStyle(theme.mutedColor)
-                            .lineSpacing(3)
-                    }
-                }
-            }
-            .buttonStyle(ThemedButtonStyle(theme: theme, kind: .row))
-            .accessibilityLabel("Lagom Plus")
-        }
-    }
-
-    // MARK: Messages
 
     @ViewBuilder
-    private var messages: some View {
-        if let error = library.errorMessage {
-            MessageBanner(text: error, isError: true, theme: theme) { library.clearMessages() }
-                .padding(.top, AppMetrics.grid * 2)
-        } else if let info = library.infoMessage {
-            MessageBanner(text: info, isError: false, theme: theme) { library.clearMessages() }
-                .padding(.top, AppMetrics.grid * 2)
+    private var texts: some View {
+        let current = LibraryWords.current(library.documents)
+        if let current {
+            CurrentTextCard(document: current) { listening in open(current, listening: listening) }
+        }
+        SectionTitle(LocalizedStringKey("Your texts"), link: editing ? Text("Done") : Text("Edit")) {
+            editing.toggle()
+            askedToRemove = nil
+        }
+        // The current text is on the card already. While editing it is in the list too, so it can be renamed or removed.
+        rows(editing ? library.documents : library.documents.filter { $0.id != current?.id })
+    }
+
+    private func rows(_ documents: [Document]) -> some View {
+        let count = sizeClass == .regular && !typeSize.isAccessibilitySize ? 2 : 1
+        let columns = Array(repeating: GridItem(.flexible(), spacing: 24, alignment: .top), count: count)
+        return LazyVGrid(columns: columns, alignment: .leading, spacing: 0) {
+            ForEach(documents) { document in
+                if editing {
+                    EditTextRow(document: document, startsRemoving: document.id == askedToRemove)
+                } else {
+                    TextRow(document: document,
+                            isWaiting: library.isWaitingForPlus(document.id),
+                            open: { open(document) },
+                            remove: {
+                                askedToRemove = document.id
+                                editing = true
+                            })
+                }
+            }
         }
     }
 
-    // MARK: File picker result
+    private func open(_ document: Document, listening: Bool = false) {
+        if library.isWaitingForPlus(document.id) {
+            model.showPlus(.shareSaves) { model.go(.reader(document.id)) }
+        } else {
+            model.open(document.id, listening: listening)
+        }
+    }
 
-    private func handlePicked(_ result: Result<URL, Error>) {
-        switch result {
-        case .success(let url):
-            library.importFile(at: url) { outcome in
-                if case .failure(.needsPlus) = outcome {
-                    // Once unlocked, offer the file picker again so the book comes straight in.
-                    model.showPlus(.books) {
-                        library.isPlus = true
-                        pickingFile = true
-                    }
+    // MARK: Links, books, cards
+
+    @ViewBuilder
+    private var links: some View {
+        if !library.pendingLinks.isEmpty {
+            SectionTitle(LocalizedStringKey("Links waiting"))
+            SmallPrint(Text("Uses the internet only when you tap Fetch text (online)."))
+            VStack(alignment: .leading, spacing: 0) {
+                ForEach(library.pendingLinks) { link in
+                    PendingLinkRow(link: link)
                 }
             }
-        case .failure(let error):
-            if (error as? CocoaError)?.code == .userCancelled { return }
-            library.errorMessage = String(localized: "Could not open that file. Try another one.")
         }
+    }
+
+    @ViewBuilder
+    private var freeBooks: some View {
+        let books = library.books
+        if !books.isEmpty {
+            SectionTitle(LocalizedStringKey("Free picture books"), link: Text("See all \(Int(books.count))")) { model.go(.gallery) }
+            let wide = sizeClass == .regular
+            let columns = LibraryWords.coverColumns(wide: wide, largeText: typeSize.isAccessibilitySize,
+                                                    largestText: typeSize >= .accessibility3)
+            CoverGrid(items: Array(books.prefix(wide ? 10 : 6)), columns: columns) { book, width in
+                BookCell(book: book, width: width)
+            }
+        }
+    }
+
+    private var tryCard: some View {
+        AreaLink(title: Text("What feels easier to read?"), detail: Text("Compare two pages side by side. Free."),
+                 symbol: "eyeglasses", area: .tryout) {
+            model.go(.tryHub)
+        }
+    }
+
+    private var plusCard: some View {
+        AreaCard(area: .library) {
+            Text("Lagom Plus")
+                .font(ChromeFont.serifTitle(.title2))
+                .foregroundStyle(theme.textColor)
+                .accessibilityAddTraits(.isHeader)
+            ForEach(Array(PlusBenefit.main.prefix(1))) { PlusBenefitRow(benefit: $0) }
+            ForEach(Array(PlusBenefit.others.filter { $0.symbol == "camera" })) { PlusBenefitRow(benefit: $0) }
+            ForEach(PlusBenefit.main.filter { $0.symbol == "moon" }) { PlusBenefitRow(benefit: $0) }
+            PlusBuyButton(purchases: purchases)
+            SmallPrint(Text("One payment. No subscription. Reading stays free."))
+            PlusStoreLine(purchases: purchases)
+            AreaButton(Text("What Plus includes"), kind: .plain) { model.go(.plus) }
+        }
+    }
+
+    // MARK: Scanning
+
+    private func takePhotos() {
+        model.showPlus(.scan) { scan.start() }
+    }
+
+    private func addScan(_ pages: [String]) {
+        guard let document = library.addScan(pages, title: "") else { return }
+        // Somebody who went elsewhere while the pages were read is not pulled away.
+        if model.route == .library { model.open(document.id) }
     }
 }

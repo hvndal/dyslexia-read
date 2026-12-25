@@ -15,6 +15,9 @@ final class BlankScreenTests: XCTestCase {
         Thread.sleep(forTimeInterval: 2)
         tap("Cancel")
         tap("Settings")
+        let comfort = app.descendants(matching: .any)["settings.comfort"].firstMatch
+        XCTAssertTrue(comfort.waitForExistence(timeout: 10), "Comfort row not found")
+        comfort.tap()
 
         let peach = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] %@", "Peach")).firstMatch
         XCTAssertTrue(peach.waitForExistence(timeout: 10), "Peach row not found")

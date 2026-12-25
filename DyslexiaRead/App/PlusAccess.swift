@@ -1,12 +1,12 @@
 import Foundation
 import DRCore
 
-// Lagom Plus, the one-time unlock (docs/CONTRACT-R4.md section 6). Foundation only: no StoreKit, no UI.
+// Lagom Plus, the one-time unlock (docs/CONTRACT-R5.md section 3.1). Foundation only: no StoreKit, no UI.
 // StoreKit lives in PurchaseManager.swift. This file holds what the rest of the app needs to decide what is
 // free, so it can be tested on Linux and used by code that must not import StoreKit.
 //
 // Rule that never changes: reading text that is already in the library is never blocked. Plus only gates
-// ways of bringing new text in (books, links, shares beyond the free ones) and extra comforts.
+// ways of bringing new text in (books, scans, links, shares beyond the free ones) and more to listen to.
 
 /// The App Store product for Lagom Plus. A non-consumable, Family Sharing on.
 enum PlusProduct {
@@ -16,11 +16,11 @@ enum PlusProduct {
 /// What the free app includes, in numbers other screens share.
 enum FreeLimits {
     /// Fastest free read-aloud speed. Speeds above this are Plus.
-    static let maxTTSRate = 1.25
+    static let maxTTSRate = Entitlement.freeMaxTTSRate
     /// Slowest read-aloud speed (free).
     static let minTTSRate = 0.7
     /// Shared texts (Share > "Send to reader") that open without Plus. The rest are saved but wait for Plus.
-    static let sharedTexts = 3
+    static let sharedTexts = Entitlement.freeSharedItemLimit
 }
 
 /// A Plus feature a screen may ask for. The paywall says which one was tapped, in one calm sentence.
@@ -33,6 +33,8 @@ enum PlusFeature: String, CaseIterable, Sendable {
     case fastSpeech         // read-aloud faster than 1.25x
     case personalVoice
     case labs
+    case scan               // take photos of a page and read it
+    case sounds             // rain, stream, waves and the other sounds from outdoors and machines
 
     /// One line for the paywall: why the person is here. Already localised.
     var reason: String {
@@ -53,6 +55,10 @@ enum PlusFeature: String, CaseIterable, Sendable {
             return String(localized: "Using your own voice (Personal Voice) is part of Lagom Plus.")
         case .labs:
             return String(localized: "Labs experiments are part of Lagom Plus.")
+        case .scan:
+            return String(localized: "Reading a printed page with the camera is part of Lagom Plus.")
+        case .sounds:
+            return String(localized: "Rain, waves and the other sounds are part of Lagom Plus.")
         }
     }
 }

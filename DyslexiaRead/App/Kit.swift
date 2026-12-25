@@ -524,7 +524,8 @@ struct RowWords: View {
     }
 }
 
-/// A tinted card that leads somewhere: tile, words, and a chevron or "Plus".
+/// A tinted card that leads somewhere: tile, words, and a chevron or "Plus". At the accessibility text sizes the words get a
+/// line of their own.
 struct AreaLink: View {
     let title: Text
     var detail: Text?
@@ -534,20 +535,27 @@ struct AreaLink: View {
     let action: () -> Void
 
     @Environment(\.drTheme) private var theme
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         Button(action: action) {
             Painted(area: area) { paint in
-                HStack(spacing: 14) {
-                    IconTile(symbol: symbol, area: area)
-                    RowWords(title: title, detail: detail, onTint: true)
-                    if needsPlus {
-                        PlusTag(area: area)
+                Group {
+                    if typeSize.isAccessibilitySize {
+                        VStack(alignment: .leading, spacing: 10) {
+                            HStack(spacing: 14) {
+                                IconTile(symbol: symbol, area: area)
+                                Spacer(minLength: 0)
+                                end
+                            }
+                            RowWords(title: title, detail: detail, onTint: true)
+                        }
                     } else {
-                        Image(systemName: "chevron.forward")
-                            .font(ChromeFont.label(.body, bold: true))
-                            .foregroundStyle(theme.textColor)
-                            .accessibilityHidden(true)
+                        HStack(spacing: 14) {
+                            IconTile(symbol: symbol, area: area)
+                            RowWords(title: title, detail: detail, onTint: true)
+                            end
+                        }
                     }
                 }
                 .padding(.horizontal, 14)
@@ -559,6 +567,17 @@ struct AreaLink: View {
         .environment(\.drArea, area)
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(.isButton)
+    }
+
+    @ViewBuilder private var end: some View {
+        if needsPlus {
+            PlusTag(area: area)
+        } else {
+            Image(systemName: "chevron.forward")
+                .font(ChromeFont.label(.body, bold: true))
+                .foregroundStyle(theme.textColor)
+                .accessibilityHidden(true)
+        }
     }
 }
 
@@ -597,8 +616,11 @@ struct LinkRow: View {
         Button(action: action) {
             VStack(spacing: 0) {
                 HStack(spacing: 14) {
-                    RowWords(title: title, detail: detail)
-                    if needsPlus { PlusTag() }
+                    // The tag stands under long words rather than squeezing them.
+                    RowStack {
+                        RowWords(title: title, detail: detail)
+                        if needsPlus { PlusTag() }
+                    }
                     Painted { paint in
                         Image(systemName: "chevron.forward")
                             .font(ChromeFont.label(.body, bold: true))
@@ -784,7 +806,7 @@ extension ChoiceRow where Lead == EmptyView {
     }
 }
 
-/// A short choice as a pill: solid with a check mark when chosen.
+/// A short choice as a pill: solid with a check mark when chosen. At the accessibility text sizes long words wrap inside it.
 struct ChoicePill: View {
     let title: Text
     let selected: Bool
@@ -792,6 +814,8 @@ struct ChoicePill: View {
     var fillsWidth = false
     let action: () -> Void
     @Environment(\.drTheme) private var theme
+    @Environment(\.dynamicTypeSize) private var typeSize
+    private let shape = RoundedRectangle(cornerRadius: 24, style: .continuous)
 
     var body: some View {
         Button(action: action) {
@@ -803,9 +827,10 @@ struct ChoicePill: View {
                 }
                 .foregroundStyle(selected ? paint.onFill : theme.textColor)
                 .padding(.horizontal, 16)
+                .padding(.vertical, 6)
                 .frame(maxWidth: fillsWidth ? CGFloat.infinity : nil, minHeight: 48)
-                .background(Capsule().fill(selected ? paint.fill : theme.surfaceColor))
-                .overlay(Capsule().strokeBorder(selected ? paint.fillEdge : theme.borderColor, lineWidth: selected ? 1.5 : 1))
+                .background(shape.fill(selected ? paint.fill : theme.surfaceColor))
+                .overlay(shape.strokeBorder(selected ? paint.fillEdge : theme.borderColor, lineWidth: selected ? 1.5 : 1))
             }
         }
         .buttonStyle(PressTintStyle(radius: 24))
@@ -821,10 +846,10 @@ struct ChoicePill: View {
             } else if let symbol {
                 Image(systemName: symbol).imageScale(.small)
             }
-            title
+            title.multilineTextAlignment(.center)
         }
         .font(ChromeFont.label(.body, bold: chosen))
-        .fixedSize(horizontal: !fillsWidth, vertical: false)
+        .fixedSize(horizontal: !fillsWidth && !typeSize.isAccessibilitySize, vertical: true)
     }
 }
 

@@ -466,6 +466,10 @@ private struct EqualColumnRow: Layout {
 struct ReaderKeyAliases: View {
     let actions: ReaderActions
     let rulerOn: Bool
+    /// True with `ReaderStrip`, whose line buttons have no keys of their own because they are not always on show.
+    var lineArrows = false
+    /// Labs, one word at a time. nil when it is not available.
+    var onOneWord: (() -> Void)?
 
     var body: some View {
         ZStack {
@@ -475,6 +479,13 @@ struct ReaderKeyAliases: View {
             if rulerOn {
                 alias("j") { actions.lineDown() }
                 alias("k") { actions.lineUp() }
+                if lineArrows {
+                    alias(.downArrow) { actions.lineDown() }
+                    alias(.upArrow) { actions.lineUp() }
+                }
+            }
+            if let onOneWord {
+                alias("o", onOneWord)
             }
         }
         .frame(width: 0, height: 0)
@@ -657,13 +668,13 @@ struct ListenStripView: View {
     }
 
     private var sleepLabel: Text {
-        if let left = minutesLeft { return Text("Sleep in \(left) min") }
+        if let sleepLeft: Int = minutesLeft { return Text("Sleep in \(sleepLeft) min") }
         if sleepMinutes > 0 { return Text("Sleep in \(sleepMinutes) min") }
         return Text("Sleep timer off")
     }
 
     private var sleepSpoken: Text {
-        if let left = minutesLeft { return Text("Sleep timer. \(left) minutes left.") }
+        if let sleepLeft: Int = minutesLeft { return Text("Sleep timer. \(sleepLeft) minutes left.") }
         if sleepMinutes > 0 { return Text("Sleep timer. \(sleepMinutes) minutes.") }
         return Text("Sleep timer is off.")
     }
