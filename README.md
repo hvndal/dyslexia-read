@@ -21,7 +21,7 @@ Never change the bundle IDs, the App Group or the purchase ID: people's texts an
 
 ## Version history
 
-**1.2** (ready for its first build)
+**1.2** (on TestFlight, not submitted yet)
 - New design: Library, Study and Settings at the bottom, each area with its own color, real Liquid Glass bars.
 - Pages or scrolling. Every reading tool is made for both.
 - 32 free picture books with 331 pictures.
@@ -103,9 +103,9 @@ The screens in `site/img` are **preview drawings, not screenshots** of the app. 
 ## Status
 
 - **1.0 and 1.1 are live in the App Store.** Real people use the app: read section 0 of docs/CONTRACT-R5.md before changing anything that is stored.
-- **Version 1.2 (branch `claude/loving-gauss-vpekqj`) is written, translated and ready for its first build.** On Linux: 1,098 core tests pass, the app's Swift
-  files pass a type check against a hand-made copy of Apple's interfaces, and 1.2 reads data written by 1.1's own code without a loss. No compiler from Apple and no
-  phone has seen it yet. Start with the Codemagic job `check`. Order of work after that: docs/REVIEW_NOTES.md.
+- **Version 1.2 (branch `claude/loving-gauss-vpekqj`) is finished and on TestFlight** (built with Xcode 26.6). 1,098 core tests pass, and 1.2 reads data written by
+  1.1's own code without a loss. The sleep button fix on iPhone came after the first TestFlight build, so 1.2 needs one more build before it is submitted. Order of work
+  after that: docs/REVIEW_NOTES.md.
 - **Before release:** the live privacy page must mention the camera and photos (docs/REVIEW_NOTES.md, step 4), and the voice licence's use restrictions belong in the app's
   terms (docs/NATURAL_VOICE.md).
 - **Pricing:** free download plus the one-time **Lagom Plus** unlock (`com.lagomreader.app.plus`, Family Sharing). Recommended: USD 7.99, one payment, no subscription.
@@ -140,7 +140,8 @@ Full detail, field limits, the locale map and the screenshot plan are in **docs/
    Only the US reads the US line. The UK line also counts in most other countries, Canada reads its own, and Australia and New Zealand read theirs plus the UK one,
    so the Australian line holds other words on purpose.
 4. **Screenshots for every language's product page:** 10 connected pictures per language on iPhone 6.9" (1320x2868) and iPad 13" (2064x2752), made from real screens
-   (`tools/screenshots/shoot.sh`, `tools/screenshots/carousel.js`; docs/APP_STORE_LISTING.md section 3).
+   (`tools/screenshots/shoot.sh`, `tools/screenshots/carousel.js`), plus a header, a search picture and a universal picture (`views.js`). All in `assets/`; how to make
+   and upload them: `assets/store/README.md`.
 5. **Review information and TestFlight:** contact details, notes explaining the share extension, Personal Voice, Open in, fetch-on-tap, background audio; beta description and what to test.
 6. **Owner-only tasks:** Apple Developer membership, Paid Apps agreement and banking, App ID and App Group, public privacy and support pages, first compiled build.
 7. **Native-speaker review** of every language before submission (all translations are machine-written).

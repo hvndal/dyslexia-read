@@ -3,13 +3,33 @@
 Ten connected pictures for each language and device. They are cut from one long picture: a line runs through all ten, from a tangle on a crowded page to a check mark, and phones, papers and covers cross the cuts.
 
 ```
-assets/store/<language>/iphone/NN-name.png   1320 x 2868 (iPhone 6.9 in)
-assets/store/<language>/ipad/NN-name.png     2064 x 2752 (iPad 13 in)
+assets/store/<language>/iphone/NN-name.jpg          1320 x 2868 (large iPhone: Pro Max, Plus, Air)
+assets/store/<language>/iphone-medium/NN-name.jpg   1206 x 2622 (medium iPhone: the same pictures, smaller)
+assets/store/<language>/ipad/NN-name.jpg            2064 x 2752 (iPad 13 in)
 ```
+
+The App Store's creative assets, shown from iOS 27 (all optional):
+
+```
+assets/header/<language>.png      3840 x 1646   header of the product page
+assets/search/<language>.jpg      3840 x 2560   search result; without it the first three screenshots show
+assets/universal/<language>.png   5244 x 2950   one picture for both, and where Apple features apps
+```
+
+Upload the screenshots with the GitHub workflow `appstore-upload` (dry run off, upload and replace screenshots on). Upload the creative assets by
+hand: App Store Connect > the app > Asset Library > + > Upload Creative Assets.
 
 24 languages: `en es fr fr-CA de it pt-BR pt-PT nl sv da nb fi pl cs sk hu ro hr ca tr id ms vi`. App Store Connect has no Estonian, Latvian or Lithuanian.
 
 ## How to make them
+
+**GitHub Actions, workflow `screenshots`** (free while the repository is public): leave the languages empty for all 24, unpack all `shots-...` artifacts into one
+folder, then
+
+```bash
+node tools/screenshots/carousel.js --shots FOLDER --jpeg --medium
+node tools/screenshots/views.js --shots FOLDER
+```
 
 **Codemagic, workflow `store-pictures`** (start it by hand):
 

@@ -27,7 +27,7 @@ on:
         type: boolean
         default: true
       upload_screenshots:
-        description: "Upload iPhone 6.9\" and iPad 13\" screenshots per locale"
+        description: "Upload the large iPhone, medium iPhone and iPad 13\" screenshots per locale"
         type: boolean
         default: true
       replace_screenshots:

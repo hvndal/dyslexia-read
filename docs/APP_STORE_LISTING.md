@@ -91,7 +91,9 @@ Apple requires screenshots that show the app in use (App Review guideline 2.3.3)
   No prices on pictures. A paid feature is named as part of Lagom Plus.
 - **Real screens:** Codemagic workflow `store-pictures` starts the app in each language and puts the real screens into the frames
   (`tools/screenshots/shoot.sh`, then `carousel.js`). Pictures drawn from the design are for looking only; do not upload them.
-- **Where they go:** `assets/store/<locale>/iphone/NN-name.png` and `assets/store/<locale>/ipad/NN-name.png`.
+- **Where they go:** `assets/store/<locale>/{iphone,iphone-medium,ipad}/NN-name.jpg`. Header, search result and universal picture (optional, iOS 27): `assets/header`,
+  `assets/search`, `assets/universal`. Sizes and how to upload: `assets/store/README.md`.
+- **iPhone Duo:** needed for every submission from April 2027 (1398 x 2034 folded, 2007 x 2853 open).
 
 ## 4. Version, build and review
 | Item | Value |
