@@ -38,7 +38,7 @@ extension ImportPDFBook {
     }
 
     /// What may stand in front of a title in one place and not in the other: "1", "iv", "chapter4".
-    private static func isLabel(_ s: Substring) -> Bool {
+    static func isLabel(_ s: Substring) -> Bool {
         guard !s.isEmpty, s.utf8.count <= 16 else { return false }
         if s.allSatisfy({ $0.isNumber }) || BookStructure.roman(s) != nil || s.count == 1 { return true }
         for k in 3..<max(4, s.count) {

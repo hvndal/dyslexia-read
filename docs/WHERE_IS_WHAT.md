@@ -9,7 +9,7 @@
 | Specs | `docs/CONTRACT*.md` (R5 is newest: version 1.2), research `docs/RESEARCH.md`, `docs/COMFORT.md` |
 | Store texts, 24 languages | `appstore/metadata` (templates), `appstore/final` (rendered), `appstore/listing.csv`, `appstore/fastlane` |
 | Render store texts | `python3 tools/aso/render.py --brand Lagom --pattern B` |
-| One-shot store upload | `.github/workflows/appstore-upload.yml`, `tools/aso/asc_upload.py`, `tools/aso/set_urls.py` |
+| One-shot store upload | `.github/workflows/appstore-upload.yml`, `tools/aso/asc_upload.py` (`--version 1.2`; "What's New" goes with every version but 1.0), `tools/aso/set_urls.py` |
 | Privacy & support pages | `site/` (`index.html`, `privacy.html`, `support.html`), `tools/publish_pages.sh` |
 | Settings, every control and its page | `docs/SETTINGS.md` |
 | UI strings | `DyslexiaRead/Resources/Localizable.xcstrings`, pipeline `tools/l10n` |
@@ -19,7 +19,7 @@
 | Figma design of 1.2 | file key `4GRJN3EfcNR9gAP6PwmMRu` (all screens, parts, store pictures). The older file `be00zdrpIVzzQCDzI8Ebr0` belongs to 1.0 |
 | Codemagic | `codemagic.yaml`: `check` (tests, words, books, build), `store-pictures` (real screens in the connected frames), `testflight` |
 | Native screenshots | Codemagic `store-pictures` or GitHub Actions > screenshots: 27 languages x 9 scenes, iPhone 1320x2868 and iPad 2064x2752 |
-| Build check | `.github/workflows/ios.yml` (every push) |
+| Build check | Codemagic `check`; also `.github/workflows/ios.yml` (manual) |
 | Screenshots job | `.github/workflows/screenshots.yml`, script `tools/screenshots/shoot.sh`, Debug-only `DyslexiaRead/App/ShotMode.swift` |
 | Store pictures | `tools/screenshots/carousel.js` puts real shots into the ten connected frames, captions from `appstore/metadata/<locale>/screenshot_captions.txt`. See `assets/store/README.md` |
 | TestFlight upload | `.github/workflows/testflight.yml` (manual, needs the secrets below) |

@@ -323,7 +323,7 @@
   "Downloading the voice.": "Häält laaditakse alla.",
   "Each label says how strong the evidence is. It does not say how well something will work for you.": "Iga silt ütleb, kui tugevad on tõendid. See ei ütle, kui hästi miski sinu jaoks toimib.",
   "Edit": "Muuda",
-  "End": "Lõpp",
+  "End": "Lõpeta",
   "End the session": "Lõpeta õppimine",
   "Every font, page color and spacing": "Kõik kirjatüübid, lehevärvid ja vahed",
   "Experimental": "Katseline",
@@ -584,7 +584,7 @@
   "Pages, no guide": "Lehed, juhiseta",
   "Pages, shade": "Lehed, varjutus",
   "Pages, underline": "Lehed, allkriipsutus",
-  "Paper grain": "Paberi tera",
+  "Paper grain": "Paberi tekstuur",
   "Part of Lagom Plus": "Osa Lagom Plusist",
   "Passage %lld of %lld": "Lõik %1$lld %2$lld-st",
   "Paste or type here": "Kleebi või sisesta siia",
@@ -664,7 +664,7 @@
   "Reading a printed page with the camera is part of Lagom Plus.": "Trükitud lehe lugemine kaameraga on osa Lagom Plusist.",
   "Reading aloud faster than 1.25x is part of Lagom Plus.": "Ettelugemine kiiremini kui 1,25x on osa Lagom Plusist.",
   "Reading guide": "Lugemisjuhis",
-  "Reading page %lld of %lld": "Loen lehekülge %1$lld %2$lld-st",
+  "Reading page %lld of %lld": "Loetakse lehekülge %1$lld %2$lld-st",
   "Reading silently felt easier %lld times out of %lld": {
     "one": "Vaikselt lugeda oli kergem %1$lld korral %2$lld-st",
     "other": "Vaikselt lugeda oli kergem %1$lld korral %2$lld-st"

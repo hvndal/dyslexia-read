@@ -21,6 +21,9 @@ Usage:
     --support-url https://www.mander.tech/apps/lagom/support \\
     --copyright "© 2026 Owner Name" \\
     --set-categories --upload-screenshots
+
+  An update (every version except 1.0) also sends "What's New" from release_notes.txt:
+  python3 tools/aso/asc_upload.py --version 1.2
 """
 from __future__ import annotations
 
@@ -400,7 +403,8 @@ def run(args: argparse.Namespace) -> int:
         privacy_url=args.privacy_url,
         support_url=args.support_url,
         marketing_url=args.marketing_url,
-        include_whats_new=args.include_whats_new,
+        # Apple has no "What's New" for the first version, and wants it for every one after it.
+        include_whats_new=args.version != "1.0" if args.include_whats_new is None else args.include_whats_new,
     )
     if args.locale:
         wanted = {x.strip() for x in args.locale.split(",") if x.strip()}
@@ -547,7 +551,8 @@ def main(argv=None) -> int:
     ap.add_argument("--replace-screenshots", action="store_true", help="Delete and re-upload existing screenshot sets")
     ap.add_argument("--pictures-only", action="store_true",
                     help="Only screenshots, only for the languages that have some. All texts stay as they are.")
-    ap.add_argument("--include-whats-new", action="store_true", help="Include release_notes.txt (off for v1.0)")
+    ap.add_argument("--include-whats-new", action=argparse.BooleanOptionalAction, default=None,
+                    help="Send release_notes.txt as \"What's New\" (default: on for every --version except 1.0)")
     ap.add_argument("--dry-run", action="store_true", help="Validate and print plan without calling Apple")
     return run(ap.parse_args(argv))
 

@@ -22,9 +22,10 @@ struct OnboardingView: View {
 
     private static let steps = 5
 
-    /// What a new install starts with, in a font that has every letter of the person's language.
+    /// What a new install starts with, in a font that has every letter of the person's language. Somebody who left the
+    /// welcome of 1.1 half way starts with what is stored from then.
     private var start: ReaderSettings {
-        var settings = AppModel.firstRunSettings
+        var settings = model.settings
         settings.fontId = ReaderFont.resolved(id: settings.fontId, for: AppLanguage.code).id
         return settings
     }

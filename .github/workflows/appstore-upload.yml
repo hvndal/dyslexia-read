@@ -8,7 +8,7 @@ on:
     inputs:
       version:
         description: "App Store version string"
-        default: "1.0"
+        default: "1.2"
         required: true
       privacy_url:
         description: "Public Privacy Policy URL (required on first setup)"

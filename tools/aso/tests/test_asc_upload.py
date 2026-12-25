@@ -58,6 +58,25 @@ class UploadToolsTest(unittest.TestCase):
         self.assertEqual(rc, 0)
 
 
+    def test_whats_new_is_sent_for_every_version_but_the_first(self):
+        import contextlib
+        import io
+
+        def plan(*args):
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                self.assertEqual(U.main(["--metadata", str(self.tmp / "meta"), "--locale", "en-US", "--dry-run", *args]), 0)
+            return "whatsNew" in out.getvalue()
+
+        self.assertFalse(plan())  # --version is 1.0 unless given
+        self.assertFalse(plan("--version", "1.0"))
+        self.assertTrue(plan("--version", "1.1"))
+        self.assertTrue(plan("--version", "1.2"))
+        self.assertTrue(plan("--version", "1.0", "--include-whats-new"))
+        self.assertTrue(plan("--version", "1.2", "--include-whats-new"))
+        self.assertFalse(plan("--version", "1.2", "--no-include-whats-new"))
+
+
 class FakeClient:
     """Answers like App Store Connect and remembers every change that was asked for."""
     def __init__(self, _token):

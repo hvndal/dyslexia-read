@@ -19,13 +19,16 @@ final class StudySoundPlayer {
     private var wanted: StudySound?
     private var fade: Task<Void, Never>?
     private var isWired = false
+    /// Tones that have not ended yet. The engine keeps running for them.
+    private var tones = 0
     private var watchers: [NSObjectProtocol] = []
 
     /// Starts `sound`, or changes to it. Making a loop takes a moment, so it happens away from the main thread.
     func play(_ sound: StudySound, volume: Double) async {
         self.volume = volume
         wanted = sound
-        if playing == sound {
+        // After an interruption the engine may stand still although a sound is chosen: then start it again.
+        if playing == sound && engine.isRunning {
             applyVolume(over: 0.3)
             return
         }
@@ -75,10 +78,13 @@ final class StudySoundPlayer {
         toneNode.volume = Float(max(0.35, volume))
         toneNode.scheduleBuffer(buffer, at: nil, options: [], completionHandler: nil)
         toneNode.play()
+        tones += 1
         // Give the audio session back once the tone has ended, unless a sound goes on.
         Task { [weak self] in
             try? await Task.sleep(nanoseconds: 2_000_000_000)
-            self?.endIfSilent()
+            guard let self else { return }
+            self.tones -= 1
+            self.endIfSilent()
         }
     }
 
@@ -105,7 +111,7 @@ final class StudySoundPlayer {
     }
 
     private func endIfSilent() {
-        guard playing == nil, wanted == nil else { return }
+        guard playing == nil, wanted == nil, tones == 0 else { return }
         toneNode.stop()
         engine.stop()
         AudioSessionOwner.shared.release(.studySound)
@@ -127,7 +133,7 @@ final class StudySoundPlayer {
     }
 
     private func restart() {
-        guard let sound = playing else { return }
+        guard let sound = playing ?? wanted else { return }
         playing = nil
         let volume = self.volume
         Task { await play(sound, volume: volume) }

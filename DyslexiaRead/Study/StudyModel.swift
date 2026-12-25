@@ -115,6 +115,9 @@ final class StudyModel {
         updateSound()
     }
 
+    /// "Continue reading" while the session runs. The sound is quiet after a relaunch or a phone call: start it again.
+    func soundGoesOn() { updateSound() }
+
     func restNow() {
         handle(changing { $0?.restNow(now: Date()) ?? [] })
     }

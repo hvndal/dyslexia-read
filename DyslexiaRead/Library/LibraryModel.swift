@@ -364,7 +364,11 @@ final class LibraryModel {
         let texts = shortTexts
         guard texts.indices.contains(index) else { return nil }
         let sample = texts[index]
-        if let have = documents.first(where: { $0.title == sample.title && $0.text == sample.text }) { return have }
+        // The welcome text has new words since 1.1, so a copy from then is known by its title and by being Markdown, which
+        // pasted text never is. It opens where the person left it, and nobody gets a second one.
+        if let have = documents.first(where: {
+            $0.title == sample.title && $0.isMarkdown == sample.isMarkdown && (sample.isMarkdown || $0.text == sample.text)
+        }) { return have }
         let doc = Document(title: sample.title, text: sample.text, isMarkdown: sample.isMarkdown)
         save(doc)
         return doc

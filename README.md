@@ -119,11 +119,11 @@ The screens in `site/img` are **preview drawings, not screenshots** of the app. 
 - `appstore/` store texts per language with `{{BRAND}}` placeholders; `tools/aso` renders and validates them. `assets/` icon, Figma exports, store screenshots.
 - `docs/` CONTRACT*.md (build rules), RESEARCH.md, COMFORT.md, DESIGN.md, FONTS.md, L10N.md, PRIVACY.md, NAMING.md, ASO.md, APP_STORE_LISTING.md.
 - `tools/l10n` string-catalog pipeline (`extract.py`, `merge.py`, `lint.py`). `tools/books` the free books. `tools/fonts` the font checks. `tools/fetch_onnx.sh` fetches the
-  natural voice's engine before a build. `.github/workflows/ios.yml` the GitHub Actions workflow (see below).
+  natural voice's engine before a build. `codemagic.yaml` the builds; `.github/workflows/` the same by hand (see below).
 
 ## Build
 1. **Needs macOS and Xcode.** The SwiftUI app cannot run on a Windows or Linux PC. What a PC can run: the core tests (`swift test` in `Packages/DRCore`, Swift for Windows or Linux).
-2. **Cloud build without owning a Mac:** GitHub Actions on a macOS runner (`.github/workflows/ios.yml`) runs on a push that touches the app, unless the commit message holds `[skip ci]`. The workflow runs the core tests, the localisation lint, `xcodegen generate` and an unsigned simulator build and release archive with the iOS 27 SDK (`xcode-27` runner).
+2. **Cloud build without owning a Mac:** Codemagic (`codemagic.yaml`, workflows `check`, `testflight`, `store-pictures`), started by hand. GitHub Actions on a macOS runner (`.github/workflows/ios.yml`) is there too, also only by hand: nothing starts on a push. That workflow runs the core tests, the localisation lint, `xcodegen generate` and an unsigned simulator build and release archive with the iOS 27 SDK (`xcode-27` runner).
 3. **Phone or TestFlight needs signing:** an Apple Developer account, the App Group `group.<bundle prefix>.app`, and a signing setup (App Store Connect API key in CI or Xcode on a Mac).
 4. **Expo / React Native** is NOT used. It would be a full rewrite in another language. It is only worth it if the owner wants cloud iOS builds from a PC without macOS CI. Say "go" first.
 

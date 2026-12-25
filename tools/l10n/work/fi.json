@@ -323,7 +323,7 @@
   "Downloading the voice.": "Ääntä ladataan.",
   "Each label says how strong the evidence is. It does not say how well something will work for you.": "Jokainen merkintä kertoo, kuinka vahva näyttö on. Se ei kerro, kuinka hyvin jokin toimii sinulle.",
   "Edit": "Muokkaa",
-  "End": "Loppu",
+  "End": "Lopeta",
   "End the session": "Lopeta tuokio",
   "Every font, page color and spacing": "Kaikki fontit, sivun värit ja välit",
   "Experimental": "Kokeellinen",
@@ -584,7 +584,7 @@
   "Pages, no guide": "Sivut, ei opastetta",
   "Pages, shade": "Sivut, varjo",
   "Pages, underline": "Sivut, alleviivaus",
-  "Paper grain": "Paperin rae",
+  "Paper grain": "Paperin tekstuuri",
   "Part of Lagom Plus": "Kuuluu Lagom Plus -versioon",
   "Passage %lld of %lld": "Katkelma %1$lld / %2$lld",
   "Paste or type here": "Liitä tai kirjoita tähän",
@@ -664,7 +664,7 @@
   "Reading a printed page with the camera is part of Lagom Plus.": "Painetun sivun lukeminen kameralla kuuluu Lagom Plus -versioon.",
   "Reading aloud faster than 1.25x is part of Lagom Plus.": "Ääneen lukeminen nopeammin kuin 1,25x kuuluu Lagom Plus -versioon.",
   "Reading guide": "Lukuopaste",
-  "Reading page %lld of %lld": "Lukusivu %1$lld / %2$lld",
+  "Reading page %lld of %lld": "Luetaan sivua %1$lld / %2$lld",
   "Reading silently felt easier %lld times out of %lld": {
     "one": "Hiljaa lukeminen tuntui helpommalta %1$lld kerran %2$lld kerrasta",
     "other": "Hiljaa lukeminen tuntui helpommalta %1$lld kertaa %2$lld kerrasta"

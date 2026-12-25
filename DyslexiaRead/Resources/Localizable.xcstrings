@@ -49472,7 +49472,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Konec"
+            "value" : "Ukončit"
           }
         },
         "da" : {
@@ -49502,13 +49502,13 @@
         "et" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lõpp"
+            "value" : "Lõpeta"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Loppu"
+            "value" : "Lopeta"
           }
         },
         "fr" : {
@@ -49526,7 +49526,7 @@
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kraj"
+            "value" : "Završi"
           }
         },
         "hu" : {
@@ -49562,13 +49562,13 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tamat"
+            "value" : "Tamatkan"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Slutt"
+            "value" : "Avslutt"
           }
         },
         "nl" : {
@@ -49580,7 +49580,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Koniec"
+            "value" : "Zakończ"
           }
         },
         "pt-BR" : {
@@ -49604,13 +49604,13 @@
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Koniec"
+            "value" : "Ukončiť"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Slut"
+            "value" : "Avsluta"
           }
         },
         "tr" : {
@@ -64532,7 +64532,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Simpan"
+            "value" : "Kekalkan"
           }
         },
         "nb" : {
@@ -67172,13 +67172,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les retirer à nouveau"
+            "value" : "Les remettre de côté"
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les retirer à nouveau"
+            "value" : "Les remettre de côté"
           }
         },
         "hr" : {
@@ -76460,7 +76460,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Saya punya"
+            "value" : "Pilihan sendiri"
           }
         },
         "nb" : {
@@ -91538,7 +91538,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Seiten wechseln sofort, nichts gleitet oder blendet über. Scrollen kannst du wählen, dann bewegt sich der Text nur, wenn du ihn bewegst. Das folgt eher dem, wie Bewegung das Sehen stört, als einem Lesetest."
+            "value" : "Seiten wechseln sofort, nichts gleitet oder blendet über. Scrollen kannst du wählen, dann bewegt sich der Text nur, wenn du ihn bewegst. Das folgt eher dem, wie Bewegung auf das Sehen wirkt, als einem Lesetest."
           }
         },
         "en" : {
@@ -92882,7 +92882,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Papierkorn"
+            "value" : "Papierstruktur"
           }
         },
         "en" : {
@@ -92900,13 +92900,13 @@
         "et" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Paberi tera"
+            "value" : "Paberi tekstuur"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Paperin rae"
+            "value" : "Paperin tekstuuri"
           }
         },
         "fr" : {
@@ -92936,7 +92936,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Butiran kertas"
+            "value" : "Tekstur kertas"
           }
         },
         "it" : {
@@ -92954,13 +92954,13 @@
         "lv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Papīra grauds"
+            "value" : "Papīra faktūra"
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Butiran kertas"
+            "value" : "Tekstur kertas"
           }
         },
         "nb" : {
@@ -92972,7 +92972,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Papierkorrel"
+            "value" : "Papierstructuur"
           }
         },
         "pl" : {
@@ -93008,7 +93008,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Papperskorn"
+            "value" : "Pappersstruktur"
           }
         },
         "tr" : {
@@ -101264,7 +101264,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pols"
+            "value" : "Pulsació"
           }
         },
         "cs" : {
@@ -102944,7 +102944,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pluja, rierol, onades, ventilador i pols"
+            "value" : "Pluja, rierol, onades, ventilador i pulsació"
           }
         },
         "cs" : {
@@ -106310,7 +106310,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Čteš stránku %1$lld z %2$lld"
+            "value" : "Čtu stránku %1$lld z %2$lld"
           }
         },
         "da" : {
@@ -106340,13 +106340,13 @@
         "et" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Loen lehekülge %1$lld %2$lld-st"
+            "value" : "Loetakse lehekülge %1$lld %2$lld-st"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lukusivu %1$lld / %2$lld"
+            "value" : "Luetaan sivua %1$lld / %2$lld"
           }
         },
         "fr" : {
@@ -106418,7 +106418,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Czytasz stronę %1$lld z %2$lld"
+            "value" : "Odczytywanie strony %1$lld z %2$lld"
           }
         },
         "pt-BR" : {
@@ -106442,7 +106442,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Čítate stranu %1$lld z %2$lld"
+            "value" : "Číta sa strana %1$lld z %2$lld"
           }
         },
         "sv" : {
@@ -108386,13 +108386,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Espacement spacieux"
+            "value" : "Espacement détendu"
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Espacement spacieux"
+            "value" : "Espacement détendu"
           }
         },
         "hr" : {
@@ -114032,7 +114032,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sayfalardan çok seviyorsanız kaydırma"
+            "value" : "Sayfalardan çok hoşunuza gidiyorsa kaydırma"
           }
         },
         "vi" : {
@@ -118418,7 +118418,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sense aturada"
+            "value" : "Sense temporitzador"
           }
         },
         "cs" : {
@@ -118448,7 +118448,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sueño no"
+            "value" : "Sin temporizador"
           }
         },
         "et" : {
@@ -118466,19 +118466,19 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Arrêt désactivé"
+            "value" : "Minuteur désactivé"
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Arrêt désactivé"
+            "value" : "Minuterie désactivée"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Spavanje isključeno"
+            "value" : "Timer isključen"
           }
         },
         "hu" : {
@@ -118490,7 +118490,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tidur mati"
+            "value" : "Timer mati"
           }
         },
         "it" : {
@@ -118502,19 +118502,19 @@
         "lt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Miegas išjungtas"
+            "value" : "Laikmatis išjungtas"
           }
         },
         "lv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Miegs izslēgts"
+            "value" : "Taimeris izslēgts"
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tidur mati"
+            "value" : "Pemasa mati"
           }
         },
         "nb" : {
@@ -118562,7 +118562,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sömn av"
+            "value" : "Sömntimer av"
           }
         },
         "tr" : {
@@ -125954,7 +125954,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sungai"
+            "value" : "Aliran sungai"
           }
         },
         "it" : {
@@ -125978,7 +125978,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sungai"
+            "value" : "Aliran sungai"
           }
         },
         "nb" : {

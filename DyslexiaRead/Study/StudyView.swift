@@ -136,7 +136,7 @@ struct StudyView: View {
         if study.isPaused { study.resume() }
         switch study.session?.phase {
         case .resting, .restOver: study.readOn()
-        default: break
+        default: study.soundGoesOn()
         }
         if let id = study.session?.documentID, library.document(id) != nil {
             model.open(id)

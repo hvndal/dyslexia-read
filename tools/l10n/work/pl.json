@@ -391,7 +391,7 @@
   "Downloading the voice.": "Pobieranie głosu.",
   "Each label says how strong the evidence is. It does not say how well something will work for you.": "Każda etykieta mówi, jak mocne są dowody. Nie mówi, jak dobrze coś zadziała u ciebie.",
   "Edit": "Edytuj",
-  "End": "Koniec",
+  "End": "Zakończ",
   "End the session": "Zakończ sesję",
   "Every font, page color and spacing": "Każda czcionka, kolor strony i odstępy",
   "Experimental": "Eksperymentalne",
@@ -738,7 +738,7 @@
   "Reading a printed page with the camera is part of Lagom Plus.": "Czytanie drukowanej strony aparatem jest częścią Lagom Plus.",
   "Reading aloud faster than 1.25x is part of Lagom Plus.": "Czytanie na głos szybciej niż 1,25x jest częścią Lagom Plus.",
   "Reading guide": "Prowadnica czytania",
-  "Reading page %lld of %lld": "Czytasz stronę %1$lld z %2$lld",
+  "Reading page %lld of %lld": "Odczytywanie strony %1$lld z %2$lld",
   "Reading silently felt easier %lld times out of %lld": {
     "one": "Czytanie po cichu było łatwiejsze %1$lld raz na %2$lld",
     "few": "Czytanie po cichu było łatwiejsze %1$lld razy na %2$lld",

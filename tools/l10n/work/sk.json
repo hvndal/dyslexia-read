@@ -357,7 +357,7 @@
   "Downloading the voice.": "Sťahuje sa hlas.",
   "Each label says how strong the evidence is. It does not say how well something will work for you.": "Každý štítok hovorí, aké silné sú dôkazy. Nehovorí, ako dobre vám niečo poslúži.",
   "Edit": "Upraviť",
-  "End": "Koniec",
+  "End": "Ukončiť",
   "End the session": "Ukončiť učenie",
   "Every font, page color and spacing": "Všetky písma, farby strany a rozostupy",
   "Experimental": "Experimentálne",
@@ -701,7 +701,7 @@
   "Reading a printed page with the camera is part of Lagom Plus.": "Čítanie tlačenej strany fotoaparátom je súčasťou Lagom Plus.",
   "Reading aloud faster than 1.25x is part of Lagom Plus.": "Čítanie nahlas rýchlejšie ako 1,25x je súčasťou Lagom Plus.",
   "Reading guide": "Čítacie vodidlo",
-  "Reading page %lld of %lld": "Čítate stranu %1$lld z %2$lld",
+  "Reading page %lld of %lld": "Číta sa strana %1$lld z %2$lld",
   "Reading silently felt easier %lld times out of %lld": {
     "one": "Tiché čítanie bolo ľahšie %1$lld-krát z %2$lld",
     "few": "Tiché čítanie bolo ľahšie %1$lld-krát z %2$lld",

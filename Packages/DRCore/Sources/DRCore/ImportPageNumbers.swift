@@ -121,8 +121,8 @@ enum ImportPageNumbers {
                 guard let mark = whole(piece) else { continue }
                 // One word has to be the number itself; more words need "page", "of" or a slash.
                 if k > 1, !mark.named, mark.total == nil, piece.contains(where: { $0.isLetter || $0.isNumber }) , piece.split(separator: " ").filter({ $0.contains { $0.isLetter || $0.isNumber } }).count > 1 { continue }
-                // "12. Title" is a numbered heading.
-                if leading, !mark.named, let l = piece.last, l == "." || l == ")" { continue }
+                // "12. Title" and "10.7 Title" are numbered headings.
+                if leading, !mark.named, piece.last == "." || piece.last == ")" || piece.contains(".") { continue }
                 let rest = tidy(leading ? line[words[k - 1].endIndex...] : line[..<words[words.count - k].startIndex])
                 guard ImportText.letters(rest) > 0 else { continue }
                 out.append((mark, rest, leading))
@@ -157,6 +157,18 @@ enum ImportPageNumbers {
         if lower.contains(".indd ") || lower.hasSuffix(".indd") || lower.contains(".qxd ") || lower.contains(".qxp ") { return line.utf8.count <= 120 }
         let words = f.split(separator: " ")
         if words.count >= 5, words.count <= 7, words.prefix(5).allSatisfy({ $0.allSatisfy { $0.isNumber } }), line.contains(":"), line.contains("/") || line.contains(".") || line.contains("-") { return true }
+        return false
+    }
+
+    /// The number or year of a journal: "Quiet Journal, 12 (2019)", "Historia 1/2018", "ISSN 2336-680X", "Vol. 4". No title of an article.
+    static func isIssue(_ line: String) -> Bool {
+        let words = BookStructure.fold(line).split(separator: " ")
+        func year(_ w: Substring) -> Bool { w.count == 4 && (w.hasPrefix("19") || w.hasPrefix("20")) && w.allSatisfy { $0.isNumber } }
+        if words.contains("issn") || words.contains("doi") { return true }
+        for (a, b) in zip(words, words.dropFirst()) {
+            if a.allSatisfy({ $0.isNumber }), year(b) { return true }
+            if ["vol", "volume", "no", "nr", "issue", "jg", "jahrgang", "heft", "band", "tome", "tomo", "num", "numero"].contains(String(a)), b.allSatisfy({ $0.isNumber }) { return true }
+        }
         return false
     }
 

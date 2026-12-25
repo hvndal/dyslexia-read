@@ -103,7 +103,8 @@ final class ImportPDFTests: XCTestCase {
         var book = MadeUpBook()
         let story = book.lines(60)
         let c = clean(MadeUpBook.pages(story, head: { [$0 % 2 == 0 ? "The Long Way Home" : "A. Writer"] }))
-        XCTAssertEqual(words(c.text()), words(story))
+        // Over the first page of a file it may be the only title there is, so it stays there.
+        XCTAssertEqual(words(c.text()), words(["The Long Way Home"] + story))
     }
 
     func testPageNumbersInManyForms() {
@@ -127,6 +128,138 @@ final class ImportPDFTests: XCTestCase {
         var n = n, s = ""
         for (v, t) in [(10, "x"), (9, "ix"), (5, "v"), (4, "iv"), (1, "i")] { while n >= v { s += t; n -= v } }
         return s
+    }
+
+    // MARK: Titles that look like running heads
+
+    /// The heads of a chapter repeat its title. The title itself, on the first page of the chapter, stays, and it stays once.
+    func testTitlesThatTheHeadsRepeat() {
+        let titles = ["The Letter", "A Boat in the Rain", "What the Keeper Saw", "Seven Lamps", "The Long Bridge", "Home by Winter"]
+        for (label, atFoot, stamp, list, dots) in [(false, false, false, false, ""), (true, false, false, false, ""), (false, true, false, false, ""), (true, true, true, false, ""), (false, true, true, true, ""),
+                                                   (false, false, false, true, ""), (false, false, false, true, " . . . . . . . . . . . . . . . . . . . . . . . . . . . ."), (false, true, false, true, " ..............................")] {
+            var book = MadeUpBook()
+            var pages: [String] = [], wanted: [String] = []
+            if list { pages.append((["Contents"] + titles.enumerated().map { "\($1)\(dots) \($0 * 6 + 2)" }).joined(separator: "\n")) }
+            for (n, title) in titles.enumerated() {
+                let text = book.lines(24)
+                let top = (label ? ["CHAPTER \(n + 1)"] : []) + [title]
+                wanted += words(top) + words(text)
+                for (k, page) in MadeUpBook.pages(text).enumerated() {
+                    let number = pages.count + 1
+                    let head = k == 0 ? top : [atFoot ? title : "\(title) \(number)"]
+                    pages.append((head + [page] + (atFoot ? ["\(number)"] : []) + (stamp ? ["Read more at www.example.org/books"] : [])).joined(separator: "\n"))
+                }
+            }
+            let c = clean(pages)
+            XCTAssertEqual(words(c.text()), wanted, "label \(label), number at the foot \(atFoot), stamp \(stamp), contents \(list)")
+            XCTAssertEqual(reasons(c), list ? [.pageFurniture, .contents] : [.pageFurniture])
+        }
+    }
+
+    func testTheTitleOfAnArticleIsAlsoItsHead() {
+        var book = MadeUpBook()
+        let story = ["Rivers and Lakes of the North"] + book.lines(20)
+        let c = clean(MadeUpBook.pages(story, head: { $0 == 0 ? [] : ["Rivers and Lakes of the North"] }, foot: { ["\($0 + 1)"] }))
+        XCTAssertEqual(words(c.text()), words(story))
+    }
+
+    /// One numbered poem or lesson on every page: its number counts along with the pages and is no page number all the same.
+    func testNumberedTitlesOnEveryPage() {
+        for foot in [0, 1, 5] {
+            var book = MadeUpBook()
+            var pages: [String] = [], wanted: [String] = []
+            for n in 1...30 {
+                let title = "\(n) The \(MadeUpBook.vocabulary[n].capitalized) and the \(MadeUpBook.vocabulary[n + 19].capitalized)"
+                let text = book.lines(3)
+                wanted += words([title] + text)
+                pages.append(([title] + text + (foot > 0 ? ["\(n + foot - 1)"] : [])).joined(separator: "\n"))
+            }
+            XCTAssertEqual(words(clean(pages).text()), wanted, "page number at the foot: \(foot)")
+        }
+    }
+
+    /// A new section on every page, right under the running head that names it as well.
+    func testSectionsAtThePaceOfThePages() {
+        var book = MadeUpBook()
+        var pages: [String] = [], wanted: [String] = []
+        for n in 1...30 {
+            let title = "The \(MadeUpBook.vocabulary[n].capitalized) \(MadeUpBook.vocabulary[n + 19].capitalized)"
+            let text = book.lines(3)
+            wanted += words(["3.\(n) \(title)"] + text)
+            pages.append(([n % 2 == 0 ? "\(n + 40) Chapter 3. Lists" : "3.\(n). \(title) \(n + 40)", "3.\(n) \(title)"] + text).joined(separator: "\n"))
+        }
+        let c = clean(pages)
+        XCTAssertEqual(words(c.text()), wanted)
+        XCTAssertEqual(reasons(c), [.pageFurniture])
+    }
+
+    /// Books of every make. Whatever they look like, no title and no sentence may be missing in the text.
+    /// IMPORT_BOOKS=2000 in the environment looks at more of them than there is time for every day.
+    func testRandomBooksLoseNoTitleAndNoSentence() {
+        var random = SplitMix64(seed: 21)
+        var pageCount = 0, heads = 0, stayed = 0
+        for round in 0..<(Int(ProcessInfo.processInfo.environment["IMPORT_BOOKS"] ?? "") ?? 80) {
+            var book = MadeUpBook(seed: UInt64(round + 1))
+            func pick(_ n: Int) -> Int { Int.random(in: 0..<n, using: &random) }
+            let label = pick(6), head = pick(6), foot = pick(5), stamp = pick(4) == 0, runsOn = pick(4) == 0, headOnOpener = pick(4) == 0, sized = pick(2) == 0, first = pick(3) * 7 + 1
+            var lines: [(text: String, size: Double, opens: Bool)] = [], titles: [String] = [], marks: [String] = []
+            for n in 1...(pick(9) + 1) {
+                let title = "The \(MadeUpBook.vocabulary[pick(50)].capitalized) \(["Bo", "Cy", "Di"][pick(3)])\(MadeUpBook.letters(n * 31 + round))"
+                titles.append(title)
+                switch label {
+                case 0: lines.append(("Chapter \(n)", 15, true)); lines.append((title, 15, false))
+                case 1: lines.append(("\(n) \(title)", 15, true))
+                case 2: lines.append(("\(n). \(title)", 15, true))
+                case 3: lines.append(("\(n)", 15, true)); lines.append((title, 15, false))
+                default: lines.append((title, 15, true))
+                }
+                let text = book.lines(pick(4) == 0 ? 3 : pick(24) + 4)
+                marks += words(text).filter { $0.hasPrefix("Ada") }
+                lines += text.map { ($0, 10, false) }
+            }
+            var pages: [[(text: String, size: Double)]] = [], heading = ""
+            for l in lines {
+                if pages.isEmpty || pages.last!.count >= 28 || (l.opens && !runsOn) { pages.append([]) }
+                pages[pages.count - 1].append((l.text, l.size))
+            }
+            var title = 0
+            var made: [PDFPageText] = []
+            for (k, page) in pages.enumerated() {
+                let number = k + first
+                let opens = page.first.map { l in l.size > 10 } ?? false
+                while title < titles.count, page.contains(where: { $0.text.hasSuffix(titles[title]) }) { heading = titles[title]; title += 1 }
+                var all = page
+                if !opens || headOnOpener {
+                    var h = ""
+                    switch head {
+                    case 0: h = "\(heading) \(number)"
+                    case 1: h = number % 2 == 0 ? "\(number) THE LONG WAY HOME" : "\(heading.uppercased()) \(number)"
+                    case 2: h = heading
+                    case 3: h = "\(number) | \(heading)"
+                    case 4: h = number % 2 == 0 ? "The Long Way Home" : heading
+                    default: break
+                    }
+                    if !h.isEmpty { all.insert((h, pick(2) == 0 ? 9 : 10), at: 0); heads += 1 }
+                }
+                switch foot {
+                case 0: all.append(("\(number)", 10))
+                case 1: all.append(("- \(number) -", 9))
+                case 2: all.append(("Page \(number) of \(pages.count + first)", 9))
+                default: break
+                }
+                if stamp { all.append(("Free books at www.example.org", 8)) }
+                made.append(PDFPageText(text: all.map(\.text).joined(separator: "\n"), lineSizes: sized ? all.map(\.size) : nil))
+            }
+            pageCount += made.count
+            let c = PDFTextCleaner.cleanup(pages: made)
+            let text = c.text(), kept = words(text)
+            let make = "book \(round): label \(label), head \(head), foot \(foot), stamp \(stamp), runs on \(runsOn), head on first page \(headOnOpener), sizes \(sized), pages \(made.count)"
+            XCTAssertEqual(kept.filter { $0.hasPrefix("Ada") }, marks, make)
+            for t in titles where !text.contains(t) { XCTFail("\(t) is missing. \(make)") }
+            stayed += titles.reduce(0) { $0 + max(0, text.lowercased().components(separatedBy: $1.lowercased()).count - 2) } + text.lowercased().components(separatedBy: "the long way home").count - 1
+        }
+        print("random books: \(pageCount) pages, \(heads) running heads, \(stayed) stayed in the text")
+        XCTAssertLessThan(stayed * 10, heads, "Running heads that stay are clutter")
     }
 
     func testDownloadStamps() {

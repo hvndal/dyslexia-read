@@ -379,9 +379,11 @@ final class ScrollSurface: NSObject, ReadingSurface, UIScrollViewDelegate {
     /// A finger that stops a rolling text and lifts again ends in none of the calls above.
     private func watchForRest() {
         restCheck?.invalidate()
-        let timer = Timer(timeInterval: 0.12, repeats: true) { [weak self] _ in
+        let timer = Timer(timeInterval: 0.12, repeats: true) { [weak self] timer in
             MainActor.assumeIsolated {
-                guard let self, self.isMoving, !self.view.isTracking, !self.view.isDragging, !self.view.isDecelerating else { return }
+                // The text was closed while it rolled.
+                guard let self else { return timer.invalidate() }
+                guard self.isMoving, !self.view.isTracking, !self.view.isDragging, !self.view.isDecelerating else { return }
                 self.rests()
             }
         }

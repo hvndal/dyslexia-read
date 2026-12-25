@@ -11,8 +11,9 @@ Version 1.1 is live in the App Store. Version 1.2 (this branch) is written and c
 4. **Change the live privacy page before 1.2 is released** (docs/PRIVACY.md; the page is not made from this repository). It says today that the
    app does not use the camera and does not ask for photos. 1.2 does, for "Scan a page".
 5. Codemagic, workflow `store-pictures`: real screens in the connected frames. Look at them, then upload.
-6. App Store Connect: version 1.2, texts (`tools/aso/asc_upload.py`), "What's New", review notes below, a new review video if asked for.
-   The owner presses Submit.
+6. App Store Connect: version 1.2 and its texts, "What's New" included: `python3 tools/aso/asc_upload.py --version 1.2`
+   (add `--dry-run` to see the plan first; keys as in docs/WHERE_IS_WHAT.md). Then the review notes below and a new review video
+   if asked for. The owner presses Submit.
 
 ## App Review notes (paste into the Notes field)
 ```

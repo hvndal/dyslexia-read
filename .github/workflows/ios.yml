@@ -1,13 +1,6 @@
 name: ios
 on:
-  # macOS minutes are billed at a high rate: only check pushes that can change the build.
-  push:
-    paths:
-      - "DyslexiaRead/**"
-      - "ShareExtension/**"
-      - "Packages/**"
-      - "project.yml"
-      - ".github/workflows/ios.yml"
+  # macOS minutes are billed at a high rate: started by hand only, never by a push. Codemagic `check` is the usual build check.
   workflow_dispatch:
     inputs:
       runner:
