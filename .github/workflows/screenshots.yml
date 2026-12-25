@@ -23,7 +23,7 @@ jobs:
     runs-on: ${{ inputs.runner }}
     timeout-minutes: 60
     env:
-      DEVELOPER_DIR: /Applications/Xcode_27.1.app/Contents/Developer
+      DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
     steps:
       - uses: actions/checkout@v4
       - run: bash tools/fetch_onnx.sh
@@ -31,14 +31,8 @@ jobs:
         run: |
           curl -fsSL -o "$RUNNER_TEMP/xcodegen.zip" https://github.com/yonaskolb/XcodeGen/releases/latest/download/xcodegen.zip
           unzip -q "$RUNNER_TEMP/xcodegen.zip" -d "$RUNNER_TEMP"
-          "$RUNNER_TEMP/xcodegen/bin/xcodegen" generate
-      - name: Build Debug for the simulator
-        run: |
-          set -o pipefail
-          xcodebuild -project DyslexiaRead.xcodeproj -scheme DyslexiaRead \
-            -destination 'generic/platform=iOS Simulator' -derivedDataPath build/app ONLY_ACTIVE_ARCH=YES ARCHS=arm64 \
-            -configuration Debug CODE_SIGNING_ALLOWED=NO build | grep -E "error|warning: .*(deprecated|orientation)|BUILD" | sort -u | tail -60
-      - run: tools/screenshots/duo-try.sh build/app/Build/Products/Debug-iphonesimulator/DyslexiaRead.app build/duo
+          "$RUNNER_TEMP/xcodegen/bin/xcodegen" generate --spec preview.yml
+      - run: tools/screenshots/duo-try.sh build/duo
       - uses: actions/upload-artifact@v4
         if: always()
         with:
