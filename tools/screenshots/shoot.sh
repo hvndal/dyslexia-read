@@ -38,8 +38,17 @@ for entry in $LANGUAGES; do
     xcrun simctl terminate "$UDID" "$BUNDLE" 2>/dev/null || true
     xcrun simctl launch "$UDID" "$BUNDLE" -AppleLanguages "($lang)" -AppleLocale "$loc" -LagomShot "$scene" >/dev/null
     # The first start of a new install is slower, and the voice needs a moment before it marks a word.
-    case "$n$scene" in 1*|*listening) sleep 6;; *) sleep 3;; esac
+    case "$n$scene" in 1*|*listening) sleep 9;; *) sleep 4;; esac
     xcrun simctl io "$UDID" screenshot --type=png "$FILE" 2>/dev/null
+    # Nothing in the app moves by itself, so a finished screen looks the same twice. A slow machine gets more time.
+    if [ "$scene" != listening ]; then
+      for _ in 1 2 3 4 5 6; do
+        sleep 2; xcrun simctl io "$UDID" screenshot --type=png "$FILE.next" 2>/dev/null
+        if cmp -s "$FILE" "$FILE.next"; then break; fi
+        mv "$FILE.next" "$FILE"
+      done
+      rm -f "$FILE.next"
+    fi
     GOT=$(sips -g pixelWidth -g pixelHeight "$FILE" | awk '/pixel/{printf "%s ", $2}')
     [ "$GOT" = "$SIZE " ] || { echo "$FILE is $GOT, the App Store wants $SIZE: wrong simulator"; exit 1; }
   done

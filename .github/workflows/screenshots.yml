@@ -1,20 +1,25 @@
 name: screenshots
-# Real screenshots of the app on an iPhone and an iPad simulator, made into the ten connected App Store pictures.
-# Manual: Actions > screenshots > Run workflow. The same job is in codemagic.yaml (store-pictures), which is the one to use:
-# GitHub bills Mac minutes at a high rate. Output: the "store-pictures" artifact.
+# Real screenshots of the app on an iPhone and an iPad simulator. Manual: Actions > screenshots > Run workflow.
+# Output: the artifacts "shots-iphone" and "shots-ipad", <language>/<device>/NN-<scene>.png. Unpack both into one folder, then
+#   node tools/screenshots/carousel.js --shots FOLDER --jpeg        makes the connected App Store pictures in assets/store
+# Standard Mac runners are free while this repository is public.
 on:
   workflow_dispatch:
     inputs:
       runner:
         description: "Runner label"
-        default: "xcode-27"
+        default: "macos-latest"
       languages:
         description: "Languages with a space between, for example: en de fr. Empty: all 24"
-        default: "en"
+        default: ""
 jobs:
   shots:
-    runs-on: ${{ inputs.runner || 'xcode-27' }}
-    timeout-minutes: 120
+    runs-on: ${{ inputs.runner || 'macos-latest' }}
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [iphone, ipad]
     env:
       LANGUAGES: ${{ inputs.languages }}
     steps:
@@ -27,22 +32,11 @@ jobs:
           set -o pipefail
           xcodebuild -project DyslexiaRead.xcodeproj -scheme DyslexiaRead \
             -destination 'generic/platform=iOS Simulator' -derivedDataPath build/app \
-            -configuration Debug CODE_SIGNING_ALLOWED=NO build | tail -3
+            -configuration Debug CODE_SIGNING_ALLOWED=NO build | tail -30
       - name: Take the screenshots
-        run: |
-          APP=build/app/Build/Products/Debug-iphonesimulator/DyslexiaRead.app
-          tools/screenshots/shoot.sh "$APP" build/shots iphone "$LANGUAGES"
-          tools/screenshots/shoot.sh "$APP" build/shots ipad "$LANGUAGES"
-      - name: Make the store pictures
-        run: |
-          npm install --no-save --prefix build/node playwright
-          export NODE_PATH="$PWD/build/node/node_modules"
-          node build/node/node_modules/playwright/cli.js install chromium
-          ONLY="$(echo $LANGUAGES | tr ' ' ',')"
-          node tools/screenshots/carousel.js --shots build/shots --out build/pictures ${ONLY:+--locale "$ONLY"}
+        run: tools/screenshots/shoot.sh build/app/Build/Products/Debug-iphonesimulator/DyslexiaRead.app build/shots ${{ matrix.device }} "$LANGUAGES"
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: store-pictures
-          path: |
-            build/pictures
-            build/shots
+          name: shots-${{ matrix.device }}
+          path: build/shots

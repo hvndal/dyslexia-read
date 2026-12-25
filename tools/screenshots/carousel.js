@@ -5,6 +5,7 @@
 //   node tools/screenshots/carousel.js --shots shots --locale de,fr --device iphone
 //   node tools/screenshots/carousel.js --shots DIR --flat --locale en     DIR holds <scene>.png for one language
 //   node tools/screenshots/carousel.js --check [--locale de]              only: do the captions fit? (no screenshots needed)
+//   ... --jpeg                                                            .jpg files, much smaller than .png
 //   ... --strip FILE.png                                                  also the whole strip as one small picture
 //
 // Screenshots: <shots>/<locale>/<iphone|ipad>/NN-<scene>.png, made by shoot.sh. Captions: appstore/final/<locale>/
@@ -213,7 +214,7 @@ async function main() {
   const devices = arg('device', '') ? arg('device').split(',') : Object.keys(DEVICES)
   const out = arg('out', ROOT + '/assets/store'), shots = arg('shots', ''), check = has('check')
   if (!shots && !check) throw new Error('--shots DIR is missing (or use --check)')
-  const missing = [], problems = [], browser = await chromium.launch()
+  const jpeg = has('jpeg'), missing = [], problems = [], browser = await chromium.launch()
   let made = 0
   for (const locale of locales) for (const device of devices) {
     const D = DEVICES[device], dir = has('flat') ? shots : `${shots}/${locale}/${device}`
@@ -236,9 +237,9 @@ async function main() {
       const to = `${out}/${locale}/${device}`
       fs.mkdirSync(to, { recursive: true })
       // Only this tool's own kind of file is taken away, so no old picture is uploaded beside the new ones.
-      for (const f of fs.readdirSync(to)) if (/^\d\d-[a-z-]+\.png$/.test(f)) fs.unlinkSync(`${to}/${f}`)
+      for (const f of fs.readdirSync(to)) if (/^\d\d-[a-z0-9-]+\.(png|jpg)$/.test(f)) fs.unlinkSync(`${to}/${f}`)
       for (let i = 0; i < COUNT; i++) {
-        await p.screenshot({ path: `${to}/${FRAMES[i].name}.png`, clip: { x: D.w * i, y: 0, width: D.w, height: D.h } })
+        await p.screenshot({ path: `${to}/${FRAMES[i].name}.${jpeg ? 'jpg' : 'png'}`, ...(jpeg ? { type: 'jpeg', quality: 92 } : {}), clip: { x: D.w * i, y: 0, width: D.w, height: D.h } })
         made++
       }
     }
