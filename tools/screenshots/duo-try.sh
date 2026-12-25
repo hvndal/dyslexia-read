@@ -12,15 +12,29 @@ xcrun simctl status_bar "$UDID" override --time "9:41" --batteryState charged --
 xcrun simctl install "$UDID" "$APP"
 shot() { for d in $(grep -oE 'Screen ID: *[0-9]+|screenID: *[0-9]+|Screen: *[0-9]+' "$OUT/displays.txt" | grep -oE '[0-9]+' | sort -u) 1 2 internal external; do
   xcrun simctl io "$UDID" screenshot --display="$d" --type=png "$OUT/$1-$d.png" 2>>"$OUT/errors.txt"; done; }
-for scene in reading study library report; do
+for scene in reading; do
   xcrun simctl terminate "$UDID" $BUNDLE 2>/dev/null
   xcrun simctl launch "$UDID" $BUNDLE -AppleLanguages "(en)" -AppleLocale en_US -LagomShot $scene
   sleep 20; shot $scene
 done
-# Folded: try to switch the inner screen off.
-for d in 1 2; do
-  xcrun simctl io "$UDID" screenConfig --display=$d power off 2>&1 | tee -a "$OUT/power.txt"; sleep 8; shot "off$d"
-  xcrun simctl io "$UDID" screenConfig --display=$d power on 2>&1 | tee -a "$OUT/power.txt"; sleep 5
+# Every command that could open the phone, with its help, and then a try with each likely word.
+H="$OUT/help.txt"; D="xcrun devicectl"
+subs() { "$@" --help 2>/dev/null | sed -n '/SUBCOMMANDS/,$p' | grep -oE '^  [a-zA-Z-]+' | tr -d ' ' | grep -v '^help$'; }
+for one in simulate orientation settings appResize capture info; do
+  echo "##### $one" >> "$H"; $D device $one --help >> "$H" 2>&1
+  for two in $(subs $D device $one); do
+    echo "##### $one $two" >> "$H"; $D device $one $two --help >> "$H" 2>&1
+    for three in $(subs $D device $one $two); do echo "##### $one $two $three" >> "$H"; $D device $one $two $three --help >> "$H" 2>&1; done
+  done
+done
+grep -iE '#####|fold|hinge|pose|posture|angle|open' "$H" | head -80
+xcrun simctl launch "$UDID" $BUNDLE -AppleLanguages "(en)" -AppleLocale en_US -LagomShot reading; sleep 15
+for command in $(grep -oE '^##### .*' "$H" | sed 's/##### //' | grep -iE 'fold|hinge|pose|posture' | tr ' ' '/'); do
+  for word in open opened unfolded flat fullyOpen 180; do
+    for form in "$word" "--pose $word" "--posture $word" "--angle $word" "--state $word"; do
+      if $D device ${command//\// } --device "$UDID" $form >> "$OUT/tries.txt" 2>&1; then echo "WORKED: $command $form" | tee -a "$OUT/worked.txt"; sleep 10; shot "open-$word"; break 2; fi
+    done
+  done
 done
 for f in "$OUT"/*.png; do echo "$f $(sips -g pixelWidth -g pixelHeight "$f" | grep -oE '[0-9]+$' | tr '\n' ' ')"; done | tee "$OUT/sizes.txt"
 exit 0
