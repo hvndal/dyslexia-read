@@ -13,24 +13,39 @@ on:
       languages:
         description: "Languages with a space between, for example: en de fr. Empty: all 24"
         default: ""
-      look:
-        description: "Only list the Mac's Xcode versions and simulators"
+      duo:
+        description: "First look at the app on iPhone Duo (needs the runner xcode-27)"
         type: boolean
         default: false
 jobs:
-  look:
-    if: ${{ inputs.look }}
+  duo:
+    if: ${{ inputs.duo }}
     runs-on: ${{ inputs.runner }}
-    timeout-minutes: 15
+    timeout-minutes: 60
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.1.app/Contents/Developer
     steps:
-      - run: |
-          sw_vers; uname -m; ls -d /Applications/Xcode*; xcodebuild -version
-          for x in $(ls -d /Applications/Xcode_27*.app | sort -V | tail -1); do export DEVELOPER_DIR="$x/Contents/Developer"; xcodebuild -version; done
-          xcrun simctl list runtimes; xcrun simctl list devicetypes | grep -iE "duo|18|air"; xcrun simctl list devices available | grep -iE "duo|--|pro"
-          xcrun simctl help 2>&1; xcrun simctl help io 2>&1; xcrun simctl help ui 2>&1
-          ls "$DEVELOPER_DIR/usr/bin" | grep -iE "device|sim|hub"; xcrun devicectl --help 2>&1 | head -40
+      - uses: actions/checkout@v4
+      - run: bash tools/fetch_onnx.sh
+      - name: Get xcodegen
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/xcodegen.zip" https://github.com/yonaskolb/XcodeGen/releases/latest/download/xcodegen.zip
+          unzip -q "$RUNNER_TEMP/xcodegen.zip" -d "$RUNNER_TEMP"
+          "$RUNNER_TEMP/xcodegen/bin/xcodegen" generate
+      - name: Build Debug for the simulator
+        run: |
+          set -o pipefail
+          xcodebuild -project DyslexiaRead.xcodeproj -scheme DyslexiaRead \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build/app ONLY_ACTIVE_ARCH=YES ARCHS=arm64 \
+            -configuration Debug CODE_SIGNING_ALLOWED=NO build | grep -E "error|warning: .*(deprecated|orientation)|BUILD" | sort -u | tail -60
+      - run: tools/screenshots/duo-try.sh build/app/Build/Products/Debug-iphonesimulator/DyslexiaRead.app build/duo
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: duo
+          path: build/duo
   build:
-    if: ${{ !inputs.look }}
+    if: ${{ !inputs.duo }}
     runs-on: ${{ inputs.runner || 'macos-26-intel' }}
     timeout-minutes: 60
     outputs:
