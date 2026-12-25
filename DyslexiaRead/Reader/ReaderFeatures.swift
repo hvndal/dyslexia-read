@@ -1,6 +1,5 @@
 // ReaderFeatures.swift
-// The one place the reader reads the Round 4 settings fields and decides what Lagom Plus allows (CONTRACT-R4
-// sections 1-6). Everything else in the reader works from a `ReaderFeatures` value, so a renamed DRCore field or a
+// The one place where the reader decides what the settings and Lagom Plus allow. Everything else in the reader works from a `ReaderFeatures` value, so a renamed DRCore field or a
 // changed free/Plus split is a one-file fix.
 //
 // Lagom Plus (DRCore `Entitlement`; the unlock itself comes from the app's `PurchaseManager.isPlus`):
@@ -12,8 +11,8 @@
 // - Personal Voice: a personal voice chosen earlier is not used without Plus (the best ordinary voice speaks instead).
 // - Labs (One word at a time, Bold word starts): off while the Comfort filter is on (`ReaderSettings.effective()` already
 //   turns them off).
-// Free: the reader, rulers, page colours, the Comfort filter, the rest reminder, the dimmer, spacing, read aloud at 0.7x-1.25x with highlight, hear a word,
-// Look up, "Where was I?". Reading text that is already in the library is never blocked.
+// Free: the reader, rulers, page colours, the Comfort filter, the rest reminder, the dimmer, spacing, read aloud at
+// 0.7x-1.25x with highlight, hear a word, Look up, "Where was I?". Reading text that is already in the library is never blocked.
 //
 // Foundation and DRCore only (the Personal Voice check is handed in), so it is tested on Linux.
 

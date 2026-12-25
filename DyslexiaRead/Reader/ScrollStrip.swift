@@ -291,9 +291,14 @@ final class ScrollStrip {
         guard let first = linesOnShow.first else { return false }
         var from = first.bottom - viewport
         if from >= offset - 1 { from = first.top < offset - Self.slack ? max(first.top, offset - viewport) : offset - viewport }
-        // The highest line that still leaves the old first line whole.
-        let inPicture = lines.first { $0.top < from - Self.slack && $0.bottom > from + Self.slack }?.isPicture == true
-        let to = inPicture ? from : lines.first { $0.top >= from - Self.slack }?.top ?? from
+        var to = from
+        if let cut = lines.first(where: { $0.top < from - Self.slack && $0.bottom > from + Self.slack }), cut.isPicture {
+            // A picture is shown whole when no line is left out for it.
+            if (line(before: first)?.bottom ?? first.top) <= cut.top + viewport { to = cut.top }
+        } else {
+            // The highest line that still leaves the old first line whole.
+            to = lines.first { $0.top >= from - Self.slack }?.top ?? from
+        }
         return move(to: to < offset - 1 ? to : line(before: first)?.top ?? to, forward: false)
     }
 
@@ -325,10 +330,11 @@ final class ScrollStrip {
             y = to.bottom - to.top >= viewport ? to.top : lines.first { $0.top >= wanted - Self.slack }?.top ?? to.top
         }
         let old = offset
-        kept = nil
         go(to: min(y, to.top))
         guide = line(to.tile, to.index)
-        return offset == old ? .line : .turned
+        if offset == old { return .line }
+        kept = nil
+        return .turned
     }
 
     /// Brings a word on show; false when it is there. A word further down gets the line before it at the top, as with one screen

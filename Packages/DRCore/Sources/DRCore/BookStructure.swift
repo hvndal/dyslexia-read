@@ -662,6 +662,8 @@ enum BookStructure {
             var ls = k
             while ls > from, b[ls - 1] != 0x0A { ls -= 1 }
             if k > ls, isGutenbergFarewell(string(ls..<(k + 1))) { to = ls }
+            // Begins at the first word: with "\r\n" the end of the marker line is the middle of a character, where no text can be cut.
+            while from < to, b[from] <= 0x20 { from += 1 }
             return from <= to ? (from, to) : nil
         }
         guard let (from, to) = bounds else { return nil }

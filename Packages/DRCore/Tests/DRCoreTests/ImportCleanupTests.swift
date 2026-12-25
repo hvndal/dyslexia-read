@@ -235,6 +235,15 @@ final class ImportCleanupTests: XCTestCase {
         XCTAssertEqual(words(back.text()), words(gutenberg))
     }
 
+    /// Files from Project Gutenberg have Windows line ends. "\r\n" is one character, so a text cannot be cut in the middle of it.
+    func testGutenbergTextWithWindowsLineEnds() {
+        let c = ImportCleanup.plainText(gutenberg.replacingOccurrences(of: "\n", with: "\r\n"))
+        XCTAssertEqual(c.parts.map(\.reason), [.licence, nil, .licence])
+        XCTAssertEqual(words(c.text()), words(ImportCleanup.plainText(gutenberg).text()))
+        XCTAssertTrue(c.text().hasPrefix("CHAPTER I."))
+        XCTAssertTrue(c.text().hasSuffix("nothing to do."))
+    }
+
     func testPlainTextStaysWholeWithoutBothMarkers() {
         let start = gutenberg.components(separatedBy: "*** END")[0]
         let end = "Some text.\n\n*** END OF THE PROJECT GUTENBERG EBOOK X ***\n\nLicence"

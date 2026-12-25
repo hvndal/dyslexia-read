@@ -252,12 +252,6 @@ final class Speaker {
     static func voice(languageCode: String?, preferredId: String?) -> AVSpeechSynthesisVoice? {
         VoiceCatalog.voice(languageCode: languageCode, preferredId: preferredId)
     }
-
-    /// Primary language of a text ("en", "de"), or nil when the sample is too short or too uncertain.
-    /// See `DocumentLanguage`.
-    static func detectLanguage(in text: String) -> String? {
-        DocumentLanguage.detect(in: text)
-    }
 }
 
 // MARK: - Delegate bridge

@@ -223,10 +223,7 @@ final class ReaderViewModel {
                                  showPictures: settings.showPictures, captionRoom: captionRoom, available: available)
         let changesLayout = settings.layout != layout
         if next == inputs, place != nil, !changesLayout { return }
-        if place != nil {
-            surface.settle()
-            place = surface.place ?? place
-        }
+        endScroll()
         let isFirst = place == nil
         let word = place?.firstWord ?? startPosition
         let guide = place?.line.lowerBound ?? guideToRestore
@@ -319,6 +316,7 @@ final class ReaderViewModel {
     func nextPage() {
         touched()
         guard !isFinished, hasPage else { return }
+        endScroll()
         let old = place
         switch surface.forward() {
         case .stayed: finish()
@@ -333,6 +331,7 @@ final class ReaderViewModel {
             readingSince = nil
             return
         }
+        endScroll()
         let old = place
         if surface.back() != .stayed { personMoved(from: old) }
     }
@@ -342,6 +341,7 @@ final class ReaderViewModel {
         touched()
         guard !isFinished, hasPage else { return }
         restClock.noteActivity(now: Date())
+        endScroll()
         let old = place
         switch surface.stepLine(delta) {
         case .stayed:
@@ -381,7 +381,13 @@ final class ReaderViewModel {
     private func fingerScrolled(from old: ReadingPlace?) {
         guard !hasLeft else { return }
         touched()
-        if surface.place?.visible == old?.visible { return placeChanged(from: nil) }
+        if surface.place?.visible == old?.visible {
+            placeChanged(from: nil)
+            if voiceIsAway, let word = spokenWord, place?.visible.contains(word) == true { voiceIsAway = false }
+            // The voice may have read on beyond the screen while the finger was down.
+            followVoice()
+            return
+        }
         notePace(from: old)
         placeChanged(from: old)
         if let word = spokenWord, let place {
@@ -389,6 +395,14 @@ final class ReaderViewModel {
             if isListening { voiceIsAway = !seen } else if !seen { spokenWord = nil }
         }
         afterPersonMoved(from: old)
+    }
+
+    /// Something else is about to move the text: a text that still rolls stops first, and its place counts.
+    private func endScroll() {
+        guard surface.isMoving else { return }
+        let old = place
+        surface.settle()
+        fingerScrolled(from: old)
     }
 
     private func afterPersonMoved(from old: ReadingPlace?) {
@@ -468,6 +482,7 @@ final class ReaderViewModel {
     /// From the word last spoken, else the first word of the guide's line, else the first word on show.
     func startListening(fromGuide: Bool = false) {
         guard hasPage, !hasLeft else { return }
+        endScroll()
         if isFinished { readAgain() }
         guard let place else { return }
         // One voice at a time: a word being said stops, and the notes have done their job.
@@ -527,14 +542,15 @@ final class ReaderViewModel {
         speak(at: word)
     }
 
-    /// Says what comes at `word`, and keeps going until something is to be heard.
-    private func speak(at word: Int) {
+    /// Says what comes at `word`, and keeps going until something is to be heard. `goingOn`: the words before were just said,
+    /// so the place to stop at stays; found anew it would be the end of the next chapter.
+    private func speak(at word: Int, goingOn: Bool = false) {
         pictureWait?.cancel()
         pictureWait = nil
         run = nil
         isAtPicture = false
         var word = word
-        if !breakAfterSentence { voiceStop = chapterStop(from: word) }
+        if !breakAfterSentence, !goingOn || voiceStop == nil || !study.isRunning { voiceStop = chapterStop(from: word) }
         while true {
             switch VoicePlan.next(at: word, in: text, stopAt: voiceStop, screenEnd: screenEnd(for: word)) {
             case .say(let range):
@@ -590,7 +606,7 @@ final class ReaderViewModel {
         pictureWait = Task { @MainActor [weak self] in
             try? await Task.sleep(nanoseconds: UInt64(VoicePlan.pictureSeconds * 1_000_000_000))
             guard !Task.isCancelled, let self, self.isListening else { return }
-            self.speak(at: picture + 1)
+            self.speak(at: picture + 1, goingOn: true)
         }
     }
 
@@ -632,7 +648,7 @@ final class ReaderViewModel {
 
     private func voiceFinished() {
         guard isListening, run != nil else { return }
-        speak(at: runEnd)
+        speak(at: runEnd, goingOn: true)
     }
 
     private func voiceTellsNoWords() {
@@ -651,17 +667,19 @@ final class ReaderViewModel {
 
     /// Brings the spoken word on show, unless the person is somewhere else in the text or moves it just now.
     private func followVoice() {
-        guard isListening, !voiceIsAway, !surface.isMoving, let word = spokenWord else { return }
+        guard isListening, !voiceIsAway, let word = spokenWord else { return }
         surfaceFollows(word)
     }
 
     private func surfaceFollows(_ word: Int) {
+        guard !surface.isMoving else { return }
         let old = place
         if surface.show(word, .ifNeeded) { placeChanged(from: old) }
     }
 
     func backToVoice() {
         touched()
+        endScroll()
         voiceIsAway = false
         followVoice()
         mark()
@@ -697,6 +715,7 @@ final class ReaderViewModel {
     /// About `seconds` of listening forward, or back when negative (lock screen and headset).
     func skip(seconds: Double) {
         guard hasPage, text.total > 0 else { return }
+        endScroll()
         let here = spokenWord ?? place?.firstWord ?? 0
         let target = ListenProgress.skipTarget(from: here, seconds: seconds, speed: features.speechRate, totalWords: text.total)
         let old = place
@@ -718,6 +737,7 @@ final class ReaderViewModel {
     /// About five seconds back, by the estimated speaking time of the words before.
     func backFiveSeconds() {
         touched()
+        endScroll()
         guard isListening, let here = spokenWord ?? place?.firstWord else { return }
         let lo = max(0, here - Self.backWordsLimit)
         guard here > lo, let before = PictureText.run(lo..<(here + 1), in: text) else {
@@ -787,6 +807,8 @@ final class ReaderViewModel {
     private func breakAtSentenceEnd() {
         guard !breakAfterSentence else { return }
         breakAfterSentence = true
+        // The person chose in Settings not to wait for the sentence.
+        if study.overlay != nil, !study.settings.finishSentence { return reachedStop(at: spokenWord ?? 0) }
         guard let run, let word = spokenWord, !isAtPicture, let sentence = text.sentence(at: word) else {
             if pictureWait != nil { reachedStop(at: (spokenWord ?? 0) + 1) } else { voiceStop = runEnd }
             return
@@ -917,6 +939,7 @@ final class ReaderViewModel {
             // Nobody looks at the page now, so it goes where the voice is.
             voiceIsAway = false
             followVoice()
+            library.flushPendingPosition()
         }
         guard !features.lockScreenAllowed else { return }
         pauseListening()
@@ -1256,8 +1279,7 @@ final class ReaderViewModel {
     /// Before the app goes away or another screen opens: a rolling text stops, and the place is on the disk.
     func save() {
         guard !hasLeft else { return }
-        surface.settle()
-        if let now = surface.place, now != place { placeChanged(from: nil) }
+        endScroll()
         persist()
         library.flushPendingPosition()
     }
