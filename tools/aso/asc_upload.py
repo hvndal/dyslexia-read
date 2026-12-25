@@ -153,7 +153,9 @@ class ASCClient:
             except urllib.error.HTTPError as e:
                 detail = e.read().decode("utf-8", errors="replace")
                 # Apple returns passing 5xx and 429 errors. POST is only retried on 429, so nothing is created twice.
-                if attempt < 4 and (e.code == 429 or (e.code >= 500 and method != "POST")):
+                # A set that still counts deleted screenshots created nothing either.
+                if attempt < 4 and (e.code == 429 or (e.code >= 500 and method != "POST")
+                                    or (e.code == 409 and "SCREENSHOT_TOO_MANY" in detail)):
                     time.sleep(5 * (attempt + 1))
                     continue
                 raise RuntimeError(f"{method} {url} -> HTTP {e.code}: {detail}") from e
@@ -286,6 +288,11 @@ def upload_screenshot_set(
         return f"kept {len(existing)} existing"
     for item in existing:
         client.request("DELETE", f"/v1/appScreenshots/{item['id']}")
+    # Apple may need a moment to remove the old ones. Until then a full set refuses new ones ("Too many screenshots").
+    for _ in range(24):
+        if not existing or not client.get_all(f"/v1/appScreenshotSets/{set_id}/appScreenshots"):
+            break
+        time.sleep(5)
 
     for path in files:
         raw = path.read_bytes()

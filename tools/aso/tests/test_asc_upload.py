@@ -81,6 +81,7 @@ class FakeClient:
     """Answers like App Store Connect and remembers every change that was asked for."""
     def __init__(self, _token):
         FakeClient.changes = []
+        FakeClient.still_there = 3
 
     def get_all(self, path):
         locales = [{"id": "loc-" + x, "attributes": {"locale": x}} for x in ("en-US", "de-DE")]
@@ -94,9 +95,16 @@ class FakeClient:
             return locales
         if path.endswith("/appScreenshotSets"):
             return [{"id": "set", "attributes": {"screenshotDisplayType": "APP_IPHONE_67"}}]
+        # Like Apple: a removed screenshot is still counted for a moment.
+        if any(method == "DELETE" for method, _ in FakeClient.changes):
+            FakeClient.still_there -= 1
+            if FakeClient.still_there <= 0:
+                return []
         return [{"id": "old", "attributes": {}}]
 
     def request(self, method, path, body=None):
+        if (method, path) == ("POST", "/v1/appScreenshots") and FakeClient.still_there > 0:
+            raise RuntimeError("409 SCREENSHOT_TOO_MANY")
         FakeClient.changes.append((method, path))
         return {"data": {"id": "new", "attributes": {"uploadOperations": []}}}
 
@@ -110,11 +118,13 @@ class PicturesOnlyTest(unittest.TestCase):
             for n in range(1, 11):
                 (d / f"{n:02d}-x.png").write_bytes(b"png")
         self.kept = U.ASCClient, U.load_p8_pem, dict(U.os.environ)
+        self.sleep, U.time.sleep = U.time.sleep, lambda _seconds: None
         U.ASCClient, U.load_p8_pem = FakeClient, lambda: b""
         U.os.environ.update(ASC_KEY_ID="k", ASC_ISSUER_ID="i")
 
     def tearDown(self):
         U.ASCClient, U.load_p8_pem, env = self.kept
+        U.time.sleep = self.sleep
         U.os.environ.clear()
         U.os.environ.update(env)
         shutil.rmtree(self.tmp, ignore_errors=True)
