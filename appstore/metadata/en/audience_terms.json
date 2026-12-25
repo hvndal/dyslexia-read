@@ -79,16 +79,7 @@
    ],
    "placement": "keywords",
    "confidence": "high",
-   "why": "People look for readers with a choice of fonts; the app has a few clear fonts and a quick test to find the fastest one for you."
-  },
-  {
-   "concept": "focus",
-   "words": [
-    "focus"
-   ],
-   "placement": "keywords",
-   "confidence": "high",
-   "why": "Focus and line-guide searches; the app has a gray reading bar, shade, underline and a gentle focus band. Search word only, never a benefit claim."
+   "why": "People look for readers with a choice of fonts; the app has 14 and a quick test to find the fastest one for you."
   },
   {
    "concept": "reader",
@@ -109,32 +100,32 @@
    "why": "Audience search term; the app has a reading ruler and focus options. Keyword only, no claim."
   },
   {
-   "concept": "books",
+   "concept": "study_timer",
    "words": [
-    "book"
+    "timer"
    ],
    "placement": "keywords",
-   "confidence": "medium",
-   "why": "Combines with reader and audio searches; the app imports EPUB books."
+   "confidence": "high",
+   "why": "The app has a study timer; people search for reading timer and ADHD timer."
   },
   {
-   "concept": "listen",
+   "concept": "overlay",
    "words": [
-    "listen"
+    "overlay"
    ],
    "placement": "keywords",
    "confidence": "medium",
-   "why": "App Store suggests 'listen to text'; the app reads aloud."
+   "why": "People look for a tint over the page; the app has page colors and the Comfort filter. Search word only, no claim."
   },
   {
-   "concept": "tts_short",
+   "concept": "classic_books",
    "words": [
-    "tts"
+    "classic"
    ],
    "placement": "keywords",
    "confidence": "medium",
-   "why": "Short form of text to speech."
+   "why": "The app comes with free classic books; pairs with the category Books."
   }
  ],
- "review": "Source language. Owner: confirm every claim against the first working build (lock-screen controls, Personal Voice, screenshot text recognition, EPUB and PDF import, syllable split)."
+ "review": "Source language. Owner: confirm every claim against the first working build of 1.2 (scrolling, picture books, study timer and sounds, page scan, what is left out of PDFs, lock-screen controls, Personal Voice)."
 }

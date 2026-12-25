@@ -1,1 +1,1 @@
-colour,overlay,coloured,listen,aloud,speech,text,dyslexic,dyscalculia,ruler,visual,stress,epub,pdf
+reader,font,dyslexic,overlay,colour,ruler,adhd,timer,strain,classic,aloud,text,speech,pdf,epub,sound

@@ -84,33 +84,31 @@ Translations are machine-written. Have a native speaker review name, subtitle, k
 Apple requires screenshots that show the app in use (App Review guideline 2.3.3). Marketing frames with a caption are fine if the screen content is real.
 - **Sizes (verify current requirements):** iPhone 6.9 inch 1320x2868 (required if no smaller set is given; 1290x2796 and 1260x2736 are also accepted for 6.9),
   iPad 13 inch 2064x2752 (or 2048x2732). Other sizes are scaled by Apple. PNG or JPEG, no alpha, up to 10 screenshots per device per language.
-- **Set per language (6 screenshots):** 1 reading page (cream white, gray bar), 2 comfort filter on (rose tint, gentle focus), 3 soft dark page with settings,
-  4 listening (spoken word highlighted, sleep timer), 5 press-and-hold word card, 6 Share to the app / import (EPUB, PDF, screenshot, link).
-- **Subtle brand and link:** every screenshot carries a small wordmark with the app name in a bottom corner and a faint store-link line (`{{STORE_URL}}`, filled in
-  after publication). Keep both in separate editable layers (see assets/store/README.md).
-- **Captions:** the 5 to 6 lines in `screenshot_captions.txt` for that language (<= 40 characters).
-- **Localised UI inside the screenshot:** the best result is the real app running in that language. Plan: after the first successful CI build, add an XCUITest screenshot
-  job (launch with `-AppleLanguages (xx)` on iPhone 17 Pro Max and iPad Pro 13" simulators, open a sample document, switch settings) and composite the captions.
-  Drafts made from the Figma file show English UI only and are NOT acceptable for non-English product pages unless the text in them is also localised.
-- **Where they go:** `assets/store/<locale>/NN-name.png` (iPhone) and `assets/store/<locale>/ipad/NN-name.png`.
-- **Existing drafts:** English iPhone 6.9 inch (5) and iPad (1) in assets/store/, made before the Nordic restyle details were final and with the old working name.
+- **Set per language (10 pictures, since 1.2):** one long scene cut into ten frames, so they connect when someone swipes. 1 crowded page, 2 calm page, 3 listening,
+  4 a PDF without clutter, 5 pages or scroll, 6 picture books, 7 study timer, 8 which page is easier, 9 dark page, 10 private. The first three are what search results
+  show, so they carry the story on their own.
+- **Captions:** 20 lines in `screenshot_captions.txt` for that language: a title (up to 40 characters) and a sentence (up to 100) for each picture.
+  No prices on pictures. A paid feature is named as part of Lagom Plus.
+- **Real screens:** Codemagic workflow `store-pictures` starts the app in each language and puts the real screens into the frames
+  (`tools/screenshots/shoot.sh`, then `carousel.js`). Pictures drawn from the design are for looking only; do not upload them.
+- **Where they go:** `assets/store/<locale>/iphone/NN-name.png` and `assets/store/<locale>/ipad/NN-name.png`.
 
 ## 4. Version, build and review
 | Item | Value |
 |---|---|
-| Version | 1.0 (`MARKETING_VERSION` in `project.yml` is `1.0`) |
+| Version | 1.2 (`MARKETING_VERSION` in `project.yml`) |
 | Build | the uploaded build number |
 | Version release | manual release after approval |
 | App Review: sign-in required | No |
 | App Review: contact | first name, last name, phone, email (required) |
-| App Review: notes | The app is a reading-comfort reader. No account. Features that need explaining: Share extension (Share > "Send to reader" saves text or reads text from a screenshot using on-device Vision), "Open in" for txt/md/epub/pdf, Personal Voice (optional, asks permission, stays on device), "Fetch from link (online)" (only when tapped, downloads one public page, never in the background), audio background mode (read-aloud continues with the screen locked). |
-| In-app purchases | Lagom Plus (non-consumable), submit with the first version |
+| App Review: notes | The app is a reading-comfort reader. No account. Features that need explaining: Share extension (Share > "Send to reader" saves text or reads text from a screenshot using on-device Vision), "Open in" for txt/md/epub/pdf, Personal Voice (optional, asks permission, stays on device), "Fetch from link (online)" (only when tapped, downloads one public page, never in the background), audio background mode (read-aloud continues with the screen locked), "Scan a page" (camera or one chosen photo, read on the device). Full text: docs/REVIEW_NOTES.md. |
+| In-app purchases | Lagom Plus (non-consumable), live since 1.0 |
 | Custom product pages (later) | up to 35: one per audience, e.g. dyslexia, tired eyes, text to speech, EPUB, with their own screenshots and keywords |
 | Product page optimisation (later) | A/B test the icon and first screenshots |
 
 ## 5. TestFlight (before submission)
-Beta app description, feedback email, test information ("What to test": reading, listening with the screen locked, sleep timer, share extension, EPUB/PDF import,
-long-press word card, comfort filter), internal testers first, then an external group (needs Beta App Review). No demo account.
+Beta app description, feedback email, test information ("What to test": update over 1.1 with nothing lost, pages and scrolling, picture books, study timer and sounds,
+EPUB/PDF import with "Put back", scanning a page, listening with the screen locked, share extension, long-press word card, comfort filter), internal testers first, then an external group (needs Beta App Review). No demo account.
 
 ## 6. Instruction for another LLM (copy and paste)
 ```

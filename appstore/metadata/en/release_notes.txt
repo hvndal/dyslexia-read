@@ -1,1 +1,12 @@
-First release. {{BRAND}} is a calm, paged reader with soft pages, a gray reading bar, read-aloud with the spoken word highlighted, a comfort filter and a sleep timer. Your library stays on your device.
+The biggest update so far. Your texts, your places and your settings are right where you left them.
+
+• Pages or scrolling: the choice is under Settings while you read. Everything works in both.
+• 32 free picture books: stories, animals, space, art and faraway places.
+• Books and PDFs open without page numbers, copyright pages and other clutter. You can put everything back.
+• A study timer with breaks and quiet sounds.
+• Ten more fonts, and a Try page where you compare two pages and keep the easier one.
+• Scan a page with the camera (part of {{BRAND}} Plus).
+• Chapters, saved places and search in every text.
+• Settings are sorted by topic and easy to look through.
+
+Thank you for reading with {{BRAND}}.

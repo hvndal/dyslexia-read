@@ -89,7 +89,7 @@ public enum Chapters {
     public static func current(_ chapters: [Chapter], at word: Int) -> Chapter?
 }
 
-/// The whole text by global word number, without a window (r5/tmp/map-reader/proposal/ReadingText.swift).
+/// The whole text by global word number, without a window.
 public final class ReadingText {
     public init(blocks: [Block], pictures: [DocumentPicture] = [])
     public let blocks: [Block], total: Int
@@ -99,8 +99,7 @@ public final class ReadingText {
     public func utterance(from word: Int, target: Int = 350) -> Range<Int>
     public func isPicture(_ word: Int) -> Bool; public func picture(_ word: Int) -> DocumentPicture?
 }
-/// What the rest of the app does with a picture word: skipped by the recap and by One word, said as its description
-/// (r5/tmp/map-reader/pics/PictureText.swift).
+/// What the rest of the app does with a picture word: skipped by the recap and by One word, said as its description.
 public enum PictureText { ... }
 
 public struct FoundWord: Equatable, Sendable, Identifiable { public var word: Int; public var before: String; public var match: String; public var after: String }
@@ -301,7 +300,7 @@ Results are kept in `lagom.try.v1` and never leave the phone. No score, no promi
 
 `ReadingTiles.cut(_ text: ReadingText) -> [Range<Int>]` (whole paragraphs, a tile closes at 350 words, only a paragraph over 2,500
 words is cut, at a sentence end), `TileHeights` (estimated and measured heights, `measure(_:at:)` returns the change) and
-`ScrollLines.firstWholeLine`. Taken from `r5/tmp/map-reader/proposal/ReadingTiles.swift`, with its checks as tests.
+`ScrollLines.firstWholeLine`. Tests: `ReadingTilesTests`.
 
 ### 2.11 Free books (`PictureBook.swift`)
 
@@ -315,7 +314,7 @@ public struct BookCatalog: Codable, Equatable, Sendable { public var version: In
 ```
 
 `DyslexiaRead/Resources/Books/catalog.json` and one folder per book (`text.txt`, pictures as WebP or JPEG, at most 1600 px and
-about 1.5 MB per book). `tools/books/check.py` proves: every picture exists and is used once, the number of picture paragraphs
+about 2 MB per book). `tools/books/build.py --check` proves: every picture exists and is used once, the number of picture paragraphs
 equals `pictures.count`, no Project Gutenberg name or licence is left, every credit is there, sizes are within limits.
 
 ### 2.12 Text rules for other scripts
@@ -331,8 +330,8 @@ Hindi stay together (no letter spacing), right-to-left texts align right. Not in
 
 ## 3. App shell (`DyslexiaRead/App`)
 
-- `AppModel.Route`: `onboarding, library, study, settings, paste, addText, gallery, book(String), importReport(UUID), reader(UUID),
-  findPlace(UUID), calibration, tryHub, compare(CompareTopic), plus`.
+- `AppModel.Route`: `onboarding, library, study, settings, addText, paste, gallery, book(String), importReport(UUID), reader(UUID),
+  findPlace(UUID), ownSession, chooseText, calibration, tryHub, compare(CompareTopic), plus`.
 - `history: [Route]` is the way back. `go(_:)` remembers the screen it leaves; `back()` returns to it; `openTab(_:)` clears it.
   `backTitle` names where Back goes ("Library", "Settings", "Study", "Back to the page"). `returnRoute` and `closeSubscreen()` go
   away.
@@ -398,7 +397,7 @@ func openShortText(_ index: Int) -> Document?
 // Pictures in a text
 func pictureURL(_ picture: DocumentPicture, of document: Document) -> URL?     // the reader decodes and caches
 // Files
-var readyFile: ReadyFile? { get }                                  // read, waiting for Lagom Plus: title, cover, pages
+var readyFile: ReadyFile? { get }                                  // read, waiting for Lagom Plus: title, cover, pages, preview
 func addReadyFile() -> Document?
 func dropReadyFile()
 var importProgress: ImportProgress? { get }                        // name, page, pages; nil when nothing is read
@@ -494,7 +493,7 @@ Glass, colour of the areas), Text (size, spacing of letters, lines and paragraph
 guide, margin guide, where I left off, pictures, time left, keep the screen on, rest reminder, Labs), Listening (voice, speed,
 highlight, Lock Screen, sleep timer), Study and sound (plan, sounds, chime, both reminders), Try, Help and research.
 A live sample stays in sight on top of Comfort, Text, Fonts and Reading view. **Every control of 1.1 is still there, once**
-(list: `r5/map-library-settings.md` 5.1). Help and research holds the privacy text and link, support link, credits and licences for
+(list: `docs/SETTINGS.md`). Help and research holds the privacy text and link, support link, credits and licences for
 fonts, books and voices, and "What the research says".
 
 ### 4.5 Try (`DyslexiaRead/Try`)
@@ -532,5 +531,5 @@ US English in the code. Every string in 27 languages before a release (`docs/L10
 1. `swift test` in `Packages/DRCore`.
 2. `python3 tools/l10n/extract.py --check`, `lint.py`, `violations.py`.
 3. The Swift type check for the app target.
-4. `tools/books/check.py`.
+4. `python3 tools/books/build.py --check`.
 5. UI tests compile; labels they use exist.

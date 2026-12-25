@@ -47,6 +47,30 @@ otherwise.
 | `literata` | `Literata-Regular` | `Literata-Bold` |
 | `system` | `nil` | `nil` |
 
+Version 1.2 added ten more. Six are bundled, four are already on iOS and cost nothing. Ids are permanent: never rename one.
+
+| `ReaderFont.id` | Name shown | Group | Files | Hidden for |
+|---|---|---|---|---|
+| `inclusivesans` | Inclusive Sans | Plain | `InclusiveSans-Regular/Bold.ttf` | none |
+| `luciole` | Luciole | Plain | `Luciole-Regular/Bold.ttf` | vi |
+| `verdana` | Verdana | Wide and open | on iOS | checked on the device |
+| `newyork` | New York | Bookish | on iOS (`.serif`) | checked on the device |
+| `georgia` | Georgia | Bookish | on iOS | vi |
+| `aleo` | Aleo | Bookish | `Aleo-Regular/Bold.ttf` | none |
+| `opendyslexic` | OpenDyslexic | Heavy bottom | `OpenDyslexic-Regular.otf` | none |
+| `rounded` | Rounded | Friendly | on iOS (`.rounded`) | checked on the device |
+| `comicrelief` | Comic Relief | Friendly | `ComicRelief-Regular/Bold.ttf` | vi |
+| `courierprime` | Courier Prime | Typewriter | `CourierPrime-Regular/Bold.ttf` | vi |
+
+- `DyslexiaRead/Reader/ReaderFace.swift` is the one place that turns a font into a face. A font that is missing on a device, or that
+  cannot draw the letters of the app's language (`LanguageLetters`), is left out of the list. The font in use always stays listed.
+- The six bundled families are in the repository exactly as published. `ADDED` in `tools/fonts/build_fonts.py` holds their source and
+  sha256. **Never subset, rename or change them:** OpenDyslexic has a Reserved Font Name.
+- OpenDyslexic has no bold file here, on purpose: the published Bold puts the comma of ș and ț above the letter. Bold is drawn as the
+  regular letter with a thicker stroke. Its own wide gaps are counted, so the space settings do not widen it twice.
+- Luciole is CC BY 4.0, which asks for a visible credit; the other five are OFL 1.1. All credits and licence texts are in the app under
+  Settings, Help and research, Font licenses.
+
 ## UIAppFonts for project.yml
 
 `project.yml` already contains exactly this array, in this order. Nothing for the lead to change.
@@ -60,6 +84,17 @@ UIAppFonts:
   - Lexend-Bold.ttf
   - Literata-Regular.ttf
   - Literata-Bold.ttf
+  - InclusiveSans-Regular.ttf
+  - InclusiveSans-Bold.ttf
+  - Luciole-Regular.ttf
+  - Luciole-Bold.ttf
+  - Aleo-Regular.ttf
+  - Aleo-Bold.ttf
+  - OpenDyslexic-Regular.otf
+  - ComicRelief-Regular.ttf
+  - ComicRelief-Bold.ttf
+  - CourierPrime-Regular.ttf
+  - CourierPrime-Bold.ttf
 ```
 <!-- END GENERATED uiappfonts -->
 
@@ -68,13 +103,12 @@ Bundling notes for the lead:
 - xcodegen adds `DyslexiaRead/` as a group, so every non-`.md` file is copied flat into the app
   bundle root. That is why `UIAppFonts` lists bare filenames. If someone later turns
   `Resources/Fonts` into a folder reference, the entries must become `Fonts/<file>.ttf`.
-- The three `OFL-*.txt` files are bundled too. That is intended: the licence text then ships
-  inside the binary. Keep the folder to exactly these nine files, because anything else in it
+- The licence texts (`OFL-*.txt`, `CC-BY-4.0-Luciole.txt`) are bundled too. That is intended: they ship inside the app and
+  Settings shows them. Keep the folder to exactly the files the script knows, because anything else in it
   would also be bundled (the script fails if a stray file appears).
-- iOS registers `UIAppFonts` fonts at launch. Whether `UIFont(name:size:)` returns each of the six
-  on a real device is **unverified until macOS CI or a device run**; this Linux box cannot test it.
-  A cheap CI assertion: `UIFont(name: ps, size: 17) != nil` for the six names above. What was verified here:
-  fontTools opens all six, and fontconfig (`fc-scan`) reads the renamed Atkinson files as family
+- iOS registers `UIAppFonts` fonts at launch. The first six are in use since 1.0. Whether `UIFont(name:size:)` returns each of the
+  eleven files of 1.2 is **unverified until a device or simulator run**; a Linux box cannot test it. What was verified here:
+  fontTools opens all of them, their PostScript names match, and fontconfig (`fc-scan`) reads the renamed Atkinson files as family
   "Atkinson Hyperlegible", PostScript name `AtkinsonHyperlegible-Regular` / `-Bold`.
 
 ## Sources and versions
@@ -363,7 +397,7 @@ Checked against every string literal in `Packages/DRCore/Sources/DRCore/Content/
 skipped, `\u{...}` escapes decoded, interpolations ignored):
 
 <!-- BEGIN GENERATED content -->
-Scanned 12 Swift file(s) (CalibrationPassages.swift, Content_de.swift, Content_es.swift, Content_fr.swift, Content_it.swift, Content_nl.swift, Content_pl.swift, Content_pt.swift, Content_sv.swift, Content_tr.swift, LocalizedContent.swift, Samples.swift): 102,294 string-literal characters, 119 distinct, 48 outside printable ASCII (¿ À Ä Ç É Ö Ü ß à á â ã ä å ç è é ê ì í î ñ ò ó ô õ ö ù ú ü ą ć ę ğ İ ı ł ń Ś ś Ş ş ź ż ’ “ ” „).
+Scanned 13 Swift file(s) (CalibrationPassages.swift, CompareTexts.swift, Content_de.swift, Content_es.swift, Content_fr.swift, Content_it.swift, Content_nl.swift, Content_pl.swift, Content_pt.swift, Content_sv.swift, Content_tr.swift, LocalizedContent.swift, Samples.swift): 113,428 string-literal characters, 119 distinct, 48 outside printable ASCII (¿ À Ä Ç É Ö Ü ß à á â ã ä å ç è é ê ì í î ñ ò ó ô õ ö ù ú ü ą ć ę ğ İ ı ł ń Ś ś Ş ş ź ż ’ “ ” „).
 - `AtkinsonHyperlegible-Regular`: covers every character
 - `AtkinsonHyperlegible-Bold`: covers every character
 - `Lexend-Regular`: covers every character
@@ -430,26 +464,23 @@ from upstream at the pinned commits, are `OFL-AtkinsonHyperlegible.txt`, `OFL-Le
 
 The owner allowed creating our own font. We are **not** designing a reading font, for these reasons:
 
-1. `docs/RESEARCH.md` lists OpenDyslexic, Bionic Reading and similar "dyslexia fonts" under
-   *excluded on purpose*: no reliable benefit once spacing is matched (Marinus 2016; Azzarello 2026).
-   Those citations come from the owner's brief and were not independently re-checked by this agent.
+1. Studies found no reliable benefit of "dyslexia fonts" once spacing is matched (Marinus 2016; Azzarello 2026). Those citations
+   come from the owner's brief and were not independently re-checked by this agent. Since 1.2 the app offers OpenDyslexic all the
+   same, **as a matter of taste, not as a fix**: some people simply like it. The app says so next to it. Never write "dyslexia font",
+   "proven" or "helps dyslexia" in the app or the store text.
 2. The same file reports that individual adults read up to 35% faster in their own fastest standard
    font and that preference does not predict speed (Wallace 2022, N=352; also from the brief). The
    useful lever is therefore per-user choice among good standard fonts, and the calibration screen
    ("Find my fastest font") already measures that on the user's own device.
-3. A new face would be a fourth, unvalidated calibration candidate with no evidence base. Even the
+3. A new face would be one more unvalidated calibration candidate with no evidence base. Even the
    included Lexend and Atkinson have no independent peer-reviewed reading-speed trials, per RESEARCH.md;
    they are candidates, not proven.
 4. Drawing a text face with Latin coverage, kerning, hinting and bold is a large job whose outcome
    could not be tested on readers here. Spacing, which the evidence supports, is handled by
    `ReaderSettings` (letter spacing, word spacing, line height), not by glyph design.
 
-Revisit only if calibration data from real users shows that none of the bundled fonts wins for a
-meaningful share of them. Adding a fourth candidate would then be a font-list change in DRCore plus
-one more entry in `FAMILIES`.
-
-RESEARCH.md also names Roboto Flex as a bundled font. CONTRACT.md, `project.yml` and this task do not
-include it, so it is not bundled; see the report to the lead.
+Adding a font: an entry in `ReaderFont.all` (new id, never reused), the files and licence in `Resources/Fonts`, a line in
+`UIAppFonts` in `project.yml`, an entry in `ADDED`, a credit on the licenses page, and its one-line description in 27 languages.
 
 ## Adobe Fonts
 

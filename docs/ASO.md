@@ -8,7 +8,7 @@ machine-written and needs native review before submission (see "Honest limits").
 |---|---|
 | `appstore/metadata/<locale>/` | The templates, 27 folders. Every place the app name appears holds the literal token `{{BRAND}}`. Files: `name_options.json`, `subtitle.txt`, `keywords.txt`, `promotional_text.txt`, `description.txt`, `release_notes.txt`, `screenshot_captions.txt`, `audience_terms.json` |
 | `appstore/final/<locale>/` | Rendered text for the chosen brand and pattern (`name`, `subtitle`, `keywords`, `promotional_text`, `description`, `release_notes`, `screenshot_captions`, all `.txt`) plus `render_info.json` |
-| `appstore/fastlane/metadata/<code>/` | fastlane `deliver` layout (25 App Store Connect locales), `support_url.txt` and `marketing_url.txt` empty on purpose |
+| `appstore/fastlane/metadata/<code>/` | fastlane `deliver` layout (28 App Store Connect locales), with the support, marketing and privacy addresses |
 | `appstore/listing.csv` | One row per locale and field: `locale, field, value, length, limit, status` |
 | `tools/aso/check_limits.py` | Validates the templates (budgeted for a 10 character brand) |
 | `tools/aso/render.py` | `--brand "<Brand>" --pattern A|B|C`: fills the token, validates, writes `appstore/final` |
@@ -28,7 +28,7 @@ A failed `render.py` run still writes the locales that passed, so after any test
 
 ## Limits enforced
 Name 30, subtitle 30, keywords 100 (comma separated, no spaces around commas), promotional text 170, description 4000,
-release notes 4000, screenshot caption 40 (five lines: page, gray bar, comfort filter, listen, share). Also: no `{{BRAND}}`
+release notes 4000, screenshot captions 20 lines: a title (40) and a sentence (100) for each of the ten pictures. Also: no `{{BRAND}}`
 left after rendering, NFC text, no emoji, no treatment or outcome wording, no third-party marks, no marketing words
 ("free", "best", "#1") in name, subtitle or keywords, the visual snow term only inside the keyword field, the closing line
 equal to the in-app translation of "A reading-comfort app. Not a medical device." (read from `tools/l10n/work/<locale>.json`),
@@ -49,9 +49,11 @@ The field is 100 characters; words are matched individually and in combination a
 multi-word phrases are split into single words and nothing is repeated. Singular and plural, and the brand, do not need to
 be added. Each `audience_terms.json` records which local word was used, where it sits, and how sure we are.
 
-- **English (en).** Name has "reading aid", subtitle has "dyslexia" and "tired eyes". Keywords carry the largest demand
-  clusters as single words: text, speech, aloud, epub, pdf, audiobook, ruler, font, focus, large, accessible, strain,
-  `dyslexic` and `visual snow` (keyword field only, never in visible text).
+- **English.** Name has "reading aid", subtitle has "dyslexia" and "tired eyes", so none of those words is repeated. Four lines since 1.2, because each country
+  reads its own: `en-US` (US only), `en-GB` (UK and most other countries), `en-CA` (Canada, which reads only this and `fr-CA`) and `en-AU` (Australia and New
+  Zealand, which also read `en-GB`; so this line holds only other words). They carry reader, font, ruler, overlay, timer, strain, classic, aloud, text, speech, pdf,
+  epub, `dyslexic`, `adhd` and `visual snow` (search words only: a condition is never named as something the app helps with). `colour` is spelled the British way
+  in `en-GB`. Reasons per word: `audience_terms.json`.
 - **Romance (es, ca, fr, fr-CA, it, pt-BR, pt-PT, ro).** Phrase words are split: `voz,alta,texto,leer` (es), `synthèse vocale`
   kept as a phrase in fr and it where it is the set expression. Local dyslexia words: dislexia, dislèxia, dyslexie, dislessia,
   dislexie; person forms (disléxico, dyslexique, dislessici, dislexici) go in keywords because the subtitle holds the noun.

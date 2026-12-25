@@ -33,7 +33,7 @@ Segmentation on Lexical Word Recognition*, IEEE VIS 2025. The other cited studie
 |---|---|---|---|
 | Narrow columns, 35-55 characters per line (cpl) | dyslexia + VSS | Schneps 2013 (27% faster, regressions 19% to 9%); Dyson & Haselgrove 2001 | Default about 45. "Narrow" preset 25-35. Never below 25. |
 | Coupled letter / word / line spacing | dyslexia + VSS | Zorzi 2012; Marinus 2016; word-spacing study (N=128) | Word spacing grows at least 3.5x as fast as letter spacing. Line height 1.5-1.7. |
-| Zero-animation tap-to-flip pagination | VSS critical, dyslexia helps low working memory | Sanchez & Wiley 2009; motion psychophysics | Page flip is instant. No scroll, no transitions anywhere in the app. |
+| Zero-animation tap-to-flip pagination | VSS critical, dyslexia helps low working memory | Sanchez & Wiley 2009; motion psychophysics | Page flip is instant, no transitions anywhere in the app. Pages stay the default. Since 1.2 a reader may choose **Scroll** instead: the text then moves only under the finger. When the voice or a line step leaves the screen it jumps once, without gliding. |
 | Matte positive polarity (cream) | both | Piepenbrock 2013/2014 | Default `#F3EDE2` / `#1F1F1F`. Never `#FFF` or `#000`. |
 | Soft-dark theme | VSS (photophobia) | Mechanistic; contrast-gain reasoning | `#202020`-`#262626` background, `#CCCCCC`-`#DCDCDC` text, about 9-12:1. |
 | Stepped reading ruler: Grey Bar (default), Shade, Underline | both | Niklaus 2023 (Grey Bar +19 WPM, d=0.27) | Moves by tap or key only. Never follows the pointer. |
@@ -46,9 +46,21 @@ Segmentation on Lexical Word Recognition*, IEEE VIS 2025. The other cited studie
   bright slit.
 - **"Find your fastest font" calibration.** Individual adults read up to 35% faster in their
   personally fastest standard font, and preference does not predict speed (Wallace 2022, N=352).
-  Fonts are bundled locally (all OFL): Atkinson Hyperlegible, Lexend, Literata, Roboto Flex,
-  plus the system sans.
+  The timed test compares the four fonts of 1.0, and the reader's own font when that is another one.
+  The list has 14 fonts since 1.2 (docs/FONTS.md).
+- **"Which page is easier?"** (since 1.2): two pages side by side or one after the other, the reader keeps the easier one, no score.
+  It measures comfort, not ability, and says so.
 - **Presets** (Balanced, Light-sensitive, Narrow focus) so a first run needs one tap.
+
+- **Study timer** (since 1.2): read, then a break, in rounds the reader can change. In one study of 87 students over one day, breaks at
+  set times went with less tiredness and more concentration than breaks taken whenever, with the same amount of work done
+  ([Biwer 2023](https://doi.org/10.1111/bjep.12593)). Over 22 samples, short breaks lifted energy a little and did not reliably raise
+  performance ([Albulescu 2022](https://doi.org/10.1371/journal.pone.0272460)). So: no score, no streak, no promise. Reading is never
+  blocked when a break is due.
+- **Quiet sounds** (since 1.2): silence is the start. In 13 small studies white and pink noise helped children and young adults with ADHD
+  or strong attention problems a little in laboratory tests, and made the same kind of tests a little harder for people without
+  ([Nigg 2024](https://doi.org/10.1016/j.jaac.2023.12.014)). It found no study of brown noise. We know of no reading study of the nature
+  sounds. The app says "some people like it", never "it helps with ADHD". Found through PubMed.
 
 ### B: opt-in "Lab" toggles
 - **Margin guide**: a faint left-gutter rule to help return sweeps (Slattery & Vasilev 2019:
@@ -72,7 +84,8 @@ Segmentation on Lexical Word Recognition*, IEEE VIS 2025. The other cited studie
 | Dynamic noise or flicker overlays | Inside the aversive 3-70 Hz band; rebound reported (Montoya 2023). |
 | Pointer-following ruler | Continuous motion across the page. |
 | Bold first words, per-letter b/d highlighting | No benefit shown; adds high-frequency speckle. |
-| OpenDyslexic, Bionic Reading, rainbow gradients | No reliable benefit once spacing is matched (Marinus 2016; Azzarello 2026). |
+| Bionic Reading, rainbow gradients | No reliable benefit (Azzarello 2026). |
+| "Dyslexia fonts" sold as a fix | No reliable benefit once spacing is matched (Marinus 2016). OpenDyslexic is in the font list since 1.2 because some people like it, with that said beside it. |
 | Colored overlays marketed as a dyslexia fix | Reviews find no reliable non-placebo effect. |
 
 ## Known evidence gaps

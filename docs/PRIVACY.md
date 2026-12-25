@@ -16,6 +16,9 @@ optional natural voice.
   speech choices are saved on your device.
 - **Pictures you share.** If you share a picture of text with "Send to reader", the words are read on your device
   by iOS text recognition. The picture is not saved and is not sent anywhere.
+- **Scanning a page.** If you choose "Scan a page", the app asks iOS for the camera, or you pick a photo in Apple's
+  own photo window, which shows the app only what you pick. The words are read on your device. The picture is not
+  kept and is not sent anywhere. Without your tap the camera is never used.
 - **Listening.** Text is spoken by the voices installed on your device. The app does not use an online voice
   service. If you want a better voice, you can download one in iOS Settings, or the optional natural voice below.
 - **Natural voice (optional).** If you tap "Download voice" in Settings, the app downloads the voice files (about
@@ -24,7 +27,12 @@ optional natural voice.
 - **Your own voice (Personal Voice).** If you turn this on, the app asks iOS for permission to speak with a voice
   you made in iOS Settings. That voice is made and kept on your device by iOS. The app can speak with it, but it
   cannot copy it, and nothing is uploaded. The app does not clone voices.
-- **Timers.** The tired-eyes reminder and the sleep timer are plain timers on your device.
+- **Timers.** The tired-eyes reminder, the sleep timer and the study timer are plain timers on your device. If you
+  want to be told about a break while the app is closed, the app asks iOS to show a notification. It is made on your
+  device; there is no push server. The background sounds are made on your device too.
+- **Free picture books.** They are inside the app. Opening one uses no internet.
+- **How fast you read.** To say "about 6 minutes left", the app remembers your usual reading speed on your device.
+  You can clear it by removing the app. What you pick on the Try page stays on your device as well.
 - **Backups.** Like most apps, the app's saved texts can be part of your device backup (iCloud or a computer) if
   you use backups. That is your device's own setting and it is under your control. The app has no sync of its own.
 
@@ -79,9 +87,10 @@ For reviewers, the privacy manifest in the app (`PrivacyInfo.xcprivacy`) says:
 
 - No tracking, and no tracking domains.
 - No collected data types.
-- Two "required reason" system calls: reading and saving the app's own settings (`UserDefaults`, reason `CA92.1`)
-  and reading the date of the app's own saved files (file timestamps, reason `C617.1`). Making a web request is
-  not on that list, so the manifest did not change for the fetch.
+- Three "required reason" system calls: reading and saving the app's own settings (`UserDefaults`, reason `CA92.1`)
+  and the few values it shares with "Send to reader" (reason `1C8F.1`); reading the date of the app's own saved files
+  (file timestamps, reason `C617.1`); and measuring the time between two taps (system boot time, reason `35F9.1`).
+  Making a web request is not on that list. "Send to reader" has a manifest of its own.
 
 ## If this ever changes
 
